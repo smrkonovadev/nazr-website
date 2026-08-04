@@ -15,7 +15,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#161616] text-[#FFF1EB] pt-[30px] md:pt-[40px] pb-[30px] md:pb-[40px] px-5 sm:px-6 md:px-10 flex flex-col relative z-20 overflow-hidden min-h-[360px] transform-gpu">
+    <footer className="w-full bg-[#161616] text-[#FFF1EB] pt-[30px] md:pt-[40px] pb-[30px] md:pb-[40px] px-5 sm:px-6 md:px-0 flex flex-col items-center justify-center relative z-20 overflow-hidden min-h-[360px] transform-gpu">
       {/* Background Video with Hardware Acceleration for Mobile & Desktop */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none transform-gpu">
         <video
@@ -36,9 +36,9 @@ export function Footer() {
         <div className="absolute inset-0 bg-black/20 pointer-events-none" />
       </div>
 
-      <div className="relative z-10 w-full flex flex-col">
+      <div className="relative z-10 w-full max-w-[1440px] flex flex-col px-4 md:px-0 mx-auto">
         {/* Top section: 2-Column Grid on Mobile, 4-Column Grid on Desktop */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-8 w-full max-w-[1205px] mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-8 w-full max-w-[1440px] mx-auto">
           {/* Pages Column */}
           <div className="flex flex-col col-span-2 md:col-span-2">
             <span className="font-[family-name:var(--font-bebas)] font-normal text-[16px] md:text-[21px] leading-[120%] tracking-[-0.02em] text-[#FFF1EB] uppercase mb-2 md:mb-4">
@@ -117,7 +117,7 @@ export function Footer() {
         <div className="h-[50px] sm:h-[75px] md:h-[116px] w-full" />
 
         {/* Bottom section: Brand & Logo */}
-        <div className="w-full max-w-[1205px] mx-auto flex flex-col justify-between">
+        <div className="w-full max-w-[1440px] mx-auto flex flex-col justify-between">
           <span className="text-[9px] sm:text-[11px] md:text-[14px] font-['Switzer',_sans-serif] font-normal text-[#FFF1EB]/80 tracking-wider uppercase leading-none mb-2">
             THE WORLD STARES, STARE BACK
           </span>

@@ -13,7 +13,7 @@ interface OnMeSpraySectionProps {
 export function OnMeSpraySection({ title, subtitle, onNext, onPrev }: OnMeSpraySectionProps) {
   return (
     <section className="w-full flex justify-center pt-0 pb-4 md:pt-0 md:pb-8 overflow-visible relative z-30 -mt-[60px] md:-mt-[160px]">
-      <div className="w-full max-w-[1280px] mx-auto px-4 md:px-[60px] lg:px-[80px] flex flex-col items-center z-30 relative">
+      <div className="w-full max-w-[1440px] mx-auto px-4 md:px-[60px] lg:px-[80px] flex flex-col items-center z-30 relative">
 
         {/* Title */}
         <div className="min-h-[100px] md:min-h-[72px] flex items-end justify-center mt-8 md:mt-12 mb-4 md:mb-0 w-full relative z-40">

@@ -10,7 +10,7 @@ export function AboutHero() {
   useEffect(() => {
     const handleResize = () => {
       const isWindowMobile = window.innerWidth < 768;
-      const targetWidth = isWindowMobile ? 390 : 1280;
+      const targetWidth = isWindowMobile ? 390 : 1440;
       const windowWidth = window.innerWidth;
       const scale = windowWidth / targetWidth;
 

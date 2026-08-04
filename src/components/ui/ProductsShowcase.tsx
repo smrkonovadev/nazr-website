@@ -44,7 +44,7 @@ export function ProductsShowcase({ leftImage, centerImage, rightImage }: Product
 
   return (
     <section className="w-full flex justify-center pt-0 pb-0 relative z-20 -mt-1 md:-mt-24 overflow-hidden">
-      <div className="w-full max-w-[1280px] px-0 md:px-[60px] lg:px-[80px] grid grid-cols-[0.8fr_2fr_0.8fr] md:grid-cols-[1fr_2fr_1fr] gap-0 md:gap-4 items-center">
+      <div className="w-full max-w-[1440px] px-0 md:px-[60px] lg:px-[80px] grid grid-cols-[0.8fr_2fr_0.8fr] md:grid-cols-[1fr_2fr_1fr] gap-0 md:gap-4 items-center">
 
         {/* Left Product */}
         <div className="w-full relative h-[300px] md:h-[350px] flex justify-center items-center opacity-50 translate-x-[-30%] md:translate-x-0">

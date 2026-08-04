@@ -74,7 +74,7 @@ export function SafetyHabits() {
       description:
         "Connects you to your support network with real-time location sharing, emergency alerts, and quick access to critical support services when you need them most.",
       animData: triggerAnimData,
-      lottieScale: "max-md:scale-[0.98] md:scale-[0.98]",
+      lottieScale: "scale-[0.98]",
     },
     {
       id: 2,
@@ -82,7 +82,7 @@ export function SafetyHabits() {
       description:
         "Designed for the ride home, the late-night cab, and every journey in between. Shield Mode keeps you supported, so you never have to navigate a journey alone.",
       animData: armAnimData,
-      lottieScale: "max-md:scale-[0.98] md:scale-[1.25]",
+      lottieScale: "scale-[0.98]",
     },
     {
       id: 3,
@@ -90,7 +90,7 @@ export function SafetyHabits() {
       description:
         "Your safety network, built around the people you trust most. Receive support through SOS alerts, journey updates, and automated check-ins.",
       animData: trustedAnimData,
-      lottieScale: "max-md:scale-[0.98] md:scale-[1.18]",
+      lottieScale: "scale-[0.98]",
     },
   ];
 
@@ -163,20 +163,20 @@ export function SafetyHabits() {
   }, [activeCard]);
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#161616] flex justify-center pt-8 pb-6 md:py-[60px] md:px-[20px] lg:px-[30px] overflow-x-hidden relative z-20">
-      <div className="w-full max-w-[1280px] px-4 md:px-0 flex flex-col items-center gap-[24px] md:gap-[40px] relative">
+    <section ref={sectionRef} className="w-full bg-[#161616] flex justify-center pt-8 pb-6 md:py-[36px] lg:py-[44px] px-4 md:px-0 overflow-x-hidden relative z-20">
+      <div className="w-full max-w-[1440px] px-4 md:px-0 flex flex-col items-center gap-[20px] md:gap-[24px] relative">
 
         {/* Title Block */}
-        <div className="w-full flex flex-col items-center gap-3 md:gap-4">
+        <div className="w-full flex flex-col items-center gap-2 md:gap-3">
           <h2
-            className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[clamp(36px,6vw,76px)] text-center w-full m-0"
+            className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[clamp(32px,4vw,56px)] text-center w-full m-0"
             style={{ lineHeight: "90%", letterSpacing: "-0.03em" }}
           >
             THE SAFETY HABITS YOU<br />
             ALREADY HAVE. UPGRADED.
           </h2>
           <p
-            className="text-[#FFF9EB] text-center font-['Inter',_sans-serif] font-normal text-[15px] md:text-[18px] max-w-[720px] m-0 opacity-90"
+            className="text-[#FFF9EB] text-center font-['Inter',_sans-serif] font-normal text-[14px] md:text-[16px] max-w-[720px] m-0 opacity-90"
             style={{ lineHeight: "140%", letterSpacing: "-0.03em" }}
           >
             Designed around the routines women already rely on, with smarter tools to<br className="hidden md:block" />{" "}
@@ -189,7 +189,7 @@ export function SafetyHabits() {
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
-            className="w-full flex flex-row overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:snap-none pb-2 pt-2 px-4 md:px-2 gap-5 md:gap-[40px] justify-start md:justify-center items-stretch max-w-[1280px] mx-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="w-full flex flex-row overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:snap-none pb-2 pt-2 px-4 md:px-0 gap-5 md:gap-[32px] justify-start md:justify-center items-stretch max-w-[1440px] mx-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {cards.map((card) => (
               <HabitCardItem
@@ -312,11 +312,11 @@ function HabitCardItem({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       onClick={onClick}
-      className="w-[85vw] max-w-[340px] shrink-0 max-md:snap-center md:w-[379px] md:min-w-[379px] flex flex-col gap-[20px] md:gap-[24px] cursor-pointer transition-all duration-300"
+      className="w-[85vw] max-w-[340px] shrink-0 max-md:snap-center md:w-1/3 md:max-w-[440px] md:min-w-0 flex flex-col gap-[12px] md:gap-[16px] cursor-pointer transition-all duration-300"
     >
       {/* Card Box Container (Mobile: wraps content + text inside border; Desktop: top box only) */}
       <div
-        className="relative w-full rounded-[16px] overflow-hidden shrink-0 flex flex-col items-center justify-between p-5 sm:p-6 md:pt-8 md:pb-6 md:h-[443px] transition-all duration-300 backdrop-blur-[20.3px]"
+        className="relative w-full rounded-[16px] overflow-hidden shrink-0 flex flex-col items-center justify-between p-4 sm:p-5 md:pt-6 md:pb-4 md:h-[350px] lg:h-[370px] transition-all duration-300 backdrop-blur-[20.3px]"
         style={{
           backgroundColor: "rgba(248, 0, 144, 0.02)",
           border: isCardPlaying
@@ -344,7 +344,7 @@ function HabitCardItem({
         </div>
 
         {/* Pink Progress Line Indicator at bottom of phone box */}
-        <div className="w-[180px] sm:w-[220px] h-[4px] bg-[#FF0E97]/20 rounded-full overflow-hidden shrink-0 mt-3 md:mt-4 relative">
+        <div className="w-[180px] sm:w-[220px] h-[4px] bg-[#FF0E97]/20 rounded-full overflow-hidden shrink-0 mt-2 md:mt-3 relative">
           <div
             key={isCardPlaying ? `active-${card.id}-${exactDuration}` : `inactive-${card.id}`}
             className={`h-full bg-[#FF0E97] rounded-full ${isCardPlaying ? 'animate-progress-line' : 'w-0'}`}
@@ -372,15 +372,15 @@ function HabitCardItem({
       </div>
 
       {/* Desktop ONLY: Text Content Below Box */}
-      <div className="hidden md:flex flex-col gap-[12px] md:gap-[16px] px-[4px] md:px-[0px]">
+      <div className="hidden md:flex flex-col gap-[6px] md:gap-[8px] px-[4px] md:px-[0px]">
         <h3
-          className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[32px] m-0 w-full"
+          className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[24px] lg:text-[28px] m-0 w-full"
           style={{ lineHeight: "90%", letterSpacing: "-0.03em" }}
         >
           {card.title}
         </h3>
         <p
-          className="text-[#FFF9EB] font-['Inter',_sans-serif] font-normal text-[16px] m-0 w-full opacity-90"
+          className="text-[#FFF9EB] font-['Inter',_sans-serif] font-normal text-[13px] lg:text-[14px] m-0 w-full opacity-90"
           style={{ lineHeight: "140%", letterSpacing: "-0.03em" }}
         >
           {card.description}

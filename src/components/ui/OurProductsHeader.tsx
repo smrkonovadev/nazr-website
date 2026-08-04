@@ -9,8 +9,8 @@ export function OurProductsHeader() {
           OUR PRODUCTS
         </h2>
 
-        <p 
-          className="m-0 text-[#F0E2DD] font-normal text-[16px] md:text-[20px] leading-[140%] tracking-[-0.03em] text-center max-w-[841px] w-full mt-[12px] md:mt-[16px]" 
+        <p
+          className="m-0 text-[#F0E2DD] font-normal text-[16px] md:text-[20px] leading-[140%] tracking-[-0.03em] text-center max-w-[841px] w-full mt-[12px] md:mt-[16px]"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           Everything in the Nazr ecosystem is built with the one idea that protection fits into your life, not the other way around. Thoughtfully designed. Quietly powerful. Always within reach.

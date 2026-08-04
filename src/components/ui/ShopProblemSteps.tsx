@@ -203,7 +203,7 @@ export function ShopProblemSteps() {
       className="w-full relative z-[60] bg-[#161616] py-6 md:py-8 overflow-hidden flex flex-col justify-center h-auto min-h-[580px] md:h-[calc(100vh-60px)] md:max-h-[750px]"
     >
       {/* Top Header Section */}
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12 mb-4 md:mb-6 shrink-0">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 mb-4 md:mb-6 shrink-0">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-12">
           {/* Left Title */}
           <div className="w-full md:w-[68%] lg:w-[65%]">

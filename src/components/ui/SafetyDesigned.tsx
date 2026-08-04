@@ -34,25 +34,24 @@ export function SafetyDesigned() {
   const leftIndex = (currentIndex - 1 + carouselData.length) % carouselData.length;
   const rightIndex = (currentIndex + 1) % carouselData.length;
 
-  return (
-    <section className="w-full bg-[#161616] flex justify-center pt-8 pb-10 md:pt-[60px] md:pb-[10px] md:px-[30px] overflow-hidden relative z-20 md:h-[1070px]">
+  return (    <section className="w-full bg-[#161616] flex justify-center pt-8 pb-10 md:py-[30px] px-4 md:px-0 overflow-hidden relative z-20 md:h-[760px]">
 
       {/* Desktop Master Wrapper */}
-      <div className="hidden md:block w-full max-w-[1220px] relative h-[1000px]">
-        {/* Title Block */}
-        <div className="absolute flex flex-col items-center gap-[32px]" style={{ width: "610px", height: "236px", top: 0, left: "305px" }}>
-          <h2 className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[80px] leading-[0.9] tracking-[-0.03em] text-center m-0 w-full">
+      <div className="hidden md:block w-full max-w-[1440px] relative h-[720px] mx-auto">
+        {/* Title Block */}
+        <div className="absolute flex flex-col items-center gap-[16px] left-1/2 -translate-x-1/2" style={{ width: "640px", height: "180px", top: 0 }}>
+          <h2 className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[64px] lg:text-[72px] leading-[0.9] tracking-[-0.03em] text-center m-0 w-full">
             SAFETY, DESIGNED TO<br /> GO WITH YOU.
           </h2>
-          <p className="text-[#FFF9EB] font-['Inter',_sans-serif] font-normal text-[18px] leading-[1.4] tracking-[-0.03em] text-center m-0 w-full max-w-[608px]">
+          <p className="text-[#FFF9EB] font-['Inter',_sans-serif] font-normal text-[15px] lg:text-[16px] leading-[1.4] tracking-[-0.03em] text-center m-0 w-full max-w-[608px] opacity-90">
             A growing range of smart safety products designed to work alongside the NAZR app, providing additional ways to stay prepared, connected, and supported.
           </p>
 
           {/* Badges positioned relative to the title block for exactness */}
-          <div className="absolute flex items-center justify-center z-10" style={{ width: "222px", height: "222px", top: "10px", left: "-190px" }}>
+          <div className="absolute flex items-center justify-center z-10" style={{ width: "170px", height: "170px", top: "-10px", left: "-160px" }}>
             <Image unoptimized quality={100} src="/images/new29.webp" alt="Safety Sticker" fill className="object-contain relative z-10 hover:animate-[spin_4s_linear_infinite]" />
           </div>
-          <div className="absolute z-10" style={{ width: "241.23px", height: "159.03px", top: "-70px", left: "550px", transform: "rotate(5.94deg)" }}>
+          <div className="absolute z-10" style={{ width: "180px", height: "120px", top: "-50px", left: "570px", transform: "rotate(5.94deg)" }}>
             <Image unoptimized quality={100} src="/images/new30.webp" alt="Fact Oval" fill className="object-contain" />
           </div>
         </div>
@@ -75,17 +74,18 @@ export function SafetyDesigned() {
               initial={false}
               animate={{
                 width: isCenter
-                  ? (item.id === "sip-check" ? 480 : item.id === "nazr-360" ? 300 : 363.30)
-                  : (isLeft ? 250.69 : 249.71),
+                  ? (item.id === "sip-check" ? 400 : item.id === "nazr-360" ? 250 : 300)
+                  : (isLeft ? 210 : 210),
                 height: isCenter
-                  ? (item.id === "sip-check" ? 560 : item.id === "nazr-360" ? 410 : 499.42)
-                  : 344.69,
+                  ? (item.id === "sip-check" ? 440 : item.id === "nazr-360" ? 330 : 390)
+                  : 280,
                 top: isCenter
-                  ? (item.id === "sip-check" ? 240 : item.id === "nazr-360" ? 320 : 276)
-                  : 381.76,
+                  ? (item.id === "sip-check" ? 160 : item.id === "nazr-360" ? 210 : 185)
+                  : 260,
                 left: isCenter
-                  ? (item.id === "sip-check" ? 370 : item.id === "nazr-360" ? 460 : 429.81)
-                  : (isLeft ? 104.7 : 865.59),
+                  ? (item.id === "sip-check" ? "50%" : item.id === "nazr-360" ? "50%" : "50%")
+                  : (isLeft ? "18%" : "82%"),
+                x: isCenter ? "-50%" : (isLeft ? "-50%" : "-50%"),
                 opacity: isCenter ? 1 : 0.6,
                 zIndex: isCenter ? 20 : 10
               }}
@@ -107,27 +107,27 @@ export function SafetyDesigned() {
         })}
 
         {/* Floating Icons (Visible only for pepper-spray, index 1) */}
-        <FloatingIcon src="/images/new9.webp" visible={currentIndex === 1} width="191.41px" height="169.84px" top="260px" left="310px" delay={0.0} />
-        <FloatingIcon src="/images/new10.webp" visible={currentIndex === 1} width="70.26px" height="48.17px" top="290px" left="670px" rotate={-30} delay={0.05} />
-        <FloatingIcon src="/images/new11.webp" visible={currentIndex === 1} width="170px" height="186px" top="460px" left="385px" rotate={36.59} delay={0.1} />
-        <FloatingIcon src="/images/new12.webp" visible={currentIndex === 1} width="91.95px" height="90.19px" top="470px" left="680px" rotate={-60} delay={0.15} />
+        <FloatingIcon src="/images/new9.webp" visible={currentIndex === 1} width="160px" height="140px" top="170px" left="320px" delay={0.0} />
+        <FloatingIcon src="/images/new10.webp" visible={currentIndex === 1} width="60px" height="40px" top="200px" left="680px" rotate={-30} delay={0.05} />
+        <FloatingIcon src="/images/new11.webp" visible={currentIndex === 1} width="140px" height="150px" top="350px" left="385px" rotate={36.59} delay={0.1} />
+        <FloatingIcon src="/images/new12.webp" visible={currentIndex === 1} width="80px" height="80px" top="360px" left="680px" rotate={-60} delay={0.15} />
 
         {/* Floating Icons (Visible only for sip-check, index 0) */}
-        <FloatingIcon src="/images/new14.webp" visible={currentIndex === 0} width="191.41px" height="169.84px" top="260px" left="380px" delay={0.0} />
-        <FloatingIcon src="/images/new15.webp" visible={currentIndex === 0} width="80.26px" height="70.17px" top="430px" left="750px" rotate={-30} delay={0.05} />
-        <FloatingIcon src="/images/new17.webp" visible={currentIndex === 0} width="112.46px" height="110.13px" top="590px" left="430px" rotate={10.59} delay={0.1} />
-        <FloatingIcon src="/images/new16.webp" visible={currentIndex === 0} width="130.95px" height="110.19px" top="600px" left="680px" rotate={-60} delay={0.15} />
+        <FloatingIcon src="/images/new14.webp" visible={currentIndex === 0} width="160px" height="140px" top="170px" left="380px" delay={0.0} />
+        <FloatingIcon src="/images/new15.webp" visible={currentIndex === 0} width="70px" height="60px" top="310px" left="760px" rotate={-30} delay={0.05} />
+        <FloatingIcon src="/images/new17.webp" visible={currentIndex === 0} width="95px" height="95px" top="450px" left="430px" rotate={10.59} delay={0.1} />
+        <FloatingIcon src="/images/new16.webp" visible={currentIndex === 0} width="110px" height="95px" top="460px" left="680px" rotate={-60} delay={0.15} />
 
         {/* Floating Icons (Visible only for nazr-360, index 2) */}
-        <FloatingIcon src="/images/new18.webp" visible={currentIndex === 2} width="220px" height="250px" top="240px" left="355px" delay={0.0} />
-        <FloatingIcon src="/images/new19.webp" visible={currentIndex === 2} width="180px" height="190px" top="260px" left="680px" rotate={-15} delay={0.05} />
-        <FloatingIcon src="/images/new21.webp" visible={currentIndex === 2} width="270px" height="195px" top="580px" left="275px" rotate={10.59} delay={0.1} />
-        <FloatingIcon src="/images/new20.webp" visible={currentIndex === 2} width="120px" height="100px" top="590px" left="750px" rotate={0} delay={0.15} />
+        <FloatingIcon src="/images/new18.webp" visible={currentIndex === 2} width="180px" height="200px" top="170px" left="360px" delay={0.0} />
+        <FloatingIcon src="/images/new19.webp" visible={currentIndex === 2} width="150px" height="150px" top="190px" left="680px" rotate={-15} delay={0.05} />
+        <FloatingIcon src="/images/new21.webp" visible={currentIndex === 2} width="220px" height="160px" top="440px" left="310px" rotate={10.59} delay={0.1} />
+        <FloatingIcon src="/images/new20.webp" visible={currentIndex === 2} width="100px" height="85px" top="450px" left="750px" rotate={0} delay={0.15} />
 
         {/* Text & Controls Block (Figma Spec) */}
         <div
           className="absolute flex flex-col items-center justify-start pointer-events-auto z-40"
-          style={{ width: "640px", top: "710px", left: "50%", transform: "translateX(-50%)", gap: "16px" }}
+          style={{ width: "640px", top: "540px", left: "50%", transform: "translateX(-50%)", gap: "12px" }}
         >
           {/* Product Title */}
           <h3 className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[36px] leading-[1.5] tracking-normal m-0 text-center uppercase">

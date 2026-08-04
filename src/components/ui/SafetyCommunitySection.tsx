@@ -61,58 +61,9 @@ export function SafetyCommunitySection() {
 
   return (
     <div className="w-full bg-[#161616] text-white flex flex-col items-center relative z-20 overflow-hidden">
-      {/* 1. TOP BLOCK: Text + Stickers Section */}
-      <section className="w-full flex justify-center items-center pt-4 md:pt-6 pb-4 md:pb-6 relative overflow-visible">
-        {/* Mobile View */}
-        <div className="md:hidden w-full mx-auto flex flex-col gap-6 z-10 px-4 text-center">
-          <ScrollRevealText
-            text={"WOMEN HAVE ALWAYS BUILT SAFETY THROUGH SHARED INSTINCTS, TRUSTED CIRCLES, AND LOOKING OUT FOR ONE ANOTHER. NAZR BUILDS ON THAT FOUNDATION THROUGH THOUGHTFUL TECHNOLOGY, EVERYDAY ESSENTIALS, AND A COMMUNITY THAT BELIEVES PEACE OF MIND IS SOMETHING WE CREATE TOGETHER."}
-            className="m-0 font-[family-name:var(--font-bebas)] text-[36px] text-center max-w-[340px] sm:max-w-[400px] mx-auto uppercase"
-            style={{ lineHeight: '120%', letterSpacing: '-0.01em', fontWeight: 400 }}
-            emptyColor="#333333"
-          />
-        </div>
-
-        {/* Desktop View */}
-        <div className="hidden md:flex relative w-[1220px] h-[466.28px] justify-between items-start">
-          {/* Text Box — narrower to match image 2 wrapping */}
-          <div className="flex flex-col relative z-10" style={{ width: '480px', height: '380px', paddingTop: '40px', gap: '10px' }}>
-            <ScrollRevealText
-              text={"Women have always built safety through shared instincts, trusted circles, and looking out for one another. NAZR builds on that foundation through thoughtful technology, everyday essentials, and a community that believes peace of mind is something we create together."}
-              className="m-0 font-[family-name:var(--font-bebas)] text-[#FFF9EB] text-left"
-              style={{ fontSize: '36px', lineHeight: '120%', letterSpacing: '-0.01em', fontWeight: 400 }}
-              emptyColor="#333333"
-            />
-          </div>
-
-          {/* Sticker Group — spread across right half like image 2 */}
-          <div className="absolute z-10" style={{ width: "680px", height: "500px", top: "-20px", left: "540px", overflow: "visible" }}>
-            {/* Dancer — upper left of sticker group */}
-            <div className="absolute" style={{ width: "380px", height: "355px", top: "-30px", left: "0px", transform: "rotate(-3.2deg)", transformOrigin: "center center" }}>
-              <Image unoptimized quality={100} src="/images/new22.webp" alt="Dancer sticker" fill className="object-contain" />
-            </div>
-
-            {/* Headphones — upper right */}
-            <div className="absolute" style={{ width: "270px", height: "270px", top: "-20px", left: "360px", transform: "rotate(-5.59deg)", transformOrigin: "center center" }}>
-              <Image unoptimized quality={100} src="/images/new23.webp" alt="Headphones sticker" fill className="object-contain" />
-            </div>
-
-            {/* Disco Ball — lower center-left */}
-            <div className="absolute" style={{ width: "270px", height: "270px", top: "210px", left: "120px", transform: "rotate(5.59deg)", transformOrigin: "center center" }}>
-              <Image unoptimized quality={100} src="/images/new25.webp" alt="Disco ball sticker" fill className="object-contain" />
-            </div>
-
-            {/* Lips — lower right */}
-            <div className="absolute" style={{ width: "310px", height: "310px", top: "180px", left: "360px", transform: "rotate(-1.35deg)", transformOrigin: "center center" }}>
-              <Image unoptimized quality={100} src="/images/new24.webp" alt="Lips star sticker" fill className="object-contain" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. BOTTOM BLOCK: Carousel Section (Why NAZR Exists) */}
-      <section className="w-full flex justify-center items-center pt-2 md:pt-4 pb-12 md:pb-20 relative overflow-hidden">
-        <div className="w-full max-w-[1280px] px-4 md:px-8 flex flex-col justify-center relative md:h-full">
+      {/* Carousel Section (Why NAZR Exists) */}
+      <section className="w-full flex justify-center items-center pt-8 md:pt-12 pb-12 md:pb-20 relative overflow-hidden">
+        <div className="w-full max-w-[1440px] px-[30px] md:px-[30px] flex flex-col justify-center relative md:h-full">
 
           {/* ================= MOBILE LAYOUT (Matching Image 3) ================= */}
           <div className="md:hidden w-full flex flex-col items-center mb-4">
@@ -142,17 +93,14 @@ export function SafetyCommunitySection() {
                   />
 
                   {/* Dark Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
 
-                  {/* Card Content */}
+                  {/* Content inside active card */}
                   <div className="absolute inset-0 p-5 flex flex-col justify-between z-10">
-                    {/* Top Badge */}
                     <div className="flex items-center gap-3">
                       <Image unoptimized src={card.badge} width={34} height={34} alt={`Step ${card.id}`} />
                     </div>
-
-                    {/* Bottom Info */}
-                    <div className="flex flex-col items-start max-w-[300px]">
+                    <div className="flex flex-col items-start">
                       <h3 className="font-[family-name:var(--font-bebas)] text-white text-[32px] leading-none tracking-[-0.02em] m-0 mb-2">
                         {card.topic}
                       </h3>
@@ -161,7 +109,7 @@ export function SafetyCommunitySection() {
                       </p>
                       <a
                         href={card.link}
-                        className="inline-flex items-center justify-center bg-[#FF0E97] hover:bg-[#e00b84] text-white font-semibold text-[13px] leading-none transition-all duration-300 shadow-lg whitespace-nowrap"
+                        className="inline-flex items-center justify-center bg-[#FF0E97] text-white font-semibold text-[13px] leading-none transition-all duration-300 shadow-lg"
                         style={{
                           width: "110px",
                           height: "36px",
@@ -170,7 +118,6 @@ export function SafetyCommunitySection() {
                           paddingRight: "20px",
                           borderWidth: "0.98px",
                           borderColor: "#FF0E97",
-                          gap: "7.83px",
                         }}
                       >
                         Get Yours
@@ -181,42 +128,48 @@ export function SafetyCommunitySection() {
               );
             })()}
 
-            {/* Navigation Arrows — Centered directly below card */}
-            <div className="flex items-center justify-center gap-4">
-              <button
-                onClick={prevCard}
-                className="cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none"
-                aria-label="Previous story"
-              >
-                <Image unoptimized src="/images/buttonl.svg" width={44} height={44} alt="Previous" className="w-[44px] h-[44px]" />
-              </button>
-              <button
-                onClick={nextCard}
-                className="cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none"
-                aria-label="Next story"
-              >
-                <Image unoptimized src="/images/button r.svg" width={44} height={44} alt="Next" className="w-[44px] h-[44px]" />
-              </button>
+            {/* Mobile Story Avatars Row */}
+            <div className="w-full flex items-center justify-center gap-3 mt-2">
+              {cardsData.map((c, idx) => {
+                const isCurrent = idx === activeIndex;
+                return (
+                  <button
+                    key={c.id}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`relative w-[60px] h-[75px] rounded-[12px] overflow-hidden border-2 transition-all duration-300 ${isCurrent ? 'border-[#FF0E97] scale-105 shadow-lg' : 'border-white/20 opacity-60'}`}
+                  >
+                    <Image unoptimized quality={90} src={c.bgImage} alt={c.topic} fill className="object-cover" />
+                    <div className="absolute inset-0 bg-black/20" />
+                    <div className="absolute top-1 left-1 bg-black/60 rounded-full p-0.5">
+                      <Image unoptimized src={c.badge} width={16} height={16} alt={`Step ${c.id}`} />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* ================= DESKTOP LAYOUT (Hidden on Mobile) ================= */}
+          {/* ================= DESKTOP LAYOUT (Matching Figma Screenshot 2) ================= */}
           <div className="hidden md:flex flex-col w-full">
-            {/* Header Row — left-aligned heading, subtitle + nav buttons in same row */}
-            <div className="w-full flex flex-col mb-6 md:mb-8 gap-3">
-              {/* Heading — left-aligned */}
-              <h2 className="font-[family-name:var(--font-bebas)] font-normal text-[48px] sm:text-[64px] md:text-[80px] leading-[0.9] tracking-[-0.03em] text-white uppercase m-0 text-left">
-                WHY NAZR EXISTS.<br />IN THEIR WORDS.
-              </h2>
-
-              {/* Subtitle row + nav buttons on right */}
-              <div className="w-full flex items-end justify-between gap-4">
-                <p className="font-['Inter',_sans-serif] font-normal text-[18px] text-[#FFF9EB] max-w-[420px] leading-[1.4] tracking-[-0.03em] text-left m-0">
-                  Real experiences from women who believe safety should be proactive, accessible, and shared.
+            {/* Top Bar: Title & Left-Right Navigation Controls */}
+            <div className="w-full flex justify-between items-end mb-6 md:mb-8">
+              <div className="flex flex-col">
+                <h2 className="font-[family-name:var(--font-bebas)] font-normal text-[#FFF9EB] text-[80px] leading-[90%] tracking-[-0.03em] uppercase m-0 mb-3 whitespace-nowrap">
+                  WHY NAZR EXISTS. IN THEIR WORDS.
+                </h2>
+                <p className="font-['Inter',_sans-serif] font-normal text-[#FFF9EB] text-[18px] leading-[140%] tracking-[-0.03em] m-0">
+                  Real experiences from women who believe safety should be proactive,<br />accessible, and shared.
                 </p>
+              </div>
 
-                {/* Navigation Controls — far right */}
-                <div className="flex items-center gap-3 flex-shrink-0">
+              {/* Navigation Arrows */}
+              <div className="flex items-center gap-4">
+                {/* Active index counter */}
+                <div className="font-[family-name:var(--font-bebas)] text-[24px] text-white/80 tracking-wider">
+                  0{activeIndex + 1} / 0{cardsData.length}
+                </div>
+
+                <div className="flex items-center gap-3">
                   <button
                     onClick={prevCard}
                     className="cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none"
@@ -236,7 +189,7 @@ export function SafetyCommunitySection() {
             </div>
 
             {/* Carousel / Cards Track */}
-            <div className="w-full flex flex-row gap-4 justify-between items-stretch h-[420px]">
+            <div className="w-full flex flex-row gap-4 md:gap-[20px] justify-between items-stretch h-[440px]">
               {cardsData.map((card, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -247,7 +200,7 @@ export function SafetyCommunitySection() {
                     transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
                     className={`relative rounded-[20px] overflow-hidden cursor-pointer border border-white/10 ${isActive
                         ? "w-[480px] lg:w-[510px] flex-shrink-0"
-                        : "w-[200px] lg:w-[215px] flex-shrink-0"
+                        : "w-[220px] lg:w-[270px] flex-shrink-0"
                       } h-full`}
                   >
                     {/* Background Image */}

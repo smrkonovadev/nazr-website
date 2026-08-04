@@ -36,8 +36,8 @@ export function HelpWithoutHoldUp() {
   };
 
   return (
-    <section className="w-full bg-[#FFF1EB] flex justify-center pt-10 pb-10 md:py-0 md:h-[872px] overflow-hidden relative z-[70]">
-      <div className="w-full max-w-[1280px] h-full flex flex-col items-center relative">
+    <section className="w-full bg-[#FFF1EB] flex justify-center pt-10 pb-10 md:py-0 md:h-[780px] overflow-hidden relative z-[70]">
+      <div className="w-full max-w-[1440px] h-full flex flex-col items-center relative">
 
         {/* Mobile Layout (Hidden on Desktop) */}
         <div className="md:hidden w-full flex flex-col items-center relative">
@@ -58,11 +58,13 @@ export function HelpWithoutHoldUp() {
               onClick={() => setActiveCard(1)}
               className={`min-w-[260px] max-w-[280px] flex-shrink-0 h-auto rounded-[12px] p-4 flex flex-col justify-start relative cursor-pointer transition-all duration-300 snap-start ${effectiveCard === 1 ? 'bg-[#FF0E97] shadow-lg scale-[1.02]' : 'bg-transparent border-dashed border border-[#242424]'}`}
             >
-              <div className={`w-[28px] h-[28px] rounded-full flex items-center justify-center font-[family-name:var(--font-bebas)] text-[16px] shadow-sm mb-3 transition-colors duration-300 ${effectiveCard === 1 ? 'bg-[#FFF1EB] text-[#161616]' : 'bg-[#FFF1EB] text-[#161616]'}`}>
+              <div className="w-[32px] h-[32px] rounded-full bg-[#FF0E97] text-white flex items-center justify-center font-[family-name:var(--font-bebas)] text-[18px] mb-2">
                 1
               </div>
-              <h3 className={`font-['Inter',_sans-serif] font-semibold text-[18px] leading-[1.4] tracking-[-0.03em] mb-1 transition-colors duration-300 ${effectiveCard === 1 ? 'text-white' : 'text-[#161616]'}`}>Volume Button SOS</h3>
-              <p className={`font-['Inter',_sans-serif] font-normal text-[16px] leading-[1.4] tracking-[-0.03em] transition-colors duration-300 ${effectiveCard === 1 ? 'text-white/90' : 'text-[#161616]'}`}>
+              <h3 className="font-['Inter',_sans-serif] font-semibold text-[16px] text-[#161616] mb-1">
+                Volume Button SOS
+              </h3>
+              <p className="font-['Inter',_sans-serif] font-normal text-[13px] text-[#161616]/90 m-0">
                 Press your volume button three times to instantly trigger SOS.
               </p>
             </div>
@@ -72,11 +74,13 @@ export function HelpWithoutHoldUp() {
               onClick={() => setActiveCard(2)}
               className={`min-w-[260px] max-w-[280px] flex-shrink-0 h-auto rounded-[12px] p-4 flex flex-col justify-start relative cursor-pointer transition-all duration-300 snap-start ${effectiveCard === 2 ? 'bg-[#FF0E97] shadow-lg scale-[1.02]' : 'bg-transparent border-dashed border border-[#242424]'}`}
             >
-              <div className={`w-[28px] h-[28px] rounded-full flex items-center justify-center font-[family-name:var(--font-bebas)] text-[16px] shadow-sm mb-3 transition-colors duration-300 ${effectiveCard === 2 ? 'bg-[#FFF1EB] text-[#161616]' : 'bg-[#FFF1EB] text-[#161616]'}`}>
+              <div className="w-[32px] h-[32px] rounded-full bg-[#FF0E97] text-white flex items-center justify-center font-[family-name:var(--font-bebas)] text-[18px] mb-2">
                 2
               </div>
-              <h3 className={`font-['Inter',_sans-serif] font-semibold text-[18px] leading-[1.4] tracking-[-0.03em] mb-1 transition-colors duration-300 ${effectiveCard === 2 ? 'text-white' : 'text-[#161616]'}`}>In-App SOS Button</h3>
-              <p className={`font-['Inter',_sans-serif] font-normal text-[16px] leading-[1.4] tracking-[-0.03em] transition-colors duration-300 ${effectiveCard === 2 ? 'text-white/90' : 'text-[#161616]'}`}>
+              <h3 className="font-['Inter',_sans-serif] font-semibold text-[16px] text-[#161616] mb-1">
+                In-App SOS Button
+              </h3>
+              <p className="font-['Inter',_sans-serif] font-normal text-[13px] text-[#161616]/90 m-0">
                 Tap the SOS button in the NAZR app to alert your support network.
               </p>
             </div>
@@ -86,72 +90,77 @@ export function HelpWithoutHoldUp() {
               onClick={() => setActiveCard(3)}
               className={`min-w-[260px] max-w-[280px] flex-shrink-0 h-auto rounded-[12px] p-4 flex flex-col justify-start relative cursor-pointer transition-all duration-300 snap-start ${effectiveCard === 3 ? 'bg-[#FF0E97] shadow-lg scale-[1.02]' : 'bg-transparent border-dashed border border-[#242424]'}`}
             >
-              <div className={`w-[28px] h-[28px] rounded-full flex items-center justify-center font-[family-name:var(--font-bebas)] text-[16px] shadow-sm mb-3 transition-colors duration-300 ${effectiveCard === 3 ? 'bg-[#FFF1EB] text-[#161616]' : 'bg-[#FFF1EB] text-[#161616]'}`}>
+              <div className="w-[32px] h-[32px] rounded-full bg-[#FF0E97] text-white flex items-center justify-center font-[family-name:var(--font-bebas)] text-[18px] mb-2">
                 3
               </div>
-              <h3 className={`font-['Inter',_sans-serif] font-semibold text-[18px] leading-[1.4] tracking-[-0.03em] mb-1 transition-colors duration-300 ${effectiveCard === 3 ? 'text-white' : 'text-[#161616]'}`}>Home Screen SOS Widget</h3>
-              <p className={`font-['Inter',_sans-serif] font-normal text-[16px] leading-[1.4] tracking-[-0.03em] transition-colors duration-300 ${effectiveCard === 3 ? 'text-white/90' : 'text-[#161616]'}`}>
+              <h3 className="font-['Inter',_sans-serif] font-semibold text-[16px] text-[#161616] mb-1">
+                Home Screen SOS Widget
+              </h3>
+              <p className="font-['Inter',_sans-serif] font-normal text-[13px] text-[#161616]/90 m-0">
                 Trigger SOS directly from your home screen without opening the app.
               </p>
             </div>
 
             {/* Right Spacer */}
-            <div className="w-3 shrink-0" />
+            <div className="w-[24px] shrink-0" />
           </div>
 
-          {/* Mobile Phone Mockup / Animation Display */}
-          <div className={`relative z-20 my-4 mx-auto flex items-center justify-center transition-all duration-500 ease-in-out ${effectiveCard ? 'w-[215px] sm:w-[240px] h-[450px] sm:h-[500px]' : 'w-[200px] h-[419px] rounded-[24px] overflow-hidden'}`}>
-            {/* Default Mobile Image */}
-            <div className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out ${!effectiveCard ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
-              <Image unoptimized quality={100} src="/images/phone.webp" alt="NAZR SOS App Interface" fill className="object-contain" />
+          {/* Single Shared Phone Display for Mobile */}
+          <div className="w-full flex justify-center items-center relative my-4 h-[380px]">
+            {/* Default Static Phone */}
+            <div className={`absolute inset-0 w-full h-full flex items-center justify-center transition-opacity duration-500 ease-in-out ${!effectiveCard ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+              <Image unoptimized quality={100} src="/images/new8.webp" alt="NAZR SOS App Interface" fill className="object-contain" />
             </div>
 
-            {/* Mobile Card 1 Lottie */}
+            {/* Card 1 Lottie (Volume SOS) */}
             {animData1 && (
               <div className={`absolute inset-0 w-full h-full flex items-center justify-center transition-opacity duration-500 ease-in-out ${effectiveCard === 1 ? 'opacity-100 z-20' : 'opacity-0 z-0 pointer-events-none'}`}>
                 <Lottie
                   animationData={animData1}
                   loop={true}
-                  className="w-full h-full object-contain drop-shadow-xl scale-100 transform-gpu"
+                  className="w-full h-full object-contain drop-shadow-2xl scale-[1.8] -translate-x-1 -translate-y-6 transform-gpu"
                 />
               </div>
             )}
 
-            {/* Mobile Card 2 Lottie */}
+            {/* Card 2 Lottie (In-App SOS) */}
             {animData2 && (
               <div className={`absolute inset-0 w-full h-full flex items-center justify-center transition-opacity duration-500 ease-in-out ${effectiveCard === 2 ? 'opacity-100 z-20' : 'opacity-0 z-0 pointer-events-none'}`}>
                 <Lottie
                   animationData={animData2}
                   loop={true}
-                  className="w-full h-full object-contain drop-shadow-xl scale-100 transform-gpu"
+                  className="w-full h-full object-contain drop-shadow-2xl scale-[1.0] transform-gpu"
                 />
               </div>
             )}
 
-            {/* Mobile Card 3 Lottie */}
+            {/* Card 3 Lottie (Widget SOS) */}
             {animData3 && (
               <div className={`absolute inset-0 w-full h-full flex items-center justify-center transition-opacity duration-500 ease-in-out ${effectiveCard === 3 ? 'opacity-100 z-20' : 'opacity-0 z-0 pointer-events-none'}`}>
                 <Lottie
                   animationData={animData3}
                   loop={true}
-                  className="w-full h-full object-contain drop-shadow-xl scale-100 transform-gpu"
+                  className="w-full h-full object-contain drop-shadow-2xl scale-90 transform-gpu"
                 />
               </div>
             )}
           </div>
 
-          <div className="mt-8 text-center text-[#161616] max-w-[408px] px-4 font-['Inter',_sans-serif] font-normal text-[18px] leading-[1.4] tracking-[-0.03em]">
-            Three ways to activate SOS. Because every second spent searching is a second too many.
+          {/* Subtext Below Phone on Mobile */}
+          <div className="w-full px-4 text-center mt-2">
+            <p className="font-['Inter',_sans-serif] font-normal text-[14px] text-[#161616] leading-[140%] tracking-[-0.03em] m-0">
+              Three ways to activate SOS. Because every second spent searching is a second too many.
+            </p>
           </div>
         </div>
 
         {/* Desktop Layout (Hidden on Mobile) */}
-        <div className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-[1280px] h-[872px] pointer-events-none">
+        <div className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-[1440px] h-[780px] pointer-events-none">
 
           {/* Title */}
           <div className="absolute flex justify-center items-center pointer-events-auto"
-            style={{ width: "574.48px", height: "209.64px", top: "60px", left: "357.51px" }}>
-            <h2 className="font-[family-name:var(--font-bebas)] font-normal text-[#161616] text-[100px] leading-[0.9] tracking-[-0.03em] text-center m-0">
+            style={{ width: "574.48px", height: "180px", top: "32px", left: "432px" }}>
+            <h2 className="font-[family-name:var(--font-bebas)] font-normal text-[#161616] text-[90px] leading-[0.9] tracking-[-0.03em] text-center m-0">
               HELP. WITHOUT<br />THE HOLD UP.
             </h2>
           </div>
@@ -159,7 +168,7 @@ export function HelpWithoutHoldUp() {
           {/* Phone Display with Smooth Cross-Fade Lottie Animation Triggers */}
           <div
             className="absolute pointer-events-none z-20 flex items-center justify-center overflow-visible transition-all duration-500 ease-in-out"
-            style={{ width: "249.74px", height: "523.51px", top: "214px", left: "519.25px" }}
+            style={{ width: "249.74px", height: "480px", top: "180px", left: "595px" }}
           >
             {/* Default Static Phone */}
             <div className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out ${!effectiveCard ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
@@ -206,7 +215,7 @@ export function HelpWithoutHoldUp() {
             onMouseLeave={() => setHoveredCard(null)}
             onClick={() => setActiveCard(1)}
             className="absolute pointer-events-auto z-30 cursor-pointer transition-transform duration-200 hover:scale-[1.03]"
-            style={{ width: "250px", height: "136px", top: "360px", left: "195px" }}
+            style={{ width: "250px", height: "136px", top: "310px", left: "270px" }}
           >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               <rect x="1" y="1" width="248" height="134" rx="16" ry="16" fill={effectiveCard === 1 ? "#FF0E97" : "none"} stroke={effectiveCard === 1 ? "#FF0E97" : "#242424"} strokeWidth={effectiveCard === 1 ? "2" : "1"} strokeDasharray={effectiveCard === 1 ? "none" : "9 5"} />
@@ -230,7 +239,7 @@ export function HelpWithoutHoldUp() {
             onMouseLeave={() => setHoveredCard(null)}
             onClick={() => setActiveCard(2)}
             className="absolute pointer-events-auto z-30 cursor-pointer transition-transform duration-200 hover:scale-[1.03]"
-            style={{ width: "260px", height: "136px", top: "310px", left: "834.75px" }}
+            style={{ width: "260px", height: "136px", top: "260px", left: "910px" }}
           >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               <rect x="1" y="1" width="258" height="134" rx="12" ry="12" fill={effectiveCard === 2 ? "#FF0E97" : "none"} stroke={effectiveCard === 2 ? "#FF0E97" : "#242424"} strokeWidth={effectiveCard === 2 ? "2" : "1"} strokeDasharray={effectiveCard === 2 ? "none" : "9 5"} />
@@ -254,7 +263,7 @@ export function HelpWithoutHoldUp() {
             onMouseLeave={() => setHoveredCard(null)}
             onClick={() => setActiveCard(3)}
             className="absolute pointer-events-auto z-30 cursor-pointer transition-transform duration-200 hover:scale-[1.03]"
-            style={{ width: "285px", height: "136px", top: "540px", left: "805px" }}
+            style={{ width: "285px", height: "136px", top: "470px", left: "880px" }}
           >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               <rect x="1" y="1" width="283" height="134" rx="16" ry="16" fill={effectiveCard === 3 ? "#FF0E97" : "none"} stroke={effectiveCard === 3 ? "#FF0E97" : "#242424"} strokeWidth={effectiveCard === 3 ? "2" : "1"} strokeDasharray={effectiveCard === 3 ? "none" : "9 5"} />
@@ -273,8 +282,8 @@ export function HelpWithoutHoldUp() {
           </div>
 
           {/* Footer Text */}
-          <div className="absolute pointer-events-auto" style={{ width: "480px", height: "auto", top: "769px", left: "400px" }}>
-            <p className="font-['Inter',_sans-serif] font-normal text-[18px] text-[#161616] leading-[1.4] tracking-[-0.03em] text-center m-0">
+          <div className="absolute pointer-events-auto" style={{ width: "480px", height: "auto", top: "680px", left: "480px" }}>
+            <p className="font-['Inter',_sans-serif] font-normal text-[17px] text-[#161616] leading-[1.4] tracking-[-0.03em] text-center m-0">
               Three ways to activate SOS. Because every second spent searching is a second too many.
             </p>
           </div>
