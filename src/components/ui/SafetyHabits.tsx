@@ -169,7 +169,7 @@ export function SafetyHabits() {
         {/* Title Block */}
         <div className="w-full flex flex-col items-center gap-2 md:gap-3">
           <h2
-            className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[clamp(32px,4vw,56px)] text-center w-full m-0"
+            className="text-[#FFF9EB] font-[family-name:var(--font-bebas)] font-normal text-[36px] sm:text-[54px] md:text-[80px] text-center w-full m-0"
             style={{ lineHeight: "90%", letterSpacing: "-0.03em" }}
           >
             THE SAFETY HABITS YOU<br />
