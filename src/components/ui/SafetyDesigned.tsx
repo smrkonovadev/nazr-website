@@ -34,7 +34,8 @@ export function SafetyDesigned() {
   const leftIndex = (currentIndex - 1 + carouselData.length) % carouselData.length;
   const rightIndex = (currentIndex + 1) % carouselData.length;
 
-  return (    <section className="w-full bg-[#161616] flex justify-center pt-8 pb-10 md:py-[30px] px-4 md:px-0 overflow-hidden relative z-20 md:h-[760px]">
+  return (
+    <section className="w-full bg-[#161616] flex justify-center pt-8 pb-10 md:py-[30px] px-4 md:px-0 overflow-hidden relative z-20 md:h-[760px]">
 
       {/* Desktop Master Wrapper */}
       <div className="hidden md:block w-full max-w-[1440px] relative h-[720px] mx-auto">
@@ -107,22 +108,34 @@ export function SafetyDesigned() {
         })}
 
         {/* Floating Icons (Visible only for pepper-spray, index 1) */}
-        <FloatingIcon src="/images/new9.webp" visible={currentIndex === 1} width="160px" height="140px" top="170px" left="320px" delay={0.0} />
-        <FloatingIcon src="/images/new10.webp" visible={currentIndex === 1} width="60px" height="40px" top="200px" left="680px" rotate={-30} delay={0.05} />
-        <FloatingIcon src="/images/new11.webp" visible={currentIndex === 1} width="140px" height="150px" top="350px" left="385px" rotate={36.59} delay={0.1} />
-        <FloatingIcon src="/images/new12.webp" visible={currentIndex === 1} width="80px" height="80px" top="360px" left="680px" rotate={-60} delay={0.15} />
+        {/* new9: UNWANTED ATTENTION BLOCKED — upper-left */}
+        <FloatingIcon src="/images/new9.webp" visible={currentIndex === 1} width="160px" height="140px" top="190px" left="430px" rotate={-5} delay={0.0} />
+        {/* new10: Star with Eye — upper-right */}
+        <FloatingIcon src="/images/new10.webp" visible={currentIndex === 1} width="60px" height="60px" top="210px" left="830px" rotate={10} delay={0.05} />
+        {/* new11: 777 — left of spray body */}
+        <FloatingIcon src="/images/new11.webp" visible={currentIndex === 1} width="180px" height="180px" top="340px" left="460px" rotate={30} delay={0.1} />
+        {/* new12: Handbag — right of spray body */}
+        <FloatingIcon src="/images/new12.webp" visible={currentIndex === 1} width="110px" height="100px" top="310px" left="770px" rotate={-55} delay={0.15} />
 
         {/* Floating Icons (Visible only for sip-check, index 0) */}
-        <FloatingIcon src="/images/new14.webp" visible={currentIndex === 0} width="160px" height="140px" top="170px" left="380px" delay={0.0} />
-        <FloatingIcon src="/images/new15.webp" visible={currentIndex === 0} width="70px" height="60px" top="310px" left="760px" rotate={-30} delay={0.05} />
-        <FloatingIcon src="/images/new17.webp" visible={currentIndex === 0} width="95px" height="95px" top="450px" left="430px" rotate={10.59} delay={0.1} />
-        <FloatingIcon src="/images/new16.webp" visible={currentIndex === 0} width="110px" height="95px" top="460px" left="680px" rotate={-60} delay={0.15} />
+        {/* new14: 444 Metallic — upper-left */}
+        <FloatingIcon src="/images/new14.webp" visible={currentIndex === 0} width="160px" height="140px" top="200px" left="490px" delay={0.0} />
+        {/* new15: Pink Cherries — upper-right */}
+        <FloatingIcon src="/images/new15.webp" visible={currentIndex === 0} width="80px" height="75px" top="290px" left="800px" rotate={-10} delay={0.05} />
+        {/* new17: Cocktail Hand — lower-left */}
+        <FloatingIcon src="/images/new17.webp" visible={currentIndex === 0} width="110px" height="110px" top="440px" left="530px" rotate={0} delay={0.1} />
+        {/* new16: Starfish / B&W Star — lower-right */}
+        <FloatingIcon src="/images/new16.webp" visible={currentIndex === 0} width="95px" height="95px" top="440px" left="760px" rotate={10} delay={0.15} />
 
         {/* Floating Icons (Visible only for nazr-360, index 2) */}
-        <FloatingIcon src="/images/new18.webp" visible={currentIndex === 2} width="180px" height="200px" top="170px" left="360px" delay={0.0} />
-        <FloatingIcon src="/images/new19.webp" visible={currentIndex === 2} width="150px" height="150px" top="190px" left="680px" rotate={-15} delay={0.05} />
-        <FloatingIcon src="/images/new21.webp" visible={currentIndex === 2} width="220px" height="160px" top="440px" left="310px" rotate={10.59} delay={0.1} />
-        <FloatingIcon src="/images/new20.webp" visible={currentIndex === 2} width="100px" height="85px" top="450px" left="750px" rotate={0} delay={0.15} />
+        {/* new18: Silver Saturn Planet — upper-left */}
+        <FloatingIcon src="/images/new18.webp" visible={currentIndex === 2} width="220px" height="170px" top="180px" left="430px" rotate={-5} delay={0.0} />
+        {/* new19: Silver Star Sparkle — upper-right */}
+        <FloatingIcon src="/images/new19.webp" visible={currentIndex === 2} width="110px" height="140px" top="180px" left="740px" rotate={10} delay={0.05} />
+        {/* new21: Silver Swoosh Star — lower-left */}
+        <FloatingIcon src="/images/new21.webp" visible={currentIndex === 2} width="180px" height="140px" top="430px" left="410px" rotate={0} delay={0.1} />
+        {/* new20: 1111 Metallic — lower-right */}
+        <FloatingIcon src="/images/new20.webp" visible={currentIndex === 2} width="120px" height="90px" top="430px" left="800px" rotate={0} delay={0.15} />
 
         {/* Text & Controls Block (Figma Spec) */}
         <div
@@ -214,16 +227,16 @@ export function SafetyDesigned() {
                 <div className="absolute w-[95px] h-[90px] top-[-5px] left-[-30px] z-30 pointer-events-none">
                   <Image unoptimized quality={100} src="/images/new9.webp" alt="sticker" fill className="object-contain hover:animate-[spin_4s_linear_infinite]" />
                 </div>
-                {/* Top-Right: Silver Handbag with Star Glow */}
-                <div className="absolute w-[85px] h-[80px] top-[-10px] right-[-25px] z-30 pointer-events-none">
+                {/* Top-Right: Star with Eye */}
+                <div className="absolute w-[50px] h-[50px] top-[-25px] right-[10px] z-30 pointer-events-none">
                   <Image unoptimized quality={100} src="/images/new10.webp" alt="sticker" fill className="object-contain" />
                 </div>
-                {/* Bottom-Left: 777 Glow */}
-                <div className="absolute w-[80px] h-[45px] bottom-[20px] left-[-30px] z-30 pointer-events-none">
+                {/* Bottom-Left: 777 Metallic */}
+                <div className="absolute w-[80px] h-[45px] bottom-[30px] left-[-30px] z-30 pointer-events-none">
                   <Image unoptimized quality={100} src="/images/new11.webp" alt="sticker" fill className="object-contain" />
                 </div>
-                {/* Bottom-Right: Star Glow */}
-                <div className="absolute w-[55px] h-[55px] bottom-[15px] right-[-25px] z-30 pointer-events-none opacity-80">
+                {/* Middle-Right: Silver Handbag with Headphones */}
+                <div className="absolute w-[75px] h-[70px] top-[75px] right-[-30px] z-30 pointer-events-none">
                   <Image unoptimized quality={100} src="/images/new12.webp" alt="sticker" fill className="object-contain" />
                 </div>
               </>
