@@ -373,7 +373,7 @@ export function InteractiveCards({ theme = "dark" }: InteractiveCardsProps = {})
                         src={card.src!}
                         alt={`Interactive Card ${card.id}`}
                         fill
-                        className="object-cover scale-[1.02]"
+                        className="object-cover scale-[1.18]"
                       />
                     )}
                   </motion.div>

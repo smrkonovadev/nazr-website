@@ -76,16 +76,16 @@ export function ProblemStatement() {
           </div>
         </div>
 
-        {/* Right Side: Proportional Stacked Circular Badges (Hidden on mobile) */}
-        <div className="hidden md:block relative md:w-[360px] md:h-[360px] lg:w-[400px] lg:h-[400px] shrink-0 pointer-events-none z-10 mt-4 md:mt-6">
+        {/* Right Side: Proportional Stacked Circular Badges (Shifted left towards text) */}
+        <div className="hidden md:block relative md:w-[440px] md:h-[440px] lg:w-[500px] lg:h-[500px] shrink-0 pointer-events-none z-10 mt-4 md:mt-6 md:-ml-8 lg:-ml-16">
           
           {/* Back Image (Pink) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotate: -15 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 12 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 15 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.2 }}
-            className="absolute top-8 right-0 w-[190px] h-[190px] sm:w-[230px] sm:h-[230px] md:w-[260px] md:h-[260px] lg:w-[290px] lg:h-[290px]"
+            className="absolute top-4 right-[50px] lg:right-[90px] w-[240px] h-[240px] sm:w-[290px] sm:h-[290px] md:w-[330px] md:h-[330px] lg:w-[370px] lg:h-[370px]"
           >
             <Image unoptimized quality={100} src="/images/new1.webp"
               alt="NAZR Badge Pink"
@@ -97,10 +97,10 @@ export function ProblemStatement() {
           {/* Front Image (Purple) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotate: -35 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: -12 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: -10 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.1 }}
-            className="absolute top-12 left-0 w-[190px] h-[190px] sm:w-[230px] sm:h-[230px] md:w-[260px] md:h-[260px] lg:w-[290px] lg:h-[290px] z-20"
+            className="absolute top-10 right-[190px] lg:right-[250px] w-[240px] h-[240px] sm:w-[290px] sm:h-[290px] md:w-[330px] md:h-[330px] lg:w-[370px] lg:h-[370px] z-20"
           >
             <Image unoptimized quality={100} src="/images/new2.webp"
               alt="NAZR Badge Purple"

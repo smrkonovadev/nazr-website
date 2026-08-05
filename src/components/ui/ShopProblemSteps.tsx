@@ -348,7 +348,7 @@ export function ShopProblemSteps() {
                       <img
                         src={card.src}
                         alt={card.alt}
-                        className="w-full h-full object-cover scale-[1.05] pointer-events-none max-md:rounded-[16px] md:rounded-[32px] opacity-100"
+                        className="w-full h-full object-cover scale-[1.18] pointer-events-none max-md:rounded-[16px] md:rounded-[32px] opacity-100"
                       />
                     </div>
                   )}
