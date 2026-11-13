@@ -5,15 +5,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { NazrMilaoSection } from "@/components/ui/NazrMilaoSection";
+import { validateContact } from "@/lib/validateContact";
 
 export function Footer() {
   const pathname = usePathname();
   const [contactInput, setContactInput] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   const handleJoin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactInput.trim()) return;
+    const error = validateContact(contactInput);
+    setContactError(error);
+    if (error) return;
     setIsSubmitted(true);
     setTimeout(() => {
       setIsSubmitted(false);
@@ -70,15 +74,22 @@ export function Footer() {
             </h2>
 
             {/* Newsletter Pill Input */}
+            <div className="flex flex-col gap-2 w-full max-w-[420px]">
             <form
               onSubmit={handleJoin}
+              noValidate
               className="relative flex items-center w-full max-w-[420px] bg-white rounded-full p-1.5 pl-4 sm:pl-5 shadow-lg transition-all focus-within:ring-2 focus-within:ring-white/40"
             >
               <input
                 type="text"
                 value={contactInput}
-                onChange={(e) => setContactInput(e.target.value)}
+                onChange={(e) => {
+                  setContactInput(e.target.value);
+                  if (contactError) setContactError(null);
+                }}
                 placeholder="Email or WhatsApp for drops and events"
+                aria-invalid={!!contactError}
+                maxLength={100}
                 className="w-full bg-transparent text-[13px] sm:text-[14px] text-[#161616] placeholder:text-[#161616]/60 focus:outline-none pr-3 font-['Switzer',_sans-serif]"
                 required
               />
@@ -89,6 +100,12 @@ export function Footer() {
                 {isSubmitted ? "Joined ✓" : "Join"}
               </button>
             </form>
+            {contactError && (
+              <p role="alert" className="m-0 pl-4 text-[13px] text-[#FF0E97] font-['Switzer',_sans-serif]">
+                {contactError}
+              </p>
+            )}
+            </div>
           </div>
 
           {/* Right Section: 4 Nav Columns */}
@@ -120,21 +137,25 @@ export function Footer() {
               <Link href="/" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Homepage
               </Link>
+              {/* Hidden temporarily — see HIDDEN_FOOTER_PAGES.md
               <Link href="/about" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 About us
               </Link>
               <Link href="/whynazrexists" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Why NAZR
               </Link>
+              */}
               <Link href="/nazrapp" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Get the NAZR App
               </Link>
               <Link href="/shop" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 The Tools
               </Link>
+              {/* Hidden temporarily — see HIDDEN_FOOTER_PAGES.md
               <Link href="/blog" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Field Notes
               </Link>
+              */}
             </div>
 
             {/* HELP */}
@@ -142,15 +163,19 @@ export function Footer() {
               <span className="font-[family-name:var(--font-bebas)] text-[18px] sm:text-[20px] md:text-[22px] tracking-wide text-[#f4f4f4] uppercase mb-1">
                 HELP
               </span>
+              {/* Hidden temporarily — see HIDDEN_FOOTER_PAGES.md
               <Link href="/helpline" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Helpline
               </Link>
+              */}
               <Link href="/faq" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 FAQ
               </Link>
+              {/* Hidden temporarily — see HIDDEN_MENU_ITEMS.md
               <Link href="/support" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Contact us
               </Link>
+              */}
               <Link href="/shipping" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
                 Track my order
               </Link>

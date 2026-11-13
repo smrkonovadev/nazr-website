@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { validateContact, validateName } from "@/lib/validateContact";
 
 export function NazrMilaoSection() {
   const [form, setForm] = useState({
@@ -11,10 +12,14 @@ export function NazrMilaoSection() {
     contact: "",
   });
   const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [errors, setErrors] = useState<{ name?: string | null; contact?: string | null }>({});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.contact.trim()) return;
+    const nameError = validateName(form.name);
+    const contactError = validateContact(form.contact);
+    setErrors({ name: nameError, contact: contactError });
+    if (nameError || contactError) return;
 
     setStatus("sent");
     setTimeout(() => {
@@ -55,7 +60,7 @@ export function NazrMilaoSection() {
         </div>
 
         {/* Conversational Interactive Form */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6 sm:gap-8 md:gap-9 w-full">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6 sm:gap-8 md:gap-9 w-full">
           {/* Line 1: Hi Nazr, I'm [Your name] */}
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <span
@@ -72,8 +77,14 @@ export function NazrMilaoSection() {
             <input
               type="text"
               value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              onChange={(e) => {
+                setForm({ ...form, name: e.target.value });
+                if (errors.name) setErrors({ ...errors, name: null });
+              }}
               placeholder="Your name"
+              aria-invalid={!!errors.name}
+              autoComplete="name"
+              maxLength={60}
               className="w-full sm:w-[344px] bg-transparent border-b-[2px] border-[#FF0E97] text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF0E97] text-[18px] sm:text-[26px] md:text-[32px] lg:text-[38px] font-medium leading-[140%] tracking-[-0.03em] font-['Inter',_sans-serif] px-1 pb-1 transition-colors"
               style={{
                 fontFamily: "'Inter', sans-serif",
@@ -83,6 +94,11 @@ export function NazrMilaoSection() {
               }}
               required
             />
+            {errors.name && (
+              <p role="alert" className="basis-full m-0 text-[13px] sm:text-[14px] text-[#FF0E97] font-['Inter',_sans-serif]">
+                {errors.name}
+              </p>
+            )}
           </div>
 
           {/* Line 2: I'd like to talk about [a product or order] */}
@@ -157,9 +173,15 @@ export function NazrMilaoSection() {
             <input
               type="text"
               value={form.contact}
-              onChange={(e) => setForm({ ...form, contact: e.target.value })}
+              onChange={(e) => {
+                setForm({ ...form, contact: e.target.value });
+                if (errors.contact) setErrors({ ...errors, contact: null });
+              }}
               placeholder="Email or WhatsApp"
-              className="w-full sm:w-[347px] bg-transparent border-b-[2px] border-white text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF0E97] text-[18px] sm:text-[26px] md:text-[32px] lg:text-[38px] font-medium leading-[140%] tracking-[-0.03em] font-['Inter',_sans-serif] px-1 pb-1 transition-colors"
+              aria-invalid={!!errors.contact}
+              autoComplete="email"
+              maxLength={100}
+              className="w-full sm:w-[347px] bg-transparent border-b-[2px] border-white aria-[invalid=true]:border-[#FF0E97] text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF0E97] text-[18px] sm:text-[26px] md:text-[32px] lg:text-[38px] font-medium leading-[140%] tracking-[-0.03em] font-['Inter',_sans-serif] px-1 pb-1 transition-colors"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
@@ -168,6 +190,11 @@ export function NazrMilaoSection() {
               }}
               required
             />
+            {errors.contact && (
+              <p role="alert" className="basis-full m-0 text-[13px] sm:text-[14px] text-[#FF0E97] font-['Inter',_sans-serif]">
+                {errors.contact}
+              </p>
+            )}
           </div>
 
           {/* Action Row & Direct Contact Links */}

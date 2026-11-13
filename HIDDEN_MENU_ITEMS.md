@@ -10,13 +10,16 @@ The following menu items in the sliding navigation drawer have been hidden tempo
 
 | Item Name | Route Path | Status |
 | :--- | :--- | :--- |
-| **About** | `/about` | **Visible** |
-| **Why Nazr** | `/whynazrexists` | **Visible** |
+| **About** | `/about` | **Hidden** |
+| **Why Nazr** | `/whynazrexists` | **Hidden** |
 | **Nazr App** | `/nazrapp` | **Visible** |
-| **Helpline** | `/helpline` | **Visible** |
-| **Blog** | `/blog` | **Visible** |
+| **Helpline** | `/helpline` | **Hidden** |
+| **Support** | `/support` | **Hidden** (footer: "Contact us") |
+| **Blog** | `/blog` | **Hidden** |
 
-> **Currently Visible Menu Items**: Home (`/`), About (`/about`), Why Nazr (`/whynazrexists`), Shop (`/shop`), Nazr App (`/nazrapp`), Helpline (`/helpline`), Support (`/support`), Blog (`/blog`).
+> **Currently Visible Menu Items**: Home (`/`), Shop (`/shop`), Nazr App (`/nazrapp`).
+>
+> The same links are also hidden in the footer (`src/components/ui/Footer.tsx`) by being commented out — uncomment them to restore.
 
 ---
 

@@ -38,13 +38,13 @@ export function NavigationMenu() {
 
   const links: { name: string; path: string; hidden?: boolean }[] = [
     { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Why Nazr", path: "/whynazrexists" },
+    { name: "About", path: "/about", hidden: true },
+    { name: "Why Nazr", path: "/whynazrexists", hidden: true },
     { name: "Shop", path: "/shop" },
     { name: "Nazr App", path: "/nazrapp" },
-    { name: "Helpline", path: "/helpline" },
-    { name: "Support", path: "/support" },
-    { name: "Blog", path: "/blog" },
+    { name: "Helpline", path: "/helpline", hidden: true },
+    { name: "Support", path: "/support", hidden: true },
+    { name: "Blog", path: "/blog", hidden: true },
   ];
 
   return (
