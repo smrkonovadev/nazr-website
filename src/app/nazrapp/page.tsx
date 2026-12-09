@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/ui/Header";
 
-import { NazrAppIntro } from "@/components/ui/NazrAppIntro";
-import { HowSosWorksSection } from "@/components/ui/HowSosWorksSection";
-import { ShieldModeSection } from "@/components/ui/ShieldModeSection";
-import { ShieldModeFeatures } from "@/components/ui/ShieldModeFeatures";
-import { TrustedCircleSection } from "@/components/ui/TrustedCircleSection";
-import { PrivacySection } from "@/components/ui/PrivacySection";
-import { AskUsAnythingSection } from "@/components/ui/AskUsAnythingSection";
+import { AppHero } from "@/components/app/redesign/AppHero";
+import { AppHowSos } from "@/components/app/redesign/AppHowSos";
+import { AppCtaBand, AppShieldMode } from "@/components/app/redesign/AppShieldMode";
+import { AppFollowHerDay } from "@/components/app/redesign/AppFollowHerDay";
+import { AppFaq } from "@/components/app/redesign/AppFaq";
+import { AppPlanTonight } from "@/components/app/redesign/AppPlanTonight";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
 
 export const metadata: Metadata = {
@@ -38,55 +37,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Figma WebReDesign "Desktop - 3" (node 32:121). The footer comes from the root layout.
 export default function NazrAppPage() {
   return (
-    <>
-      <main className="flex flex-col min-h-screen bg-[#161616] w-full">
-        <DesktopScaler>
-          <Header />
-        </DesktopScaler>
-
-        {/* Hero Section */}
-        <section className="w-full flex-1 flex justify-center bg-[#161616] relative z-[70] max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden">
-          <DesktopScaler bgColor="#f4f4f4" className="max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden">
-            <div
-              className="w-full max-md:bg-white md:bg-[#f4f4f4] relative max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden"
-            >
-              <NazrAppIntro />
-            </div>
-          </DesktopScaler>
-        </section>
-
-        {/* How SOS Works Section */}
-        <DesktopScaler bgColor="#0A0A0A">
-          <HowSosWorksSection />
-        </DesktopScaler>
-
-        {/* Shield Mode Dark Section */}
-        <DesktopScaler bgColor="#0A0A0A">
-          <ShieldModeFeatures />
-        </DesktopScaler>
-
-        {/* Trusted Circle Section */}
-        <DesktopScaler bgColor="#0A0A0A">
-          <TrustedCircleSection />
-        </DesktopScaler>
-
-        {/* Privacy Section */}
-        <DesktopScaler bgColor="#FFF1EB">
-          <div className="w-full relative z-[60] bg-[#FFF1EB]">
-            <PrivacySection />
-          </div>
-        </DesktopScaler>
-
-        {/* Ask Us Anything FAQ Section */}
-        <DesktopScaler bgColor="#0B0B0D" className="md:rounded-b-[26px] max-md:rounded-b-[9.71px] overflow-hidden">
-          <div className="w-full relative z-[60] bg-[#0B0B0D] md:rounded-b-[26px] max-md:rounded-b-[9.71px] overflow-hidden pb-0">
-            <AskUsAnythingSection />
-          </div>
-        </DesktopScaler>
-      </main>
-    </>
+    <main className="flex flex-col min-h-screen w-full bg-[#111111]">
+      <DesktopScaler bgColor="#111111">
+        <Header />
+        <AppHero />
+        <AppHowSos />
+        <AppCtaBand />
+        <AppShieldMode />
+        <AppFollowHerDay />
+        <AppFaq />
+        <AppPlanTonight />
+      </DesktopScaler>
+    </main>
   );
 }
-

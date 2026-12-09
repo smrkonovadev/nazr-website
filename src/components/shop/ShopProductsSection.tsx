@@ -84,7 +84,7 @@ const PRODUCTS: ProductData[] = [
     headerBg: "bg-[#0084FF]",
     stageBg: "bg-[#dff0ff]",
     defaultVariantUrl: "https://shop.nazrco.in/products/on-me-spray?variant=49831092420845",
-    ctaText: "Carry It",
+    ctaText: "Add to cart",
     trustGuarantees: ["5-day delivery", "Discreet packaging", "Free shipping"],
   },
   {
@@ -128,7 +128,7 @@ const PRODUCTS: ProductData[] = [
     headerBg: "bg-[#FF0E97]",
     stageBg: "bg-[#ffdfeb]",
     defaultVariantUrl: "https://shop.nazrco.in/products/sip-check",
-    ctaText: "Get yours",
+    ctaText: "Add to cart",
     trustGuarantees: ["5-day delivery", "Discreet packaging", "Free shipping"],
   },
   {
@@ -172,7 +172,7 @@ const PRODUCTS: ProductData[] = [
     headerBg: "bg-[#0084FF]",
     stageBg: "bg-[#dff0ff]",
     defaultVariantUrl: "https://shop.nazrco.in/products/bundle",
-    ctaText: "Get yours",
+    ctaText: "Add to cart",
     trustGuarantees: ["5-day delivery", "Discreet packaging", "Free shipping"],
   },
 ];

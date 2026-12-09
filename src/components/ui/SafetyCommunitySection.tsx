@@ -28,7 +28,7 @@ const cardsData = [
       "Real women on how they move through their cities, and what helps.",
     link: "/blog",
     buttonText: "Read Their Stories",
-    disabled: false,
+    disabled: true,
   },
   {
     id: 3,
@@ -40,7 +40,7 @@ const cardsData = [
       "Our notes on moving through the city: tips, conversations, and what we're learning.",
     link: "/blog",
     buttonText: "Read Field Notes",
-    disabled: false,
+    disabled: true,
   },
   {
     id: 4,
@@ -52,7 +52,7 @@ const cardsData = [
       "Events, drops and stories, straight to you. No spam.",
     link: "/blog",
     buttonText: "Join the community",
-    disabled: false,
+    disabled: true,
   },
 ];
 
@@ -238,12 +238,14 @@ export function SafetyCommunitySection() {
                               type="text"
                               value={communityInput}
                               onChange={(e) => setCommunityInput(e.target.value)}
+                              disabled={card.disabled}
                               placeholder="Enter your WhatsApp number or email"
-                              className="w-full max-w-[379px] h-[42px] bg-white text-[#161616] placeholder:text-[#888888] text-[13px] px-[16px] py-[13px] rounded-[12px] font-['Inter',_sans-serif] focus:outline-none focus:ring-2 focus:ring-[#FF0E97]"
+                              className="w-full max-w-[379px] h-[42px] bg-white text-[#161616] placeholder:text-[#888888] text-[13px] px-[16px] py-[13px] rounded-[12px] font-['Inter',_sans-serif] focus:outline-none focus:ring-2 focus:ring-[#FF0E97] disabled:bg-white/60 disabled:cursor-not-allowed"
                             />
                             <button
                               type="submit"
-                              className="inline-flex items-center justify-center bg-[#FF0E97] hover:bg-[#e00b84] text-white font-[family-name:var(--font-roboto)] text-[14px] sm:text-[15px] font-normal leading-[150%] tracking-[0px] px-4 py-2 rounded-[4px] shadow-lg transition-colors whitespace-nowrap cursor-pointer"
+                              disabled={card.disabled}
+                              className="inline-flex items-center justify-center bg-[#FF0E97] hover:bg-[#e00b84] text-white font-[family-name:var(--font-roboto)] text-[14px] sm:text-[15px] font-normal leading-[150%] tracking-[0px] px-4 py-2 rounded-[4px] shadow-lg transition-colors whitespace-nowrap cursor-pointer disabled:bg-[#555555] disabled:text-white/70 disabled:shadow-sm disabled:cursor-not-allowed"
                             >
                               {communitySubmitted ? "Joined ✓" : card.buttonText}
                             </button>
@@ -367,12 +369,14 @@ export function SafetyCommunitySection() {
                                 type="text"
                                 value={communityInput}
                                 onChange={(e) => setCommunityInput(e.target.value)}
+                              disabled={card.disabled}
                                 placeholder="Enter your WhatsApp number or email"
-                                className="w-full max-w-[379px] h-[42px] bg-white text-[#161616] placeholder:text-[#888888] text-[13.5px] px-[16px] py-[13px] rounded-[12px] font-['Inter',_sans-serif] focus:outline-none focus:ring-2 focus:ring-[#FF0E97]"
+                                className="w-full max-w-[379px] h-[42px] bg-white text-[#161616] placeholder:text-[#888888] text-[13.5px] px-[16px] py-[13px] rounded-[12px] font-['Inter',_sans-serif] focus:outline-none focus:ring-2 focus:ring-[#FF0E97] disabled:bg-white/60 disabled:cursor-not-allowed"
                               />
                               <button
                                 type="submit"
-                                className="inline-flex items-center justify-center bg-[#FF0E97] hover:bg-[#e00b84] text-white font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[150%] tracking-[0px] px-5 py-2.5 rounded-[4px] shadow-lg transition-colors whitespace-nowrap cursor-pointer"
+                              disabled={card.disabled}
+                                className="inline-flex items-center justify-center bg-[#FF0E97] hover:bg-[#e00b84] text-white font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[150%] tracking-[0px] px-5 py-2.5 rounded-[4px] shadow-lg transition-colors whitespace-nowrap cursor-pointer disabled:bg-[#555555] disabled:text-white/70 disabled:shadow-sm disabled:cursor-not-allowed"
                               >
                                 {communitySubmitted ? "Joined ✓" : card.buttonText}
                               </button>

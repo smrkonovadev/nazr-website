@@ -396,7 +396,7 @@ export function HelpWithoutHoldUp() {
   );
 }
 
-function SosPhoneMockup({
+export function SosPhoneMockup({
   effectiveCard,
   isInView,
   preloaded,

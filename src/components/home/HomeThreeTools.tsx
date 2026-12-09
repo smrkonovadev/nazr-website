@@ -1,0 +1,208 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { trackMetaViewContent } from "@/components/MetaPixel";
+import { ANTON, INTER, SmallArrow, Stars, SHOP_LINKS } from "./shared";
+
+// Figma WebReDesign "02_The_3_Tools" (node 245:1495), 1440 x 1000.
+
+type Product = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  /** Figma breaks the copy into fixed lines; desktop keeps them, mobile lets them wrap. */
+  lines: string[];
+  rating: string;
+  reviewCount: number;
+  price: number;
+  originalPrice: number;
+  image: string;
+  imageAlt: string;
+  /** Box of the product art in the image panel: mobile (node 168:341, panel ~337 x 240), then desktop (368 x 272). */
+  imageBox: string;
+  href: string;
+  name: string;
+  featured?: boolean;
+};
+
+// Ratings and review counts match the shop page (components/shop/ProductScrollStack/data.ts);
+// the Figma uses a "4.X · XX reviews" placeholder there.
+const PRODUCTS: Product[] = [
+  {
+    id: "on-me",
+    eyebrow: "SAFETY SPRAY",
+    title: "ON ME",
+    lines: ["A safety spray that clips on as a bag charm.", "Glows in the dark, so it's easy to find at night.", "35 to 40 bursts."],
+    rating: "4.9",
+    reviewCount: 47,
+    price: 777,
+    originalPrice: 999,
+    image: "/images/home/product-on-me.png",
+    imageAlt: "Pink On Me safety spray with its owl clip on a white pedestal",
+    imageBox: "left-[calc(50%-80px)] top-[10px] w-[160px] h-[220px] md:left-[96.7px] md:top-[18px] md:w-[174.6px] md:h-[240px]",
+    href: SHOP_LINKS.onMe,
+    name: "On Me Safety Spray",
+  },
+  {
+    id: "sip-check",
+    eyebrow: "ANTI-SPIKING DRINK STICKER",
+    title: "SIP CHECK",
+    lines: ["India's first anti-spiking drink sticker. Peel, stick,", "sip. Seals your drink in seconds. Pack of 11."],
+    rating: "4.5",
+    reviewCount: 32,
+    price: 444,
+    originalPrice: 555,
+    image: "/images/home/product-sip-check.png",
+    imageAlt: "Purple Sip Check anti-spiking drink sticker on a white pedestal",
+    imageBox: "left-[calc(50%-60.5px)] top-[62px] w-[121px] h-[134px] md:left-[90.1px] md:top-[40px] md:w-[187.8px] md:h-[208px]",
+    href: SHOP_LINKS.sipCheck,
+    name: "Sip Check Anti Drink Spike Stickers",
+  },
+  {
+    id: "nazr-360",
+    eyebrow: "BUNDLE: ON ME + SIP CHECK",
+    title: "NAZR 360°",
+    lines: ["One On Me and one Sip Check together, for", "your bag and your night out."],
+    rating: "5.0",
+    reviewCount: 18,
+    price: 999,
+    originalPrice: 1111,
+    image: "/images/home/product-nazr-360.png",
+    imageAlt: "NAZR 360° bundle: On Me spray and Sip Check stickers on a pedestal with chrome stars",
+    imageBox: "left-[calc(50%-174px)] top-[-45px] w-[314px] h-[301px] md:left-[-20.1px] md:top-[-59.5px] md:w-[373.8px] md:h-[358.1px]",
+    href: SHOP_LINKS.bundle,
+    name: "NAZR 360° Bundle Pack",
+    featured: true,
+  },
+];
+
+// Figma cart: basket path plus two 3.2px wheels.
+function CartIcon() {
+  return (
+    <svg viewBox="0 0 23 20.5" className="w-[20px] h-[18px] md:w-[23px] md:h-[20.5px]" aria-hidden="true">
+      <path d="M0 0.85H4L7 14.85H19L22 4.85H5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <circle cx="9" cy="18.85" r="1.6" fill="currentColor" />
+      <circle cx="17" cy="18.85" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function ProductCard({ product }: { product: Product }) {
+  return (
+    <article
+      className={`relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[590px] ${
+        product.featured ? "outline outline-[1.5px] outline-[#EC008C] -outline-offset-[0.75px]" : ""
+      }`}
+    >
+      <div className="relative w-full h-[240px] md:h-[272px] rounded-[12px] bg-[#1B1B1B] overflow-hidden">
+        <div className={`absolute ${product.imageBox}`}>
+          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 320px, 374px" className="object-contain" />
+        </div>
+      </div>
+
+      <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
+        <p className={`${INTER} m-0 text-[12px] leading-[15px] font-bold tracking-[0.24px] text-[#EC008C] md:tracking-normal`}>{product.eyebrow}</p>
+        <h3 className={`${ANTON} m-0 text-[28px] leading-[1.1] text-white md:mt-[3px] md:-ml-[2px] md:text-[36px] md:leading-[54px]`}>{product.title}</h3>
+        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:text-[15px] md:leading-[22px]`}>
+          {product.lines.map((line) => (
+            <span key={line} className="md:block md:whitespace-nowrap">
+              {line}{" "}
+            </span>
+          ))}
+        </p>
+
+        <div className="mt-auto flex flex-col gap-[6px] pt-[6px] md:block md:pt-0">
+          <div className="flex items-center h-[18px]">
+            <span className="ml-[1.9px]" aria-hidden="true">
+              <Stars size={13.2} gap={2} color="#EC008C" />
+            </span>
+            <span className={`${INTER} ml-[12px] md:ml-[20.1px] text-[13px] leading-[18px] text-[#BDBDBD]`}>
+              <span className="sr-only">Rated </span>
+              {product.rating} · {product.reviewCount} reviews
+            </span>
+          </div>
+          <p className={`${INTER} m-0 flex items-baseline gap-2 md:mt-[13px] md:items-start md:gap-[10px]`}>
+            <span className="text-[24px] leading-[29px] font-bold text-white">₹{product.price}</span>
+            <span className="relative md:mt-[8px] text-[15px] leading-[18px] text-[#BDBDBD] after:absolute after:inset-x-0 after:top-[9px] after:h-[1.2px] after:bg-[#BDBDBD]">
+              <span className="sr-only">Was </span>₹{product.originalPrice}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <a
+        href={product.href}
+        onClick={() =>
+          trackMetaViewContent({
+            content_name: product.name,
+            content_ids: [product.id],
+            content_type: "product",
+            value: product.price,
+            currency: "INR",
+          })
+        }
+        className={`${INTER} flex items-center justify-center gap-2 h-[46px] md:mt-[3px] md:justify-start md:pl-[134px] md:gap-[9px] w-full rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[15px] leading-[18px] font-bold transition-colors`}
+      >
+        <span className="md:mt-[2.8px]">
+          <CartIcon />
+        </span>
+        Add to cart
+      </a>
+    </article>
+  );
+}
+
+export function HomeThreeTools() {
+  return (
+    <section className="relative w-full bg-[#111111] text-white overflow-hidden flex flex-col items-center gap-4 px-4 py-12 md:block md:p-0 md:h-[1000px]">
+      {/* Heading block */}
+      <h2
+        className={`${ANTON} m-0 self-stretch uppercase text-center text-[36px] leading-[1.05] text-white md:absolute md:left-[457px] md:top-[71px] md:w-[528px] md:text-[64px] md:leading-[70px]`}
+      >
+        Safety, designed to go with you.
+      </h2>
+      <p
+        className={`${INTER} m-0 self-stretch text-center text-[16px] leading-[24px] text-[#BDBDBD] md:text-left md:text-white md:absolute md:left-[391px] md:top-[229px] md:w-[634px] md:text-[16px] md:leading-[19.4px]`}
+      >
+        A growing range of smart safety products designed to work alongside the NAZR application, providing additional ways
+        to stay prepared, connected, and supported.
+      </p>
+
+      {/* Stickers: a row under the copy on mobile, around the heading on desktop */}
+      <div aria-hidden="true" className="flex w-full items-center justify-between md:hidden">
+        <Image src="/images/home/sticker-stare-back.png" alt="" width={84} height={82} className="object-contain" />
+        <Image src="/images/home/badge-first-safety-ecosystem.png" alt="" width={118} height={70} className="object-contain" />
+      </div>
+      <div className="hidden md:block absolute left-[162.4px] top-[59px] w-[194px] h-[188px]">
+        <Image
+          src="/images/home/sticker-stare-back.png"
+          alt=""
+          fill
+          sizes="194px"
+          className="object-contain hover:animate-[spin_4s_linear_infinite]"
+        />
+      </div>
+      <div className="hidden md:block absolute left-[1087px] top-[74px] w-[196px] h-[117px]">
+        <Image src="/images/home/badge-first-safety-ecosystem.png" alt="" fill sizes="196px" className="object-cover" />
+      </div>
+
+      {/* Cards */}
+      <div className="relative w-full pt-2 flex flex-col gap-4 md:pt-0 md:absolute md:left-[80px] md:top-[290px] md:flex-row md:gap-[40px]">
+        {PRODUCTS.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+
+      <div className="relative flex justify-center md:absolute md:left-[599.35px] md:top-[907.35px]">
+        <Link
+          href="/shop"
+          className={`${INTER} inline-flex items-center justify-center gap-2 h-[50px] px-5 rounded-[4px] md:gap-[6.4px] md:h-[51.3px] md:w-[241.3px] md:px-0 md:rounded-[4.65px] border-[1.3px] border-white text-white text-[16px] leading-[19px] font-bold hover:bg-white hover:text-[#111111] transition-colors`}
+        >
+          View all products
+          <SmallArrow strokeWidth={1.8} className="w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px]" />
+        </Link>
+      </div>
+    </section>
+  );
+}

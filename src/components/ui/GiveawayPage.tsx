@@ -20,79 +20,79 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-// 12 Accordion items from the Figma specification
+// 12 Accordion items for Important Information / Giveaway Terms
 const IMPORTANT_INFO_ITEMS = [
   {
     id: 1,
     title: "What you can win",
     content:
-      "Each winner gets one NAZR mystery box of NAZR safety products and exclusive merch, worth ₹2,000 at MRP. Contents are revealed when you collect it and can't be exchanged for cash.",
+      "Each of the three winners gets one NAZR Mystery Box, filled with NAZR safety products and exclusive merch, worth ₹2,000 at MRP. The contents are revealed when you collect it. The box can’t be exchanged for cash or swapped for other items.",
   },
   {
     id: 2,
     title: "Who can enter",
     content:
-      "Open to all individuals in India aged 18 and above who follow NAZR on Instagram, follow NAZR on LinkedIn, and sign up on the NAZR mobile app. Both students and working professionals are welcome.",
+      "The giveaway is open to people attending MMASFH on 30 and 31 October 2026 who are 18 or older and live in India. Employees of NAZR and Lumina Hospitality Private Limited, and their immediate families, can’t enter.",
   },
   {
     id: 3,
     title: "One entry per person",
     content:
-      "Only one entry is allowed per person, mobile number, and Instagram account. Multiple or duplicate entries from the same individual will be automatically deduplicated.",
+      "Each person can enter once. If we find more than one entry from the same person, we keep the first one and remove the rest.",
   },
   {
     id: 4,
     title: "What you need to do",
     content:
-      "Three simple steps: 1. Follow @nazr.360 on Instagram. 2. Follow the NAZR company page on LinkedIn. 3. Download the NAZR app and sign up. Then fill out the official Entry Ticket form above.",
+      "Follow NAZR on Instagram, follow NAZR on LinkedIn, download the NAZR app and sign up, then submit the entry form. Entries that miss any step aren’t eligible to win.",
   },
   {
     id: 5,
     title: "When entries open and close",
     content:
-      "Entries open on 30 October and officially close on 31 October 2026 at 6:00 PM IST sharp. Late entries submitted after the deadline will not be eligible for the draw.",
+      "Entries open on 30 October 2026 and close at 6:00 PM IST on 31 October 2026. Entries received after the deadline won’t be accepted.",
   },
   {
     id: 6,
     title: "How winners are picked",
     content:
-      "Winners are selected completely at random from all verified entries using a certified algorithmic randomizer. The process is transparent, tamper-proof, and unbiased.",
+      "Three winners are picked by random draw from all eligible entries after entries close.",
   },
   {
     id: 7,
     title: "How we check entries",
     content:
-      "The NAZR team manually reviews every shortlisted winner to verify that they follow NAZR on Instagram and LinkedIn, and have an active registered account on the NAZR app.",
+      "The NAZR team checks every Instagram follow, LinkedIn follow and NAZR app sign-up by hand. Ticking the boxes on the form doesn’t make an entry eligible on its own.",
   },
   {
     id: 8,
     title: "If you win",
     content:
-      "Selected winners will be contacted directly on the evening of 31 October via phone call and WhatsApp on the 10-digit mobile number provided during entry.",
+      "Winners are picked after entries close at 6:00 PM and messaged on WhatsApp, on the mobile number they entered, by 7:00 PM on 31 October. Reply to our WhatsApp message and be ready to show the Instagram account and NAZR app login you entered with.",
   },
   {
     id: 9,
-    title: "Collecting your hamper",
+    title: "Collecting your mystery box",
     content:
-      "Verified winners can collect their exclusive NAZR Mystery Box hamper at the designated NAZR event / booth location, or provide a secure Indian postal address for courier delivery.",
+      "Collect your box from the NAZR booth at MMASFH by 7:30 PM on 31 October. Bring a photo ID that matches the name on your entry.",
   },
   {
     id: 10,
     title: "Alternate winners",
     content:
-      "If a drawn winner cannot be contacted within 24 hours or fails the verification requirements, an alternate winner will be randomly drawn from the remaining verified pool.",
+      "If a winner can’t be verified, doesn’t reply on WhatsApp or doesn’t collect the box by 7:30 PM, we’ll draw an alternate winner from the remaining eligible entries.",
   },
   {
     id: 11,
     title: "Your data and privacy",
     content:
-      "Your personal information is strictly protected and used exclusively for prize notification and giveaway verification. NAZR will never sell, lease, or share your data with third parties.",
+      "Your entry details are stored privately and used only to run this giveaway: checking your steps, picking winners and contacting them. We’ll only send you NAZR news and offers if you ticked the optional box. To have your entry deleted, email support@nazrco.in.",
   },
   {
     id: 12,
     title: "Instagram and LinkedIn",
     content:
-      "This giveaway is run independently by NAZR (Lumina Hospitality Pvt. Ltd.) and is in no way sponsored, endorsed, administered by, or associated with Instagram, Meta, or LinkedIn.",
+      "This giveaway is run by NAZR. It isn’t sponsored, endorsed or administered by, or associated with, Instagram, Meta, LinkedIn or Microsoft.",
   },
 ];
 
@@ -253,7 +253,18 @@ export function GiveawayPage() {
 
       if (!res.ok) {
         if (data.existingTicket) {
-          setSubmitError(`Already entered! Your Ticket ID is ${data.existingTicket}.`);
+          setTicketResult({
+            ticketId: data.existingTicket,
+            name: fullName.trim(),
+            phone: mobileNumber.trim(),
+            instagram: instagramUsername.trim().replace(/^@/, ""),
+            appAccount: appAccount.trim(),
+          });
+          setLoading(false);
+          setTimeout(() => {
+            ticketRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 100);
+          return;
         } else {
           setSubmitError(data.error || "Failed to submit entry. Please try again.");
         }
@@ -330,9 +341,9 @@ export function GiveawayPage() {
   };
 
   return (
-    <div className="w-full flex flex-col items-center bg-[#0C0B0E] text-white selection:bg-[#E6007E] selection:text-white">
-      {/* Container matching mobile Figma frame (390px) on mobile and expanding elegantly on desktop */}
-      <div className="w-full max-w-[390px] md:max-w-[440px] flex flex-col relative shadow-2xl">
+    <div className="w-full flex flex-col items-center bg-[#0C0B0E] text-white selection:bg-[#E6007E] selection:text-white overflow-x-hidden">
+      {/* Full width edge-to-edge on all mobile phones, elegantly centered on tablet and desktop */}
+      <div className="w-full sm:max-w-[460px] flex flex-col relative shadow-2xl">
 
         {/* =========================================================================
             SECTION 1: HERO / LANDING (#0C0B0E)
@@ -368,12 +379,12 @@ export function GiveawayPage() {
           <div className="w-full flex justify-center items-center relative mb-4 z-10 group">
             <div className="relative w-full max-w-[357px] h-[196px] flex items-center justify-center">
               <Image
-                src="/images/giveaway/mystery_box_hires.png"
+                src="/images/Hero image 1giveaway.png"
                 alt="NAZR Mystery Box - Worth ₹2000"
-                width={357}
-                height={196}
+                width={380}
+                height={208}
                 priority
-                className="w-full h-auto object-contain mix-blend-lighten drop-shadow-[0_12px_24px_rgba(230,0,122,0.25)] transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-auto object-contain drop-shadow-[0_12px_28px_rgba(230,0,122,0.35)] transition-transform duration-500 group-hover:scale-105"
               />
             </div>
           </div>
@@ -559,7 +570,7 @@ export function GiveawayPage() {
                 <span className="font-[family-name:var(--font-bebas)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
                   STEP 2
                 </span>
-                <div className="w-[32px] h-[32px] bg-[#E6007E] rounded-[8px] flex items-center justify-center">
+                <div className="w-[32px] h-[32px] bg-black rounded-[8px] flex items-center justify-center">
                   <span className="font-sans font-extrabold text-white text-[14px] leading-none lowercase">
                     in
                   </span>
@@ -705,42 +716,52 @@ export function GiveawayPage() {
           {/* Ticket Card with Perforation & Circular Cutout Notches */}
           <article
             ref={ticketRef}
-            className="w-full bg-[#F4F4F4] text-[#111827] rounded-[24px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.5)] relative pb-6 transition-all"
+            className="w-full bg-[#F4F4F4] text-[#111827] rounded-[24px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] relative transition-all"
           >
-            {/* Left Circular Notched Cutout */}
-            <div
-              className="absolute -left-[9px] top-[60px] w-[18px] h-[18px] bg-[#0D0D0D] rounded-full z-20 pointer-events-none"
-              style={{ boxShadow: "inset -2px 0 3px rgba(0,0,0,0.15)" }}
-            />
-            {/* Right Circular Notched Cutout */}
-            <div
-              className="absolute -right-[9px] top-[60px] w-[18px] h-[18px] bg-[#0D0D0D] rounded-full z-20 pointer-events-none"
-              style={{ boxShadow: "inset 2px 0 3px rgba(0,0,0,0.15)" }}
-            />
-
             {/* Ticket Header Area */}
-            <div className="w-full px-5 pt-3.5 pb-2.5 flex justify-between items-center h-[69px]">
-              <div className="flex flex-col">
-                <span className="font-sans font-bold text-[10px] leading-[15px] tracking-[0.05em] uppercase text-[#9CA3AF]">
+            <div className="w-full px-6 pt-6 pb-4 flex justify-between items-center">
+              <div className="flex flex-col gap-0.5">
+                <span className="font-sans font-bold text-[10px] leading-[15px] tracking-[0.16em] uppercase text-[#737373]">
                   ENTRY TICKET
                 </span>
-                <span className="font-[family-name:var(--font-bebas)] text-[20px] leading-[28px] text-black tracking-wider">
-                  {ticketResult ? ticketResult.ticketId : "NZR-•••••"}
+                <span className="font-[family-name:var(--font-bebas)] text-[28px] leading-[28px] tracking-[0.025em] text-[#171717]">
+                  {ticketResult ? ticketResult.ticketId : "NAZR-•••••"}
                 </span>
               </div>
-              <span className="font-sans font-bold text-[11px] leading-[16.5px] tracking-[0.05em] uppercase text-[#E6007E]">
-                NAZR HAMPER
-              </span>
+              <div className="pt-1">
+                {ticketResult ? (
+                  <span className="font-sans font-extrabold text-[11px] leading-[16.5px] tracking-[0.18em] uppercase text-[#E6007E]">
+                    RECEIVED
+                  </span>
+                ) : (
+                  <span className="font-sans font-extrabold text-[11px] leading-[16.5px] tracking-[0.18em] uppercase text-[#E6007E]">
+                    NAZR HAMPER
+                  </span>
+                )}
+              </div>
             </div>
 
-            {/* Perforation Divider Line */}
-            <div className="w-full border-t border-dashed border-[#D1D5DB] my-0 relative z-10" />
+            {/* Perforation Divider with Circular Cutout Notches */}
+            <div className="relative w-full flex items-center justify-center my-0 z-10">
+              {/* Left Circular Notched Cutout */}
+              <div
+                className="absolute -left-[12px] top-1/2 -translate-y-1/2 w-[24px] h-[24px] bg-[#0D0D0D] rounded-full z-20 pointer-events-none"
+                style={{ boxShadow: "inset -2px 0 3px rgba(0,0,0,0.25)" }}
+              />
+              {/* Right Circular Notched Cutout */}
+              <div
+                className="absolute -right-[12px] top-1/2 -translate-y-1/2 w-[24px] h-[24px] bg-[#0D0D0D] rounded-full z-20 pointer-events-none"
+                style={{ boxShadow: "inset 2px 0 3px rgba(0,0,0,0.25)" }}
+              />
+              {/* Perforation Divider Line */}
+              <div className="w-full mx-5 border-t-[1.5px] border-dashed border-[#D8D4CE]" />
+            </div>
 
             {/* ==============================================================
                 TICKET BODY: FORM OR SUCCESS STATE
             ============================================================== */}
             {!ticketResult ? (
-              <form onSubmit={handleSubmit} className="px-5 pt-5 flex flex-col gap-4">
+              <form onSubmit={handleSubmit} className="px-5 pt-5 pb-6 flex flex-col gap-4">
                 {/* Input 1: Full name */}
                 <div className="flex flex-col gap-1.5">
                   <label className="font-sans font-bold text-[12px] leading-[16px] text-[#111827]">
@@ -861,8 +882,22 @@ export function GiveawayPage() {
                     />
                     <span className="font-sans text-[11.5px] leading-[15.8px]">
                       I agree to the{" "}
-                      <span className="font-bold underline text-black">giveaway terms</span> and the{" "}
-                      <span className="font-bold underline text-black">privacy notice</span>.
+                      <Link
+                        href="/giveaway/terms"
+                        target="_blank"
+                        className="font-bold underline text-black hover:text-[#E6007E] transition-colors"
+                      >
+                        giveaway terms
+                      </Link>{" "}
+                      and the{" "}
+                      <Link
+                        href="/privacy-policy"
+                        target="_blank"
+                        className="font-bold underline text-black hover:text-[#E6007E] transition-colors"
+                      >
+                        privacy notice
+                      </Link>
+                      .
                     </span>
                   </label>
 
@@ -906,115 +941,76 @@ export function GiveawayPage() {
 
                 {/* Fine Print Footer */}
                 <p className="font-sans text-[10.5px] leading-[17px] text-[#6B7280] text-center px-1 mt-0.5">
-                  One entry per person. The NAZR team checks follows and app sign-ups by hand after entries close.
+                  One entry per person. Winners will be selected at random. To be eligible for the prize, participants must complete all 3 steps. Eligible winners will be announced after the entries close.
                 </p>
               </form>
             ) : (
               /* ==============================================================
                   OFFICIAL GENERATED TICKET PASS (SUCCESS STATE)
               ============================================================== */
-              <div className="px-5 pt-5 flex flex-col items-center">
-                <div className="w-12 h-12 bg-[#E6007E]/10 text-[#E6007E] rounded-full flex items-center justify-center mb-3">
-                  <CheckCircle2 className="w-7 h-7" />
-                </div>
-
-                <span className="font-sans font-bold text-[11px] tracking-[0.1em] uppercase text-[#E6007E]">
-                  OFFICIAL ENTRY CONFIRMED
-                </span>
-                <h3 className="font-[family-name:var(--font-bebas)] text-[32px] leading-tight text-[#111827] mt-0.5">
-                  YOU&apos;RE IN THE DRAW!
+              <div className="px-6 pt-5 pb-6 flex flex-col text-left">
+                {/* Heading 2 - Large Confirmation Headline */}
+                <h3 className="font-[family-name:var(--font-bebas)] text-[54px] leading-[49px] tracking-[0.02em] text-[#E6007E] mb-3.5">
+                  YOU&apos;RE IN!
                 </h3>
 
-                {/* Ticket ID Highlight Box */}
-                <div className="w-full bg-white border border-[#D1D5DB] rounded-[14px] p-4 my-3.5 flex flex-col items-center text-center shadow-sm">
-                  <span className="font-sans text-[11px] uppercase tracking-wider text-[#6B7280]">
-                    Your Unique Lucky Ticket ID
-                  </span>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="font-[family-name:var(--font-bebas)] text-[38px] text-[#E6007E] tracking-widest leading-none">
+                {/* Explanatory Details & Terms */}
+                <div className="flex flex-col gap-[13px]">
+                  <p className="font-sans text-[13.5px] leading-[19.6px] tracking-[-0.012em] text-[#404040]">
+                    Your NAZR Giveaway entry has been received.
+                  </p>
+                  <p className="font-sans font-bold text-[13.5px] leading-[19.6px] tracking-[-0.012em] text-[#171717]">
+                    Entries close on 31 October at 6 PM.
+                  </p>
+                  <p className="font-sans text-[13.5px] leading-[19px] tracking-[-0.012em] text-[#525252]">
+                    Three winners will be shortlisted and contacted on 31 October after entries close, subject to verification.
+                  </p>
+                  <p className="font-sans font-bold text-[13.5px] leading-[19.6px] tracking-[-0.012em] text-[#171717] pt-[3px]">
+                    Keep your phone handy!
+                  </p>
+                </div>
+
+                {/* Reference Box & Copy Trigger */}
+                <div className="mt-6 bg-[#f4f4f4] rounded-[12px] p-3 px-4 flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="font-sans font-bold text-[9.5px] leading-[14.5px] tracking-[0.14em] uppercase text-[#737373]">
+                      ENTRY REFERENCE
+                    </span>
+                    <span className="font-[family-name:var(--font-bebas)] text-[26px] leading-[26px] tracking-[0.05em] text-[#171717] mt-0.5">
                       {ticketResult.ticketId}
                     </span>
-                    <button
-                      onClick={copyTicketCode}
-                      className="p-1.5 hover:bg-neutral-100 rounded-lg text-neutral-600 transition-colors"
-                      title="Copy Ticket ID"
-                    >
-                      {copiedCode ? (
-                        <Check className="w-4 h-4 text-green-600" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
                   </div>
-                  {copiedCode && (
-                    <span className="text-[11px] text-green-600 font-semibold mt-1">
-                      Copied to clipboard!
-                    </span>
-                  )}
-                </div>
-
-                {/* Registered Summary */}
-                <div className="w-full bg-[#F9FAFB] rounded-[12px] p-3 text-[12px] text-[#374151] flex flex-col gap-1.5 border border-[#E5E7EB] mb-4">
-                  <div className="flex justify-between">
-                    <span className="text-[#6B7280]">Name:</span>
-                    <span className="font-semibold text-black">{ticketResult.name}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#6B7280]">Mobile:</span>
-                    <span className="font-semibold text-black">{ticketResult.phone}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#6B7280]">Instagram:</span>
-                    <span className="font-semibold text-[#E6007E]">@{ticketResult.instagram}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#6B7280]">App ID:</span>
-                    <span className="font-semibold text-black">{ticketResult.appAccount}</span>
-                  </div>
-                </div>
-
-                {/* Barcode Visual Representation */}
-                <div className="w-full py-2 flex flex-col items-center justify-center opacity-75 mb-4">
-                  <div className="flex items-center justify-center gap-[2.5px] h-9">
-                    {[3, 1, 4, 1, 5, 2, 1, 3, 2, 4, 1, 5, 2, 3, 1, 4, 2, 1, 3, 5, 2, 1, 4, 2, 3, 1, 4].map(
-                      (w, i) => (
-                        <div
-                          key={i}
-                          className="bg-black h-full"
-                          style={{ width: `${w}px` }}
-                        />
-                      )
-                    )}
-                  </div>
-                  <span className="font-mono text-[9px] tracking-[0.3em] text-[#6B7280] mt-1">
-                    * {ticketResult.ticketId} *
-                  </span>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="w-full flex flex-col gap-2">
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(
-                      `I just entered the NAZR Mystery Box Giveaway (worth ₹2,000)! My ticket ID is ${ticketResult.ticketId}. Enter here: https://www.nazrco.in/giveaway`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full bg-[#25D366] hover:bg-[#20ba59] text-white font-sans font-bold text-[12px] py-3 rounded-[10px] flex items-center justify-center gap-2 transition-colors uppercase tracking-wider"
-                  >
-                    <Share2 className="w-4 h-4" />
-                    Share with Friends on WhatsApp
-                  </a>
-
                   <button
-                    onClick={() => {
-                      window.print();
-                    }}
-                    className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] py-3 rounded-[10px] flex items-center justify-center gap-2 transition-colors uppercase tracking-wider"
+                    type="button"
+                    onClick={copyTicketCode}
+                    className="border border-[#A3A3A3]/80 rounded-[8px] px-4 py-2 font-sans font-bold text-[11px] leading-[16.5px] tracking-[0.05em] uppercase text-[#171717] hover:bg-[#EBE5DC] active:scale-95 transition-all flex items-center gap-1.5"
                   >
-                    <Download className="w-4 h-4" />
-                    Save / Print Entry Pass
+                    {copiedCode ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#E6007E]" />
+                        COPIED
+                      </>
+                    ) : (
+                      "COPY"
+                    )}
                   </button>
                 </div>
+
+                {/* Primary CTA Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById("meet-nazr");
+                    if (el) {
+                      el.scrollIntoView({ behavior: "smooth" });
+                    } else {
+                      window.location.hash = "#meet-nazr";
+                    }
+                  }}
+                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-bebas)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[12px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center uppercase cursor-pointer"
+                >
+                  EXPLORE NAZR
+                </button>
               </div>
             )}
           </article>
@@ -1022,9 +1018,9 @@ export function GiveawayPage() {
 
 
         {/* =========================================================================
-            SECTION 4: MEET NAZR PRODUCTS (#F5F0E9)
+            SECTION 4: MEET NAZR PRODUCTS (#f4f4f4)
         ========================================================================= */}
-        <section className="w-full bg-[#F5F0E9] text-black px-5 py-9 flex flex-col">
+        <section id="meet-nazr" className="w-full bg-[#f4f4f4] text-black px-5 py-9 flex flex-col">
           {/* Header */}
           <div className="flex flex-col gap-2 mb-6">
             <div className="flex items-center justify-between">
@@ -1152,21 +1148,21 @@ export function GiveawayPage() {
               </div>
             </article>
 
-            {/* Product Card 3: NAZR 360° BUNDLE */}
+            {/* Product Card 3: THE NAZR APP */}
             <article
               className="min-w-[280px] w-[280px] h-[410px] rounded-[28px] p-5 flex flex-col justify-between snap-start shadow-md shrink-0 relative overflow-hidden group"
               style={{
                 background:
-                  "radial-gradient(circle at 50% 35%, rgba(68, 18, 48, 1) 0%, rgba(30, 8, 22, 1) 65%, rgba(13, 4, 10, 1) 100%)",
+                  "radial-gradient(circle at 50% 35%, rgba(50, 18, 42, 1) 0%, rgba(22, 8, 19, 1) 65%, rgba(10, 4, 9, 1) 100%)",
               }}
             >
               {/* Category & Price Pill */}
               <div className="flex items-center justify-between w-full z-10">
                 <span className="font-sans font-bold text-[10px] leading-[14px] tracking-[0.12em] uppercase text-[#FCEEF4] bg-white/10 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                  03 · COMPLETE KIT
+                  03 · SMART APP
                 </span>
                 <span className="font-sans font-black text-[12px] text-white bg-[#E6007E]/30 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#E6007E]/40">
-                  ₹999
+                  FREE
                 </span>
               </div>
 
@@ -1174,11 +1170,11 @@ export function GiveawayPage() {
               <div className="w-full h-[190px] flex items-center justify-center relative my-auto">
                 <div className="absolute w-[130px] h-[130px] bg-pink-500/20 rounded-full blur-2xl pointer-events-none" />
                 <Image
-                  src="/images/NAZR360.webp"
-                  alt="NAZR 360 Complete Bundle Kit"
-                  width={240}
-                  height={240}
-                  className="max-h-[175px] w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
+                  src="/images/App imagegiveawy.png"
+                  alt="NAZR Women Safety App on iOS and Android"
+                  width={220}
+                  height={220}
+                  className="max-h-[190px] w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
@@ -1186,21 +1182,31 @@ export function GiveawayPage() {
               <div className="flex flex-col gap-1.5 z-10">
                 <div className="flex items-baseline justify-between">
                   <h3 className="font-[family-name:var(--font-bebas)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
-                    NAZR 360° BUNDLE
+                    THE NAZR APP
                   </h3>
-                  <span className="font-sans text-[11px] line-through text-white/50">₹1,554</span>
+                  <span className="font-sans text-[11px] font-bold text-[#E6007E]">iOS & Android</span>
                 </div>
                 <p className="font-sans text-[12px] leading-[16px] text-[#F9A8D4]">
-                  On Me spray + Sip Check stickers together for 24/7 safety. Save ₹555 on the set.
+                  Shield Mode, Trusted Circle SOS, and 24/7 Helpline Directory. Free forever.
                 </p>
-                <a
-                  href="https://shop.nazrco.in/products/bundle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 w-full py-2.5 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[11px] leading-[14px] tracking-[0.08em] uppercase rounded-[10px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
-                >
-                  GET THE KIT <ExternalLink className="w-3 h-3 opacity-70" />
-                </a>
+                <div className="mt-1 flex items-center gap-1.5 w-full">
+                  <a
+                    href="https://apps.apple.com/in/app/nazr-women-safety-app/id6787188929"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[10px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
+                  >
+                    App Store <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                  </a>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.nazr.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[10px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
+                  >
+                    Google Play <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                  </a>
+                </div>
               </div>
             </article>
 
@@ -1209,9 +1215,9 @@ export function GiveawayPage() {
 
 
         {/* =========================================================================
-            SECTION 5: GIVEAWAY TIMELINE (#F5F0E9)
+            SECTION 5: GIVEAWAY TIMELINE (#f4f4f4)
         ========================================================================= */}
-        <section className="w-full bg-[#F5F0E9] text-black px-6 py-9 flex flex-col border-t border-[#E5DFD5]">
+        <section className="w-full bg-[#f4f4f4] text-black px-6 py-9 flex flex-col border-t border-[#E5DFD5]">
           {/* Header */}
           <div className="flex flex-col gap-1 mb-8">
             <span className="font-sans font-extrabold text-[11px] leading-[16.5px] tracking-[0.1em] uppercase text-[#111111]">
@@ -1299,9 +1305,18 @@ export function GiveawayPage() {
         ========================================================================= */}
         <section className="w-full bg-[#F4F4F4] text-[#121212] px-5 py-9 flex flex-col">
           {/* Header */}
-          <h2 className="font-[family-name:var(--font-bebas)] text-[40px] leading-[38px] tracking-[-0.025em] uppercase text-[#121212] mb-5">
-            IMPORTANT INFORMATION
-          </h2>
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="font-[family-name:var(--font-bebas)] text-[40px] leading-[38px] tracking-[-0.025em] uppercase text-[#121212] m-0">
+              IMPORTANT INFORMATION
+            </h2>
+            <Link
+              href="/giveaway/terms"
+              target="_blank"
+              className="font-sans font-bold text-[11px] tracking-[0.05em] uppercase text-[#E6007E] hover:text-black inline-flex items-center gap-1 transition-colors shrink-0"
+            >
+              Full Terms <ExternalLink className="w-3 h-3" />
+            </Link>
+          </div>
 
           {/* 12 Accordion Items */}
           <div className="flex flex-col border-b border-[#E5DFD5]">
@@ -1337,65 +1352,48 @@ export function GiveawayPage() {
           </div>
         </section>
 
-
-        {/* =========================================================================
-            SECTION 7: FOOTER - THE WORLD STARES. STARE BACK. (#070707)
-        ========================================================================= */}
-        <footer className="w-full bg-[#070707] text-white px-6 py-9 flex flex-col items-stretch">
-          {/* Two-line Bold Statement */}
-          <div className="flex flex-col mb-7">
-            <h2 className="font-[family-name:var(--font-bebas)] text-[42px] leading-[38.6px] tracking-[-0.025em] uppercase text-white m-0">
-              THE WORLD STARES.
-            </h2>
-            <h2 className="font-[family-name:var(--font-bebas)] text-[42px] leading-[38.6px] tracking-[-0.025em] uppercase text-[#E6007E] m-0">
-              STARE BACK.
-            </h2>
-          </div>
-
-          {/* Vibrant Full-width Primary Action Button */}
-          <Link
-            href="/shop"
-            className="w-full h-[52px] bg-[#E6007E] hover:bg-[#d00072] text-white font-sans font-bold text-[15px] leading-[15px] tracking-[0.06em] uppercase rounded-[12px] flex items-center justify-center shadow-[0px_4px_20px_0px_rgba(230,0,122,0.35)] transition-all mb-7 cursor-pointer active:scale-[0.98]"
-          >
-            EXPLORE NAZR
-          </Link>
-
-          {/* Support Contact and Legal Entity Attribution */}
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center flex-wrap gap-1.5 font-sans text-[12px] leading-[16.5px] text-[#9E9E9E]">
-              <span>Questions?</span>
+        {/* Contact Links: Email, WhatsApp, Instagram */}
+        <div className="w-full bg-[#0C0B0E] text-white px-6 pt-7 pb-8 flex flex-col items-stretch border-t border-white/10">
+          <div className="w-full flex flex-col gap-3.5 text-[13px] sm:text-[14px] font-sans">
+            <div className="flex items-center justify-between">
+              <span className="text-[#E6007E] font-bold text-[11px] sm:text-[12px] uppercase tracking-wider">
+                EMAIL
+              </span>
               <a
                 href="mailto:support@nazrco.in"
-                className="text-white hover:underline hover:text-[#E6007E]"
+                className="text-white/80 hover:text-white transition-colors"
               >
                 support@nazrco.in
               </a>
-              <span>·</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#E6007E] font-bold text-[11px] sm:text-[12px] uppercase tracking-wider">
+                WHATSAPP
+              </span>
               <a
-                href="tel:+917208940212"
-                className="text-white hover:underline hover:text-[#E6007E]"
+                href="https://wa.me/917208940212"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-white transition-colors"
               >
-                +91 72089 40212
+                +91-7208940212
               </a>
             </div>
-
-            <p className="font-sans text-[11.5px] leading-[16px] text-[#A3A3A3] m-0">
-              NAZR™ is owned and operated by Lumina Hospitality Private Limited.
-            </p>
-
-            {/* Subtle Admin Trigger in Footer */}
-            <div className="pt-2 flex justify-end">
-              <button
-                onClick={() => setIsAdminOpen(true)}
-                title="Admin Control Room"
-                className="opacity-20 hover:opacity-100 text-[10px] flex items-center gap-1 text-neutral-400 hover:text-white transition-opacity"
+            <div className="flex items-center justify-between">
+              <span className="text-[#E6007E] font-bold text-[11px] sm:text-[12px] uppercase tracking-wider">
+                INSTAGRAM
+              </span>
+              <a
+                href="https://www.instagram.com/nazr.360/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-white transition-colors"
               >
-                <Lock className="w-3 h-3" />
-                <span>Admin</span>
-              </button>
+                @nazr.360
+              </a>
             </div>
           </div>
-        </footer>
+        </div>
 
       </div>
 

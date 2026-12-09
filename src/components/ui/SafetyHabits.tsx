@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DynamicDotLottie } from "@/components/lottie/DynamicDotLottie";
@@ -18,8 +18,6 @@ export function SafetyHabits() {
     2: 8.03,
     3: 6.46,
   });
-
-  const cardRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 
   // Native IntersectionObserver replaces framer-motion useInView
   useEffect(() => {
@@ -61,25 +59,24 @@ export function SafetyHabits() {
       title: "SHIELD MODE",
       before: "“Text me when you reach”",
       withNazr:
-        "Set a check-in for your trip. Miss it, and your Trusted Circle is alerted and SOS starts on its own.",
+        "Set a check-in for your trip. If you miss it, your Trusted Circle is alerted within minutes, and SOS triggers on its own.",
       lottieSrc: "/lottie/homepage/sh_sm_arm.lottie",
       lottieScale: "scale-[0.96]",
     },
     {
       id: 2,
       title: "TRUSTED CIRCLE",
-      before: "Sharing your location with whoever you remember.",
-      withNazr:
-        "Choose up to five people once. They get your alerts and live location by SMS, and they don't need the app.",
+      // Desktop line breaks follow the Figma text.
+      before: ["Sharing your location with whoever you", "remember."],
+      withNazr: ["Choose up to five people once. They get", "your alerts and live location by SMS, and", "they don't need the app."],
       lottieSrc: "/lottie/homepage/sh_trusted_circle.lottie",
       lottieScale: "scale-[0.96]",
     },
     {
       id: 3,
       title: "HELPLINE DIRECTORY",
-      before: "“Searching for the right number when it matters most.”",
-      withNazr:
-        "Verified helplines, from police to women's helplines, one tap away.",
+      before: ["“Searching for the right number when it matters", "most.”"],
+      withNazr: ["Verified helplines, from police to women's", "helplines, one tap away."],
       lottieSrc: "/lottie/homepage/sh_trigger.lottie",
       lottieScale: "scale-[0.96]",
     },
@@ -100,144 +97,58 @@ export function SafetyHabits() {
     return () => clearTimeout(timer);
   }, [isInView, activeCard, hoveredCard, durations, cards.length]);
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const isUserScrollingRef = useRef<boolean>(false);
-  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const handleScroll = () => {
-    if (typeof window === "undefined" || window.innerWidth >= 768) return;
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    isUserScrollingRef.current = true;
-    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-    scrollTimeoutRef.current = setTimeout(() => {
-      isUserScrollingRef.current = false;
-    }, 250);
-
-    const containerCenter = container.scrollLeft + container.clientWidth / 2;
-    let closestCardId = activeCard;
-    let minDistance = Infinity;
-
-    cards.forEach((card) => {
-      const el = cardRefs.current[card.id];
-      if (el) {
-        const cardCenter = el.offsetLeft + el.clientWidth / 2;
-        const dist = Math.abs(containerCenter - cardCenter);
-        if (dist < minDistance) {
-          minDistance = dist;
-          closestCardId = card.id;
-        }
-      }
-    });
-
-    if (closestCardId !== activeCard) {
-      setActiveCard(closestCardId);
-    }
-  };
-
-  // Smoothly auto-scroll ONLY the horizontal track on mobile when auto-advanced
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.innerWidth < 768 && scrollContainerRef.current) {
-      if (isUserScrollingRef.current) return;
-      const activeEl = cardRefs.current[activeCard];
-      const container = scrollContainerRef.current;
-      if (activeEl && container) {
-        const targetLeft = activeEl.offsetLeft - (container.clientWidth - activeEl.clientWidth) / 2;
-        container.scrollTo({
-          left: targetLeft,
-          behavior: "smooth",
-        });
-      }
-    } else if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollLeft = 0;
-    }
-  }, [activeCard]);
-
+  // Figma WebReDesign "Safety Habits" (node 245:828), 1440 x 1149. Desktop values are Figma px;
+  // the cards are 405 / 405 / 395 wide with 59px between them. Mobile (node 99:3969) stacks the cards;
+  // its texts are cap-trimmed in Figma, so the margins below are converted to line boxes.
   return (
-    <section ref={sectionRef} className="w-full bg-[#161616] flex flex-col justify-center items-center pt-14 pb-12 md:pt-[70px] md:pb-[60px] px-4 md:px-6 lg:px-8 relative z-20 overflow-x-hidden md:min-h-[max(700px,calc(100vh/var(--desktop-scale,1)))] md:h-auto">
-      <div className="w-full max-w-[1360px] mx-auto flex flex-col items-center gap-[28px] md:gap-[36px] relative">
+    <section
+      ref={sectionRef}
+      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-20 md:p-0 md:h-[1149px]"
+    >
+      {/* Title Block (Figma frame 394, 80, 659 wide; texts are cap-trimmed, so tops are offset) */}
+      <div className="w-full flex flex-col items-center gap-6 text-center text-[#FFF9EB] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
+        <h2 className="font-[family-name:var(--font-anton)] font-normal m-0 text-[36px] leading-[36px] md:absolute md:left-0 md:top-[73.4px] md:w-[659px] md:text-[64px] md:leading-[70px]">
+          The Safety Habits You Already Have. <span className="text-[#E6007E]">Upgraded.</span>
+        </h2>
+        <p className="font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[22.4px] tracking-[-0.03em] md:absolute md:left-[29px] md:top-[231px] md:w-[601px] md:text-[18px] md:leading-[25.2px]">
+          Designed around the routines women already rely on, with smarter tools to keep every journey connected, informed, and secure.
+        </p>
+      </div>
 
-        {/* Title Block */}
-        <div className="w-full flex flex-col items-center gap-3 md:gap-4">
-          <h2
-            className="text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[46px] md:text-[80px] text-center w-full m-0"
-            style={{ lineHeight: "90%", letterSpacing: "-0.03em" }}
-          >
-            THE SAFETY HABITS YOU<br />
-            ALREADY HAVE. <span className="text-[#FF0E97]">UPGRADED.</span>
-          </h2>
-          <p
-            className="text-[#f4f4f4] text-center font-[family-name:var(--font-inter)] font-normal text-[15px] md:text-[18px] max-w-[340px] md:max-w-[700px] m-0 opacity-90 leading-[1.4]"
-            style={{ letterSpacing: "-0.02em" }}
-          >
-            Designed around the routines women already rely on, with smarter tools to keep every journey connected, informed, and secure.
-          </p>
+      {/* Cards */}
+      <div className="w-full flex flex-col items-center mt-[36.6px] md:mt-0">
+        <div className="w-full flex flex-col gap-6 md:flex-row md:items-stretch md:absolute md:left-[62px] md:top-[323px] md:w-auto md:gap-[59px]">
+          {cards.map((card) => (
+            <HabitCardItem
+              key={card.id}
+              card={card}
+              isActive={currentActive === card.id}
+              isInView={isInView}
+              exactDuration={durations[card.id] || 8.0}
+              onDurationMeasured={(dur) => handleDurationMeasured(card.id, dur)}
+              onMouseEnter={() => setHoveredCard(card.id)}
+              onMouseLeave={() => setHoveredCard(null)}
+              onClick={() => setActiveCard(card.id)}
+            />
+          ))}
         </div>
 
-        {/* Cards Container - Guaranteed equal left/right spacing */}
-        <div className="w-full flex flex-col items-center">
-          <div
-            ref={scrollContainerRef}
-            onScroll={handleScroll}
-            className="w-full flex flex-row overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-2 pt-2 gap-4 sm:gap-5 md:gap-6 lg:gap-[32px] justify-start md:justify-center items-stretch mx-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        {/* CTA Button: Get the app (Figma 638, 1028, 171 x 42) */}
+        <div className="flex justify-center items-center mt-[42px] z-30 md:mt-0 md:absolute md:left-[638px] md:top-[1028px]">
+          <Link
+            href="/nazrapp"
+            className="flex items-center justify-center gap-[8px] h-[42px] px-[20px] md:gap-[10px] md:h-[42px] md:w-[171px] md:px-0 md:[word-spacing:1px] bg-[#E6007E] hover:bg-[#cc0070] border border-[#E6007E] text-[#FFF1EB] rounded-[4px] transition-colors active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[1.5]"
           >
-            {cards.map((card) => (
-              <HabitCardItem
-                key={card.id}
-                cardRef={(el) => { cardRefs.current[card.id] = el; }}
-                card={card}
-                isActive={currentActive === card.id}
-                isInView={isInView}
-                exactDuration={durations[card.id] || 8.0}
-                onDurationMeasured={(dur) => handleDurationMeasured(card.id, dur)}
-                onMouseEnter={() => setHoveredCard(card.id)}
-                onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => setActiveCard(card.id)}
-              />
-            ))}
-          </div>
-
-          {/* Mobile ONLY: 3 Pagination Dots */}
-          <div className="flex md:hidden items-center justify-center gap-[6px] mt-4 z-30">
-            {cards.map((c) => {
-              const isDotActive = currentActive === c.id;
-              return (
-                <button
-                  key={c.id}
-                  onClick={() => setActiveCard(c.id)}
-                  aria-label={`Go to slide ${c.id}`}
-                  className="p-0 focus:outline-none cursor-pointer"
-                >
-                  <div
-                    className={`w-[8px] h-[8px] rounded-full transition-all duration-300 ${isDotActive
-                      ? "bg-[#FF0E97] border-[0.3px] border-[#FF0E97]"
-                      : "bg-transparent border-[0.3px] border-[#FF0E97]"
-                      }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* CTA Button: Get the app */}
-          <div className="flex justify-center items-center mt-8 md:mt-10 z-30">
-            <Link
-              href="/nazrapp"
-              className="flex items-center justify-center gap-2.5 bg-[#FF0E97] hover:bg-[#E00A85] text-[#f4f4f4] px-7 py-3 rounded-[4px] transition-all shadow-md active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[150%] tracking-[0px]"
-            >
-              <Image
-                unoptimized
-                src="/images/logosvg.svg"
-                alt="NAZR Owl"
-                width={22}
-                height={16}
-                className="brightness-0 invert object-contain"
-              />
-              <span>Get the app</span>
-            </Link>
-          </div>
+            <Image
+              unoptimized
+              src="/images/logosvg.svg"
+              alt=""
+              width={35}
+              height={24}
+              className="w-[35px] h-[24px] brightness-0 invert object-contain"
+            />
+            <span>Get the app</span>
+          </Link>
         </div>
       </div>
 
@@ -258,9 +169,32 @@ export function SafetyHabits() {
   );
 }
 
+
+type HabitCard = {
+  id: number;
+  title: string;
+  before: string | string[];
+  withNazr: string | string[];
+  lottieSrc: string;
+  lottieScale: string;
+};
+
+/** A string, or lines that break on desktop and flow together on mobile. */
+function CardLines({ text }: { text: string | string[] }) {
+  if (typeof text === "string") return <>{text}</>;
+  return (
+    <>
+      {text.map((line) => (
+        <span key={line} className="md:block">
+          {line}{" "}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function HabitCardItem({
   card,
-  cardRef,
   isActive,
   isInView,
   exactDuration,
@@ -269,8 +203,7 @@ function HabitCardItem({
   onMouseLeave,
   onClick,
 }: {
-  card: any;
-  cardRef: (el: HTMLDivElement | null) => void;
+  card: HabitCard;
   isActive: boolean;
   isInView: boolean;
   exactDuration: number;
@@ -280,29 +213,25 @@ function HabitCardItem({
   onClick: () => void;
 }) {
   const isCardPlaying = isActive && isInView;
+  const isNarrow = card.id === 3;
 
   return (
     <div
-      ref={cardRef}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       onClick={onClick}
-      className="w-[88vw] max-w-[355px] shrink-0 max-md:snap-center md:flex-1 md:max-w-[400px] lg:max-w-[415px] flex flex-col justify-between p-5 md:p-6 rounded-[22px] md:rounded-[24px] bg-[#1A1A1A] border border-[#2B2B2B] cursor-pointer transition-all duration-300"
+      className={`relative w-full shrink-0 flex flex-col px-4 pt-4 pb-[19.3px] rounded-[18px] bg-[#262626] cursor-pointer md:rounded-[16px] md:p-0 md:h-[658px] ${
+        isNarrow ? "md:w-[395px]" : "md:w-[405px]"
+      }`}
     >
-      {/* Inner Phone Container Box with Pink Border */}
+      {/* Phone box: 24, 24, 357 x 367 (347 wide on the narrow card), pink border with a soft glow */}
       <div
-        className="relative w-full rounded-[16px] overflow-hidden shrink-0 flex flex-col items-center justify-between p-4 pb-4 h-[340px] md:h-[370px] transition-all duration-300 bg-[#0E0E0E]"
-        style={{
-          border: isCardPlaying
-            ? "1.2px solid rgba(255, 14, 151, 0.9)"
-            : "1.2px solid rgba(255, 14, 151, 0.45)",
-          boxShadow: isCardPlaying
-            ? "0 0 16px rgba(255, 14, 151, 0.22)"
-            : "none",
-        }}
+        className={`relative w-full h-[367px] shrink-0 rounded-[16px] border border-[#D41380] bg-[#2A2528] transition-shadow duration-300 md:absolute md:left-[24px] md:top-[24px] md:h-[367px] ${
+          isNarrow ? "md:w-[347px]" : "md:w-[357px]"
+        } ${isCardPlaying ? "shadow-[0_0_10px_rgba(248,0,144,0.55)]" : "shadow-[0_0_8px_rgba(248,0,144,0.35)]"}`}
       >
-        {/* Phone Lottie Display */}
-        <div className="w-full flex-1 flex items-center justify-center relative overflow-hidden">
+        {/* Lottie: the Figma phone sits in the box's inner 330px column */}
+        <div className="absolute left-0 top-0 w-full h-[335px] flex items-center justify-center overflow-hidden md:w-[330px]">
           {isInView && (
             <DynamicDotLottie
               src={card.lottieSrc}
@@ -314,11 +243,11 @@ function HabitCardItem({
           )}
         </div>
 
-        {/* Pink Progress Line Indicator at bottom of phone box */}
-        <div className="w-[180px] sm:w-[220px] h-[3px] bg-[#FF0E97]/20 rounded-full overflow-hidden shrink-0 mt-3 relative">
+        {/* Progress bar (Figma 77, 344 in the box, 186 x 5) */}
+        <div className="absolute left-1/2 -translate-x-1/2 top-[344px] w-[186px] h-[5px] rounded-full overflow-hidden bg-[rgba(248,0,144,0.5)] md:left-[76px] md:translate-x-0 md:top-[343px]">
           <div
             key={isCardPlaying ? `active-${card.id}-${exactDuration}` : `inactive-${card.id}`}
-            className={`h-full bg-[#FF0E97] rounded-full ${isCardPlaying ? 'animate-progress-line' : 'w-0'}`}
+            className={`h-full bg-[#F80090] rounded-full ${isCardPlaying ? "animate-progress-line" : "w-0"}`}
             style={{
               animationDuration: `${exactDuration}s`,
             }}
@@ -326,38 +255,27 @@ function HabitCardItem({
         </div>
       </div>
 
-      {/* Text Content Below Box */}
-      <div className="flex flex-col text-left w-full pt-4 md:pt-5">
-        {/* Title */}
-        <h3
-          className="text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[28px] md:text-[32px] uppercase m-0 w-full tracking-wide"
-          style={{ lineHeight: "95%" }}
-        >
+      {/* Text (Figma frame 24, 415; cap-trimmed Figma tops converted to line boxes) */}
+      <div className={`flex flex-col text-left w-full pt-[23.6px] md:p-0 md:absolute md:left-[24px] md:top-[414.8px] ${isNarrow ? "md:w-[347px]" : "md:w-[357px]"}`}>
+        <h3 className="font-[family-name:var(--font-anton)] font-normal text-white uppercase m-0 text-[28px] leading-[25.2px] md:text-[32px] md:leading-[28.8px] tracking-[-0.03em]">
           {card.title}
         </h3>
 
-        {/* Divider */}
-        <div className="w-full h-[1px] bg-[#2E2E2E] my-3 md:my-3.5" />
+        <div className="w-full h-px bg-[#555555] mt-[15.4px]" />
 
-        {/* BEFORE section */}
-        <div className="flex flex-col gap-0.5 w-full mb-3 md:mb-3.5">
-          <span className="text-[11px] font-semibold text-[#808080] tracking-wider uppercase">
-            BEFORE
-          </span>
-          <p className="text-[#C4C4C4] font-['Inter',_sans-serif] font-normal text-[13.5px] md:text-[14px] leading-[1.4] m-0">
-            {card.before}
-          </p>
-        </div>
+        <span className="mt-[20.6px] font-[family-name:var(--font-inter)] text-[10px] leading-[14px] font-normal uppercase tracking-[-0.03em] text-[#B4B4B9]">
+          Before
+        </span>
+        <p className="mt-[3.7px] font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19.6px] tracking-[-0.03em] text-[#B4B4B9]">
+          <CardLines text={card.before} />
+        </p>
 
-        {/* WITH NAZR section */}
-        <div className="flex flex-col gap-0.5 w-full">
-          <span className="text-[11px] font-semibold text-[#FF0E97] tracking-wider uppercase">
-            WITH NAZR
-          </span>
-          <p className="text-[#E5E5E5] font-['Inter',_sans-serif] font-normal text-[13.5px] md:text-[14px] leading-[1.45] m-0">
-            {card.withNazr}
-          </p>
-        </div>
+        <span className="mt-[15.9px] md:mt-[15.1px] font-[family-name:var(--font-inter)] text-[10px] leading-[14px] md:text-[12px] md:leading-[16.8px] font-normal uppercase tracking-[-0.03em] text-[#F80090]">
+          With NAZR
+        </span>
+        <p className="mt-[3.9px] md:mt-[2.8px] font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19.6px] md:text-[16px] md:leading-[22.4px] md:tracking-[-0.03em] text-white">
+          <CardLines text={card.withNazr} />
+        </p>
       </div>
     </div>
   );

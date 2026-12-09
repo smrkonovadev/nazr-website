@@ -4,16 +4,107 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { NazrMilaoSection } from "@/components/ui/NazrMilaoSection";
+import { validateContact } from "@/lib/validateContact";
+import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "@/components/home/shared";
+
+// Figma WebReDesign "NAZR_Cinematic_Footer_Desktop_1440" (node 245:2102), 1440 x 1390.
+// Desktop values are Figma px on the 1440 canvas (the footer sits in a DesktopScaler).
+// Mobile follows the home "Footer" (node 168:933): a 580px photo banner, then a #111 column.
+
+const CREAM = "text-[#F7F1E8]";
+
+type FooterLink = { label: string; href: string };
+
+const COLUMNS: { title: string; x: string; links: FooterLink[] }[] = [
+  {
+    title: "SHOP",
+    x: "md:left-[640px]",
+    links: [
+      { label: "On Me", href: SHOP_LINKS.onMe },
+      { label: "Sip Check", href: SHOP_LINKS.sipCheck },
+      { label: "Nazr 360°", href: SHOP_LINKS.bundle },
+      { label: "Shop all", href: "/shop" },
+    ],
+  },
+  {
+    title: "CAMPUS & BUSINESS",
+    x: "md:left-[800px]",
+    links: [
+      { label: "College Safety Zones", href: "/support" },
+      { label: "For Businesses", href: "/#for-businesses" },
+      { label: "Community", href: "/#community" },
+      { label: "Resources", href: "/blog" },
+    ],
+  },
+  {
+    title: "HELP",
+    x: "md:left-[1010px]",
+    links: [
+      { label: "Help centre", href: "/faq" },
+      { label: "Track order", href: "/shipping" },
+      { label: "Shipping & returns", href: "/shipping#shipping" },
+      { label: "Contact us", href: "/support" },
+    ],
+  },
+  {
+    title: "LEGAL",
+    x: "md:left-[1190px]",
+    links: [
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms of Use", href: "/terms" },
+      { label: "Grievance Officer", href: "/privacy-policy#grievance-officer" },
+    ],
+  },
+];
+
+const SOCIALS = [
+  { label: "YouTube", href: "https://www.youtube.com/@nazr", x: "md:left-[1137px]" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/nazrco/", x: "md:left-[1218px]" },
+  { label: "Instagram", href: "https://www.instagram.com/nazr.360/", x: "md:left-[1298px]" },
+];
+
+function FooterAnchor({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  return href.startsWith("http") ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+function IndiaFlag() {
+  return (
+    <svg viewBox="0 0 18 12" className="w-[18px] h-[12px] shrink-0" aria-hidden="true">
+      <path d="M17 0H1C.45 0 0 .45 0 1V3C0 3.55.45 4 1 4H17C17.55 4 18 3.55 18 3V1C18 .45 17.55 0 17 0Z" fill="#FF9933" fillOpacity="0.9" />
+      <path d="M18 4H0V8H18V4Z" fill="#F7F1E8" />
+      <path d="M17 8H1C.45 8 0 8.45 0 9V11C0 11.55.45 12 1 12H17C17.55 12 18 11.55 18 11V9C18 8.45 17.55 8 17 8Z" fill="#138808" fillOpacity="0.9" />
+      <circle cx="9" cy="6" r="1.3" fill="none" stroke="#1F3A93" strokeWidth="0.6" />
+    </svg>
+  );
+}
+
+// Figma "Layer 2: Gradient scrim": 20% tint, an edge vignette, a top fade and a long bottom fade into the base.
+const DESKTOP_SCRIM = [
+  "linear-gradient(180deg, rgba(11,11,11,0) 690px, rgba(11,11,11,0.72) 823.3px, #0B0B0B 932.3px)",
+  "linear-gradient(180deg, rgba(11,11,11,0.6) 0px, rgba(11,11,11,0) 120px)",
+  "radial-gradient(1080px 697.7px at 720px 390.7px, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)",
+  "linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2))",
+].join(", ");
 
 export function Footer() {
   const pathname = usePathname();
   const [contactInput, setContactInput] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   const handleJoin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactInput.trim()) return;
+    const error = validateContact(contactInput);
+    setContactError(error);
+    if (error) return;
     setIsSubmitted(true);
     setTimeout(() => {
       setIsSubmitted(false);
@@ -32,236 +123,201 @@ export function Footer() {
     return null;
   }
 
-  const isShopPage = pathname === "/shop" || pathname?.startsWith("/shop");
-  const isNazrAppPage = pathname === "/nazrapp" || pathname?.startsWith("/nazrapp");
-  const hideNazrMilao = isShopPage || isNazrAppPage;
-
   return (
-    <>
-      {!hideNazrMilao && <NazrMilaoSection />}
-      <footer
-        className={`w-full bg-[#161616] text-[#f4f4f4] ${
-          hideNazrMilao
-            ? "pt-14 sm:pt-18 md:pt-24 mt-0"
-            : "pt-20 sm:pt-28 md:pt-36 md:-mt-[26px] max-md:-mt-[9.71px]"
-        } pb-6 md:pb-8 px-5 sm:px-8 md:px-12 lg:px-16 flex flex-col justify-between relative z-20 overflow-visible md:overflow-hidden md:min-h-[max(700px,calc(100vh/var(--desktop-scale,1)))] md:h-auto transform-gpu`}
-      >
-        {/* Background Image: footer bg.webp with 60-65% transparency */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+    <footer className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-7 md:p-0 md:h-[1390px]`}>
+      {/* ---------- Cinematic photo + scrim (Figma 1440 x 930.3 at the top) ---------- */}
+      <div className="absolute left-0 top-0 w-full h-[580px] md:w-[1440px] md:h-[930.3px]">
+        <Image
+          src="/images/footer/footer-photo.jpg"
+          alt="Rows of women in saris wearing white sunglasses, staring straight ahead"
+          fill
+          sizes="(max-width: 767px) 400px, 1440px"
+          className="object-cover object-[50%_25%] md:object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 md:hidden bg-[linear-gradient(180deg,rgba(11,11,11,0.15)_0%,rgba(11,11,11,0.25)_45%,rgba(11,11,11,0.95)_100%)]"
+        />
+      </div>
+      <div aria-hidden="true" className="hidden md:block absolute left-0 top-0 w-[1440px] h-[932.3px]" style={{ background: DESKTOP_SCRIM }} />
+
+      {/* ---------- Title card ---------- */}
+      <div className="relative z-10 h-[580px] flex flex-col items-center justify-end gap-[14px] px-4 pb-[44px] text-center md:h-auto md:block md:static md:m-0 md:p-0">
+        <h2
+          className={`${ANTON} m-0 self-stretch text-[48px] leading-[48px] md:absolute md:left-0 md:top-[794px] md:w-[1440px] md:text-[64px] md:leading-[96.4px] md:whitespace-nowrap`}
+        >
+          <span className="text-white md:text-[#F7F1E8] max-md:block">THE WORLD STARES. </span>
+          <span className="text-[#E6007E] max-md:block">STARE BACK.</span>
+        </h2>
+        <p
+          className={`${INTER} m-0 text-[14px] leading-[20.3px] text-white md:text-[rgba(247,241,232,0.85)] md:absolute md:left-0 md:top-[883px] md:w-[1440px] md:text-[17px] md:leading-[normal] md:whitespace-nowrap`}
+        >
+          India&apos;s first human safety ecosystem. Tools you&apos;ll actually want to carry.
+        </p>
+
+        <div className="self-stretch flex flex-wrap items-center justify-center gap-x-[10px] gap-y-[14px] md:m-0 md:block">
+          <Link
+            href="/shop"
+            className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[normal] font-bold transition-colors md:absolute md:left-[388px] md:top-[930px] md:w-[210px] md:h-[54px] md:p-0 md:block md:text-[16px]`}
+          >
+            <span className="md:absolute md:left-[38.5px] md:top-[15.8px]">Shop the tools</span>
+            <SmallArrow strokeWidth={1.7} className="w-[13.7px] h-[11.7px] md:absolute md:left-[157.65px] md:top-[21.15px]" />
+          </Link>
+          <Link
+            href="/nazrapp"
+            className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full border border-[#F7F1E8] md:border-[1.2px] md:border-[rgba(247,241,232,0.7)] md:bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(247,241,232,0.12)] text-[#F7F1E8] text-[16px] leading-[normal] font-bold transition-colors md:absolute md:left-[611.4px] md:top-[929.4px] md:w-[181.2px] md:h-[55.2px] md:p-0 md:block md:text-[16px]`}
+          >
+            <span className="md:absolute md:left-[32.4px] md:top-[15.2px]">Get the App</span>
+            <SmallArrow strokeWidth={1.7} className="w-[13.7px] h-[11.7px] md:absolute md:left-[132.45px] md:top-[20.55px]" />
+          </Link>
+          <Link
+            href="/support"
+            className={`${INTER} group relative inline-flex items-center gap-[8px] py-[6px] w-full justify-center text-white md:text-[#F7F1E8] text-[16px] leading-[normal] font-bold md:m-0 md:py-0 md:w-auto md:absolute md:left-[820px] md:top-[946px] md:block md:text-[16px]`}
+          >
+            <span className="relative inline-block pb-[2px] md:pb-0">
+              Bring NAZR to your campus
+              <span
+                aria-hidden="true"
+                className="absolute left-0 bottom-0 w-full h-[1.2px] bg-white md:bg-[#E6007E] md:top-[24px] md:bottom-auto md:w-[213.8px]"
+              />
+            </span>
+            <SmallArrow
+              strokeWidth={1.7}
+              className="w-[13.7px] h-[11.7px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:absolute md:left-[220.95px] md:top-[6.15px]"
+            />
+          </Link>
+        </div>
+      </div>
+
+      {/* ---------- Divider ---------- */}
+      <div aria-hidden="true" className="hidden md:block h-px bg-[rgba(247,241,232,0.14)] md:absolute md:left-[80px] md:top-[1030px] md:w-[1280px]" />
+
+      {/* ---------- Brand column ---------- */}
+      <div className="px-4 pt-9 md:m-0 md:p-0 md:static">
+        <Link href="/" aria-label="NAZR home" className="block w-fit md:absolute md:left-[80.25px] md:top-[1070.24px]">
           <Image
             unoptimized
-            quality={100}
-            src="/images/footer bg.webp"
-            alt="Footer Background"
-            fill
-            className="object-cover object-center opacity-[0.35] pointer-events-none"
+            src="/images/footer/nazr-lockup.svg"
+            alt="NAZR"
+            width={166}
+            height={50}
+            className="block w-[142.2px] h-auto md:w-[165.82px] md:h-[49.65px]"
           />
-        </div>
+        </Link>
+        <p
+          className={`${INTER} m-0 mt-3 text-[14px] leading-[20.3px] text-white md:text-[15px] md:leading-[normal] md:text-[rgba(247,241,232,0.75)] md:mt-0 md:absolute md:left-[80px] md:top-[1135px] md:whitespace-nowrap`}
+        >
+          The world stares. We give you the tools to stare back.
+        </p>
 
-      <div className="relative z-10 w-full flex flex-col justify-between min-h-full max-w-[1440px] mx-auto">
-        {/* Top Section: Left Headline & Newsletter + Right 4 Columns */}
-        <div className="w-full flex flex-col lg:flex-row justify-between items-start gap-10 md:gap-14 lg:gap-16">
-          {/* Left Column: Bold Headline & Email/WhatsApp Signup */}
-          <div className="flex flex-col gap-6 sm:gap-7 w-full max-w-[480px]">
-            <h2 className="font-[family-name:var(--font-bebas)] text-[44px] sm:text-[56px] md:text-[68px] lg:text-[76px] font-normal leading-[0.92] tracking-[-0.02em] text-[#f4f4f4] uppercase m-0">
-              THE WORLD STARES.<br />
-              STARE BACK.
-            </h2>
+        <p className={`${INTER} m-0 mt-6 text-[12px] leading-[normal] font-bold tracking-[0.72px] md:tracking-normal text-[#E6007E] md:mt-0 md:absolute md:left-[80px] md:top-[1184px]`}>
+          GET DROPS AND EVENTS
+        </p>
+        {contactError && (
+          <p
+            role="alert"
+            className={`${INTER} m-0 mt-1 text-[12px] leading-[normal] text-[#FF5FB2] md:mt-0 md:absolute md:left-[240px] md:top-[1184px] md:whitespace-nowrap`}
+          >
+            {contactError}
+          </p>
+        )}
+        <form
+          onSubmit={handleJoin}
+          noValidate
+          className="relative mt-[10px] w-full h-[50px] rounded-full border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[51px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors md:m-0 md:absolute md:left-[79.5px] md:top-[1209.5px] md:w-[421px]"
+        >
+          <label htmlFor="footer-contact" className="sr-only">
+            Email or WhatsApp number
+          </label>
+          <input
+            id="footer-contact"
+            type="text"
+            value={contactInput}
+            onChange={(e) => {
+              setContactInput(e.target.value);
+              if (contactError) setContactError(null);
+            }}
+            placeholder="Email or WhatsApp number"
+            aria-invalid={!!contactError}
+            maxLength={100}
+            required
+            className={`${INTER} absolute inset-y-0 left-[18px] right-[88px] md:left-[23.5px] md:right-[100px] bg-transparent text-[16px] md:text-[14px] text-[#F7F1E8] placeholder:text-[rgba(247,241,232,0.55)] focus:outline-none`}
+          />
+          <button
+            type="submit"
+            className={`${INTER} absolute right-[4px] top-[4px] px-[22px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[85px] h-[40px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-[16px] md:text-[14px] leading-[normal] font-bold text-white cursor-pointer transition-colors`}
+          >
+            {isSubmitted ? "Joined ✓" : "Join"}
+          </button>
+        </form>
 
-            {/* Newsletter Pill Input */}
-            <form
-              onSubmit={handleJoin}
-              className="relative flex items-center w-full max-w-[420px] bg-white rounded-full p-1.5 pl-4 sm:pl-5 shadow-lg transition-all focus-within:ring-2 focus-within:ring-white/40"
-            >
-              <input
-                type="text"
-                value={contactInput}
-                onChange={(e) => setContactInput(e.target.value)}
-                placeholder="Email or WhatsApp for drops and events"
-                className="w-full bg-transparent text-[13px] sm:text-[14px] text-[#161616] placeholder:text-[#161616]/60 focus:outline-none pr-3 font-['Switzer',_sans-serif]"
-                required
-              />
-              <button
-                type="submit"
-                className="shrink-0 bg-black text-white text-[13px] sm:text-[14px] font-medium px-5 sm:px-6 py-2 sm:py-2.5 rounded-full hover:bg-neutral-800 transition-colors cursor-pointer font-['Switzer',_sans-serif]"
-              >
-                {isSubmitted ? "Joined ✓" : "Join"}
-              </button>
-            </form>
-          </div>
-
-          {/* Right Section: 4 Nav Columns */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 sm:gap-x-10 md:gap-x-12 lg:gap-14 gap-y-8 w-full lg:w-auto">
-            {/* SHOP */}
-            <div className="flex flex-col gap-2.5">
-              <span className="font-[family-name:var(--font-bebas)] text-[18px] sm:text-[20px] md:text-[22px] tracking-wide text-[#f4f4f4] uppercase mb-1">
-                SHOP
-              </span>
-              <Link href="/shop" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                On Me
-              </Link>
-              <Link href="/shop" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Sip Check
-              </Link>
-              <Link href="/shop" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Nazr 360° bundle
-              </Link>
-              <Link href="/shop" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                All tools
-              </Link>
-            </div>
-
-            {/* NAZR */}
-            <div className="flex flex-col gap-2.5">
-              <span className="font-[family-name:var(--font-bebas)] text-[18px] sm:text-[20px] md:text-[22px] tracking-wide text-[#f4f4f4] uppercase mb-1">
-                NAZR
-              </span>
-              <Link href="/" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Homepage
-              </Link>
-              <Link href="/about" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                About us
-              </Link>
-              <Link href="/whynazrexists" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Why NAZR
-              </Link>
-              <Link href="/nazrapp" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Get the NAZR App
-              </Link>
-              <Link href="/shop" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                The Tools
-              </Link>
-              <Link href="/blog" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Field Notes
-              </Link>
-            </div>
-
-            {/* HELP */}
-            <div className="flex flex-col gap-2.5">
-              <span className="font-[family-name:var(--font-bebas)] text-[18px] sm:text-[20px] md:text-[22px] tracking-wide text-[#f4f4f4] uppercase mb-1">
-                HELP
-              </span>
-              <Link href="/helpline" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Helpline
-              </Link>
-              <Link href="/faq" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                FAQ
-              </Link>
-              <Link href="/support" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Contact us
-              </Link>
-              <Link href="/shipping" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Track my order
-              </Link>
-              <Link href="/shipping#shipping" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Shipping
-              </Link>
-              <Link href="/shipping#returns-policy" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Returns
-              </Link>
-            </div>
-
-            {/* LEGAL */}
-            <div className="flex flex-col gap-2.5">
-              <span className="font-[family-name:var(--font-bebas)] text-[18px] sm:text-[20px] md:text-[22px] tracking-wide text-[#f4f4f4] uppercase mb-1">
-                LEGAL
-              </span>
-              <Link href="/privacy-policy" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Terms of Use
-              </Link>
-              <Link href="/privacy-policy#grievance-officer" className="font-['Switzer',_sans-serif] text-[14px] sm:text-[15px] text-[#f4f4f4]/75 hover:text-[#f4f4f4] transition-colors leading-[1.6]">
-                Grievance Officer
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Dynamic Spacer */}
-        <div className="h-[40px] sm:h-[60px] md:h-[80px] w-full shrink-0" />
-
-        {/* Middle Section: Giant Owl Logo & NAZR Text */}
-        <div className="w-full max-w-[1440px] mx-auto flex flex-col justify-between shrink-0">
-          {/* Large Logo - Mobile: Combined SVG */}
-          <div className="relative md:hidden w-full h-[120px] sm:h-[150px] my-2 shrink-0 pointer-events-none">
+        {/* Badges */}
+        <div className="mt-6 flex items-center gap-3 md:m-0 md:block">
+          <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[112px] md:h-[59px] md:bg-[#F5F5F5] md:absolute md:left-[81.9px] md:top-[1268px]">
             <Image
-              unoptimized
-              quality={100}
-              src="/images/footer.svg"
-              alt="NAZR"
+              src="/images/footer/make-in-india.png"
+              alt="Make in India"
               fill
-              className="object-contain object-bottom"
-              priority
+              sizes="98px"
+              className="object-contain p-[4px] md:p-[4px_7px]"
             />
           </div>
-
-          {/* Large Logo - Desktop: Left Eye, Right NAZR Text */}
-          <div className="hidden md:flex flex-row items-end justify-between w-full h-[220px] lg:h-[260px] my-2 shrink-0 pointer-events-none gap-8">
-            {/* Left: Eye Image */}
-            <div className="relative w-[38%] h-full">
-              <Image
-                unoptimized
-                quality={100}
-                src="/images/footer eye.svg"
-                alt="NAZR Eye"
-                fill
-                className="object-contain object-left-bottom"
-                priority
-              />
-            </div>
-            {/* Right: NAZR Text Image */}
-            <div className="relative w-[60%] h-full">
-              <Image
-                unoptimized
-                quality={100}
-                src="/images/nazr footer.svg"
-                alt="NAZR Logo"
-                fill
-                className="object-contain object-right-bottom"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Bar: Address & Social Links */}
-        <div className="w-full pt-4 md:pt-6 mt-4 border-t border-[#f4f4f4]/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[12px] sm:text-[13px] font-['Switzer',_sans-serif] text-[#f4f4f4]/70">
-          <p className="m-0 leading-relaxed">
-            © 2026 Lumina Hospitality Private Limited · Supreme Business Park, Hiranandani Gardens, Powai, Mumbai 400076
-          </p>
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <a
-              href="https://www.instagram.com/nazr.360/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#f4f4f4] transition-colors"
-            >
-              Instagram
-            </a>
-            <span className="text-[#f4f4f4]/40">·</span>
-            <a
-              href="https://www.linkedin.com/company/nazrco/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#f4f4f4] transition-colors"
-            >
-              LinkedIn
-            </a>
-            <span className="text-[#f4f4f4]/40">·</span>
-            <a
-              href="https://www.youtube.com/@nazr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#f4f4f4] transition-colors"
-            >
-              YouTube
-            </a>
+          <div
+            className={`${INTER} flex items-center gap-2 h-[36px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-[16px] md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)] md:absolute md:left-[253.5px] md:top-[1279.5px] md:w-[248px] md:p-0 md:block`}
+          >
+            <span className="md:absolute md:left-[9.5px] md:top-[11.5px] flex">
+              <IndiaFlag />
+            </span>
+            <span className="text-[12px] leading-[normal] font-bold text-[#F7F1E8] whitespace-nowrap md:absolute md:left-[43.5px] md:top-[10px]">
+              PROUDLY MADE IN INDIA
+            </span>
           </div>
         </div>
       </div>
+
+      {/* ---------- Link columns ---------- */}
+      <div aria-hidden="true" className="md:hidden mx-4 mt-6 h-px bg-[rgba(247,241,232,0.12)]" />
+      <nav aria-label="Footer" className="px-4 mt-6 grid grid-cols-2 gap-x-4 gap-y-7 md:m-0 md:p-0 md:block">
+        {COLUMNS.map((col) => (
+          <div key={col.title} className={`md:absolute md:top-[1074px] ${col.x}`}>
+            <p className={`${INTER} m-0 text-[11px] leading-[13.3px] tracking-[0.66px] md:text-[12px] md:leading-[14.5px] md:tracking-normal font-bold text-[#E6007E] whitespace-nowrap`}>{col.title}</p>
+            <ul className="list-none m-0 p-0 mt-3 flex flex-col gap-3 md:mt-[20.5px] md:gap-[14px]">
+              {col.links.map((link) => (
+                <li key={link.label}>
+                  <FooterAnchor
+                    href={link.href}
+                    className={`${INTER} block text-[14px] leading-[17px] text-white md:text-[15px] md:leading-[18px] md:text-[rgba(247,241,232,0.9)] hover:text-[#EC008C] transition-colors whitespace-nowrap`}
+                  >
+                    {link.label}
+                  </FooterAnchor>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {/* ---------- Bottom bar ---------- */}
+      <div aria-hidden="true" className="mx-4 mt-6 h-px bg-[rgba(247,241,232,0.12)] md:bg-[rgba(247,241,232,0.14)] md:m-0 md:absolute md:left-[80px] md:top-[1336px] md:w-[1280px]" />
+      <div className="px-4 mt-6 flex flex-col-reverse gap-3 md:m-0 md:p-0 md:block">
+        <p className={`${INTER} m-0 text-[12px] leading-[18px] text-[#BDBDBD] md:absolute md:left-[80px] md:top-[1357px] md:text-[13px] md:leading-[normal] md:whitespace-nowrap`}>
+          © 2026 Lumina Hospitality Private Limited · Supreme Business Park, Hiranandani Gardens, Powai, Mumbai 400076
+        </p>
+        <ul className="list-none m-0 p-0 flex gap-5 md:block">
+          {SOCIALS.map((s) => (
+            <li key={s.label} className={`md:absolute md:top-[1357px] ${s.x}`}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${INTER} block text-[13px] leading-[16px] text-[rgba(247,241,232,0.9)] hover:text-[#EC008C] transition-colors`}
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </footer>
-    </>
   );
 }

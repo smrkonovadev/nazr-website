@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Bebas_Neue, Inter, Roboto } from "next/font/google";
+import { Geist, Geist_Mono, Bebas_Neue, Inter, Roboto, Anton } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -39,6 +39,13 @@ const inter = Inter({
   display: "swap",
 });
 
+const anton = Anton({
+  weight: "400",
+  variable: "--font-anton",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const roboto = Roboto({
   weight: ["400", "500", "700"],
   variable: "--font-roboto",
@@ -70,7 +77,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} ${inter.variable} ${roboto.variable} ${signPainter.variable} antialiased bg-white`}
+        className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} ${anton.variable} ${inter.variable} ${roboto.variable} ${signPainter.variable} antialiased bg-white`}
         suppressHydrationWarning
       >
         <PostHogProvider>
@@ -83,7 +90,7 @@ export default function RootLayout({
                 <NavigationMenu />
                 <ScaleWrapper>
                   {children}
-                  <DesktopScaler bgColor="#161616">
+                  <DesktopScaler bgColor="#0B0B0B">
                     <Footer />
                   </DesktopScaler>
                 </ScaleWrapper>
