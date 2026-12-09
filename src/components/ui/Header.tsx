@@ -14,7 +14,7 @@ const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/", x: 328, isActive: (p) => p === "/" },
   { label: "Shop", href: "/shop", x: 443, isActive: (p) => p.startsWith("/shop") },
   { label: "The App", href: "/nazrapp", x: 559, isActive: (p) => p.startsWith("/nazrapp") },
-  { label: "For Businesses", href: "/#for-businesses", x: 676 },
+  { label: "For Businesses", href: "/business", x: 676, isActive: (p) => p.startsWith("/business") },
   { label: "Community", href: "/#community", x: 846 },
   { label: "About", href: "/about", x: 988, isActive: (p) => p.startsWith("/about") || p.startsWith("/whynazrexists") },
 ];

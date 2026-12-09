@@ -42,6 +42,7 @@ export function NavigationMenu() {
     { name: "Why Nazr", path: "/whynazrexists", hidden: true },
     { name: "Shop", path: "/shop" },
     { name: "Nazr App", path: "/nazrapp" },
+    { name: "For Businesses", path: "/business" },
     { name: "Helpline", path: "/helpline", hidden: true },
     { name: "Support", path: "/support", hidden: true },
     { name: "Blog", path: "/blog", hidden: true },
