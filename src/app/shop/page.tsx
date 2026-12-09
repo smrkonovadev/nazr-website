@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/ui/Header";
-import { ShopHero } from "@/components/ui/ShopHero";
-import { ShopProductsSection } from "@/components/shop/ShopProductsSection";
-import { WomenWhoStareBack } from "@/components/shop/WomenWhoStareBack";
-import { WhyNazrTimeline } from "@/components/shop/WhyNazrTimeline";
-import { ShopFaqSection } from "@/components/shop/ShopFaqSection";
-import { StareBackBundleBanner } from "@/components/shop/StareBackBundleBanner";
-import { AppBackupBanner } from "@/components/shop/AppBackupBanner";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { ShopHeroBanner } from "@/components/shop/redesign/ShopHeroBanner";
+import { ShopToolCards } from "@/components/shop/redesign/ShopToolCards";
+import { ShopNazr360Detail, ShopOnMeDetail, ShopSipCheckDetail } from "@/components/shop/redesign/ShopProductDetail";
+import { ShopCompare } from "@/components/shop/redesign/ShopCompare";
+import { ShopReviews } from "@/components/shop/redesign/ShopReviews";
+import { ShopWhyNazr } from "@/components/shop/redesign/ShopWhyNazr";
+import { ShopFinalCta } from "@/components/shop/redesign/ShopFinalCta";
+
+const DESCRIPTION =
+  "Shop NAZR's safety essentials: the On Me safety spray (₹777), Sip Check drink covers (₹444) and the NAZR 360° bundle (₹999), designed for your everyday.";
 
 export const metadata: Metadata = {
   title: "Shop NAZR – Pepper Spray, Sip Check & Safety Kits",
-  description: "Shop NAZR's safety essentials: On Me pepper spray (₹555), Sip Check drink covers (₹333), and the NAZR 360° bundle (₹999) — thoughtfully designed, always within reach.",
+  description: DESCRIPTION,
   keywords: [
     "buy pepper spray India",
     "On Me pepper spray price",
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Shop NAZR – Pepper Spray, Sip Check & Safety Kits",
-    description: "Shop NAZR's safety essentials: On Me pepper spray (₹555), Sip Check drink covers (₹333), and the NAZR 360° bundle (₹999) — thoughtfully designed, always within reach.",
+    description: DESCRIPTION,
     url: "https://www.nazrco.in/shop",
     siteName: "NAZR",
     locale: "en_IN",
@@ -33,50 +36,44 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Shop NAZR – Pepper Spray, Sip Check & Safety Kits",
-    description: "Shop NAZR's safety essentials: On Me pepper spray (₹555), Sip Check drink covers (₹333), and the NAZR 360° bundle (₹999) — thoughtfully designed, always within reach.",
+    description: DESCRIPTION,
   },
 };
 
+// Figma WebReDesign "Desktop - 6" (node 260:783). The footer comes from the root layout.
 export default function ShopPage() {
   return (
-    <>
-      <main className="flex flex-col min-h-screen bg-[#161616] w-full">
-        {/* Navigation Bar */}
-        <DesktopScaler>
-          <Header />
-        </DesktopScaler>
-
-        {/* The Wine Magenta Canvas Hero Section */}
-        <section className="w-full flex-1 flex justify-center bg-[#161616] relative z-[70] max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden">
-          <DesktopScaler bgColor="#5A002F" className="max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden">
-            <div
-              className="w-full bg-[#5A002F] relative max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden"
-            >
-              <ShopHero />
-            </div>
-          </DesktopScaler>
-        </section>
-
-        {/* 3 Product Showcase Cards */}
-        <ShopProductsSection />
-
-        {/* Women Who Stare Back Reviews Marquee Banner */}
-        <WomenWhoStareBack />
-
-        {/* Why NAZR 24-Hour Safety Journey Timeline */}
-        <WhyNazrTimeline />
-
-        {/* Ask Us Anything FAQ Accordion */}
-        <ShopFaqSection />
-
-        {/* Stare Back Fully Equipped Bundle Banner */}
-        <StareBackBundleBanner />
-
-        {/* Your Tools Now With Backup App Banner */}
-        <AppBackupBanner />
-      </main>
-    </>
+    <main className="flex flex-col min-h-screen w-full bg-[#F5F5F5]">
+      <DesktopScaler bgColor="#111111">
+        <Header />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#F4E8EB">
+        <ShopHeroBanner />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#FFFFFF">
+        <ShopToolCards />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#F5F5F5">
+        <ShopOnMeDetail />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#F5F5F5">
+        <ShopSipCheckDetail />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#F5F5F5">
+        <ShopNazr360Detail />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#F5F5F5">
+        <ShopCompare />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#E6007E">
+        <ShopReviews />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#111111">
+        <ShopWhyNazr />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#E6007E">
+        <ShopFinalCta />
+      </DesktopScaler>
+    </main>
   );
 }
-
-

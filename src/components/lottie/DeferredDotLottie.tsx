@@ -5,6 +5,27 @@ import Image from "next/image";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import type { DotLottie } from "@lottiefiles/dotlottie-react";
 
+type LottieData = ArrayBuffer | Record<string, unknown>;
+
+// One download per file for the whole visit. The player gets the bytes instead of a URL, so
+// unmounting it (page change, hot reload) never aborts a fetch: dotlottie-web logs every aborted
+// fetch as "Failed to load animation data from URL ... AbortError".
+const lottieCache = new Map<string, Promise<LottieData>>();
+
+function loadLottie(src: string): Promise<LottieData> {
+  let pending = lottieCache.get(src);
+  if (!pending) {
+    pending = fetch(src).then((res) => {
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      return src.endsWith(".json") ? res.json() : res.arrayBuffer();
+    });
+    // Let a failed download be retried by the next mount.
+    pending.catch(() => lottieCache.delete(src));
+    lottieCache.set(src, pending);
+  }
+  return pending;
+}
+
 export interface DeferredDotLottieProps {
   src: string;
   loop?: boolean;
@@ -37,7 +58,23 @@ export function DeferredDotLottie({
   const containerRef = useRef<HTMLDivElement>(null);
   const dotLottieRef = useRef<DotLottie | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [loaded, setLoaded] = useState<{ src: string; data: LottieData } | null>(null);
   const isInViewRef = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadLottie(src)
+      .then((data) => {
+        if (!cancelled) setLoaded({ src, data });
+      })
+      .catch((err) => {
+        if (!cancelled) console.warn(`Could not load animation ${src}:`, err);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+  const data = loaded?.src === src ? loaded.data : null;
 
   // Sync internal ref and user callback
   const handleDotLottieRef = useCallback(
@@ -131,14 +168,17 @@ export function DeferredDotLottie({
         </div>
       )}
 
-      {/* WASM Lottie Player initialized with autoplay: false */}
-      <DotLottieReact
-        src={src}
-        loop={loop}
-        autoplay={false}
-        dotLottieRefCallback={handleDotLottieRef}
-        className={className}
-      />
+      {/* WASM Lottie Player initialized with autoplay: false, once its file has downloaded */}
+      {data && (
+        <DotLottieReact
+          key={src}
+          data={data}
+          loop={loop}
+          autoplay={false}
+          dotLottieRefCallback={handleDotLottieRef}
+          className={className}
+        />
+      )}
     </div>
   );
 }

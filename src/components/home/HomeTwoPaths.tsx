@@ -1,0 +1,101 @@
+import Link from "next/link";
+import { ANTON, INTER, SmallArrow } from "./shared";
+
+// Figma WebReDesign "NAZR_Two_Paths_01_Editorial" (node 245:1861), 1440 x 690.
+// The frame sits 5px left of the page, so desktop values are page px; card text positions are relative to each card.
+// Mobile follows "Ecosystem – Two Paths" (node 168:794); its headline layer is empty, so it keeps the desktop words.
+
+// The Figma 22 x 16 arrow (2px round stroke).
+function LongArrow({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24.08 18" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M1 9H23.0764M15.0486 17L23.0764 9L15.0486 1"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function HomeTwoPaths() {
+  return (
+    <section
+      id="for-businesses"
+      className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[690px] scroll-mt-4"
+    >
+      <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[67px] md:top-[51px]`}>
+        THE NAZR ECOSYSTEM
+      </p>
+      <h2
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-white md:absolute md:left-[68.7px] md:top-[84px] md:text-[64px] md:leading-[96px]`}
+      >
+        SAFETY YOUR WAY
+      </h2>
+      <p
+        className={`${INTER} m-0 text-[16px] leading-[22.4px] text-[#BDBDBD] md:absolute md:left-[69px] md:top-[170px] md:text-[20px] md:leading-[24px]`}
+      >
+        For everyday life. For the spaces we share.
+      </p>
+
+      <div className="pt-2 flex flex-col gap-4 md:pt-0">
+        {/* For you: 69, 236, 650 x 447 */}
+        <div className="relative flex flex-col gap-[14px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#E6007E] px-5 py-6 md:block md:p-0 md:absolute md:left-[69px] md:top-[236px] md:w-[650px] md:h-[447px]">
+          <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-white md:absolute md:left-[31.3px] md:top-[31px]`}>
+            01 / SHOP
+          </p>
+          <h3
+            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[31px] md:top-[37px] md:text-[96px] md:leading-[145px] md:whitespace-nowrap`}
+          >
+            FOR YOU
+          </h3>
+          <p
+            className={`${INTER} m-0 text-[16px] leading-[23.2px] text-white md:absolute md:left-[30px] md:top-[172px] md:text-[18px] md:leading-[30px] md:whitespace-nowrap`}
+          >
+            Safety tools you&apos;ll actually want to carry,
+            <br className="hidden md:block" /> plus an SOS app for the moments in between.
+          </p>
+          <Link
+            href="/shop"
+            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[5px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[343px] md:w-[154.5px] md:p-0 md:pl-[20px]`}
+          >
+            Shop
+            <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />
+            <LongArrow className="hidden md:block w-[24.08px] h-[18px] md:absolute md:left-[110.9px] md:top-[18px]" />
+          </Link>
+        </div>
+
+        {/* For your organisation: 734, 236, 645 x 447 */}
+        <div className="relative flex flex-col gap-[14px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#252525] px-5 py-6 md:block md:p-0 md:absolute md:left-[734px] md:top-[236px] md:w-[645px] md:h-[447px]">
+          <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[31.6px] md:top-[31px]`}>
+            02 / FOR BUSINESSES
+          </p>
+          <h3
+            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[59.7px] md:text-[64px] md:leading-[73px] md:whitespace-nowrap`}
+          >
+            FOR YOUR
+            <br />
+            <span className="md:-ml-[2px]">ORGANISATION</span>
+          </h3>
+          <p
+            className={`${INTER} m-0 text-[16px] leading-[23.2px] text-[#BDBDBD] md:absolute md:left-[30.6px] md:top-[214px] md:text-[18px] md:leading-[29px] md:whitespace-nowrap`}
+          >
+            Campus safety programmes, custom-branded Sip Check
+            <br className="hidden md:block" /> for venues and events, and the NAZR app as an API
+            <br className="hidden md:block" /> or white-label for your teams.
+          </p>
+          <Link
+            href="/support"
+            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[5px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[349px] md:w-[210.7px] md:p-0 md:pl-[20px]`}
+          >
+            For Businesses
+            <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />
+            <LongArrow className="hidden md:block w-[24.08px] h-[18px] md:absolute md:left-[162.4px] md:top-[20px]" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
