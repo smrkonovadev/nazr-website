@@ -38,7 +38,7 @@ const TRUST_ITEMS: TrustItem[] = [
 
 export function BusinessTrustStrip() {
   return (
-    <section
+    <div
       aria-label="NAZR credentials and trust highlights"
       className="w-full bg-[#252525] text-white opacity-100 px-4 py-8 md:w-[1440px] md:h-[168px] md:px-[60px] md:py-[40px] md:flex md:items-center"
     >
@@ -70,6 +70,6 @@ export function BusinessTrustStrip() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }

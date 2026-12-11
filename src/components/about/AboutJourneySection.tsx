@@ -62,12 +62,12 @@ export function AboutJourneySection() {
   return (
     <section
       aria-labelledby="nazr-journey-heading"
-      className="w-full bg-[#111111] text-white opacity-100 px-4 py-12 flex flex-col gap-10 md:w-[1440px] md:min-h-[1032px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#111111] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[1032px] md:p-[120px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full md:w-[1200px] md:min-h-[174px] flex flex-col items-start gap-[20px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[174px] flex flex-col items-start gap-[14px] md:gap-[20px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
           THE NAZR JOURNEY
@@ -75,7 +75,7 @@ export function AboutJourneySection() {
 
         <h2
           id="nazr-journey-heading"
-          className={`${ANTON} m-0 font-normal text-[42px] leading-[0.98] tracking-[0] uppercase text-white md:text-[64px] md:leading-[0.95]`}
+          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[0.95]`}
         >
           EVERY STEP MOVES US
           <br />
@@ -100,15 +100,15 @@ export function AboutJourneySection() {
       </div>
 
       {/* ---------- 5 Milestone Cards ---------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 w-full md:w-[1200px] md:min-h-[481px] md:justify-between md:gap-[16.25px] opacity-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[481px] md:justify-between md:gap-[16.25px] opacity-100">
         {MILESTONES.map((item) => (
           <article
             key={item.title}
-            className="w-full md:w-[227px] md:min-h-[481px] rounded-[16px] bg-[#252525] overflow-hidden flex flex-col opacity-100"
+            className="w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:w-[227px] md:min-h-[481px] md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col opacity-100"
           >
             {/* Card Image */}
             <div
-              className={`relative w-full h-[180px] md:h-[156px] shrink-0 overflow-hidden ${
+              className={`relative w-full h-[200px] md:h-[156px] shrink-0 overflow-hidden ${
                 item.imageBgClass ?? "bg-[#1A1A1A]"
               }`}
             >
@@ -116,22 +116,22 @@ export function AboutJourneySection() {
                 src={item.image}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 767px) 100vw, 227px"
+                sizes="(max-width: 767px) 361px, 227px"
                 className="object-cover"
               />
             </div>
 
             {/* Card Copy */}
-            <div className="p-5 flex-1 flex flex-col gap-2.5">
-              <div className="flex items-baseline justify-between gap-2">
+            <div className="p-5 flex-1 flex flex-col gap-3 md:gap-2.5">
+              <div className="flex items-center md:items-baseline justify-start md:justify-between gap-3 md:gap-2">
                 <span
-                  className={`${ANTON} font-normal text-[30px] leading-[1] tracking-[0] text-[#EC008C]`}
+                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[1] tracking-[0] md:text-[#EC008C]`}
                 >
                   {item.date}
                 </span>
                 {item.badge && (
                   <span
-                    className={`${ANTON} font-normal text-[12px] leading-[1] tracking-[0.06em] uppercase text-[#EC008C]`}
+                    className={`${INTER} md:font-[family-name:var(--font-anton)] font-medium md:font-normal text-[12px] leading-[1.2] md:leading-[1] tracking-[0.14em] md:tracking-[0.06em] uppercase text-[#FFFFFFB8] md:text-[#EC008C]`}
                   >
                     {item.badge}
                   </span>
@@ -139,13 +139,13 @@ export function AboutJourneySection() {
               </div>
 
               <h3
-                className={`${INTER} m-0 font-bold text-[18px] leading-[1.15] tracking-[0] text-white`}
+                className={`${INTER} m-0 font-semibold md:font-bold text-[18px] leading-[1.3] md:leading-[1.15] tracking-[0] text-white`}
               >
                 {item.title}
               </h3>
 
               <p
-                className={`${INTER} m-0 font-normal text-[14px] leading-[1.35] tracking-[0] text-[#BDBDBD]`}
+                className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] md:leading-[1.35] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
               >
                 {item.description}
               </p>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Header } from "@/components/ui/Header";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
 import { BusinessHero } from "@/components/Business/BusinessHero";
-import { BusinessTrustStrip } from "@/components/Business/BusinessTrustStrip";
 import { BusinessOffersSection } from "@/components/Business/BusinessOffersSection";
 import { BusinessSafetyPlanSection } from "@/components/Business/BusinessSafetyPlanSection";
 import { BusinessDashboardSection } from "@/components/Business/BusinessDashboardSection";
@@ -50,9 +49,6 @@ export default function BusinessPage() {
       <DesktopScaler bgColor="#111111">
         <Header />
         <BusinessHero />
-      </DesktopScaler>
-      <DesktopScaler bgColor="#252525">
-        <BusinessTrustStrip />
       </DesktopScaler>
       <DesktopScaler bgColor="#F5F5F5">
         <BusinessOffersSection />
