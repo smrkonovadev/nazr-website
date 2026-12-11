@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
+import { MOBILE_ASSETS, MobileButton, MobileSectionHeader } from "./BusinessMobile";
 
 type FaqCategory =
   | "Getting Started"
@@ -14,6 +15,8 @@ type FaqCategory =
 interface FaqItem {
   question: string;
   answer: string;
+  /** Shorter wording from the mobile Figma (426:16345), where it exists. */
+  mobileAnswer?: string;
 }
 
 const CATEGORIES: FaqCategory[] = [
@@ -29,6 +32,8 @@ const FAQ_BY_CATEGORY: Record<FaqCategory, FaqItem[]> = {
       question: "What kinds of organisations do you work with?",
       answer:
         "Colleges and universities, corporates, hotels, hostels and resorts, bars, clubs and restaurants, events and festivals, gyms and communities. If you look after people, we'd love to hear from you.",
+      mobileAnswer:
+        "Colleges, corporates, hotels, venues, events, gyms and communities. If you look after people, talk to us.",
     },
     {
       question: "Can we start small?",
@@ -114,6 +119,14 @@ const FAQ_BY_CATEGORY: Record<FaqCategory, FaqItem[]> = {
   ],
 };
 
+// Mobile tab labels (Figma "Tabs 2x2", 426:16327).
+const MOBILE_CATEGORY_LABELS: Record<FaqCategory, string> = {
+  "Getting Started": "Getting Started",
+  "Pricing and Customisation": "Pricing & Customisation",
+  "Safety, Data and Documentation": "Safety, Data & Docs",
+  Logistics: "Logistics",
+};
+
 export function BusinessFaqSection() {
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("Getting Started");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -130,8 +143,86 @@ export function BusinessFaqSection() {
       aria-labelledby="business-faq-heading"
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-4 py-12 flex flex-col items-center gap-8 md:w-[1440px] md:min-h-[1105px] md:p-[120px] md:gap-[48px]"
     >
+      {/* ---------- Mobile (Figma "09 FAQ", node 426:16320) ---------- */}
+      <div className={`${INTER} md:hidden w-full flex flex-col gap-6`}>
+        <MobileSectionHeader
+          eyebrow="FAQs"
+          title="Questions, answered."
+          intro="Can't find it? Talk to our team."
+        />
+
+        <div role="tablist" aria-label="FAQ categories" className="grid grid-cols-2 gap-2">
+          {CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategoryChange(category)}
+                className={`flex items-center justify-center rounded-[999px] px-3 py-2.5 font-medium text-[12px] leading-[1.3] text-center transition-colors cursor-pointer ${
+                  isActive ? "bg-[#111111] text-white" : "bg-white text-[#111111]/64 hover:text-[#111111]"
+                }`}
+              >
+                {MOBILE_CATEGORY_LABELS[category]}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {items.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div key={item.question} className="rounded-[14px] bg-white p-4">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full flex items-center gap-3 text-left cursor-pointer"
+                >
+                  <span className="flex-1 min-w-0 font-semibold text-[15px] leading-[1.4] text-[#111111]">
+                    {item.question}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`flex items-center justify-center w-7 h-7 shrink-0 rounded-full ${
+                      isOpen ? "bg-[#E6007E]" : "bg-[#F5F5F5]"
+                    }`}
+                  >
+                    <Image
+                      src={`${MOBILE_ASSETS}/${isOpen ? "icon-minus.svg" : "icon-plus.svg"}`}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="w-4 h-4"
+                    />
+                  </span>
+                </button>
+                {isOpen && (
+                  <p className="m-0 mt-2.5 text-[14px] leading-[1.55] text-[#111111]/64">
+                    {item.mobileAnswer ?? item.answer}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-[14px] bg-[#111111] p-5">
+          <h3 className="m-0 font-semibold text-[16px] leading-[1.4] text-white">Still have questions?</h3>
+          <p className="m-0 text-[12px] leading-[1.5] text-white/72">
+            Our team will walk you through it on a short call.
+          </p>
+          <MobileButton href="/support" size="md">
+            Book a Demo
+          </MobileButton>
+        </div>
+      </div>
+
       {/* ---------- Centered Header ---------- */}
-      <div className="flex flex-col items-center text-center gap-3 md:w-[1200px]">
+      <div className="max-md:hidden flex flex-col items-center text-center gap-3 md:w-[1200px]">
         <p
           className={`${INTER} m-0 flex items-center justify-center gap-3 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
@@ -157,7 +248,7 @@ export function BusinessFaqSection() {
       <div
         role="tablist"
         aria-label="FAQ categories"
-        className={`${INTER} bg-white border border-black/10 rounded-[24px] md:rounded-full p-1.5 flex flex-wrap md:flex-nowrap items-center justify-center gap-1`}
+        className={`${INTER} max-md:hidden bg-white border border-black/10 rounded-[24px] md:rounded-full p-1.5 flex flex-wrap md:flex-nowrap items-center justify-center gap-1`}
       >
         {CATEGORIES.map((category) => {
           const isActive = activeCategory === category;
@@ -181,7 +272,7 @@ export function BusinessFaqSection() {
       </div>
 
       {/* ---------- Accordion Items ---------- */}
-      <div className="w-full md:w-[880px] flex flex-col gap-3.5">
+      <div className="max-md:hidden w-full md:w-[880px] flex flex-col gap-3.5">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -232,7 +323,7 @@ export function BusinessFaqSection() {
       </div>
 
       {/* ---------- Bottom Still Have Questions Card ---------- */}
-      <div className="w-full md:w-[880px] rounded-[20px] bg-[#111111] text-white px-6 py-6 md:px-8 md:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="max-md:hidden w-full md:w-[880px] rounded-[20px] bg-[#111111] text-white px-6 py-6 md:px-8 md:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h3 className={`${INTER} m-0 font-bold text-[16px] leading-[1.3] text-white`}>
             Still have questions?

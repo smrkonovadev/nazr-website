@@ -1,76 +1,50 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/ui/Header";
-
-import { BlogIntro } from "@/components/ui/BlogIntro";
-import { BlogContent } from "@/components/ui/BlogContent";
-import { BlogNewsletter } from "@/components/ui/BlogNewsletter";
-import { ContactUsSection } from "@/components/ui/ContactUsSection";
-import { AutoMovingCarousel } from "@/components/ui/AutoMovingCarousel";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { BlogArticle } from "@/components/blog/article/BlogArticle";
+import { SITE_URL, getPost } from "@/components/blog/posts";
 
-export const metadata: Metadata = {
-  title: "NAZR Blogs | Field Notes on Women's Safety in India",
-  description: "Read NAZR's Field Notes: editorial insight on personal safety, everyday readiness, and the culture shift from fear-reaction to ownership for Indian women.",
-  keywords: [
-    "women's safety blog India",
-    "NAZR field notes",
-    "personal safety tips India",
-    "readiness culture India",
-  ],
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    title: "NAZR Blogs | Field Notes on Women's Safety in India",
-    description: "Read NAZR's Field Notes: editorial insight on personal safety, everyday readiness, and the culture shift from fear-reaction to ownership for Indian women.",
-    url: "https://www.nazrco.in/blog",
-    siteName: "NAZR",
-    locale: "en_IN",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NAZR Blogs | Field Notes on Women's Safety in India",
-    description: "Read NAZR's Field Notes: editorial insight on personal safety, everyday readiness, and the culture shift from fear-reaction to ownership for Indian women.",
-  },
-};
+// The Blog page: Figma WebReDesign "BlogPage - Desktop" (494:6836) and "BlogPage - Mobile" (494:6994),
+// which are drawn with "Soft Girl, Sharp Instincts". Every article also has its own page at
+// /blog/[slug]; the Resources page (/resources) is separate and lists them all.
+const BLOG_POST = "soft-girl-sharp-instincts";
+
+export function generateMetadata(): Metadata {
+  const post = getPost(BLOG_POST);
+  if (!post) return {};
+  const title = `${post.title} | NAZR Blog`;
+  return {
+    title,
+    description: post.excerpt,
+    // Same article as /blog/soft-girl-sharp-instincts, so search engines index that one.
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title,
+      description: post.excerpt,
+      url: `${SITE_URL}/blog`,
+      siteName: "NAZR",
+      locale: "en_IN",
+      type: "article",
+      images: [{ url: `${SITE_URL}${post.image}`, alt: post.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: post.excerpt,
+    },
+  };
+}
 
 export default function BlogPage() {
+  const post = getPost(BLOG_POST);
+  if (!post) throw new Error(`Blog post "${BLOG_POST}" is missing from posts.ts`);
+
   return (
-    <>
-      <main className="flex flex-col min-h-screen bg-[#161616] w-full overflow-x-hidden">
-        <DesktopScaler>
-          <Header />
-        </DesktopScaler>
-
-        {/* The Beige Canvas Section */}
-        <section className="w-full flex-1 flex justify-center bg-[#161616] relative z-[70] max-md:rounded-t-[9.71px] md:rounded-t-[26px] overflow-hidden">
-          <DesktopScaler bgColor="#f4f4f4" className="max-md:rounded-t-[9.71px] md:rounded-t-[26px]">
-            <div
-              className="w-full bg-[#f4f4f4] relative max-md:rounded-t-[9.71px] md:rounded-t-[26px]"
-              style={{
-                minHeight: '800px',
-              }}
-            >
-              <BlogIntro />
-              <BlogContent />
-            </div>
-          </DesktopScaler>
-        </section>
-
-        {/* Newsletter Section */}
-        <DesktopScaler bgColor="#f4f4f4">
-          <BlogNewsletter />
-        </DesktopScaler>
-
-        {/* Contact Us Section & Footer */}
-        <DesktopScaler bgColor="#f4f4f4" className="max-md:rounded-b-[9.71px] md:rounded-b-[26px] overflow-hidden">
-          <div className="relative z-[60] -mt-[1px] bg-[#f4f4f4] w-full max-md:rounded-b-[9.71px] md:rounded-b-[26px] overflow-hidden">
-            <ContactUsSection />
-            <AutoMovingCarousel className="bg-[#f4f4f4] -mt-[1px]" />
-          </div>
-        </DesktopScaler>
-      </main>
-    </>
+    <main className="flex flex-col min-h-screen w-full bg-[#111111]">
+      <DesktopScaler bgColor="#111111">
+        <Header />
+        <BlogArticle post={post} />
+      </DesktopScaler>
+    </main>
   );
 }

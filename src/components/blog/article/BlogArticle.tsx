@@ -1,0 +1,332 @@
+import Image from "next/image";
+import Link from "next/link";
+import { SITE_URL, relatedPosts, type Block, type Post } from "../posts";
+import { ShareRail } from "./ShareRail";
+import {
+  ANTON,
+  Arrow,
+  BUTTON_OUTLINE,
+  BUTTON_PRIMARY,
+  EYEBROW,
+  INTER,
+  SECTION_TITLE,
+  TAG_PILL,
+  TEXT_LINK,
+  TOPIC_PILL,
+} from "./articleUi";
+
+// Figma WebReDesign "BlogPage - Desktop" (494:6836, the md: classes) and "BlogPage - Mobile"
+// (494:6994, the base classes), between the site header and footer: 01 header and cover,
+// 02 body with the share rail, 03 key takeaways, 04 related articles, 05 Explore NAZR and
+// 06 the final call to action.
+
+const BODY = `${INTER} m-0 text-[14px] leading-[1.6] text-[#111111e0] md:text-[18px] md:text-[#252525]`;
+/** Secondary text: #111 at 64% on mobile. */
+const MUTED = "text-[#111111a3] md:text-[#5C5C5C]";
+
+/* ---------- 01 Blog Header (494:6840 / mobile 494:6995) ---------- */
+
+function ArticleHeader({ post }: { post: Post }) {
+  return (
+    <header className="flex w-full flex-col gap-6 bg-white px-4 pt-6 pb-8 md:gap-10 md:px-[120px] md:pt-12 md:pb-16">
+      <div className="flex flex-col gap-4 md:w-[1040px] md:gap-6">
+        <Link
+          href="/resources"
+          className={`${INTER} self-start text-[14px] leading-[1.4] font-medium whitespace-pre text-[#E6007E] hover:underline hover:underline-offset-2`}
+        >
+          <span aria-hidden="true">{"‹  "}</span>
+          Back to Resources
+        </Link>
+        <div className="flex items-center gap-3">
+          <span className={TOPIC_PILL}>{post.topic}</span>
+          <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
+        </div>
+        <h1 className={`${ANTON} m-0 text-[48px] leading-none uppercase text-[#111111] md:text-[80px] md:leading-[1.16]`}>{post.title}</h1>
+        <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.excerpt}</p>
+        <div className={`${INTER} flex flex-wrap items-center gap-2 text-[12px] ${MUTED} md:gap-3 md:text-[14px]`}>
+          <Image src="/images/blog/nazr-avatar.webp" alt="" width={40} height={40} className="size-8 shrink-0 rounded-full md:size-10" />
+          <span className="leading-[1.4] font-medium text-[#111111]">By {post.author ?? "NAZR"}</span>
+          {post.date && (
+            <>
+              <span aria-hidden="true" className="leading-[1.55]">
+                ·
+              </span>
+              <span className="leading-[1.55]">{post.date}</span>
+            </>
+          )}
+          <span aria-hidden="true" className="leading-[1.55]">
+            ·
+          </span>
+          <span className="leading-[1.55]">{post.readTime}</span>
+        </div>
+      </div>
+      {/* "Use existing blog cover": the post's own cover, cropped as the Figma slot (1200 x 540). */}
+      <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[540px] md:rounded-[24px]">
+        <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 768px) 1200px, 100vw" className="object-cover" />
+      </div>
+    </header>
+  );
+}
+
+/* ---------- 02 Article Content (494:6860 / mobile 494:7009) ---------- */
+
+function ArticleBlock({ block }: { block: Block }) {
+  switch (block.type) {
+    case "lead":
+      return <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-semibold text-[#111111] md:text-[22px] md:font-bold`}>{block.text}</p>;
+    case "p":
+      return <p className={BODY}>{block.text}</p>;
+    case "h2":
+      return <h2 className={`${ANTON} m-0 text-[24px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>{block.text}</h2>;
+    case "tip":
+      return (
+        <aside className="flex flex-col gap-2 rounded-[14px] border-l-4 border-[#E6007E] bg-[#F5F5F5] p-5 md:rounded-[12px] md:px-7 md:py-6">
+          <p className={`${EYEBROW} text-[#E6007E]`}>{block.label}</p>
+          <p className={`${INTER} m-0 text-[14px] leading-[1.4] font-semibold text-[#111111] md:text-[18px]`}>{block.text}</p>
+        </aside>
+      );
+    case "list":
+      return (
+        <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-[14px]">
+          {block.items.map((item) => (
+            <li key={item} className="flex gap-[14px]">
+              <span aria-hidden="true" className="mt-[7px] size-2 shrink-0 rounded-full bg-[#E6007E] md:mt-[9px]" />
+              <span className={`${BODY} min-w-0 flex-1`}>{item}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "figure":
+      return (
+        <figure className="m-0 flex flex-col gap-3">
+          <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[440px] md:rounded-[16px]">
+            <Image src={block.src} alt={block.alt} fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+          </div>
+          {block.caption && <figcaption className={`${INTER} text-[12px] leading-[1.5] text-[#8A8A8A]`}>{block.caption}</figcaption>}
+        </figure>
+      );
+    case "quote":
+      return (
+        <blockquote className="m-0 border-l-4 border-[#E6007E] py-1 pl-4 md:py-2 md:pl-7">
+          <p className={`${ANTON} m-0 text-[32px] leading-[1.05] uppercase text-[#111111] md:text-[64px]`}>&quot;{block.text}&quot;</p>
+        </blockquote>
+      );
+  }
+}
+
+function ArticleBody({ post }: { post: Post }) {
+  return (
+    <div className="w-full bg-white px-4 pb-12 md:px-[120px] md:pt-6 md:pb-20">
+      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-center md:gap-20">
+        <ShareRail url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
+        <div className="flex min-w-0 flex-col gap-5 md:w-[720px] md:shrink-0 md:gap-7">
+          {post.body.map((block, i) => (
+            <ArticleBlock key={i} block={block} />
+          ))}
+          {post.tags && post.tags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#8A8A8A]`}>Tags:</span>
+              {/* contents so the tags wrap under the label, as one row */}
+              <ul className="m-0 contents list-none p-0">
+                {post.tags.map((tag) => (
+                  <li key={tag} className={TAG_PILL}>
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        {/* Balances the share rail so the article column sits in the middle. */}
+        <div aria-hidden="true" className="hidden md:block md:w-[160px] md:shrink-0" />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 03 Key Takeaways (494:6922 / mobile 494:7065) ---------- */
+
+function KeyTakeaways({ items }: { items: string[] }) {
+  return (
+    <section aria-labelledby="takeaways-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
+      <div className="flex flex-col gap-4 rounded-[16px] bg-[#111111] px-5 py-8 md:w-[960px] md:gap-7 md:rounded-[24px] md:px-14 md:py-12">
+        <p className={`${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
+        <h2 id="takeaways-heading" className={`${SECTION_TITLE} text-white`}>
+          The short version
+        </h2>
+        <ol className="m-0 flex list-none flex-col p-0 md:gap-7">
+          {items.map((item, i) => (
+            <li
+              key={item}
+              className="flex items-start gap-4 border-t border-[#ffffff1f] pt-[14px] pb-4 last:pb-0 md:items-center md:gap-6 md:border-[#252525] md:pt-4 md:pb-0"
+            >
+              {/* Anton 24 on mobile, Bebas 32 on desktop */}
+              <span className={`${ANTON} shrink-0 text-[24px] leading-none text-[#E6007E] md:font-[family-name:var(--font-bebas)] md:text-[32px]`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={`${INTER} min-w-0 flex-1 text-[14px] leading-[1.6] text-white md:text-[18px]`}>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 04 Related Articles (494:6938 / mobile 494:7082) ---------- */
+
+function RelatedCard({ post }: { post: Post }) {
+  return (
+    <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-3 md:gap-4">
+      <div className="relative h-[200px] w-full overflow-hidden rounded-[12px] bg-[#E2E2E2] md:h-[260px] md:rounded-[16px]">
+        <Image
+          src={post.thumb ?? post.image}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 380px, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="flex items-center gap-3">
+        <span className={TOPIC_PILL}>{post.topic}</span>
+        <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
+      </div>
+      <h3 className={`${ANTON} m-0 text-[24px] leading-[1.07] uppercase text-[#111111] md:text-[32px] md:leading-none`}>{post.shortTitle}</h3>
+      <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.summary}</p>
+      <span className={TEXT_LINK}>
+        Read More
+        <Arrow className="transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
+  );
+}
+
+function RelatedArticles({ posts }: { posts: Post[] }) {
+  return (
+    <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-3">
+          <p className={`${EYEBROW} text-[#E6007E]`}>Related articles</p>
+          <h2 id="related-heading" className={`${SECTION_TITLE} text-[#111111]`}>
+            Keep reading
+          </h2>
+        </div>
+        <Link href="/resources" className={`${TEXT_LINK} group self-start md:self-auto`}>
+          View all articles
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-[14px] p-0 md:flex-row md:items-start md:gap-8">
+        {posts.map((p) => (
+          <li key={p.slug} className="min-w-0 border-b border-[#E2E2E2] pb-5 last:border-0 last:pb-0 md:flex-1 md:border-0 md:pb-0">
+            <RelatedCard post={p} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- 05 Explore NAZR (494:6972 / mobile 494:7115) ---------- */
+
+// Product shots are cut out with stickers around them; on desktop Figma's drop shadow follows their outline.
+// Mobile shows both in a 120 x 140 frame. Figma stretches Sip Check to show all its stickers; here the
+// shot keeps its proportions and is placed over the same span instead (frame, contained).
+const PRODUCTS = [
+  {
+    name: "On Me",
+    text: "A safety spray that clips onto your bag as a charm, always within reach.",
+    image: "/images/blog/on-me-stickers.webp",
+    alt: "On Me safety spray bag charm with stickers",
+    box: "h-[140px] w-[120px] md:h-[220px] md:w-[240px]",
+    frame: "inset-0",
+    fit: "object-cover object-center",
+  },
+  {
+    name: "Sip Check",
+    text: "An anti-spiking sticker that seals over your glass. Peel, seal, sip, discard.",
+    image: "/images/blog/sip-check-stickers.webp",
+    alt: "Sip Check anti-spiking sticker with stickers",
+    box: "h-[140px] w-[120px] md:h-[232px] md:w-[222px]",
+    frame: "inset-y-0 left-[-4.36%] w-[118.17%] md:left-0 md:w-full",
+    fit: "object-contain md:object-cover md:object-[24%_50%]",
+  },
+];
+
+function ExploreNazr() {
+  return (
+    <section aria-labelledby="explore-heading" className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 py-12 md:gap-12 md:bg-white md:px-[120px] md:py-24">
+      <div className="flex flex-col gap-3">
+        <p className={`${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
+        <h2 id="explore-heading" className={`${SECTION_TITLE} text-[#111111]`}>
+          Prepared never looked so good
+        </h2>
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-3 p-0 md:flex-row md:gap-6">
+        {PRODUCTS.map((product) => (
+          <li
+            key={product.name}
+            className="flex items-center gap-4 rounded-[16px] bg-white p-4 md:h-[280px] md:min-w-0 md:flex-1 md:gap-7 md:rounded-[20px] md:bg-[#F5F5F5] md:py-6 md:pl-6 md:pr-8"
+          >
+            <div
+              className={`relative shrink-0 overflow-hidden rounded-[12px] md:rounded-[16px] md:[filter:drop-shadow(0_4px_4px_rgba(0,0,0,0.25))] ${product.box}`}
+            >
+              <div className={`absolute ${product.frame}`}>
+                <Image src={product.image} alt={product.alt} fill sizes="(min-width: 768px) 262px, 150px" className={product.fit} />
+              </div>
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-[6px] md:gap-[10px]">
+              <h3 className={`${ANTON} m-0 text-[24px] leading-none uppercase text-[#111111] md:text-[32px]`}>{product.name}</h3>
+              <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{product.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-col gap-3 md:flex-row md:gap-4">
+        <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
+          Explore Products
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+        <Link href="/nazrapp" className={`${BUTTON_OUTLINE} group`}>
+          Discover the NAZR App
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 06 Final CTA (494:6990 / mobile 494:7135) ---------- */
+
+function FinalCta() {
+  return (
+    <section aria-labelledby="final-cta-heading" className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-14 text-center md:gap-6 md:p-[120px]">
+      <h2 id="final-cta-heading" className={`${ANTON} m-0 text-[40px] leading-none uppercase text-white md:text-[80px] md:leading-[0.92]`}>
+        Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
+      </h2>
+      <p className={`${INTER} m-0 text-[14px] leading-[1.6] text-[#BDBDBD] md:text-[18px]`}>
+        Explore more guides, research and everyday safety insights from NAZR.
+      </p>
+      {/* mt-6: the mobile design's 8px spacer element, plus the extra 16px gap it brings */}
+      <Link href="/resources" className={`${BUTTON_PRIMARY} group mt-6 md:mt-0`}>
+        Explore More Resources
+        <Arrow className="transition-transform group-hover:translate-x-0.5" />
+      </Link>
+    </section>
+  );
+}
+
+export function BlogArticle({ post }: { post: Post }) {
+  return (
+    <div className="flex w-full flex-col">
+      <article className="flex w-full flex-col">
+        <ArticleHeader post={post} />
+        <ArticleBody post={post} />
+        {post.takeaways && post.takeaways.length > 0 && <KeyTakeaways items={post.takeaways} />}
+      </article>
+      <RelatedArticles posts={relatedPosts(post)} />
+      <ExploreNazr />
+      <FinalCta />
+    </div>
+  );
+}

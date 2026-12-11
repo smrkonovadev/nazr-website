@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
+import { MobileButton, MobileEyebrow, MobileSectionHeader } from "./BusinessMobile";
 
 interface StakeholderNode {
   title: string;
@@ -81,14 +82,106 @@ const GAIN_CARDS: GainCard[] = [
   },
 ];
 
+// ---------- Mobile (Figma "05 Ecosystem Hub", node 426:16097) ----------
+
+const MOBILE_NODES = [
+  [
+    { title: "Leadership", description: "Visibility, reports and records." },
+    { title: "Ambassadors", description: "Keep safety in everyday talk." },
+  ],
+  [
+    { title: "Teams on the ground", description: "Clear alerts, defined roles." },
+    { title: "Families & Trusted Circles", description: "In the loop when it matters." },
+  ],
+  [
+    { title: "The people you look after", description: "Products, app and workshops." },
+    { title: "Your organisation", description: "Plan, run and review with NAZR." },
+  ],
+] as const;
+
+const MOBILE_GAINS = [
+  { title: "Documentation that strengthens your standing", description: "Time-stamped records for accreditation and audits." },
+  { title: "An independent specialist on your side", description: "A neutral, expert partner people open up to." },
+  { title: "We build it, run it and improve it", description: "The expertise, without building it in-house." },
+  { title: "One partner instead of many vendors", description: "One team, one contact, one standard." },
+  { title: "A reputation as a place that cares", description: "Visible safety builds trust and loyalty." },
+  { title: "Your pace, your brand, your budget", description: "Pilot first, co-brand, and tap CSR funding." },
+] as const;
+
+function SafetyPartnerMobile() {
+  return (
+    <div className={`${INTER} md:hidden flex flex-col gap-6`}>
+      <MobileSectionHeader
+        dark
+        eyebrow="One Partner, Every Stakeholder"
+        title="More than a vendor. Your safety partner."
+        intro="One team to plan it, run it and prove it works, instead of scattered vendors."
+      />
+
+      {/* Hub Diagram */}
+      <div className="flex flex-col items-center">
+        <div className="flex items-center justify-center w-[168px] h-[168px] rounded-full bg-[#E6007E]/16">
+          <div className="flex flex-col items-center justify-center gap-0.5 w-[136px] h-[136px] rounded-full bg-[#E6007E] text-white whitespace-nowrap">
+            <span className={`${ANTON} text-[40px] leading-none`}>NAZR</span>
+            <span className="font-medium text-[12px] leading-[1.2] tracking-[0.08em] uppercase">Safety Partner</span>
+          </div>
+        </div>
+        <span aria-hidden="true" className="block w-[2px] h-6 bg-[#E6007E]" />
+        <span aria-hidden="true" className="block w-full h-[2px] bg-[#E6007E]" />
+        <ul role="list" className="list-none m-0 p-0 w-full flex flex-col gap-2">
+          {MOBILE_NODES.map((row) => (
+            <li key={row[0].title} className="flex items-start gap-2">
+              {row.map((node) => (
+                <div
+                  key={node.title}
+                  className="flex-1 min-w-0 flex flex-col gap-1 rounded-[12px] border-t-2 border-[#E6007E] bg-white/6 p-3"
+                >
+                  <h3 className="m-0 font-semibold text-[14px] leading-[1.3] text-white">{node.title}</h3>
+                  <p className="m-0 text-[12px] leading-[1.5] text-white/72">{node.description}</p>
+                </div>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <MobileEyebrow>What you gain</MobileEyebrow>
+
+      <ol className="list-none m-0 p-0 flex flex-col gap-3">
+        {MOBILE_GAINS.map((gain, index) => {
+          const first = index === 0;
+          return (
+            <li
+              key={gain.title}
+              className={`flex flex-col gap-1.5 rounded-[14px] p-5 ${first ? "bg-[#E6007E]" : "bg-white/6"}`}
+            >
+              <span className={`font-semibold text-[15px] leading-[1.2] ${first ? "text-white" : "text-[#E6007E]"}`}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="m-0 font-semibold text-[15px] leading-[1.35] text-white">{gain.title}</h3>
+              <p className={`m-0 text-[12px] leading-[1.5] ${first ? "text-white/88" : "text-white/72"}`}>
+                {gain.description}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+
+      <MobileButton href="/support">Book a Demo</MobileButton>
+    </div>
+  );
+}
+
 export function BusinessSafetyPartnerSection() {
   return (
     <section
       aria-labelledby="safety-partner-heading"
       className="w-full bg-[#111111] text-white opacity-100 px-4 py-12 flex flex-col gap-10 md:w-[1440px] md:min-h-[1984px] md:p-[120px] md:gap-[56px]"
     >
+      <SafetyPartnerMobile />
+
       {/* ---------- Row 1: Header + NAZR Partner Pill + Right Copy ---------- */}
-      <div className="flex flex-col gap-6 md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
+      <div className="max-md:hidden flex flex-col gap-6 md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start md:flex-1">
           <p
             className={`${INTER} m-0 mb-3 flex items-center gap-3 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
@@ -136,7 +229,7 @@ export function BusinessSafetyPartnerSection() {
       </div>
 
       {/* ---------- Row 2: Stakeholder Orbit Diagram ---------- */}
-      <div className="flex flex-col gap-10 md:w-[1200px] md:flex-row md:items-center md:justify-between md:gap-[48px] py-2">
+      <div className="max-md:hidden flex flex-col gap-10 md:w-[1200px] md:flex-row md:items-center md:justify-between md:gap-[48px] py-2">
         {/* Left Copy */}
         <div className="flex flex-col gap-4 md:w-[360px] md:shrink-0">
           <h3
@@ -185,7 +278,7 @@ export function BusinessSafetyPartnerSection() {
       </div>
 
       {/* ---------- Row 3: WHAT YOU GAIN (6 Cards Grid) ---------- */}
-      <div className="flex flex-col gap-6 md:w-[1200px]">
+      <div className="max-md:hidden flex flex-col gap-6 md:w-[1200px]">
         <p
           className={`${INTER} m-0 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
@@ -221,7 +314,7 @@ export function BusinessSafetyPartnerSection() {
       </div>
 
       {/* ---------- Row 4: Bottom CTA ---------- */}
-      <div className="flex flex-col items-center justify-center gap-4 pt-2 md:w-[1200px] md:flex-row md:gap-6">
+      <div className="max-md:hidden flex flex-col items-center justify-center gap-4 pt-2 md:w-[1200px] md:flex-row md:gap-6">
         <p
           className={`${INTER} m-0 font-semibold text-[16px] md:text-[18px] leading-[1.4] text-white text-center`}
         >

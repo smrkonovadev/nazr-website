@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
 import { validateContact, validateName } from "@/lib/validateContact";
+import { MOBILE_ASSETS, MobileArrow, MobileEyebrow } from "./BusinessMobile";
 
 const ORG_TYPES = [
   "Colleges & Universities",
@@ -41,6 +42,37 @@ const INTEREST_OPTIONS = [
   "Workshops and Sessions",
   "Not sure yet",
 ] as const;
+
+// Mobile "Interests" chips (Figma 426:16431); values map onto INTEREST_OPTIONS so both forms send the same data.
+const MOBILE_INTERESTS: { label: string; value: (typeof INTEREST_OPTIONS)[number] }[] = [
+  { label: "Safety Products", value: "Safety Products" },
+  { label: "The NAZR App", value: "The NAZR App" },
+  { label: "Partner Dashboard", value: "Partner Dashboard" },
+  { label: "Programmes", value: "Safety Programmes" },
+  { label: "Workshops", value: "Workshops and Sessions" },
+  { label: "Not sure yet", value: "Not sure yet" },
+];
+
+const MOBILE_FIELD =
+  "h-12 w-full rounded-[12px] border border-[#111111]/12 bg-white px-3.5 text-[14px] leading-[1.55] text-[#111111] placeholder:text-[#111111]/48 focus:outline-none focus:border-[#E6007E]";
+
+// Figma "Box": 1.5px outlined square; filled pink with a white tick once checked (the checked state is not drawn in Figma).
+function MobileCheckBox({ checked, sizeClass }: { checked: boolean; sizeClass: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex items-center justify-center shrink-0 border-[1.5px] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#E6007E] ${sizeClass} ${
+        checked ? "border-[#E6007E] bg-[#E6007E]" : "border-[#111111]/24 bg-white"
+      }`}
+    >
+      {checked && (
+        <svg viewBox="0 0 12 12" fill="none" className="w-[75%] h-[75%]">
+          <path d="M2.5 6.2L5 8.5L9.5 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+    </span>
+  );
+}
 
 function MailIcon() {
   return (
@@ -93,7 +125,8 @@ export function BusinessBookDemoSection() {
     );
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  // The mobile form (Figma 426:16397) has no City field, so it is only required on desktop.
+  const handleSubmit = async (e: FormEvent, requireCity = true) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -118,7 +151,7 @@ export function BusinessBookDemoSection() {
       return;
     }
 
-    if (!orgName.trim() || !orgType || !city.trim()) {
+    if (!orgName.trim() || !orgType || (requireCity && !city.trim())) {
       setStatus("error");
       setErrorMsg("Please complete all required fields marked with *.");
       return;
@@ -136,7 +169,7 @@ export function BusinessBookDemoSection() {
       `Business Demo Request`,
       `Organisation: ${orgName.trim()}`,
       `Organisation Type: ${orgType}`,
-      `City: ${city.trim()}`,
+      `City: ${city.trim() || "Not specified"}`,
       `Phone: ${phone.trim()} (WhatsApp: ${whatsappOptIn ? "Yes" : "No"})`,
       `Number of People: ${peopleCount || "Not specified"}`,
       `Target Start Timeframe: ${timeframe || "Not specified"}`,
@@ -173,9 +206,242 @@ export function BusinessBookDemoSection() {
     <section
       id="book-demo"
       aria-labelledby="book-demo-heading"
-      className="w-full bg-[#EFEFEF] text-[#111111] opacity-100 px-4 py-12 flex items-center justify-center md:w-[1440px] md:min-h-[1211px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#F5F5F5] md:bg-[#EFEFEF] text-[#111111] opacity-100 px-4 py-12 flex items-center justify-center md:w-[1440px] md:min-h-[1211px] md:p-[120px] md:gap-[48px]"
     >
-      <div className="w-full md:w-[1200px] md:min-h-[971px] rounded-[24px] overflow-hidden bg-white shadow-[0_8px_40px_rgba(0,0,0,0.06)] flex flex-col md:flex-row">
+      {/* ---------- Mobile (Figma "10 Contact Form", node 426:16369) ---------- */}
+      <div className={`${INTER} md:hidden w-full flex flex-col overflow-hidden rounded-[16px] bg-white`}>
+        <div className="flex flex-col gap-4 bg-[#E6007E] px-5 py-7 text-white">
+          <MobileEyebrow light>Book a Demo</MobileEyebrow>
+          <h2 className={`${ANTON} m-0 text-[40px] leading-[1.05] uppercase text-white`}>
+            Let&apos;s build your safety plan.
+          </h2>
+          <p className="m-0 text-[14px] leading-[1.55] text-white">
+            Tell us about your organisation. We reply within 2 to 5 working days.
+          </p>
+          <div className="flex flex-col gap-2.5">
+            <p className="m-0 font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white">
+              What happens next
+            </p>
+            <ol className="list-none m-0 p-0 flex flex-col gap-2.5">
+              {["We review your details", "A short call or demo", "Your tailored proposal"].map((step, index) => (
+                <li key={step} className="flex items-center gap-3 text-[14px] leading-[1.5] text-white">
+                  <span className="flex items-center justify-center w-7 h-7 shrink-0 rounded-full bg-white font-semibold text-[14px] leading-none text-[#E6007E]">
+                    {index + 1}
+                  </span>
+                  <span className="flex-1 min-w-0">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="flex items-center gap-3 rounded-[14px] bg-white/18 px-4 py-3">
+            <Image src={`${MOBILE_ASSETS}/icon-mail.svg`} alt="" width={20} height={20} className="w-5 h-5 shrink-0" />
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5 text-white">
+              <span className="text-[12px] leading-[1.5]">Prefer email?</span>
+              <a href="mailto:partners@nazrco.in" className="font-semibold text-[15px] leading-[1.2] hover:underline">
+                partners@nazrco.in
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 px-5 py-7">
+          <div className="flex flex-col gap-1">
+            <h3 className="m-0 font-semibold text-[18px] leading-[1.3] text-[#111111]">Your details</h3>
+            <p className="m-0 text-[12px] leading-[1.5] text-[#111111]/48">Fields marked * are required.</p>
+          </div>
+
+          {status === "success" ? (
+            <div className="rounded-[14px] border border-[#E6007E]/40 bg-[#FFEDF7] p-5 flex flex-col items-start gap-3">
+              <span className="font-medium text-[12px] tracking-[0.14em] uppercase text-[#E6007E]">Request received</span>
+              <h4 className={`${ANTON} m-0 text-[28px] leading-[1.1] uppercase text-[#111111]`}>
+                We&apos;ll be in touch soon.
+              </h4>
+              <p className="m-0 text-[14px] leading-[1.55] text-[#333333]">
+                Thank you, {fullName}. Our partnerships team will review your details and reach out within 2 to
+                5 working days.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus("idle");
+                  setMessage("");
+                }}
+                className="text-[14px] font-semibold text-[#E6007E] hover:underline cursor-pointer"
+              >
+                Submit another enquiry
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={(e) => handleSubmit(e, false)} className="flex flex-col gap-4" noValidate>
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Full name *</span>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Your full name"
+                  className={MOBILE_FIELD}
+                />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Work email *</span>
+                <input
+                  type="email"
+                  required
+                  value={workEmail}
+                  onChange={(e) => setWorkEmail(e.target.value)}
+                  placeholder="name@organisation.com"
+                  className={MOBILE_FIELD}
+                />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Phone *</span>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 00000 00000"
+                  className={MOBILE_FIELD}
+                />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Organisation *</span>
+                <input
+                  type="text"
+                  required
+                  value={orgName}
+                  onChange={(e) => setOrgName(e.target.value)}
+                  placeholder="Your organisation"
+                  className={MOBILE_FIELD}
+                />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Organisation type *</span>
+                <span className="relative block">
+                  <select
+                    required
+                    value={orgType}
+                    onChange={(e) => setOrgType(e.target.value)}
+                    className={`${MOBILE_FIELD} appearance-none pr-10 ${orgType ? "" : "text-[#111111]/48"}`}
+                  >
+                    <option value="">Select organisation type</option>
+                    {ORG_TYPES.map((t) => (
+                      <option key={t} value={t} className="text-[#111111]">
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  <Image
+                    src={`${MOBILE_ASSETS}/icon-chev.svg`}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] pointer-events-none"
+                  />
+                </span>
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Headcount</span>
+                <span className="relative block">
+                  <select
+                    value={peopleCount}
+                    onChange={(e) => setPeopleCount(e.target.value)}
+                    className={`${MOBILE_FIELD} appearance-none pr-10 ${peopleCount ? "" : "text-[#111111]/48"}`}
+                  >
+                    <option value="">Select a range</option>
+                    {PEOPLE_RANGES.map((r) => (
+                      <option key={r} value={r} className="text-[#111111]">
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                  <Image
+                    src={`${MOBILE_ASSETS}/icon-chev.svg`}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] pointer-events-none"
+                  />
+                </span>
+              </label>
+
+              <div role="group" aria-labelledby="book-demo-interests-mobile" className="flex flex-col gap-2.5">
+                <span id="book-demo-interests-mobile" className="font-medium text-[14px] leading-[1.4] text-[#111111]">
+                  Interests
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {MOBILE_INTERESTS.map((option) => {
+                    const checked = interests.includes(option.value);
+                    return (
+                      <label
+                        key={option.value}
+                        className={`inline-flex items-center gap-2 rounded-[999px] border px-3 py-2 text-[12px] leading-[1.5] text-[#111111] cursor-pointer transition-colors ${
+                          checked ? "border-[#E6007E] bg-[#FFEDF7]" : "border-[#111111]/12"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleInterest(option.value)}
+                          className="peer sr-only"
+                        />
+                        <MobileCheckBox checked={checked} sizeClass="w-3.5 h-3.5 rounded-[3px]" />
+                        <span className="whitespace-nowrap">{option.label}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="flex flex-col gap-2">
+                <span className="font-medium text-[14px] leading-[1.4] text-[#111111]">Notes</span>
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell us what you're looking for."
+                  className="h-[100px] w-full rounded-[12px] border border-[#111111]/12 bg-white p-3.5 text-[14px] leading-[1.55] text-[#111111] placeholder:text-[#111111]/48 focus:outline-none focus:border-[#E6007E] resize-none"
+                />
+              </label>
+
+              <label className="flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={privacyAgreed}
+                  onChange={(e) => setPrivacyAgreed(e.target.checked)}
+                  className="peer sr-only"
+                />
+                <MobileCheckBox checked={privacyAgreed} sizeClass="w-[18px] h-[18px] rounded-[4px]" />
+                <span className="flex-1 min-w-0 text-[12px] leading-[1.5] text-[#111111]">
+                  I agree to NAZR contacting me about my enquiry.{" "}
+                  <Link href="/privacy-policy" className="hover:underline">
+                    Privacy Policy
+                  </Link>{" "}
+                  *
+                </span>
+              </label>
+
+              {status === "error" && errorMsg && (
+                <p role="alert" className="m-0 text-[13px] font-medium text-[#D90429]">
+                  {errorMsg}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="flex w-full items-center justify-center gap-[11px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] disabled:opacity-60 px-5 py-4 font-semibold text-[18px] leading-[1.2] text-white transition-colors cursor-pointer"
+              >
+                {status === "submitting" ? "Submitting..." : "Request a Custom Proposal"}
+                <MobileArrow />
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+
+      <div className="max-md:hidden w-full md:w-[1200px] md:min-h-[971px] rounded-[24px] overflow-hidden bg-white shadow-[0_8px_40px_rgba(0,0,0,0.06)] flex flex-col md:flex-row">
         {/* ---------- Left Pink Column ---------- */}
         <div className="w-full md:w-[460px] shrink-0 bg-[#EC008C] text-white p-7 md:p-[48px] flex flex-col justify-between gap-10">
           <div className="flex flex-col items-start">

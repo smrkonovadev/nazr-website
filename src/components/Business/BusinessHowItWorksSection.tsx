@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
+import { MobileButton, MobileSectionHeader } from "./BusinessMobile";
 
 const STEPS = [
   {
@@ -64,6 +65,93 @@ const TIERS = [
   },
 ] as const;
 
+// ---------- Mobile (Figma "06 Process & Tiers", node 426:16163) ----------
+
+const MOBILE_STEPS = [
+  { title: "Tell us about you", description: "Two-minute form or the plan builder." },
+  { title: "Meet the team", description: "A short call or demo." },
+  { title: "Get your proposal", description: "A plan built only for your organisation." },
+  { title: "Start your pilot or first order", description: "We set up, onboard and launch with you." },
+  { title: "Review and grow", description: "Results shared, next steps recommended." },
+] as const;
+
+const MOBILE_TIERS = [
+  {
+    title: "Pilot Pack",
+    bestFor: "Best for: testing with one group first.",
+    description: "A defined group, a set period and a review at the end.",
+    featured: false,
+  },
+  {
+    title: "Campus Deployment",
+    bestFor: "Best for: rolling out across your organisation.",
+    description: "The full partnership in phases, with ongoing support.",
+    featured: true,
+  },
+  {
+    title: "Custom Programme",
+    bestFor: "Best for: making safety how you run.",
+    description: "Built to order, with a Safety Partner Certificate.",
+    featured: false,
+  },
+] as const;
+
+function HowItWorksMobile() {
+  return (
+    <div className={`${INTER} md:hidden w-full flex flex-col gap-6`}>
+      <MobileSectionHeader
+        eyebrow="How It Works"
+        title="Your plan, built with you."
+        intro="We listen first, then build a plan around you."
+      />
+
+      <ol className="list-none m-0 p-0 flex flex-col gap-4">
+        {MOBILE_STEPS.map((step, index) => (
+          <li key={step.title} className="flex items-start gap-3.5">
+            <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-[#E6007E] font-semibold text-[14px] leading-none text-white">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+              <h3 className="m-0 font-semibold text-[15px] leading-[1.35] text-[#111111]">{step.title}</h3>
+              <p className="m-0 text-[12px] leading-[1.5] text-[#111111]/64">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="flex flex-col gap-3">
+        {MOBILE_TIERS.map((tier) => (
+          <article
+            key={tier.title}
+            className={`flex flex-col items-start gap-2 rounded-[14px] p-5 ${
+              tier.featured ? "bg-[#111111] border-2 border-[#E6007E]" : "bg-[#F5F5F5]"
+            }`}
+          >
+            {tier.featured && (
+              <span className="rounded-[999px] border border-[#E6007E] px-3 py-1.5 font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] whitespace-nowrap">
+                Recommended
+              </span>
+            )}
+            <h3
+              className={`${ANTON} m-0 w-full text-[24px] leading-[1.1] uppercase ${
+                tier.featured ? "text-white" : "text-[#111111]"
+              }`}
+            >
+              {tier.title}
+            </h3>
+            <p className="m-0 w-full font-semibold text-[14px] leading-[1.4] text-[#E6007E]">{tier.bestFor}</p>
+            <p className={`m-0 w-full text-[12px] leading-[1.5] ${tier.featured ? "text-white/72" : "text-[#111111]/64"}`}>
+              {tier.description}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <MobileButton href="/support">Book a Demo</MobileButton>
+    </div>
+  );
+}
+
 export function BusinessHowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);
 
@@ -80,8 +168,10 @@ export function BusinessHowItWorksSection() {
       aria-labelledby="how-it-works-heading"
       className="w-full bg-white text-[#111111] opacity-100 px-4 py-12 flex flex-col items-center gap-10 md:w-[1440px] md:min-h-[1079px] md:p-[120px] md:gap-[56px]"
     >
+      <HowItWorksMobile />
+
       {/* ---------- Centered Header ---------- */}
-      <div className="flex flex-col items-center text-center gap-3 md:w-[1200px]">
+      <div className="max-md:hidden flex flex-col items-center text-center gap-3 md:w-[1200px]">
         <p
           className={`${INTER} m-0 flex items-center justify-center gap-3 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
@@ -105,7 +195,7 @@ export function BusinessHowItWorksSection() {
       </div>
 
       {/* ---------- 5-Step Process Row ---------- */}
-      <div className="relative w-full md:w-[1200px]">
+      <div className="max-md:hidden relative w-full md:w-[1200px]">
         <ol
           role="list"
           className="list-none m-0 p-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 md:gap-6"
@@ -162,7 +252,7 @@ export function BusinessHowItWorksSection() {
       </div>
 
       {/* ---------- 3 Engagement Tier Cards ---------- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-[24px] w-full md:w-[1200px]">
+      <div className="max-md:hidden grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-[24px] w-full md:w-[1200px]">
         {TIERS.map((tier) => (
           <article
             key={tier.title}
@@ -206,7 +296,7 @@ export function BusinessHowItWorksSection() {
       {/* ---------- Bottom CTA ---------- */}
       <Link
         href="/support"
-        className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
+        className={`${INTER} max-md:hidden inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
       >
         <span>Book a Demo</span>
         <Image

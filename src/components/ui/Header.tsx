@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNavigation } from "@/context/NavigationContext";
@@ -15,8 +16,16 @@ const NAV_LINKS: NavLink[] = [
   { label: "Shop", href: "/shop", x: 443, isActive: (p) => p.startsWith("/shop") },
   { label: "The App", href: "/nazrapp", x: 559, isActive: (p) => p.startsWith("/nazrapp") },
   { label: "For Businesses", href: "/business", x: 676, isActive: (p) => p.startsWith("/business") },
-  { label: "Community", href: "/#community", x: 846 },
+  { label: "Community", href: "/community", x: 846, isActive: (p) => p.startsWith("/community") },
   { label: "About", href: "/about", x: 988, isActive: (p) => p.startsWith("/about") || p.startsWith("/whynazrexists") },
+];
+
+// "More" sits after About with the same ~51px gap; its dropdown holds the pages that aren't in the bar.
+const MORE_X = 1088;
+const MORE_LINKS = [
+  { label: "Help Centre", href: "/help", note: "Orders, returns and FAQs" },
+  { label: "Blog", href: "/blog", note: "Field notes on women's safety" },
+  { label: "Helpline Directory", href: "/helpline", note: "Emergency numbers across India" },
 ];
 
 const SHOP_URLS = {
@@ -76,6 +85,110 @@ function CartLink({ className }: { className: string }) {
         0
       </span>
     </a>
+  );
+}
+
+// Opens on mouse hover; tap and keyboard toggle it, Escape or a click outside closes it.
+function MoreMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLLIElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const pointerType = useRef("");
+  const menuId = useId();
+  const active = MORE_LINKS.some((l) => pathname.startsWith(l.href));
+
+  const show = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  const hide = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 150);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  return (
+    <li
+      ref={rootRef}
+      className="absolute top-[48px]"
+      style={{ left: MORE_X }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && show()}
+      onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          e.currentTarget.querySelector("button")?.focus();
+        }
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onPointerDown={(e) => {
+          pointerType.current = e.pointerType;
+        }}
+        onClick={() => {
+          // A mouse has already opened it on hover, so a click keeps it open instead of toggling.
+          if (pointerType.current === "mouse") show();
+          else setOpen((o) => !o);
+          pointerType.current = "";
+        }}
+        className={`flex items-center gap-[6px] h-[32px] text-[16px] leading-[30px] font-bold text-white whitespace-nowrap transition-colors ${
+          active ? "-ml-[19px] px-[19px] rounded-full bg-[#E6007E] hover:bg-[#cc0070]" : open ? "text-[#EC008C]" : "hover:text-[#EC008C]"
+        }`}
+      >
+        More
+        <svg viewBox="0 0 12 12" className={`w-[12px] h-[12px] transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true">
+          <path {...STROKE} strokeWidth={2} d="M2.5 4.5L6 8L9.5 4.5" />
+        </svg>
+      </button>
+
+      <div
+        id={menuId}
+        className={`absolute top-full pt-[14px] transition-[opacity,translate,visibility] duration-200 -left-[19px] ${
+          open ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"
+        }`}
+      >
+        <ul className="list-none m-0 w-[264px] rounded-[16px] border border-white/10 bg-[#111111] p-2 shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+          {MORE_LINKS.map((l) => {
+            const current = pathname.startsWith(l.href);
+            return (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-current={current ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="group/item flex flex-col gap-[2px] rounded-[10px] px-4 py-3 transition-colors hover:bg-[#252525] focus-visible:bg-[#252525] focus-visible:outline-none"
+                >
+                  <span
+                    className={`text-[15px] leading-[1.3] font-semibold transition-colors ${
+                      current ? "text-[#EC008C]" : "text-white group-hover/item:text-[#EC008C]"
+                    }`}
+                  >
+                    {l.label}
+                  </span>
+                  <span className="text-[12px] leading-[1.4] font-normal text-[#BDBDBD]">{l.note}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </li>
   );
 }
 
@@ -157,6 +270,7 @@ export function Header({ overlay = false }: HeaderProps) {
               </li>
             );
           })}
+          <MoreMenu pathname={pathname} />
         </ul>
 
         <a

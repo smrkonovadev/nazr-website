@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
+import { MOBILE_ASSETS, MobileButton, MobileSectionHeader } from "./BusinessMobile";
 
 interface IncludeItem {
   lead?: string;
@@ -246,14 +247,163 @@ function OfferCard({
   );
 }
 
+// ---------- Mobile (Figma "02 Solutions", node 426:15851) ----------
+
+interface MobileOfferCard {
+  number: string;
+  title: string;
+  subtitle: string;
+  bullets: string[];
+  ctaLabel: string;
+  image: string;
+  imageAlt: string;
+  featured?: boolean;
+}
+
+const MOBILE_OFFER_CARDS: MobileOfferCard[] = [
+  {
+    number: "01",
+    title: "Safety Products",
+    subtitle: "Carried, gifted and loved.",
+    bullets: [
+      "On Me spray that glows in the dark",
+      "Sip Check anti-spiking drink seals",
+      "Co-branded gifting kits",
+    ],
+    ctaLabel: "Enquire About Products",
+    image: `${MOBILE_ASSETS}/offer-products.png`,
+    imageAlt: "Sip Check drink seals and the On Me safety spray",
+  },
+  {
+    number: "02",
+    title: "The NAZR App",
+    subtitle: "Help, always one tap away.",
+    bullets: [
+      "SOS with live location and audio",
+      "Shield Mode journey check-ins",
+      "A Trusted Circle of up to five",
+    ],
+    ctaLabel: "Enquire About the App",
+    image: `${MOBILE_ASSETS}/offer-app.png`,
+    imageAlt: "Hand holding a phone running the NAZR App",
+  },
+  {
+    number: "03",
+    title: "Institutional Dashboard",
+    subtitle: "See your community's safety, and act on it.",
+    bullets: [
+      "Branded app space, verified logins",
+      "SOS alerts to your on-site team",
+      "Broadcasts, zones, anonymous reports",
+    ],
+    ctaLabel: "Book a Demo",
+    image: `${MOBILE_ASSETS}/offer-dashboard.png`,
+    imageAlt: "NAZR Partner Dashboard on a laptop with the companion phone app",
+    featured: true,
+  },
+  {
+    number: "04",
+    title: "Safety Programmes",
+    subtitle: "One partner for every layer of safety.",
+    bullets: ["App, dashboard, workshops and review", "Pilot first, then a phased roll-out"],
+    ctaLabel: "Enquire About Programmes",
+    image: `${MOBILE_ASSETS}/offer-programmes.png`,
+    imageAlt: "Woman holding a phone running the NAZR SOS screen in a crowded venue",
+  },
+  {
+    number: "05",
+    title: "Workplace & Venue Workshops",
+    subtitle: "Confidence that outlasts the session.",
+    bullets: [
+      "Game-based awareness workshops",
+      "Self-defence with partner coaches",
+      "Sessions for parents and staff",
+    ],
+    ctaLabel: "Enquire About Workshops",
+    image: `${MOBILE_ASSETS}/offer-workshops.png`,
+    imageAlt: "Participants at an on-ground NAZR self-defence session",
+  },
+];
+
+function OffersMobile() {
+  return (
+    <div className="md:hidden flex flex-col gap-6">
+      <MobileSectionHeader
+        eyebrow="What We Offer"
+        title="Everything we build for organisations."
+        intro="Made to order. Pick one piece, combine a few, or plug in the whole ecosystem."
+      />
+
+      <div className="flex flex-col gap-3">
+        {MOBILE_OFFER_CARDS.map((card) => (
+          <article
+            key={card.number}
+            className={`flex flex-col overflow-hidden rounded-[16px] ${
+              card.featured ? "bg-[#111111] border-2 border-[#E6007E]" : "bg-white"
+            }`}
+          >
+            <div className="relative w-full h-[180px] shrink-0">
+              <Image src={card.image} alt={card.imageAlt} fill sizes="358px" className="object-cover" />
+            </div>
+
+            <div className={`${INTER} flex flex-col items-start gap-2 p-5`}>
+              <div className="flex items-center gap-3">
+                <span className="font-semibold text-[15px] leading-[1.2] text-[#E6007E]">{card.number}</span>
+                {card.featured && (
+                  <span className="rounded-[999px] border border-[#E6007E] px-3 py-1.5 font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] whitespace-nowrap">
+                    Pilots open
+                  </span>
+                )}
+              </div>
+              <h3
+                className={`${ANTON} m-0 w-full text-[24px] leading-[1.1] uppercase ${
+                  card.featured ? "text-white" : "text-[#111111]"
+                }`}
+              >
+                {card.title}
+              </h3>
+              <p className="m-0 w-full font-semibold text-[14px] leading-[1.4] text-[#E6007E]">{card.subtitle}</p>
+              <ul
+                className={`list-none m-0 p-0 w-full text-[14px] leading-[1.55] ${
+                  card.featured ? "text-white/88" : "text-[#111111]/80"
+                }`}
+              >
+                {card.bullets.map((bullet) => (
+                  <li key={bullet} className="whitespace-pre-wrap">{`•  ${bullet}`}</li>
+                ))}
+              </ul>
+              <span aria-hidden="true" className="block h-1" />
+              <MobileButton href="/support" size="md" fullWidth={false}>
+                {card.ctaLabel}
+              </MobileButton>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-3 rounded-[14px] bg-white p-5">
+        <p className={`${INTER} m-0 font-semibold text-[16px] leading-[1.4] text-[#111111]`}>
+          Not sure where to start? We&apos;ll recommend the right mix.
+        </p>
+        <MobileButton href="/support" size="md">
+          Book a Demo
+        </MobileButton>
+      </div>
+    </div>
+  );
+}
+
 export function BusinessOffersSection() {
   return (
     <section
+      id="what-we-offer"
       aria-labelledby="what-we-offer-heading"
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-4 py-12 flex flex-col gap-10 md:w-[1440px] md:min-h-[2604px] md:p-[120px] md:gap-[56px]"
     >
+      <OffersMobile />
+
       {/* ---------- Row 1: Section Header & Right Intro Copy ---------- */}
-      <div className="flex flex-col gap-5 md:w-[1200px] md:h-[178px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
+      <div className="max-md:hidden flex flex-col gap-5 md:w-[1200px] md:h-[178px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start md:flex-1">
           <p
             className={`${INTER} m-0 mb-3 flex items-center gap-3 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
@@ -282,14 +432,14 @@ export function BusinessOffersSection() {
       </div>
 
       {/* ---------- Row 2: Cards 01 & 02 ---------- */}
-      <div className="grid grid-cols-1 gap-6 md:w-[1200px] md:h-[742px] md:grid-cols-2 md:gap-[24px]">
+      <div className="max-md:hidden grid grid-cols-1 gap-6 md:w-[1200px] md:h-[742px] md:grid-cols-2 md:gap-[24px]">
         {TOP_CARDS.map((card) => (
           <OfferCard key={card.number} card={card} desktopHeightClass="md:h-[742px]" />
         ))}
       </div>
 
       {/* ---------- Row 3: Card 03 (Featured Institution Layer) ---------- */}
-      <article className="w-full rounded-[24px] border-2 border-[#EC008C] bg-[#161616] text-white opacity-100 overflow-hidden flex flex-col md:w-[1200px] md:h-[464px] md:flex-row">
+      <article className="max-md:hidden w-full rounded-[24px] border-2 border-[#EC008C] bg-[#161616] text-white opacity-100 overflow-hidden flex flex-col md:w-[1200px] md:h-[464px] md:flex-row">
         {/* Left Image (560 x 460 inside 2px border) */}
         <div className="relative w-full h-[250px] md:w-[560px] md:h-[460px] shrink-0 overflow-hidden bg-[#111111]">
           <Image
@@ -353,14 +503,14 @@ export function BusinessOffersSection() {
       </article>
 
       {/* ---------- Row 4: Cards 04 & 05 ---------- */}
-      <div className="grid grid-cols-1 gap-6 md:w-[1200px] md:grid-cols-2 md:gap-[24px]">
+      <div className="max-md:hidden grid grid-cols-1 gap-6 md:w-[1200px] md:grid-cols-2 md:gap-[24px]">
         {BOTTOM_CARDS.map((card) => (
           <OfferCard key={card.number} card={card} desktopHeightClass="md:min-h-[670px]" />
         ))}
       </div>
 
       {/* ---------- Bottom Prompt & CTA ---------- */}
-      <div className="flex flex-col items-center justify-center gap-4 pt-2 md:w-[1200px] md:flex-row md:gap-6">
+      <div className="max-md:hidden flex flex-col items-center justify-center gap-4 pt-2 md:w-[1200px] md:flex-row md:gap-6">
         <p
           className={`${INTER} m-0 font-semibold text-[16px] md:text-[18px] leading-[1.4] tracking-[0] text-[#111111] text-center`}
         >

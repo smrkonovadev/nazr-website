@@ -5,7 +5,8 @@ import { NAZR_360, ON_ME, SIP_CHECK, formatPrice } from "./products";
 
 // Figma WebReDesign "04 Choose Your Safety Tool" (node 260:1038). The grey band runs from y 3373 to
 // 3824 of the Figma page (1440 x 451). The table spans x 417 to 1385; its columns end at the two
-// dividers (x 899 and 1141), so the product columns are centred on 786, 1020 and 1263.
+// dividers (x 899 and 1141), so the product columns are centred on 786, 1020 and 1263. The heading,
+// copy and table are desktop only; mobile has its own block below.
 
 const COLUMNS = [
   { product: ON_ME, thumb: "w-[26px] md:w-[37.91px]" },
@@ -95,15 +96,153 @@ const ROWS: Row[] = [
   },
 ];
 
-export function ShopCompare() {
+// Mobile: "Compare" (423:11006) of "ShopPage - mobile". Three price cards, then each row as a white bar
+// whose three cells sit under the cards.
+const CARDS = [
+  { product: ON_ME, tag: "01", image: "top-[7px] w-[49.4px] h-[94px]", best: false },
+  { product: SIP_CHECK, tag: "02", image: "top-[7px] w-[82.9px] h-[94px]", best: false },
+  { product: NAZR_360, tag: "BEST VALUE", image: "top-[9.8px] w-[91px] h-[88.4px]", best: true },
+];
+
+const COLS = "grid grid-cols-3 gap-[10.5px] px-[2px]";
+
+function Check({ name }: { name: string }) {
   return (
-    <section className="relative w-full bg-[#F5F5F5] text-[#111111] px-5 pt-12 pb-14 md:p-0 md:h-[451px]">
-      <h2 className={`${ANTON} m-0 uppercase text-[44px] leading-[48px] md:absolute md:left-[40px] md:top-[93.5px] md:text-[64px] md:leading-[65px] md:whitespace-nowrap`}>
+    <svg viewBox="0 0 20 20" className="w-5 h-5" role="img" aria-label={`${name}: yes`}>
+      <circle cx="10" cy="10" r="10" fill="#E6007E" />
+      <path d="M5.5 10.2L8.5 13L14.5 7" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Dash({ name }: { name: string }) {
+  return <span role="img" aria-label={`${name}: no`} className="block w-[14px] h-[2px] rounded-full bg-[#BDBDBD]" />;
+}
+
+const SPRAY = [true, false, true];
+const STICKER = [false, true, true];
+const BEST_FOR: ReactNode[] = [
+  <>On-the-go<br />safety</>,
+  <>Drink safety<br />on nights out</>,
+  <>Both tools,<br />together</>,
+];
+
+/** Each bar: its label, height, top margins of label and bar, and the cell for column i. */
+const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: number, name: string) => ReactNode }[] = [
+  {
+    label: "Personal safety spray",
+    height: "h-[43px]",
+    gaps: ["mt-4", "mt-1"],
+    cell: (i, name) => (SPRAY[i] ? <Check name={name} /> : <Dash name={name} />),
+  },
+  {
+    label: "Anti-spiking drink sticker",
+    height: "h-[43px]",
+    gaps: ["mt-[7px]", "mt-2"],
+    cell: (i, name) => (STICKER[i] ? <Check name={name} /> : <Dash name={name} />),
+  },
+  {
+    label: "Best for",
+    height: "h-[44px]",
+    gaps: ["mt-3", "mt-[2px]"],
+    cell: (i, name) => (
+      <>
+        <span className="sr-only">{name}: </span>
+        {BEST_FOR[i]}
+      </>
+    ),
+  },
+];
+
+function CompareMobile() {
+  return (
+    <div className="px-4 pt-[18px] pb-[26px] md:hidden">
+      <p className={`${INTER} m-0 flex items-center gap-2 text-[11px] leading-[13px] font-bold text-[#E6007E]`}>
+        <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
+        COMPARE THE TOOLS
+      </p>
+      <h2 className={`${ANTON} m-0 mt-[6px] uppercase text-[36px] leading-[43px]`}>
         Choose your
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:text-[18px] md:leading-[25px] md:whitespace-nowrap`}>
+      <p className={`${INTER} m-0 mt-[10px] text-[14px] leading-[18px] text-[#5C5C5C]`}>
+        Compare the tools, explore their features and
+        <br />
+        find what suits your everyday needs.
+      </p>
+
+      <ul className={`list-none m-0 mt-[22px] ${COLS}`}>
+        {CARDS.map(({ product, tag, image, best }) => (
+          <li
+            key={product.id}
+            className={`flex flex-col items-center h-[225px] rounded-[14px] border ${best ? "bg-[#FDEAF4] border-[#E6007E]" : "bg-white border-[#E4E4E4]"}`}
+          >
+            <p className={`${INTER} m-0 mt-[10px] text-[10px] leading-[12px] font-bold ${best ? "text-[#E6007E]" : "text-[#5C5C5C]"}`}>{tag}</p>
+            <div className={`relative mt-[5px] self-stretch mx-[5px] h-[108px] rounded-[10px] ${best ? "bg-white" : "bg-[#F5F5F5]"}`}>
+              <div className={`absolute left-1/2 -translate-x-1/2 ${image}`}>
+                <Image src={product.image} alt="" fill sizes="92px" className="object-contain" />
+              </div>
+            </div>
+            <h3 className={`${ANTON} m-0 mt-[5px] text-[20px] leading-[30px] whitespace-nowrap`}>{product.name}</h3>
+            <p className={`${INTER} m-0 flex flex-col items-center`}>
+              <span className="text-[11px] leading-[13px] text-[#9A9A9A] line-through decoration-[#9A9A9A]">
+                <span className="sr-only">Was </span>
+                {formatPrice(product.originalPrice)}
+              </span>
+              <span className="mt-[2px] text-[22px] leading-[27px] font-bold">{formatPrice(product.price)}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      {BARS.map((bar) => (
+        <div key={bar.label}>
+          <p className={`${INTER} m-0 px-[2px] text-[12px] leading-[15px] font-bold ${bar.gaps[0]}`}>{bar.label}</p>
+          <ul className={`list-none m-0 rounded-[10px] bg-white ${bar.height} ${COLS} ${bar.gaps[1]}`}>
+            {CARDS.map(({ product }, i) => (
+              <li
+                key={product.id}
+                className={`${INTER} relative flex items-center justify-center text-center text-[12px] leading-[15px] text-[#333333] ${
+                  i < 2 ? "after:absolute after:right-[-5.75px] after:top-1/2 after:-translate-y-1/2 after:w-px after:h-[25px] after:bg-[#E4E4E4]" : ""
+                }`}
+              >
+                {bar.cell(i, product.name)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div className={`mt-[22px] ${COLS}`}>
+        {CARDS.map(({ product, best }) => (
+          <a
+            key={product.id}
+            href={`#${product.id}`}
+            aria-label={`Shop ${product.name}`}
+            className={`${INTER} flex items-center justify-center h-[42px] rounded-[10px] text-white text-[12px] leading-[15px] font-bold transition-colors ${
+              best ? "bg-[#E6007E] hover:bg-[#cc0070]" : "bg-[#111111] hover:bg-black"
+            }`}
+          >
+            Shop now
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ShopCompare() {
+  return (
+    <section id="compare" className="relative w-full bg-[#F5F5F5] text-[#111111] md:h-[451px]">
+      <CompareMobile />
+
+      <h2 className={`${ANTON} m-0 uppercase text-[44px] leading-[48px] max-md:hidden md:absolute md:left-[40px] md:top-[93.5px] md:text-[64px] md:leading-[65px] md:whitespace-nowrap`}>
+        Choose your
+        <br />
+        safety tool.
+      </h2>
+      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] max-md:hidden md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:text-[18px] md:leading-[25px] md:whitespace-nowrap`}>
         Compare the tools, explore their <br className="hidden md:block" />
         features and find what suits <br className="hidden md:block" />
         your everyday needs.
@@ -112,7 +251,7 @@ export function ShopCompare() {
       <span aria-hidden="true" className="hidden md:block absolute left-[899px] top-[20px] w-px h-[330px] bg-[#BDBDBD]/50" />
       <span aria-hidden="true" className="hidden md:block absolute left-[1141px] top-[32px] w-px h-[330px] bg-[#BDBDBD]/50" />
 
-      <table className={`${INTER} mt-8 w-full table-fixed border-collapse text-[12px] leading-[16px] md:mt-0 md:absolute md:left-[417px] md:top-[36px] md:w-[968px] md:text-[15px] md:leading-[18px]`}>
+      <table className={`${INTER} mt-8 w-full max-md:hidden table-fixed border-collapse text-[12px] leading-[16px] md:mt-0 md:absolute md:left-[417px] md:top-[36px] md:w-[968px] md:text-[15px] md:leading-[18px]`}>
         <colgroup>
           <col className="w-[34%] md:w-[256px]" />
           <col className="md:w-[226px]" />

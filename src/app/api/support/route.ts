@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendZeptoMail, supportReceiver, SUPPORT_SENDER } from "@/lib/zeptomail";
 
 export async function POST(req: Request) {
   try {
@@ -11,16 +12,8 @@ export async function POST(req: Request) {
       );
     }
 
-    let rawToken = (process.env.ZEPTOMAIL_TOKEN || "").trim();
-    if (!rawToken) {
-      rawToken = "Zoho-enczapikey PHtE6r0FQb/tj2V78BBVs/LrH8X2N4x49O0xLARH5oYQCvcAGU1T+YwqkmWxrR0uUPgUFPfIzIpr47zOt+mHJjvuZG4ZVWqyqK3sx/VYSPOZsbq6x00aslkadkLdV4DscNJr0SPes97TNA==";
-    }
-    const authToken = rawToken.startsWith("Zoho-enczapikey")
-      ? rawToken
-      : `Zoho-enczapikey ${rawToken}`;
-
-    const senderEmail = "support@nazrco.in";
-    const receiverEmail = process.env.SUPPORT_RECEIVER_EMAIL || "support@nazrco.in";
+    const senderEmail = SUPPORT_SENDER;
+    const receiverEmail = supportReceiver();
 
     const payload = {
       from: {
@@ -55,42 +48,14 @@ export async function POST(req: Request) {
       `,
     };
 
-    // Try ZeptoMail India endpoint first, fallback to Global .com endpoint
-    const endpoints = [
-      "https://api.zeptomail.in/v1.1/email",
-      "https://api.zeptomail.com/v1.1/email",
-    ];
-
-    let response: Response | null = null;
-    let lastError: any = null;
-
-    for (const url of endpoints) {
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers: {
-            Authorization: authToken,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-
-        if (res.ok) {
-          return NextResponse.json({ success: true, message: "Email sent successfully!" });
-        }
-
-        const errJson = await res.json().catch(() => ({}));
-        console.error(`ZeptoMail error from ${url}:`, errJson);
-        lastError = errJson;
-        response = res;
-      } catch (err) {
-        console.error(`Fetch error for ${url}:`, err);
-      }
+    const result = await sendZeptoMail(payload);
+    if (result.ok) {
+      return NextResponse.json({ success: true, message: "Email sent successfully!" });
     }
 
     return NextResponse.json(
-      { error: "Failed to send email via ZeptoMail.", details: lastError },
-      { status: response ? response.status : 401 }
+      { error: "Failed to send email via ZeptoMail.", details: result.details },
+      { status: result.status }
     );
   } catch (error) {
     console.error("Error sending support email:", error);

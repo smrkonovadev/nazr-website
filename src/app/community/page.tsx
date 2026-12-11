@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import { Header } from "@/components/ui/Header";
+import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { CommunityHero, CommunityMarquee } from "@/components/community/CommunityHero";
+import { CommunityInitiatives } from "@/components/community/CommunityInitiatives";
+import { CommunityCampaigns } from "@/components/community/CommunityCampaigns";
+import { CommunityEvents } from "@/components/community/CommunityEvents";
+import { CommunityStories } from "@/components/community/CommunityStories";
+import { CommunityJoin } from "@/components/community/CommunityJoin";
+import { CommunityStayConnected } from "@/components/community/CommunityStayConnected";
+
+const TITLE = "The NAZR Community | Safety Awareness, Workshops & Events";
+const DESCRIPTION =
+  "Join the NAZR community: women's safety awareness, personal safety education, campaigns, workshops and events where safety conversations matter.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ["NAZR community", "women safety awareness", "safety workshops India", "NAZR events", "personal safety education"],
+  alternates: {
+    canonical: "/community",
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://www.nazrco.in/community",
+    siteName: "NAZR",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+};
+
+// Figma WebReDesign "CommunityPage - Desktop" (node 528:8179) and "Community Page - Mobile"
+// (node 426:14983). The footer comes from the root layout.
+export default function CommunityPage() {
+  return (
+    <main className="flex flex-col min-h-screen w-full bg-[#111111]">
+      <DesktopScaler bgColor="#111111">
+        <Header />
+        <CommunityHero />
+        <CommunityMarquee />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#111111">
+        <CommunityInitiatives />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#252525">
+        <CommunityCampaigns />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#F5F5F5">
+        <CommunityEvents />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#111111">
+        <CommunityStories />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#E6007E">
+        <CommunityJoin />
+      </DesktopScaler>
+      <DesktopScaler bgColor="#111111">
+        <CommunityStayConnected />
+      </DesktopScaler>
+    </main>
+  );
+}

@@ -1,0 +1,315 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Download } from "lucide-react";
+import { POSTS, type Post } from "@/components/blog/posts";
+import { LatestBlogs, type CardPost } from "./LatestBlogs";
+import { OrgResources } from "./OrgResources";
+import { CATEGORIES, GUIDES, articleCount, categorySlug, postsIn, type Guide } from "./resourcesData";
+import {
+  ANTON,
+  Arrow,
+  BUTTON_OUTLINE_LIGHT,
+  BUTTON_PRIMARY,
+  BUTTON_PRIMARY_FIT,
+  Eyebrow,
+  INTER,
+  OUTLINE_TAG,
+} from "./ui";
+
+// Figma WebReDesign "ResourcesPage - Desktop" (node 426:18743, the md: classes) and "ResourcesPage - Mobile"
+// (426:19710, the base classes), between the site header and footer: 01 hero, 02 featured blog, 03 latest blogs,
+// 04 explore by category, 05 safety guides and downloads, 06 resources for organisations, 07 final call to action.
+
+const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:leading-[0.95]`;
+
+/** Anton on mobile, Bebas Neue on desktop (the desktop design's category and closing headings). */
+const ANTON_TO_BEBAS = "font-[family-name:var(--font-anton)] md:font-[family-name:var(--font-bebas)]";
+
+/** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
+const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:rounded-full md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
+
+/* ---------- 01 Hero (426:18744) ---------- */
+
+function Hero() {
+  return (
+    <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 pt-6 pb-12 md:px-[120px] md:pt-16 md:pb-[100px]">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
+        <div className="flex flex-col items-start gap-4 md:w-[596px] md:shrink-0 md:gap-6">
+          <Eyebrow>Resources &amp; Insights</Eyebrow>
+          <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
+            Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
+          </h1>
+          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/[0.72] md:text-[18px] md:leading-[1.6] md:text-[#BDBDBD]`}>
+            Blogs, safety guides and downloadable resources on personal safety, drink safety and everyday awareness, all in one
+            place.
+          </p>
+          <Link href="#latest" className={`${BUTTON_PRIMARY_FIT} group`}>
+            Explore Resources
+            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        {/* The photo leads on mobile. */}
+        <div className="relative order-first h-[300px] w-full overflow-hidden rounded-[12px] md:order-none md:h-[560px] md:w-[540px] md:shrink-0 md:rounded-[24px]">
+          <Image
+            src="/images/resources/hero-editorial.webp"
+            alt="A woman in black walking past a stone wall"
+            fill
+            priority
+            sizes="(min-width: 768px) 540px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 02 Featured Blog (426:18752) ---------- */
+
+function FeaturedBlog({ post }: { post: Post }) {
+  return (
+    <section aria-label="Featured blog" className="flex w-full flex-col gap-5 bg-white px-4 py-12 md:gap-12 md:p-[120px]">
+      <Eyebrow>Featured Blog</Eyebrow>
+      {/* Figma's card is 1220 wide (527 image + 693 copy), 20px past the right margin. */}
+      <Link
+        href={`/blog/${post.slug}`}
+        className="group flex flex-col gap-4 overflow-hidden rounded-[14px] border border-[#111111]/[0.12] bg-[#F5F5F5] px-3 pt-3 pb-4 md:h-[534px] md:w-[1220px] md:max-w-none md:flex-row md:gap-0 md:rounded-[24px] md:border-0 md:p-0"
+      >
+        <div className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-[12px] md:h-full md:w-[527px] md:rounded-none">
+          <Image
+            src={post.thumb ?? post.image}
+            alt={post.imageAlt}
+            fill
+            sizes="(min-width: 768px) 527px, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+        <div className="flex min-w-0 flex-col items-start justify-center gap-3 px-1 md:flex-1 md:gap-4 md:px-12">
+          <div className="flex flex-wrap items-center gap-[10px]">
+            <span className={OUTLINE_TAG}>{post.topic}</span>
+            <span className={`${INTER} text-[12px] leading-normal text-[#111111]/[0.48] md:leading-[1.5] md:text-[#5C5C5C]`}>
+              {post.date ? `${post.date}  ·  ${post.readTime}` : post.readTime}
+            </span>
+          </div>
+          <h2 className={`${ANTON} m-0 text-[28px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>{post.title}</h2>
+          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
+            {post.excerpt}
+          </p>
+          <span className={BUTTON_PRIMARY}>
+            Read Article
+            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </div>
+      </Link>
+    </section>
+  );
+}
+
+/* ---------- 03 Latest Blogs (426:18764) ---------- */
+
+function toCard(post: Post): CardPost {
+  return {
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    topic: post.topic,
+    category: categorySlug(post.topic),
+    readTime: post.readTime,
+    image: post.card ?? post.thumb ?? post.image,
+    imagePosition: post.card ? post.cardPosition : undefined,
+    featured: post.featured,
+  };
+}
+
+function LatestSection({ category }: { category: string }) {
+  // Filters only for categories that have articles ("show if enough articles").
+  const filters = CATEGORIES.filter((c) => postsIn(c.slug).length > 0).map(({ slug, label }) => ({ slug, label }));
+  const initial = filters.some((f) => f.slug === category) ? category : "all";
+
+  return (
+    <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-14 md:gap-12 md:p-[120px]">
+      <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
+        <div className="flex flex-col gap-4">
+          <Eyebrow>Latest Blogs</Eyebrow>
+          <h2 id="latest-heading" className={`${H2} text-[#111111]`}>
+            Fresh from the NAZR blog.
+          </h2>
+        </div>
+        <Link href="/blog" className={`${VIEW_ALL} group`}>
+          View All
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+      {/* key: a category card link to another category starts the grid on that filter */}
+      <LatestBlogs key={initial} posts={POSTS.map(toCard)} filters={filters} initial={initial} />
+    </section>
+  );
+}
+
+/* ---------- 04 Explore by Category (426:18846) ---------- */
+
+function ExploreByCategory() {
+  const cards = CATEGORIES.filter((c) => c.image);
+  return (
+    <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 py-14 md:gap-12 md:p-[120px]">
+      <div className="flex flex-col gap-4">
+        <Eyebrow>Explore by Category</Eyebrow>
+        <h2 id="category-heading" className={`${ANTON_TO_BEBAS} m-0 text-[40px] leading-none uppercase text-white md:text-[64px] md:leading-[0.95]`}>
+          Find what matters to you.
+        </h2>
+      </div>
+      <ul className="m-0 grid list-none grid-cols-2 gap-[10px] p-0 md:grid-cols-4 md:gap-5">
+        {cards.map((c) => {
+          const count = postsIn(c.slug).length;
+          return (
+            <li key={c.slug} className="min-w-0">
+              <Link
+                href={`/resources?category=${c.slug}#latest`}
+                className="group relative flex h-full flex-col overflow-hidden rounded-[14px] bg-white/[0.06] md:rounded-[20px] md:bg-[#252525]"
+              >
+                <div className="relative h-[150px] w-full overflow-hidden md:h-[240px]">
+                  <Image
+                    src={c.image!}
+                    alt={c.imageAlt ?? ""}
+                    fill
+                    sizes="(min-width: 768px) 285px, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="flex min-h-[84px] flex-1 items-start justify-between gap-1 pt-3 pr-12 pb-[14px] pl-3 md:min-h-0 md:items-center md:pt-5 md:pr-[22px] md:pb-[22px] md:pl-[22px]">
+                  <div className="flex min-w-0 flex-col gap-[6px] md:gap-1">
+                    <h3 className={`${ANTON_TO_BEBAS} m-0 text-[18px] leading-none uppercase text-white md:text-[32px]`}>{c.label}</h3>
+                    <p className={`${INTER} m-0 text-[12px] leading-normal text-white/[0.48] md:leading-[1.5] md:text-[#BDBDBD]`}>
+                      {articleCount(count)}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-[10px] bottom-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-white transition-transform group-hover:translate-x-0.5 md:static md:size-10"
+                  >
+                    <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth className="size-[14px] md:size-[18px]" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- 05 Safety Guides & Downloads (426:18884) ---------- */
+
+// Mobile (426:19908): cover and copy side by side over a full-width Download button. On desktop the wrapper
+// is display: contents, so cover, copy and button sit in one row.
+const GUIDE_CHIP = `${INTER} inline-flex items-center rounded-full px-[10px] py-[6px] text-[11px] leading-normal font-semibold tracking-[1.76px] uppercase whitespace-nowrap md:text-[12px] md:leading-[1.2] md:tracking-[1.68px]`;
+
+function GuideRow({ guide }: { guide: Guide }) {
+  const free = guide.access.toLowerCase() === "free";
+  return (
+    <li className="flex flex-col gap-[14px] rounded-[14px] bg-[#F5F5F5] p-4 md:flex-row md:items-center md:gap-7 md:rounded-[20px] md:p-5 md:pr-7">
+      <div className="flex items-start gap-[14px] md:contents">
+        <div
+          aria-hidden="true"
+          className="flex h-24 w-[72px] shrink-0 flex-col justify-between rounded-[8px] bg-[#111111] px-2 py-[10px] md:h-[128px] md:w-[96px] md:rounded-[12px] md:px-[14px] md:py-4 md:[filter:drop-shadow(0_8px_10px_rgba(0,0,0,0.15))]"
+        >
+          <div className="contents md:flex md:flex-col md:gap-[10px]">
+            <span className="block h-[3px] w-5 bg-[#E6007E] md:h-1 md:w-8" />
+            <span className={`${ANTON_TO_BEBAS} text-[11px] leading-none text-white uppercase md:text-[22px]`}>{guide.kind}</span>
+          </div>
+          <span className="flex items-baseline gap-[2px]">
+            <span className={`${ANTON_TO_BEBAS} text-[14px] leading-none text-white md:text-[32px]`}>NAZR</span>
+            <span className={`${INTER} text-[7px] font-semibold tracking-[0.84px] text-[#E6007E] md:hidden`}>PDF</span>
+          </span>
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+          <div className="flex items-center gap-2">
+            <span className={`${GUIDE_CHIP} text-white md:py-1 ${free ? "bg-[#E6007E]" : "bg-[#111111]"}`}>{guide.access}</span>
+            <span
+              className={`${GUIDE_CHIP} border-[1.5px] border-[#E6007E] text-[#E6007E] md:border md:px-3 md:py-[6px]`}
+            >
+              {guide.format}
+            </span>
+          </div>
+          <h3 className={`${ANTON} m-0 text-[24px] leading-none text-[#111111] md:text-[22px] md:leading-[1.3]`}>{guide.title}</h3>
+          <p className={`${INTER} m-0 text-[12px] leading-[1.4] text-[#111111]/[0.48] md:text-[14px] md:leading-[1.55] md:text-[#5C5C5C]`}>
+            {guide.description}
+          </p>
+        </div>
+      </div>
+      <a
+        href={guide.href}
+        download
+        className={`${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:rounded-full md:py-[14px] md:pr-[22px] md:pl-5`}
+      >
+        <Download aria-hidden="true" size={16} strokeWidth={2} absoluteStrokeWidth />
+        Download
+        <span className="sr-only">{`${guide.title} (${guide.format})`}</span>
+      </a>
+    </li>
+  );
+}
+
+function GuidesSection() {
+  if (GUIDES.length === 0) return null;
+  return (
+    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:p-[120px]">
+      <div className="flex flex-col gap-4">
+        <Eyebrow>Safety Guides &amp; Downloads</Eyebrow>
+        <h2 id="guides-heading" className={`${H2} text-[#111111]`}>
+          Guides, checklists and PDFs.
+        </h2>
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-4">
+        {GUIDES.map((g) => (
+          <GuideRow key={g.href} guide={g} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- 07 Final CTA (426:18967) ---------- */
+
+function FinalCta() {
+  return (
+    <section
+      aria-labelledby="resources-cta-heading"
+      className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-16 text-center md:gap-7 md:p-[120px]"
+    >
+      <Eyebrow>Keep Learning</Eyebrow>
+      <h2
+        id="resources-cta-heading"
+        className={`${ANTON_TO_BEBAS} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}
+      >
+        Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
+      </h2>
+      <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:gap-4 md:pt-0">
+        <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
+          Explore NAZR Products
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+        <Link href="/nazrapp" className={`${BUTTON_OUTLINE_LIGHT} group`}>
+          Discover the NAZR App
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function ResourcesPage({ category }: { category: string }) {
+  const featured = POSTS.find((p) => p.featured);
+  return (
+    <div className="flex w-full flex-col">
+      <Hero />
+      {featured && <FeaturedBlog post={featured} />}
+      <LatestSection category={category} />
+      <ExploreByCategory />
+      <GuidesSection />
+      <OrgResources />
+      <FinalCta />
+    </div>
+  );
+}

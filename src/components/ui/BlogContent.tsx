@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { POSTS } from "@/components/blog/posts";
 
 const categories = [
   "View all",
@@ -13,53 +14,8 @@ const categories = [
   "Community"
 ];
 
-const posts = [
-  {
-    slug: "women-pretend-phone",
-    image: "/images/new52.webp",
-    category: "Psychology",
-    readTime: "5 min read",
-    title: "Women Pretend to Be on the Phone When Walking Alone: The Psychology Behind the Habit",
-    excerpt: "Millions of women pretend to be on the phone when walking alone, often without questioning why. This article unpacks the psychology behind the habit, invisible safety work, and the mental load of everyday preparedness.",
-    featured: true,
-  },
-  {
-    slug: "drink-spiking",
-    image: "/images/new53.webp",
-    category: "Safety",
-    readTime: "4 min read",
-    title: "India's Drink-Spiking Conversation Is Changing and Preparedness Is Changing With It",
-    excerpt: "Drink spiking prevention starts long before a drink is left unattended. Learn how psychology, everyday safety behaviours, and preparedness shape a smarter approach to protecting your drink.",
-    featured: false,
-  },
-  {
-    slug: "soft-girl-sharp-instincts",
-    image: "/images/new54.webp",
-    category: "Culture",
-    readTime: "6 min read",
-    title: "Soft Girl, Sharp Instincts: Feminine Aesthetics Meets Personal Preparedness",
-    excerpt: "Looking soft and thinking strategically are no longer opposites. Discover how feminine aesthetics and personal preparedness are reshaping confidence, identity and everyday carry culture.",
-    featured: false,
-  },
-  {
-    slug: "share-your-location",
-    image: "/images/new55.webp",
-    category: "Product",
-    readTime: "5 min read",
-    title: "\"SHARE YOUR LOCATION\" REPLACED \"TEXT ME WHEN YOU'RE HOME\": HOW DIGITAL CHECK-INS CHANGED PERSONAL SAFETY",
-    excerpt: "\"Share your location\" has quietly replaced \"text me when you're home.\" Understand how digital check-ins became a modern safety habit, and what they reveal about trust, preparedness, and women's everyday behaviour.",
-    featured: false,
-  },
-  {
-    slug: "preparedness-becomes-instinct",
-    image: "/images/new56.webp",
-    category: "Community",
-    readTime: "5 min read",
-    title: "Preparedness Becomes Instinct Long Before It Becomes an Action",
-    excerpt: "Preparedness rarely begins in an emergency. It is built through small, repeated safety habits that become instinct over time. Understand the behavioural psychology behind automatic preparedness.",
-    featured: false,
-  },
-];
+// Shared with the article pages (/blog/[slug]).
+const posts = POSTS;
 
 export function BlogContent() {
   const [activeCategory, setActiveCategory] = useState("View all");

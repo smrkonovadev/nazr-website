@@ -10,6 +10,10 @@ import { ANTON, INTER } from "@/components/home/shared";
 // The two phones play the app's SOS animations (previously used by HowSosWorksSection): "Your phone"
 // shows the SOS-active screen, "Riya's phone" follows the guardian side of the active step. The steps
 // advance on their own while the section is on screen, and each one can be picked by hand.
+//
+// Mobile follows "Section / How SOS Works" on "AppPage - Mobile" (426:13900): a light rounded card with
+// the heading centred, then your phone, the steps (426:13917) and Riya's phone, all 16px apart. The
+// Figma phones there are mock screens; the same animations as desktop play in their place.
 
 const LOTTIES = {
   trigger: "/images/Trigger.json",
@@ -19,11 +23,44 @@ const LOTTIES = {
 } as const;
 type LottieKey = keyof typeof LOTTIES;
 
-const STEPS: { n: string; who: string; title: string; text: string; riya: LottieKey; ms: number }[] = [
-  { n: "01", who: "You", title: "Trigger SOS", text: "Tap SOS, press volume 3 times or use the widget. 5 seconds to cancel.", riya: "alert", ms: 4500 },
-  { n: "02", who: "Your people", title: "Get alerted", text: "Up to five people get a WhatsApp alert with your live location, SMS as backup. No app needed.", riya: "alert", ms: 5700 },
-  { n: "03", who: "You", title: "Stay tracked", text: "Your location keeps updating and audio records in the background.", riya: "tracking", ms: 5000 },
-  { n: "04", who: "Your people", title: "Act fast", text: "They follow you live, hear audio updates and get directions to the nearest help.", riya: "action", ms: 8000 },
+/** `text` is the desktop copy, `short` the mobile copy from the mobile Figma. */
+const STEPS: { n: string; who: string; title: string; text: string; short: string; riya: LottieKey; ms: number }[] = [
+  {
+    n: "01",
+    who: "You",
+    title: "Trigger SOS",
+    text: "Tap SOS, press volume 3 times or use the widget. 5 seconds to cancel.",
+    short: "Tap SOS or press volume 3×. 5 seconds to cancel.",
+    riya: "alert",
+    ms: 4500,
+  },
+  {
+    n: "02",
+    who: "Your people",
+    title: "Get alerted",
+    text: "Up to five people get a WhatsApp alert with your live location, SMS as backup. No app needed.",
+    short: "Up to 5 people get your live location on WhatsApp.",
+    riya: "alert",
+    ms: 5700,
+  },
+  {
+    n: "03",
+    who: "You",
+    title: "Stay tracked",
+    text: "Your location keeps updating and audio records in the background.",
+    short: "Location updates and audio records in the background.",
+    riya: "tracking",
+    ms: 5000,
+  },
+  {
+    n: "04",
+    who: "Your people",
+    title: "Act fast",
+    text: "They follow you live, hear audio updates and get directions to the nearest help.",
+    short: "They follow live and get directions to help.",
+    riya: "action",
+    ms: 8000,
+  },
 ];
 
 // The animations are 198 x 401 phones (the tracking one is 425 x 401 with the phone in the middle),
@@ -32,9 +69,10 @@ const RENDERER = { preserveAspectRatio: "xMidYMid slice" };
 
 function PhoneLottie({ data, label }: { data: unknown; label: string }) {
   return (
-    <figure className="m-0 flex flex-col items-center gap-5 md:w-[324px] md:shrink-0">
-      <figcaption className={`${ANTON} text-[24px] leading-[36px] md:text-[28px] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
-      <div className="w-[276px] h-[560px] md:w-[318px] md:h-[644px]">
+    <figure className="m-0 flex flex-col items-center gap-4 md:gap-5 md:w-[324px] md:shrink-0">
+      <figcaption className={`${ANTON} text-[28px] leading-[1.08] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
+      {/* Mobile: the Figma phone is 464px tall. */}
+      <div className="w-[229px] h-[464px] md:w-[318px] md:h-[644px]">
         {data ? (
           <Lottie animationData={data} loop autoplay rendererSettings={RENDERER} className="w-full h-full drop-shadow-2xl" />
         ) : (
@@ -84,51 +122,71 @@ export function AppHowSos() {
     <section
       ref={sectionRef}
       aria-labelledby="how-sos-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-10 px-4 pt-12 pb-16 md:gap-[72px] md:px-0 md:pt-[34px] md:pb-[34px] md:h-[1030px]"
+      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-[72px] md:px-0 md:pt-[34px] md:pb-[34px] md:h-[1030px]"
     >
-      <div className="flex flex-col items-center gap-3 text-center md:gap-4 md:w-[982px]">
-        <p className={`${ANTON} m-0 text-[20px] leading-[30px] md:text-[24px] md:leading-[36px] tracking-[0.96px] text-[#E6007E]`}>HOW SOS WORKS</p>
-        <h2 id="how-sos-heading" className={`${ANTON} m-0 text-[44px] leading-[52px] md:text-[64px] md:leading-[88px]`}>
+      <div className="flex flex-col items-center gap-4 text-center md:w-[982px]">
+        <p
+          className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-anton)] md:font-normal md:text-[24px] md:leading-[36px] md:tracking-[0.96px]`}
+        >
+          <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
+          HOW SOS WORKS
+        </p>
+        <h2 id="how-sos-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:text-[64px] md:leading-[88px]`}>
           ONE TAP. TWO SIDES.
         </h2>
-        <p className={`${INTER} m-0 text-[17px] leading-[25px] font-bold text-[#3A3A3A] md:text-[20px] md:leading-[28px]`}>
-          What happens on your phone, and what your people see on theirs, the moment you need help.
+        <p
+          className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[20px] md:leading-[28px] md:font-bold md:text-[#3A3A3A]`}
+        >
+          <span className="md:hidden">What you see, and what your people see, in seconds.</span>
+          <span className="hidden md:inline">What happens on your phone, and what your people see on theirs, the moment you need help.</span>
         </p>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-12 md:flex-row md:w-[1192px] md:gap-16">
+      <div className="flex w-full flex-col items-center gap-4 md:flex-row md:w-[1192px] md:gap-16">
         <PhoneLottie label="YOUR PHONE" data={data.trigger} />
 
-        <ol className="list-none m-0 p-0 flex flex-col gap-10 w-full md:w-[416px] md:shrink-0">
+        <ol className="list-none m-0 p-0 flex flex-col gap-5 w-full md:gap-10 md:w-[416px] md:shrink-0">
           {STEPS.map((step, i) => {
             const pink = i % 2 === 0;
             const isActive = i === active;
             return (
               <li key={step.n} className="relative">
                 {i < STEPS.length - 1 && (
-                  <span aria-hidden="true" className="absolute left-[25px] top-[26px] w-[2px] h-[calc(100%+40px)] bg-[#BDBDBD]" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[19px] top-5 w-[2px] h-[calc(100%+20px)] bg-[#111111]/20 md:left-[25px] md:top-[26px] md:h-[calc(100%+40px)] md:bg-[#BDBDBD]"
+                  />
                 )}
                 <button
                   type="button"
                   onClick={() => setActive(i)}
                   aria-current={isActive ? "step" : undefined}
-                  className="group relative flex w-full gap-6 text-left"
+                  className="group relative flex w-full gap-[14px] text-left md:gap-6"
                 >
                   <span
-                    className={`${INTER} flex shrink-0 items-center justify-center w-[52px] h-[52px] rounded-full text-[16px] font-bold text-white transition-shadow ${
+                    className={`${INTER} flex shrink-0 items-center justify-center w-10 h-10 rounded-full text-[14px] font-semibold text-white transition-shadow md:w-[52px] md:h-[52px] md:text-[16px] md:font-bold ${
                       pink ? "bg-[#E6007E]" : "bg-[#111111]"
                     } ${isActive ? "shadow-[0_0_0_6px_rgba(230,0,126,0.18)]" : ""}`}
                   >
                     {step.n}
                   </span>
-                  <span className={`flex flex-col gap-[6px] transition-opacity duration-300 md:w-[340px] ${isActive ? "opacity-100" : "opacity-50 group-hover:opacity-80"}`}>
+                  <span
+                    className={`flex min-w-0 flex-1 flex-col gap-1 transition-opacity duration-300 md:flex-none md:gap-[6px] md:w-[340px] ${
+                      isActive ? "opacity-100" : "opacity-50 group-hover:opacity-80"
+                    }`}
+                  >
                     <span
-                      className={`${INTER} text-[12px] leading-[15px] font-semibold tracking-[1.2px] uppercase ${pink ? "text-[#E6007E]" : "text-[#252525]"}`}
+                      className={`${INTER} text-[12px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[15px] ${
+                        pink ? "text-[#E6007E]" : "text-[#111111] md:text-[#252525]"
+                      }`}
                     >
                       {step.who}
                     </span>
-                    <span className={`${ANTON} text-[32px] leading-[36px] md:text-[36px] md:leading-[38px] uppercase`}>{step.title}</span>
-                    <span className={`${INTER} text-[16px] leading-[25px] text-[#3A3A3A]`}>{step.text}</span>
+                    <span className={`${ANTON} text-[28px] leading-[1.08] md:text-[36px] md:leading-[38px] uppercase`}>{step.title}</span>
+                    <span className={`${INTER} text-[14px] leading-[1.45] text-[#111111]/80 md:text-[16px] md:leading-[25px] md:text-[#3A3A3A]`}>
+                      <span className="md:hidden">{step.short}</span>
+                      <span className="hidden md:inline">{step.text}</span>
+                    </span>
                   </span>
                 </button>
               </li>

@@ -7,11 +7,15 @@ import { WHATSAPP_URL } from "./links";
 // Figma WebReDesign "Section - 05 FAQ" (node 32:685). The Figma section starts 23px above the bottom
 // of the "Follow her day" tabs, so the desktop top padding here is 97px instead of 120px.
 // Only the first answer is written in Figma; the rest come from the existing app FAQ and privacy copy.
+// Mobile follows "Section / FAQ" on "AppPage - Mobile" (426:14180): a rounded card with the list under
+// the heading, then the WhatsApp line and a full-width button.
 
-const FAQS = [
+/** `qShort` and `aShort` are the mobile wording where the mobile Figma differs. */
+const FAQS: { q: string; a: string; qShort?: string; aShort?: string }[] = [
   {
     q: "Is the NAZR app free?",
     a: "Yes. The NAZR app is free to download and use on iOS and Android.",
+    aShort: "Yes. Free to download and use on iOS and Android.",
   },
   {
     q: "How do I set up my guardians?",
@@ -23,6 +27,7 @@ const FAQS = [
   },
   {
     q: "Which phones does the NAZR app work on?",
+    qShort: "Which phones does the app work on?",
     a: "The NAZR app is available for iPhone on the App Store and for Android phones on Google Play.",
   },
   {
@@ -41,25 +46,26 @@ export function AppFaq() {
   return (
     <section
       aria-labelledby="app-faq-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] px-4 pt-12 pb-16 md:px-[120px] md:pt-[97px] md:pb-0 md:h-[756px]"
+      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:px-[120px] md:pt-[97px] md:pb-0 md:h-[756px]"
     >
-      <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-20">
-        <div className="flex flex-col items-start gap-5 md:gap-6 md:w-[400px] md:shrink-0">
-          <p className={`${INTER} m-0 flex items-center gap-3 text-[14px] leading-[20px] font-semibold tracking-[1.68px] text-[#252525]`}>
-            <span aria-hidden="true" className="block w-8 h-1 bg-[#EC008C]" />
+      {/* Mobile: the left column's items join the outer column (contents) so the list can sit between them. */}
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-20">
+        <div className="max-md:contents flex flex-col items-start md:gap-6 md:w-[400px] md:shrink-0">
+          <p
+            className={`${INTER} order-1 m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#111111] md:gap-3 md:text-[14px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#252525]`}
+          >
+            <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             NEED TO KNOW?
           </p>
           <h2
             id="app-faq-heading"
-            className={`${ANTON} m-0 uppercase text-[44px] leading-[50px] tracking-[-0.72px] md:text-[64px] md:leading-[72px] md:whitespace-nowrap`}
+            className={`${ANTON} order-2 m-0 uppercase text-[40px] leading-[1.08] md:text-[64px] md:leading-[72px] md:tracking-[-0.72px] md:whitespace-nowrap`}
           >
-            Got questions?
-            <br />
-            We&apos;ve got
-            <br />
+            Got questions? <br className="hidden md:block" />
+            We&apos;ve got <br className="hidden md:block" />
             answers.
           </h2>
-          <p className={`${INTER} m-0 text-[16px] leading-[25px] text-[#252525] md:text-[18px] md:leading-[28px]`}>
+          <p className={`${INTER} order-4 m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[18px] md:leading-[28px] md:text-[#252525]`}>
             Still stuck? Message the NAZR team on <br className="hidden md:block" />
             WhatsApp.
           </p>
@@ -67,37 +73,46 @@ export function AppFaq() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${INTER} rounded-full border-2 border-[#111111] px-7 py-4 text-[18px] leading-[24px] font-bold transition-colors hover:bg-[#111111] hover:text-white md:text-[20px]`}
+            className={`${INTER} order-5 rounded-full border-2 border-[#111111] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold transition-colors hover:bg-[#111111] hover:text-white md:py-4 md:text-[20px] md:leading-[24px] md:font-bold`}
           >
             Chat on WhatsApp
           </a>
         </div>
 
-        <ul className={`${INTER} list-none m-0 p-0 border-t border-[#BDBDBD] md:flex-1`}>
+        <ul className={`${INTER} order-3 list-none m-0 p-0 border-t border-[#111111]/15 md:border-[#BDBDBD] md:flex-1`}>
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             const id = `app-faq-${i}`;
             return (
-              <li key={item.q} className="border-b border-[#BDBDBD] py-6 md:py-7">
+              <li key={item.q} className="border-b border-[#111111]/15 py-4 md:border-[#BDBDBD] md:py-7">
                 <h3 className="m-0">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={id}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-4 text-left"
+                    className="group flex w-full items-center justify-between gap-[10px] text-left md:gap-4"
                   >
-                    <span className="flex items-start gap-3 md:gap-4">
-                      <span className="shrink-0 text-[17px] leading-[26px] font-medium text-[#252525] md:text-[20px] md:leading-[28px]">
+                    <span className="flex min-w-0 items-center gap-[10px] md:items-start md:gap-4">
+                      <span className="shrink-0 text-[14px] leading-[1.45] font-medium text-[#111111]/60 md:text-[20px] md:leading-[28px] md:text-[#252525]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[17px] leading-[26px] font-semibold md:text-[20px] md:leading-[28px]">{item.q}</span>
+                      <span className="text-[14px] leading-[1.45] font-semibold md:text-[20px] md:leading-[28px]">
+                        {item.qShort ? (
+                          <>
+                            <span className="md:hidden">{item.qShort}</span>
+                            <span className="hidden md:inline">{item.q}</span>
+                          </>
+                        ) : (
+                          item.q
+                        )}
+                      </span>
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`flex shrink-0 items-center justify-center w-9 h-9 rounded-full border-2 text-[22px] leading-[22px] font-medium transition-colors ${
+                      className={`flex shrink-0 items-center justify-center w-7 h-7 rounded-full border-[1.5px] text-[18px] leading-[18px] font-medium transition-colors md:w-9 md:h-9 md:border-2 md:text-[22px] md:leading-[22px] ${
                         isOpen
-                          ? "bg-[#E6007E] border-[#EC008C] text-white"
+                          ? "bg-[#E6007E] border-[#E6007E] text-white md:border-[#EC008C]"
                           : "border-[#111111] text-[#111111] group-hover:bg-[#111111] group-hover:text-white"
                       }`}
                     >
@@ -105,8 +120,17 @@ export function AppFaq() {
                     </span>
                   </button>
                 </h3>
-                <div id={id} hidden={!isOpen} className="pt-3 pl-[36px] pr-0 md:pl-10 md:pr-[60px]">
-                  <p className="m-0 text-[16px] leading-[26px] text-[#252525]">{item.a}</p>
+                <div id={id} hidden={!isOpen} className="pt-2 md:pt-3 md:pl-10 md:pr-[60px]">
+                  <p className="m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[16px] md:leading-[26px] md:text-[#252525]">
+                    {item.aShort ? (
+                      <>
+                        <span className="md:hidden">{item.aShort}</span>
+                        <span className="hidden md:inline">{item.a}</span>
+                      </>
+                    ) : (
+                      item.a
+                    )}
+                  </p>
                 </div>
               </li>
             );

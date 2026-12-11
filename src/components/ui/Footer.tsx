@@ -32,18 +32,18 @@ const COLUMNS: { title: string; x: string; links: FooterLink[] }[] = [
     links: [
       { label: "College Safety Zones", href: "/support" },
       { label: "For Businesses", href: "/#for-businesses" },
-      { label: "Community", href: "/#community" },
-      { label: "Resources", href: "/blog" },
+      { label: "Community", href: "/community" },
+      { label: "Resources", href: "/resources" },
     ],
   },
   {
     title: "HELP",
     x: "md:left-[1010px]",
     links: [
-      { label: "Help centre", href: "/faq" },
-      { label: "Track order", href: "/shipping" },
+      { label: "Help centre", href: "/help" },
+      { label: "Track order", href: "/help#track-order" },
       { label: "Shipping & returns", href: "/shipping#shipping" },
-      { label: "Contact us", href: "/support" },
+      { label: "Contact us", href: "/help#contact" },
     ],
   },
   {

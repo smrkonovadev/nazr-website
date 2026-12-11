@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
+import { MOBILE_ASSETS, MobileButton, MobileIconBox, MobileSectionHeader } from "./BusinessMobile";
 
 const PRIVACY_ITEMS = [
   "Data hosted in India",
@@ -69,14 +70,91 @@ function PinkLockIcon() {
   );
 }
 
+// ---------- Mobile (Figma "07 India Experts", node 426:16218) ----------
+
+const MOBILE_CREDIBILITY = [
+  [
+    { title: "Works with what you have", description: "As-is, via API, or under your brand." },
+    { title: "Care beyond your premises", description: "On site and on the move." },
+  ],
+  [
+    { title: "Built for India", description: "India's campuses, nights out and helplines." },
+    { title: "Inclusive by design", description: "Simpler layouts, accessibility built in." },
+  ],
+] as const;
+
+const MOBILE_COMPLIANCE = [
+  "Data hosted in India",
+  "Built in line with India's DPDP Act",
+  "Location shared only in Shield Mode or SOS",
+  "Audio recorded only during an active SOS",
+  "People choose their Trusted Circle",
+  "Data deleted on request",
+] as const;
+
+function WhyDifferentMobile() {
+  return (
+    <div className={`${INTER} md:hidden flex flex-col gap-6`}>
+      <MobileSectionHeader
+        eyebrow="What Makes NAZR Different"
+        title="Designed by experts. Built for India."
+        intro="India's first integrated women's safety ecosystem."
+      />
+
+      <article className="flex flex-col items-start gap-3 rounded-[16px] bg-[#111111] p-5">
+        <MobileIconBox icon="icon-shield-lg.svg" width={19.412} height={22} boxClass="w-11 h-11" />
+        <h3 className={`${ANTON} m-0 text-[24px] leading-[1.1] text-white`}>EXPERT-LED, NOT OFF-THE-SHELF</h3>
+        <p className="m-0 text-[14px] leading-[1.55] text-white/72">
+          Psychologists, legal experts and self-defence coaches shape every programme.
+        </p>
+      </article>
+
+      <div className="flex flex-col gap-2">
+        {MOBILE_CREDIBILITY.map((row, rowIndex) => (
+          <div key={row[0].title} className="flex items-start gap-2">
+            {row.map((item, i) => (
+              <article key={item.title} className="flex-1 min-w-0 flex flex-col gap-1.5 rounded-[14px] bg-white p-4">
+                <span className="font-semibold text-[15px] leading-[1.2] text-[#E6007E]">
+                  {String(rowIndex * 2 + i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="m-0 font-semibold text-[14px] leading-[1.35] text-[#111111]">{item.title}</h3>
+                <p className="m-0 text-[12px] leading-[1.5] text-[#111111]/64">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-3 rounded-[16px] bg-[#111111] p-5">
+        <h3 className={`${ANTON} m-0 text-[24px] leading-[1.1] text-white`}>CERTIFIED · TESTED · COMPLIANT</h3>
+        <p className="m-0 text-[12px] leading-[1.5] text-white/72">
+          Privacy, built in. Safety should never cost privacy.
+        </p>
+        <ul role="list" className="list-none m-0 p-0 flex flex-col gap-3">
+          {MOBILE_COMPLIANCE.map((item) => (
+            <li key={item} className="flex items-center gap-2 text-[12px] leading-[1.5] text-white">
+              <Image src={`${MOBILE_ASSETS}/icon-check.svg`} alt="" width={18} height={18} className="w-[18px] h-[18px] shrink-0" />
+              <span className="flex-1 min-w-0">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <MobileButton href="/support">Book a Demo</MobileButton>
+    </div>
+  );
+}
+
 export function BusinessWhyDifferentSection() {
   return (
     <section
       aria-labelledby="why-different-heading"
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-4 py-12 flex flex-col gap-10 md:w-[1440px] md:min-h-[1441px] md:p-[120px] md:gap-[56px]"
     >
+      <WhyDifferentMobile />
+
       {/* ---------- Row 1: Header + Right Intro ---------- */}
-      <div className="flex flex-col gap-6 md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
+      <div className="max-md:hidden flex flex-col gap-6 md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start md:flex-1">
           <p
             className={`${INTER} m-0 mb-3 flex items-center gap-3 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
@@ -104,7 +182,7 @@ export function BusinessWhyDifferentSection() {
       </div>
 
       {/* ---------- Row 2: Bento Grid (Large Dark Card + 2x2 White Cards) ---------- */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[24px] md:w-[1200px]">
+      <div className="max-md:hidden grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[24px] md:w-[1200px]">
         {/* Large Left Card */}
         <article className="w-full min-h-[360px] md:w-[588px] md:min-h-[596px] rounded-[20px] bg-[#0B0B0B] text-white p-7 md:p-[40px] flex flex-col justify-end gap-4">
           <span className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
@@ -195,7 +273,7 @@ export function BusinessWhyDifferentSection() {
       </div>
 
       {/* ---------- Row 3: Dark PRIVACY, BUILT IN. Card ---------- */}
-      <div className="w-full md:w-[1200px] rounded-[20px] bg-[#111111] text-white p-6 md:px-[40px] md:py-[32px] flex flex-col gap-5">
+      <div className="max-md:hidden w-full md:w-[1200px] rounded-[20px] bg-[#111111] text-white p-6 md:px-[40px] md:py-[32px] flex flex-col gap-5">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h3
             className={`${ANTON} m-0 font-normal text-[26px] md:text-[32px] leading-[1] tracking-[0] uppercase text-white`}
@@ -221,7 +299,7 @@ export function BusinessWhyDifferentSection() {
       </div>
 
       {/* ---------- Row 4: Left-Aligned Book a Demo CTA ---------- */}
-      <div className="md:w-[1200px]">
+      <div className="max-md:hidden md:w-[1200px]">
         <Link
           href="/support"
           className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}

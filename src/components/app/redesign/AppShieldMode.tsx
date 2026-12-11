@@ -5,18 +5,18 @@ import { AppShieldLottie } from "./AppShieldLottie";
 // Figma WebReDesign "Section / CTA band" (node 167:1369, 1440 x 112) and
 // "Desktop / Shield Mode (1440)" (node 176:1741, 1440 x 958, visual 520 x 760 + copy 600 wide, 80 gap).
 // The Figma phone is replaced by the app's Shield Mode animations (AppShieldLottie).
-
-const BEBAS = "font-[family-name:var(--font-bebas)] font-normal";
+// Mobile follows "AppPage - Mobile" (426:13695): CTA band 426:13968 and Shield Mode 426:13972, whose
+// 361 x 440 visual has its own rings and tags around the same animation, shown at 0.58.
 
 export function AppCtaBand() {
   return (
-    <section className="relative w-full bg-[#111111] text-white flex flex-col items-start gap-5 px-4 py-10 md:block md:p-0 md:h-[112px]">
-      <h2 className={`${ANTON} m-0 text-[36px] leading-[42px] md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
+    <section className="relative w-full bg-[#111111] text-white flex flex-col items-start gap-4 px-4 pt-6 pb-10 md:block md:p-0 md:h-[112px]">
+      <h2 className={`${ANTON} m-0 text-[28px] leading-[1.08] md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
         HELP THAT MOVES AS FAST AS YOU DO.
       </h2>
       <a
         href={GET_APP_HREF}
-        className={`${INTER} inline-flex items-center rounded-full bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
+        className={`${INTER} inline-flex w-full justify-center items-center rounded-full bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px] md:absolute md:left-[1040px] md:top-[27px]`}
       >
         Get the Nazr App
       </a>
@@ -24,76 +24,110 @@ export function AppCtaBand() {
   );
 }
 
+/** Desktop: 520 x 760. Mobile: the same animation scaled to 0.58 (Figma phone 197 x 418), with the
+ *  mobile rings and tags (Figma 426:13974 to 426:14036) drawn around it at full size. */
 function ShieldVisual() {
   return (
-    <div aria-hidden="true" className="relative w-[520px] h-[760px]">
-      <span className="absolute left-[-160px] top-[-40px] w-[840px] h-[840px] rounded-full border border-[#BDBDBD]/10" />
-      <span className="absolute left-[-70px] top-[50px] w-[660px] h-[660px] rounded-full border border-[#BDBDBD]/[0.12]" />
-      <span className="absolute left-[20px] top-[140px] w-[480px] h-[480px] rounded-full border-[1.5px] border-[#EC008C]/45 bg-[radial-gradient(circle,rgba(236,0,140,0.35)_0%,rgba(236,0,140,0)_100%)]" />
-      <AppShieldLottie />
-      <span className={`${INTER} absolute left-[-40px] top-[150px] rounded-full bg-white px-[18px] py-[10px] text-[14px] leading-[17px] font-semibold text-[#111111]`}>
+    <div aria-hidden="true" className="relative h-[440px] overflow-hidden md:overflow-visible md:w-[520px] md:h-[760px]">
+      <span className="md:hidden absolute left-1/2 top-[10px] -translate-x-1/2 size-[420px] rounded-full border border-white/8" />
+      <span className="md:hidden absolute left-1/2 top-[60px] -translate-x-1/2 size-[320px] rounded-full border border-white/10" />
+      <span className="md:hidden absolute left-1/2 top-[105px] -translate-x-1/2 size-[230px] rounded-full bg-[#E6007E]/18 blur-[20px]" />
+      <span className="md:hidden absolute left-1/2 top-[105px] -translate-x-1/2 size-[230px] rounded-full border border-white/14" />
+
+      <div className="absolute left-1/2 top-0 w-[520px] h-[760px] -translate-x-1/2 scale-[0.58] origin-top md:static md:translate-x-0 md:scale-100">
+        <span className="max-md:hidden absolute left-[-160px] top-[-40px] w-[840px] h-[840px] rounded-full border border-[#BDBDBD]/10" />
+        <span className="max-md:hidden absolute left-[-70px] top-[50px] w-[660px] h-[660px] rounded-full border border-[#BDBDBD]/[0.12]" />
+        <span className="max-md:hidden absolute left-[20px] top-[140px] w-[480px] h-[480px] rounded-full border-[1.5px] border-[#EC008C]/45 bg-[radial-gradient(circle,rgba(236,0,140,0.35)_0%,rgba(236,0,140,0)_100%)]" />
+        <AppShieldLottie />
+      </div>
+
+      <span
+        className={`${INTER} absolute left-0 top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[-40px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
+      >
         GPS live
       </span>
-      <span className={`${INTER} absolute left-[400px] top-[240px] rounded-full bg-[#E6007E] px-[18px] py-[10px] text-[14px] leading-[17px] font-semibold text-white whitespace-nowrap`}>
+      <span
+        className={`${INTER} absolute right-0 top-[250px] rounded-full bg-[#E6007E] px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-white whitespace-nowrap md:right-auto md:left-[400px] md:top-[240px] md:px-[18px] md:leading-[17px]`}
+      >
         Check-in active
       </span>
     </div>
   );
 }
 
+/** `text` is the desktop copy, `short` the mobile copy from the mobile Figma. */
 const STATS = [
-  { value: "1 TAP", text: "to check in and tell Nazr you’re okay." },
-  { value: "5 MIN", text: "Miss a check-in and your Trusted Circle is alerted within 5 minutes. SOS triggers on its own.", pink: true },
-  { value: "5 MIN", text: "before you arrive, confirm you’re there or add more time." },
-  { value: "0 APPS", text: "your Trusted Circle needs to install to get your alerts." },
+  { value: "1 TAP", text: "to check in and tell Nazr you’re okay.", short: "to check in and say you’re okay." },
+  {
+    value: "5 MIN",
+    text: "Miss a check-in and your Trusted Circle is alerted within 5 minutes. SOS triggers on its own.",
+    short: "Miss a check-in? Your circle is alerted.",
+    pink: true,
+  },
+  { value: "5 MIN", text: "before you arrive, confirm you’re there or add more time.", short: "before arrival: confirm or add time." },
+  { value: "0 APPS", text: "your Trusted Circle needs to install to get your alerts.", short: "needed by your circle to get alerts." },
 ];
 
 export function AppShieldMode() {
   return (
     <section
       aria-labelledby="shield-mode-heading"
-      className="relative w-full overflow-hidden bg-[#111111] text-white flex flex-col gap-10 px-4 py-12 md:flex-row md:items-center md:gap-20 md:px-[120px] md:py-0 md:h-[958px]"
+      className="relative w-full overflow-hidden bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-12 md:flex-row md:items-center md:gap-20 md:px-[120px] md:py-0 md:h-[958px]"
     >
-      {/* Visual: 520 x 760, shown at 0.6 on mobile */}
-      <div className="relative h-[470px] md:h-[760px] md:w-[520px] md:shrink-0">
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 scale-[0.6] origin-top md:static md:translate-x-0 md:scale-100">
-          <ShieldVisual />
-        </div>
+      <div className="md:shrink-0">
+        <ShieldVisual />
       </div>
 
-      <div className="relative flex flex-col items-start gap-6 md:flex-1 md:gap-7">
-        <div className="flex flex-col gap-3">
-          <p className={`${BEBAS} m-0 text-[24px] leading-[normal] tracking-[0.96px] text-[#E6007E]`}>SHIELD MODE</p>
-          <h2 id="shield-mode-heading" className={`${ANTON} m-0 text-[44px] leading-[56px] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
+      <div className="relative flex flex-col items-start gap-4 md:flex-1 md:gap-7">
+        <div className="flex flex-col gap-4 md:gap-3">
+          <p
+            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:text-[24px] md:leading-[normal] md:tracking-[0.96px]`}
+          >
+            <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
+            SHIELD MODE
+          </p>
+          <h2 id="shield-mode-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
             YOUR SAFETY NET FOR EVERY TRIP.
           </h2>
         </div>
-        <p className={`${INTER} m-0 text-[16px] leading-[25px] text-[#BDBDBD] md:w-[520px] md:text-[18px] md:leading-[28px]`}>
-          Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.
+        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
+          <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
+          <span className="hidden md:inline">
+            Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.
+          </span>
         </p>
 
-        <dl className={`${INTER} m-0 grid w-full grid-cols-2 border-t border-[#BDBDBD]/[0.18]`}>
+        {/* Mobile: 2 x 2 outlined cards. Desktop: a ruled 2 x 2 table. */}
+        <dl className={`${INTER} m-0 grid w-full grid-cols-2 gap-2 md:gap-0 md:border-t md:border-[#BDBDBD]/[0.18]`}>
           {STATS.map((s, i) => (
             <div
               key={i}
-              className={`flex flex-col gap-[10px] py-6 md:py-7 ${i % 2 === 0 ? "pr-4 md:pr-8 border-r border-[#BDBDBD]/[0.18]" : "pl-4 md:px-8"} ${
-                i < 2 ? "border-b border-b-[#BDBDBD]/[0.18]" : ""
-              }`}
+              className={`flex flex-col gap-[6px] max-md:rounded-[12px] max-md:border max-md:border-white/12 max-md:p-[14px] md:gap-[10px] md:py-7 ${
+                i % 2 === 0 ? "md:pr-8 md:border-r md:border-[#BDBDBD]/[0.18]" : "md:px-8"
+              } ${i < 2 ? "md:border-b md:border-b-[#BDBDBD]/[0.18]" : ""}`}
             >
-              <dt className={`${ANTON} text-[36px] leading-[48px] md:text-[54px] md:leading-[72px] whitespace-nowrap ${s.pink ? "text-[#E6007E]" : ""}`}>
+              <dt
+                className={`${ANTON} text-[40px] leading-[1.08] md:text-[54px] md:leading-[72px] whitespace-nowrap ${s.pink ? "text-[#E6007E]" : ""}`}
+              >
                 {s.value}
               </dt>
-              <dd className="m-0 text-[14px] leading-[21px] md:text-[15px] md:leading-[23px] text-[#BDBDBD]">{s.text}</dd>
+              <dd className="m-0 text-[12px] leading-[1.45] text-white/72 md:text-[15px] md:leading-[23px] md:text-[#BDBDBD]">
+                <span className="md:hidden">{s.short}</span>
+                <span className="hidden md:inline">{s.text}</span>
+              </dd>
             </div>
           ))}
         </dl>
 
-        <p className={`${INTER} m-0 rounded-[24px] border-[1.5px] border-[#BDBDBD] px-[18px] py-[10px] text-[14px] leading-[17px] font-semibold md:rounded-full md:whitespace-nowrap`}>
-          Your Trusted Circle can also trigger SOS for you, remotely.
+        <p
+          className={`${INTER} m-0 rounded-full border-[1.5px] border-white/72 px-4 py-[10px] text-[12px] leading-[1.45] font-semibold whitespace-nowrap md:border-[#BDBDBD] md:px-[18px] md:text-[14px] md:leading-[17px]`}
+        >
+          <span className="md:hidden">Your circle can also trigger SOS remotely.</span>
+          <span className="hidden md:inline">Your Trusted Circle can also trigger SOS for you, remotely.</span>
         </p>
         <a
           href={GET_APP_HREF}
-          className={`${INTER} rounded-full bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070]`}
+          className={`${INTER} w-full text-center rounded-full bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
         >
           Get the Nazr App
         </a>
