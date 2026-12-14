@@ -6,10 +6,12 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { validateContact } from "@/lib/validateContact";
 import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "@/components/home/shared";
+import { FooterSequence } from "./FooterSequence";
 
 // Figma WebReDesign "NAZR_Cinematic_Footer_Desktop_1440" (node 245:2102), 1440 x 1390.
 // Desktop values are Figma px on the 1440 canvas (the footer sits in a DesktopScaler).
 // Mobile follows the home "Footer" (node 168:933): a 580px photo banner, then a #111 column.
+// The photo is a scroll-driven frame sequence (FooterSequence): the women turn to face the camera as it scrolls in.
 
 const CREAM = "text-[#F7F1E8]";
 
@@ -127,13 +129,7 @@ export function Footer() {
     <footer className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-7 md:p-0 md:h-[1390px]`}>
       {/* ---------- Cinematic photo + scrim (Figma 1440 x 930.3 at the top) ---------- */}
       <div className="absolute left-0 top-0 w-full h-[580px] md:w-[1440px] md:h-[930.3px]">
-        <Image
-          src="/images/footer/footer-photo.jpg"
-          alt="Rows of women in saris wearing white sunglasses, staring straight ahead"
-          fill
-          sizes="(max-width: 767px) 400px, 1440px"
-          className="object-cover object-[50%_25%] md:object-center"
-        />
+        <FooterSequence alt="Rows of women in saris wearing white sunglasses, turning to stare straight ahead" />
         <div
           aria-hidden="true"
           className="absolute inset-0 md:hidden bg-[linear-gradient(180deg,rgba(11,11,11,0.15)_0%,rgba(11,11,11,0.25)_45%,rgba(11,11,11,0.95)_100%)]"
