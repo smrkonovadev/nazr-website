@@ -1,7 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/ui/Header";
-import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "./shared";
+import { ANTON, INTER, SmallArrow } from "./shared";
 
 // Figma WebReDesign "01_Header_and_Hero" (node 245:1426). Desktop positions are Figma px on the
 // 1440 canvas. The nav itself is the shared Header.
@@ -132,13 +132,13 @@ export function HomeHero() {
           </p>
 
           <div className="pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
-            <a
-              href={SHOP_LINKS.bundle}
+            <Link
+              href="/shop#nazr-360"
               className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[543px] md:w-[260px] md:h-[56px] md:px-0 md:pl-[56.3px] md:justify-start`}
             >
               Shop NAZR 360°
               <SmallArrow strokeWidth={1.8} className="w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px] md:absolute md:left-[196.7px] md:top-[22.1px]" />
-            </a>
+            </Link>
             <Link
               href="/nazrapp"
               className={`${INTER} group inline-flex items-center h-[32px] gap-2 text-white text-[14px] leading-[17px] font-bold md:h-auto md:items-start md:gap-[8.5px] md:text-[15px] md:leading-[18px] md:absolute md:left-[364.6px] md:top-[563px]`}

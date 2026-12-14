@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ANTON, INTER, ArrowRight, SHOP_LINKS, SmallArrow } from "./shared";
+import { ANTON, INTER, ArrowRight, SmallArrow } from "./shared";
 
 type Moment = {
   time: string;
@@ -17,7 +17,7 @@ const MOMENTS: Moment[] = [
     body: "On Me clips onto your bag, so it's always within reach.",
     tag: "ON ME",
     cta: "Shop On Me",
-    href: SHOP_LINKS.onMe,
+    href: "/shop#on-me",
   },
   {
     time: "1 PM",
@@ -25,7 +25,7 @@ const MOMENTS: Moment[] = [
     body: "NAZR 360° puts On Me and Sip Check in your bag together.",
     tag: "NAZR 360°",
     cta: "Shop the bundle",
-    href: SHOP_LINKS.bundle,
+    href: "/shop#nazr-360",
   },
   {
     time: "6 PM",
@@ -41,7 +41,7 @@ const MOMENTS: Moment[] = [
     body: "Peel, stick, sip. Sip Check seals your drink in seconds.",
     tag: "SIP CHECK",
     cta: "Shop Sip Check",
-    href: SHOP_LINKS.sipCheck,
+    href: "/shop#sip-check",
   },
   {
     time: "11 PM",
@@ -57,7 +57,7 @@ const MOMENTS: Moment[] = [
     body: "On Me glows in the dark, so it is easy to find on a dark street.",
     tag: "ON ME",
     cta: "Shop On Me",
-    href: SHOP_LINKS.onMe,
+    href: "/shop#on-me",
   },
 ];
 

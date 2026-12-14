@@ -203,7 +203,7 @@ export function Header({ overlay = false }: HeaderProps) {
 
   return (
     <header
-      className={`relative z-[60] w-full bg-[#111111] ${overlay ? "md:absolute md:left-0 md:top-0 md:bg-transparent" : ""}`}
+      className={`relative z-[200] w-full bg-[#111111] ${overlay ? "md:absolute md:left-0 md:top-0 md:bg-transparent" : ""}`}
     >
       {/* ---------- Mobile bar (Figma "Homepage - Mobile" nav, node 168:296: 393 x 68) ---------- */}
       <div className="md:hidden flex items-center justify-between px-4 py-3">

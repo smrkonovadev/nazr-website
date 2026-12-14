@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { validateContact } from "@/lib/validateContact";
-import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "@/components/home/shared";
+import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { FooterSequence } from "./FooterSequence";
 
 // Figma WebReDesign "NAZR_Cinematic_Footer_Desktop_1440" (node 245:2102), 1440 x 1390.
@@ -22,9 +22,9 @@ const COLUMNS: { title: string; x: string; links: FooterLink[] }[] = [
     title: "SHOP",
     x: "md:left-[640px]",
     links: [
-      { label: "On Me", href: SHOP_LINKS.onMe },
-      { label: "Sip Check", href: SHOP_LINKS.sipCheck },
-      { label: "Nazr 360°", href: SHOP_LINKS.bundle },
+      { label: "On Me", href: "/shop#on-me" },
+      { label: "Sip Check", href: "/shop#sip-check" },
+      { label: "Nazr 360°", href: "/shop#nazr-360" },
       { label: "Shop all", href: "/shop" },
     ],
   },

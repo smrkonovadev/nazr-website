@@ -41,7 +41,7 @@ const APPROACH_CARDS: ApproachCard[] = [
     description:
       "Encouraging conversations and education around personal safety.",
     linkLabel: "Go to Community",
-    href: "/#community",
+    href: "/community",
     image: "/images/About/Media_ Workshop or campaign photo.png",
     alt: "Women engaging with a NAZR community awareness wall",
     imageObjectClass: "object-cover",
