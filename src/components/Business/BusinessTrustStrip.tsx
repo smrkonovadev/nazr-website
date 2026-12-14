@@ -36,12 +36,11 @@ const TRUST_ITEMS: TrustItem[] = [
   },
 ];
 
-// Desktop only: on mobile these credentials are the 2x2 trust badges inside BusinessHero (Figma 426:15836).
 export function BusinessTrustStrip() {
   return (
-    <section
+    <div
       aria-label="NAZR credentials and trust highlights"
-      className="max-md:hidden w-full bg-[#252525] text-white opacity-100 px-4 py-8 md:w-[1440px] md:h-[168px] md:px-[60px] md:py-[40px] md:flex md:items-center"
+      className="w-full bg-[#252525] text-white opacity-100 px-4 py-8 md:w-[1440px] md:h-[168px] md:px-[60px] md:py-[40px] md:flex md:items-center"
     >
       <ul
         role="list"
@@ -71,6 +70,6 @@ export function BusinessTrustStrip() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }

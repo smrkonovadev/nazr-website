@@ -9,8 +9,6 @@ interface JourneyMilestone {
   image: string;
   alt: string;
   imageBgClass?: string;
-  /** Figma's mobile photo and its crop, where they differ from desktop. */
-  mobile?: { src: string; className: string };
   active?: boolean;
 }
 
@@ -21,7 +19,6 @@ const MILESTONES: JourneyMilestone[] = [
     description:
       "Everywhere else we'd lived had clear safety systems. Back in India, safety felt scattered and hard to trust. We started with one question: why don't people use safety products? And we set out to build ones they would.",
     image: "/images/About/Vector.png",
-    mobile: { src: "/images/About/mobile/journey-idea.webp", className: "object-cover" },
     alt: "Early NAZR owl logo and product concept sketches in a notebook",
   },
   {
@@ -38,7 +35,6 @@ const MILESTONES: JourneyMilestone[] = [
     description:
       "On Me and Sip Check went live, made in India, with Sip Check as India's first anti-spiking drink seal.",
     image: "/images/About/Vector (2).png",
-    mobile: { src: "/images/About/mobile/practical-products.webp", className: "object-cover object-[50%_36%]" },
     alt: "Official launch packaging for On Me pepper spray and Sip Check drink covers",
     imageBgClass: "bg-white",
   },
@@ -66,14 +62,14 @@ export function AboutJourneySection() {
   return (
     <section
       aria-labelledby="nazr-journey-heading"
-      className="w-full bg-[#111111] text-white opacity-100 px-4 py-12 flex flex-col gap-6 md:w-[1440px] md:min-h-[1032px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#111111] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[1032px] md:p-[120px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full md:w-[1200px] md:min-h-[174px] flex flex-col items-start gap-[14px] md:gap-[20px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[174px] flex flex-col items-start gap-[14px] md:gap-[20px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:font-semibold md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
           THE NAZR JOURNEY
         </p>
 
@@ -104,11 +100,11 @@ export function AboutJourneySection() {
       </div>
 
       {/* ---------- 5 Milestone Cards ---------- */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-[14px] w-full md:w-[1200px] md:min-h-[481px] md:justify-between md:gap-[16.25px] opacity-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[481px] md:justify-between md:gap-[16.25px] opacity-100">
         {MILESTONES.map((item) => (
           <article
             key={item.title}
-            className="w-full md:w-[227px] md:min-h-[481px] rounded-[14px] md:rounded-[16px] bg-white/[0.06] md:bg-[#252525] overflow-hidden flex flex-col opacity-100"
+            className="w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:w-[227px] md:min-h-[481px] md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col opacity-100"
           >
             {/* Card Image */}
             <div
@@ -120,25 +116,22 @@ export function AboutJourneySection() {
                 src={item.image}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 767px) 100vw, 227px"
-                className={`object-cover ${item.mobile ? "max-md:hidden" : ""}`}
+                sizes="(max-width: 767px) 361px, 227px"
+                className="object-cover"
               />
-              {item.mobile && (
-                <Image src={item.mobile.src} alt={item.alt} fill sizes="400px" className={`${item.mobile.className} md:hidden`} />
-              )}
             </div>
 
             {/* Card Copy */}
-            <div className="px-4 pt-4 pb-5 md:p-5 flex-1 flex flex-col gap-2.5">
-              <div className="flex items-center gap-[10px] md:items-baseline md:justify-between md:gap-2">
+            <div className="p-5 flex-1 flex flex-col gap-3 md:gap-2.5">
+              <div className="flex items-center md:items-baseline justify-start md:justify-between gap-3 md:gap-2">
                 <span
-                  className={`${ANTON} rounded-[4px] bg-[#E6007E] px-[10px] py-1 text-[24px] leading-[1.1] text-white md:rounded-none md:bg-transparent md:p-0 md:text-[30px] md:leading-[1] md:text-[#EC008C] tracking-[0]`}
+                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[1] tracking-[0] md:text-[#EC008C]`}
                 >
                   {item.date}
                 </span>
                 {item.badge && (
                   <span
-                    className={`${INTER} font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white md:font-[family-name:var(--font-anton)] md:font-normal md:leading-[1] md:tracking-[0.06em] md:text-[#EC008C]`}
+                    className={`${INTER} md:font-[family-name:var(--font-anton)] font-medium md:font-normal text-[12px] leading-[1.2] md:leading-[1] tracking-[0.14em] md:tracking-[0.06em] uppercase text-[#FFFFFFB8] md:text-[#EC008C]`}
                   >
                     {item.badge}
                   </span>
@@ -146,13 +139,13 @@ export function AboutJourneySection() {
               </div>
 
               <h3
-                className={`${INTER} m-0 font-semibold text-[18px] leading-[1.3] md:font-bold md:leading-[1.15] tracking-[0] text-white`}
+                className={`${INTER} m-0 font-semibold md:font-bold text-[18px] leading-[1.3] md:leading-[1.15] tracking-[0] text-white`}
               >
                 {item.title}
               </h3>
 
               <p
-                className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] md:leading-[1.35] tracking-[0] text-white/[0.72] md:text-[#BDBDBD]`}
+                className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] md:leading-[1.35] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
               >
                 {item.description}
               </p>
