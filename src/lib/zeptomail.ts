@@ -13,6 +13,14 @@ export function supportReceiver() {
   return process.env.SUPPORT_RECEIVER_EMAIL || "support@nazrco.in";
 }
 
+export function partnersReceiver() {
+  return process.env.PARTNERS_RECEIVER_EMAIL || "partners@nazrco.in";
+}
+
+export function originReceiver() {
+  return process.env.ORIGIN_RECEIVER_EMAIL || "origin@nazrco.in";
+}
+
 function authToken() {
   const raw = (process.env.ZEPTOMAIL_TOKEN || "").trim() || FALLBACK_TOKEN;
   return raw.startsWith("Zoho-enczapikey") ? raw : `Zoho-enczapikey ${raw}`;

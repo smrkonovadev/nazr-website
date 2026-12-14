@@ -185,7 +185,7 @@ export function BusinessOnTheGroundSection() {
       {/* ---------- Row 4: Action Buttons ---------- */}
       <div className={`${INTER} flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4 md:w-[1200px]`}>
         <Link
-          href="/support"
+          href="#book-demo"
           className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Book a Demo</span>

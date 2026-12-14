@@ -141,7 +141,7 @@ export function BusinessFaqSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-[48px] flex flex-col items-stretch md:items-center gap-[24px] md:w-[1440px] md:min-h-[1105px] md:p-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
-      <div className="flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3 md:w-[1200px]">
+      <div className="w-full md:w-[880px] mx-auto flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3">
         <p
           className={`${INTER} m-0 flex items-center md:justify-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
@@ -169,116 +169,139 @@ export function BusinessFaqSection() {
         </p>
       </div>
 
-      {/* ---------- Category Tabs ---------- */}
-      <div
-        role="tablist"
-        aria-label="FAQ categories"
-        className={`${INTER} w-full grid grid-cols-2 gap-[8px] md:w-auto md:bg-white md:border md:border-black/10 md:rounded-full md:p-1.5 md:flex md:flex-nowrap md:items-center md:justify-center md:gap-1`}
-      >
-        {CATEGORIES.map((category) => {
-          const isActive = activeCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => handleCategoryChange(category)}
-              className={`w-full md:w-auto h-[36px] md:h-auto py-[10px] px-[12px] md:px-5 md:py-2.5 rounded-[999px] md:rounded-full text-[12px] md:text-[13px] leading-[1.3] md:leading-[1.2] text-center flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap ${
-                isActive
-                  ? "bg-[#111111] text-white font-medium md:font-semibold"
-                  : "bg-white md:bg-transparent text-[#111111A3] md:text-[#4A4A4A] hover:text-[#111111] font-medium"
-              }`}
-            >
-              <span className="md:hidden">{MOBILE_CATEGORY_LABELS[category]}</span>
-              <span className="hidden md:inline">{category}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* ---------- Accordion Items ---------- */}
-      <div className="w-full md:w-[880px] flex flex-col gap-[8px] md:gap-3.5">
-        {items.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={item.question}
-              className={`bg-white rounded-[14px] md:rounded-[16px] md:border-[1.5px] transition-colors ${
-                isOpen
-                  ? "md:border-[#EC008C]"
-                  : "md:border-transparent md:hover:border-black/10"
-              }`}
-            >
+      {/* ---------- Shared Container: Category Tabs, Accordion Cards & CTA Banner ---------- */}
+      <div className="w-full md:w-[880px] mx-auto flex flex-col gap-[24px] md:gap-[40px]">
+        {/* Category Tabs */}
+        <div
+          role="tablist"
+          aria-label="FAQ categories"
+          className={`${INTER} w-full grid grid-cols-2 gap-[8px] md:bg-white md:border md:border-black/10 md:rounded-full md:p-1.5 md:flex md:flex-nowrap md:items-center md:justify-between md:gap-1`}
+        >
+          {CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
               <button
+                key={category}
                 type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full min-h-[60px] md:min-h-0 p-[16px] md:px-6 md:py-5 flex items-center justify-between gap-[10px] md:gap-4 text-left cursor-pointer"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategoryChange(category)}
+                className={`w-full md:flex-1 h-[36px] md:h-[42px] py-[10px] px-[12px] md:px-4 rounded-[999px] md:rounded-full text-[12px] md:text-[13px] leading-[1.3] md:leading-[1.2] text-center flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? "bg-[#111111] text-white font-medium md:font-semibold"
+                    : "bg-white md:bg-transparent text-[#111111A3] md:text-[#4A4A4A] hover:text-[#111111] font-medium"
+                }`}
               >
-                <span
-                  className={`${INTER} font-semibold text-[15px] md:text-[16px] leading-[1.4] text-[#111111]`}
-                >
-                  {item.question}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className={`w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-[14px] md:rounded-full shrink-0 inline-flex items-center justify-center text-[18px] leading-none transition-colors ${
-                    isOpen
-                      ? "bg-[#E6007E] md:bg-[#EC008C] text-white"
-                      : "bg-[#F5F5F5] md:bg-transparent md:border md:border-[#111111]/60 text-[#111111]"
-                  }`}
-                >
-                  {isOpen ? "−" : "+"}
-                </span>
+                <span className="md:hidden">{MOBILE_CATEGORY_LABELS[category]}</span>
+                <span className="hidden md:inline">{category}</span>
               </button>
-
-              {isOpen && (
-                <div className="px-[16px] pb-[16px] -mt-[6px] md:mt-0 md:px-6 md:pb-5 md:pr-14">
-                  <p
-                    className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] md:leading-[1.6] text-[#111111A3] md:text-[#4A4A4A]`}
-                  >
-                    {item.mobileAnswer ? (
-                      <>
-                        <span className="md:hidden">{item.mobileAnswer}</span>
-                        <span className="hidden md:inline">{item.answer}</span>
-                      </>
-                    ) : (
-                      item.answer
-                    )}
-                  </p>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* ---------- Bottom Still Have Questions Card ---------- */}
-      <div className="w-full md:w-[880px] rounded-[14px] md:rounded-[20px] bg-[#111111] text-white p-[20px] md:px-8 md:py-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[12px] md:gap-4">
-        <div className="flex flex-col gap-[4px] md:gap-1">
-          <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[16px] leading-[1.4] md:leading-[1.3] text-white`}>
-            Still have questions?
-          </h3>
-          <p className={`${INTER} m-0 font-normal text-[12px] md:text-[13px] leading-[1.5] text-[#FFFFFFB8] md:text-[#8A8A8A]`}>
-            Our team will walk you through it on a short call.
-          </p>
+            );
+          })}
         </div>
 
-        <Link
-          href="/support"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
-        >
-          <span>Book a Demo</span>
-          <Image
-            src="/images/Business/ArrowRight.svg"
-            alt=""
-            width={16}
-            height={16}
-            className="w-[16px] h-[16px] shrink-0"
-          />
-        </Link>
+        {/* Accordion Items */}
+        <div className="w-full flex flex-col gap-[12px] md:gap-[14px]">
+          {items.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={item.question}
+                className={`bg-white rounded-[14px] md:rounded-[16px] md:border-[1.5px] transition-colors ${
+                  isOpen
+                    ? "md:border-[#EC008C]"
+                    : "md:border-transparent md:hover:border-black/10"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full min-h-[60px] md:min-h-0 px-[20px] py-[16px] md:px-[32px] md:py-[20px] flex items-center justify-between gap-[12px] md:gap-4 text-left cursor-pointer"
+                >
+                  <span
+                    className={`${INTER} font-semibold text-[15px] md:text-[16px] leading-[1.4] text-[#111111]`}
+                  >
+                    {item.question}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className={`w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-full shrink-0 inline-flex items-center justify-center transition-colors ${
+                      isOpen
+                        ? "bg-[#E6007E] md:bg-[#EC008C] text-white"
+                        : "bg-[#F5F5F5] md:bg-transparent md:border md:border-[#111111]/60 text-[#111111]"
+                    }`}
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      className="w-[14px] h-[14px] block"
+                    >
+                      <path
+                        d="M3.5 8H12.5"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                      />
+                      {!isOpen && (
+                        <path
+                          d="M8 3.5V12.5"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                        />
+                      )}
+                    </svg>
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="px-[20px] pb-[18px] md:px-[32px] md:pb-[22px] md:pr-[76px]">
+                    <p
+                      className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] md:leading-[1.6] text-[#111111A3] md:text-[#4A4A4A]`}
+                    >
+                      {item.mobileAnswer ? (
+                        <>
+                          <span className="md:hidden">{item.mobileAnswer}</span>
+                          <span className="hidden md:inline">{item.answer}</span>
+                        </>
+                      ) : (
+                        item.answer
+                      )}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Still Have Questions CTA Banner */}
+        <div className="w-full rounded-[14px] md:rounded-[20px] bg-[#111111] text-white px-[20px] py-[20px] md:px-[32px] md:py-[28px] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[12px] md:gap-4">
+          <div className="flex flex-col gap-[4px] md:gap-1">
+            <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[16px] leading-[1.4] md:leading-[1.3] text-white`}>
+              Still have questions?
+            </h3>
+            <p className={`${INTER} m-0 font-normal text-[12px] md:text-[13px] leading-[1.5] text-[#FFFFFFB8] md:text-[#8A8A8A]`}>
+              Our team will walk you through it on a short call.
+            </p>
+          </div>
+
+          <Link
+            href="#book-demo"
+            className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+          >
+            <span>Book a Demo</span>
+            <Image
+              src="/images/Business/ArrowRight.svg"
+              alt=""
+              width={16}
+              height={16}
+              className="w-[16px] h-[16px] shrink-0"
+            />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -77,7 +77,7 @@ export function BusinessHero() {
           {/* Primary & Secondary CTAs */}
           <div className={`${INTER} w-full md:w-auto md:mt-6 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4`}>
             <Link
-              href="/support"
+              href="#book-demo"
               className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:rounded-full md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
             >
               <span>Book a Demo</span>
@@ -85,7 +85,7 @@ export function BusinessHero() {
             </Link>
 
             <Link
-              href="/support"
+              href="/help"
               className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[57px] py-[16px] px-[20px] rounded-[4px] border-[1.5px] border-white hover:bg-white/10 text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[54px] md:rounded-full md:border md:border-white/75 md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
             >
               <span className="md:hidden">Explore Solutions</span>

@@ -26,7 +26,7 @@ export type Filter = { slug: string; label: string };
 function BlogCard({ post }: { post: CardPost }) {
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/resources/${post.slug}`}
       className="group flex flex-col gap-3 rounded-[14px] bg-white px-3 pt-3 pb-5 md:gap-4 md:rounded-none md:bg-transparent md:p-0"
     >
       <div className="relative h-[200px] w-full overflow-hidden rounded-[12px] bg-[#E2E2E2] md:h-[260px] md:rounded-[16px]">

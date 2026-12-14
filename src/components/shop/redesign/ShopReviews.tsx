@@ -23,24 +23,58 @@ const DARK: Review[] = [
   { quote: "The kind of gift that says I’ve got you.", name: "Tara V.", width: 410 },
 ];
 
-function ReviewRow({ reviews, dark, offset }: { reviews: Review[]; dark?: boolean; offset: string }) {
+function ReviewPill({ review, dark }: { review: Review; dark?: boolean }) {
   return (
-    <ul className={`list-none m-0 p-0 flex shrink-0 w-max gap-[8.473px] md:ml-0 md:justify-center md:gap-[16px] md:w-full ${offset}`}>
-      {reviews.map((review) => (
-        <li
-          key={review.name}
-          style={{ "--pw": `${review.width}px` } as CSSProperties}
-          className={`flex items-center shrink-0 gap-[10.168px] h-[40.672px] px-[16.947px] rounded-full md:justify-between md:h-[62px] md:w-(--pw) md:px-[24px] md:gap-0 ${
-            dark ? "bg-[#090909] text-[#FFF8F2]" : "bg-[#FFF8F2] text-[#090909]"
-          }`}
+    <li
+      style={{ "--pw": `${review.width}px` } as CSSProperties}
+      className={`flex items-center shrink-0 gap-[10.168px] h-[40.672px] px-[16.947px] rounded-full md:justify-between md:h-[62px] md:w-(--pw) md:px-[24px] md:gap-0 ${
+        dark ? "bg-[#090909] text-[#FFF8F2]" : "bg-[#FFF8F2] text-[#090909]"
+      }`}
+    >
+      <q className="whitespace-nowrap text-[11.863px] leading-[15px] md:flex-1 md:min-w-0 md:overflow-hidden md:text-ellipsis md:text-[16px] md:leading-[19px]">
+        {review.quote}
+      </q>
+      <span className="shrink-0 text-[9.321px] leading-[12px] text-[#F69BC3] whitespace-nowrap md:text-[12px] md:leading-[15px]">
+        {review.name}
+      </span>
+    </li>
+  );
+}
+
+function ReviewRow({
+  reviews,
+  dark,
+  reverse = false,
+  duration = "32s",
+}: {
+  reviews: Review[];
+  dark?: boolean;
+  reverse?: boolean;
+  duration?: string;
+}) {
+  return (
+    <div className="w-full overflow-hidden flex select-none group">
+      <div
+        className={`flex w-max ${
+          reverse ? "animate-marquee-reverse" : "animate-marquee"
+        } group-hover:[animation-play-state:paused] motion-reduce:[animation:none] will-change-transform`}
+        style={{ animationDuration: duration }}
+      >
+        <ul className="list-none m-0 p-0 flex items-center shrink-0 gap-[8.473px] pr-[8.473px] md:gap-[16px] md:pr-[16px]">
+          {reviews.map((review) => (
+            <ReviewPill key={`t1-${review.name}`} review={review} dark={dark} />
+          ))}
+        </ul>
+        <ul
+          aria-hidden="true"
+          className="list-none m-0 p-0 flex items-center shrink-0 gap-[8.473px] pr-[8.473px] md:gap-[16px] md:pr-[16px]"
         >
-          <q className="whitespace-nowrap text-[11.863px] leading-[15px] md:flex-1 md:min-w-0 md:overflow-hidden md:text-ellipsis md:text-[16px] md:leading-[19px]">
-            {review.quote}
-          </q>
-          <span className="shrink-0 text-[9.321px] leading-[12px] text-[#F69BC3] whitespace-nowrap md:text-[12px] md:leading-[15px]">{review.name}</span>
-        </li>
-      ))}
-    </ul>
+          {reviews.map((review) => (
+            <ReviewPill key={`t2-${review.name}`} review={review} dark={dark} />
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -62,9 +96,9 @@ export function ShopReviews() {
           </h2>
         </div>
 
-        <div className="w-full flex flex-col items-start gap-[8.473px] md:items-center md:gap-[16px]">
-          <ReviewRow reviews={LIGHT} offset="ml-[-103.89px]" />
-          <ReviewRow reviews={DARK} dark offset="ml-[-97.1px]" />
+        <div className="w-full flex flex-col gap-[8.473px] md:gap-[16px]">
+          <ReviewRow reviews={LIGHT} duration="32s" />
+          <ReviewRow reviews={DARK} dark reverse duration="34s" />
         </div>
 
         <a

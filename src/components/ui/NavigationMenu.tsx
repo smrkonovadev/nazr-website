@@ -38,20 +38,22 @@ export function NavigationMenu() {
 
   const links: { name: string; path: string; hidden?: boolean }[] = [
     { name: "Home", path: "/" },
-    { name: "About", path: "/about", hidden: true },
-    { name: "Why Nazr", path: "/whynazrexists", hidden: true },
     { name: "Shop", path: "/shop" },
     { name: "Nazr App", path: "/nazrapp" },
     { name: "For Businesses", path: "/business" },
     { name: "Community", path: "/community" },
+    { name: "About", path: "/about" },
+    { name: "Resources", path: "/resources" },
+    { name: "Help", path: "/help" },
+    { name: "Why Nazr", path: "/whynazrexists", hidden: true },
     { name: "Helpline", path: "/helpline", hidden: true },
     { name: "Support", path: "/support", hidden: true },
-    { name: "Blog", path: "/blog", hidden: true },
+    { name: "Blog", path: "/resources", hidden: true },
   ];
 
   return (
     <div
-      className={`fixed inset-0 w-full h-[100dvh] bg-[#F1E4DE] z-0 ${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none transition-opacity duration-0 delay-700"}`}
+      className={`fixed inset-0 w-full h-[100dvh] bg-white md:bg-[#F1E4DE] z-0 ${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none transition-opacity duration-0 delay-700"}`}
     >
       <div
         className="absolute top-1/2 right-0 origin-right w-[1440px] max-md:w-[390px]"
@@ -85,7 +87,8 @@ export function NavigationMenu() {
               {links
                 .filter((link) => !link.hidden)
                 .map((link) => {
-                  const isActive = pathname === link.path;
+                  const isActive =
+                    link.path === "/" ? pathname === "/" : pathname?.startsWith(link.path);
 
                   return (
                     <Link key={link.name} href={link.path} className="w-full group focus:outline-none flex-shrink-0">

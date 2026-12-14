@@ -114,11 +114,11 @@ function ArticleBlock({ block }: { block: Block }) {
   }
 }
 
-function ArticleBody({ post }: { post: Post }) {
+function ArticleBody({ post, basePath = "/blog" }: { post: Post; basePath?: string }) {
   return (
     <div className="w-full bg-white px-4 pb-12 md:px-[120px] md:pt-6 md:pb-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-center md:gap-20">
-        <ShareRail url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
+        <ShareRail url={`${SITE_URL}${basePath}/${post.slug}`} title={post.title} />
         <div className="flex min-w-0 flex-col gap-5 md:w-[720px] md:shrink-0 md:gap-7">
           {post.body.map((block, i) => (
             <ArticleBlock key={i} block={block} />
@@ -175,9 +175,9 @@ function KeyTakeaways({ items }: { items: string[] }) {
 
 /* ---------- 04 Related Articles (494:6938 / mobile 494:7082) ---------- */
 
-function RelatedCard({ post }: { post: Post }) {
+function RelatedCard({ post, basePath = "/blog" }: { post: Post; basePath?: string }) {
   return (
-    <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-3 md:gap-4">
+    <Link href={`${basePath}/${post.slug}`} className="group flex flex-col gap-3 md:gap-4">
       <div className="relative h-[200px] w-full overflow-hidden rounded-[12px] bg-[#E2E2E2] md:h-[260px] md:rounded-[16px]">
         <Image
           src={post.thumb ?? post.image}
@@ -201,7 +201,7 @@ function RelatedCard({ post }: { post: Post }) {
   );
 }
 
-function RelatedArticles({ posts }: { posts: Post[] }) {
+function RelatedArticles({ posts, basePath = "/blog" }: { posts: Post[]; basePath?: string }) {
   return (
     <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -219,7 +219,7 @@ function RelatedArticles({ posts }: { posts: Post[] }) {
       <ul className="m-0 flex list-none flex-col gap-[14px] p-0 md:flex-row md:items-start md:gap-8">
         {posts.map((p) => (
           <li key={p.slug} className="min-w-0 border-b border-[#E2E2E2] pb-5 last:border-0 last:pb-0 md:flex-1 md:border-0 md:pb-0">
-            <RelatedCard post={p} />
+            <RelatedCard post={p} basePath={basePath} />
           </li>
         ))}
       </ul>
@@ -316,15 +316,15 @@ function FinalCta() {
   );
 }
 
-export function BlogArticle({ post }: { post: Post }) {
+export function BlogArticle({ post, basePath = "/blog" }: { post: Post; basePath?: string }) {
   return (
     <div className="flex w-full flex-col">
       <article className="flex w-full flex-col">
         <ArticleHeader post={post} />
-        <ArticleBody post={post} />
+        <ArticleBody post={post} basePath={basePath} />
         {post.takeaways && post.takeaways.length > 0 && <KeyTakeaways items={post.takeaways} />}
       </article>
-      <RelatedArticles posts={relatedPosts(post)} />
+      <RelatedArticles posts={relatedPosts(post)} basePath={basePath} />
       <ExploreNazr />
       <FinalCta />
     </div>

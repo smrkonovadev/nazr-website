@@ -72,7 +72,7 @@ function FeaturedBlog({ post }: { post: Post }) {
       <Eyebrow>Featured Blog</Eyebrow>
       {/* Figma's card is 1220 wide (527 image + 693 copy), 20px past the right margin. */}
       <Link
-        href={`/blog/${post.slug}`}
+        href={`/resources/${post.slug}`}
         className="group flex flex-col gap-4 overflow-hidden rounded-[14px] border border-[#111111]/[0.12] bg-[#F5F5F5] px-3 pt-3 pb-4 md:h-[534px] md:w-[1220px] md:max-w-none md:flex-row md:gap-0 md:rounded-[24px] md:border-0 md:p-0"
       >
         <div className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-[12px] md:h-full md:w-[527px] md:rounded-none">

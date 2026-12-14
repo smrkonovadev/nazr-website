@@ -24,7 +24,7 @@ const NAV_LINKS: NavLink[] = [
 const MORE_X = 1088;
 const MORE_LINKS = [
   { label: "Help Centre", href: "/help", note: "Orders, returns and FAQs" },
-  { label: "Blog", href: "/blog", note: "Field notes on women's safety" },
+  { label: "Blog", href: "/resources", note: "Safety guides, insights and blogs" },
   { label: "Helpline Directory", href: "/helpline", note: "Emergency numbers across India" },
 ];
 

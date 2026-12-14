@@ -133,26 +133,22 @@ export function BusinessBookDemoSection() {
 
     setStatus("submitting");
 
-    const formattedMessage = [
-      `Business Demo Request`,
-      `Organisation: ${orgName.trim()}`,
-      `Organisation Type: ${orgType}`,
-      `City: ${city.trim() || "Not specified"}`,
-      `Phone: ${phone.trim()} (WhatsApp: ${whatsappOptIn ? "Yes" : "No"})`,
-      `Number of People: ${peopleCount || "Not specified"}`,
-      `Target Start Timeframe: ${timeframe || "Not specified"}`,
-      `Interested In: ${interests.length > 0 ? interests.join(", ") : "Not specified"}`,
-      `Message: ${message.trim() || "No additional notes"}`,
-    ].join("\n");
-
     try {
-      const res = await fetch("/api/support", {
+      const res = await fetch("/api/business-demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: fullName.trim(),
           email: workEmail.trim(),
-          message: formattedMessage,
+          phone: phone.trim(),
+          whatsappOptIn,
+          orgName: orgName.trim(),
+          orgType,
+          city: city.trim(),
+          peopleCount,
+          timeframe,
+          interests,
+          message: message.trim(),
         }),
       });
 

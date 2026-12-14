@@ -18,7 +18,7 @@ export function CommunityEvents() {
         {EVENTS.map((event, i) => (
           <li key={i} className="flex flex-col overflow-hidden rounded-[12px] bg-[#111111] md:rounded-[20px]">
             <div className="relative h-[282px] w-full md:h-[300px]">
-              <Image src={event.image} alt={event.alt} fill sizes="(min-width: 768px) 384px, 100vw" className="object-cover" />
+              <Image src={event.image} alt={event.alt} fill sizes="(min-width: 768px) 384px, 100vw" className="object-cover object-top" />
             </div>
             <div className="flex flex-col items-start gap-2 px-4 pt-4 pb-5 md:gap-2.5 md:px-7 md:pt-6 md:pb-7">
               <p className="m-0 flex items-center gap-3 md:items-end">

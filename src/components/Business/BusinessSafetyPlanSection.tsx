@@ -663,7 +663,7 @@ export function BusinessSafetyPlanSection() {
         {/* Action Buttons */}
         <div className={`${INTER} flex flex-wrap items-center gap-4 pt-1`}>
           <Link
-            href="/support"
+            href="#book-demo"
             className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
           >
             <span>Book a Demo for This Plan</span>
@@ -677,7 +677,7 @@ export function BusinessSafetyPlanSection() {
           </Link>
 
           <Link
-            href="/support"
+            href="#book-demo"
             className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] border border-white/60 hover:bg-white/10 text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
           >
             <span>Email Me This Plan</span>

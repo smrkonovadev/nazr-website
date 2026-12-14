@@ -52,7 +52,7 @@ const TOP_CARDS: OfferCardData[] = [
       "Co-branded gifting kits",
     ],
     ctaLabel: "Enquire About Products",
-    ctaHref: "/support",
+    ctaHref: "#book-demo",
     image: "/images/Business/Image Placeholder1.png",
     imageAlt: "On Me safety spray and Sip Check drink covers displayed on a white pedestal",
     imageBgClass: "bg-white",
@@ -84,7 +84,7 @@ const TOP_CARDS: OfferCardData[] = [
       "A Trusted Circle of up to five",
     ],
     ctaLabel: "Enquire About the App",
-    ctaHref: "/support",
+    ctaHref: "#book-demo",
     image: "/images/Business/Image Placeholder.png",
     imageAlt: "Hand holding a smartphone displaying Shield Mode and SOS controls in the NAZR App",
     imageBgClass: "bg-[#111111]",
@@ -111,7 +111,7 @@ const FEATURED_CARD = {
     "Broadcasts, zones, anonymous reports",
   ],
   ctaLabel: "Book a Demo",
-  ctaHref: "/support",
+  ctaHref: "#book-demo",
   image: "/images/Business/Image Placeholder2.png",
   imageAlt: "NAZR Partner Dashboard on a laptop and companion mobile alert screen",
 };
@@ -133,7 +133,7 @@ const BOTTOM_CARDS: OfferCardData[] = [
       "Pilot first, then a phased roll-out",
     ],
     ctaLabel: "Enquire About Programmes",
-    ctaHref: "/support",
+    ctaHref: "#book-demo",
     image: "/images/Business/Image Placeholder3.png",
     imageAlt: "Woman holding a phone running the NAZR SOS interface in a crowded venue",
     imageBgClass: "bg-[#111111]",
@@ -157,7 +157,7 @@ const BOTTOM_CARDS: OfferCardData[] = [
       "Sessions for parents and staff",
     ],
     ctaLabel: "Enquire About Workshops",
-    ctaHref: "/support",
+    ctaHref: "#book-demo",
     image: "/images/Business/Image Placeholder4.png",
     imageAlt: "Participants engaging in an on-ground NAZR self-defence and safety workshop",
     imageBgClass: "bg-[#111111]",
@@ -446,7 +446,7 @@ export function BusinessOffersSection() {
           the right mix.
         </p>
         <PinkCtaButton
-          href="/support"
+          href="#book-demo"
           label="Book a Demo"
           minWidth={false}
           fullWidthMobile

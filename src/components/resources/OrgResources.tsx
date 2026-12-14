@@ -82,17 +82,17 @@ function OrgForm() {
     e.preventDefault();
     setStatus("sending");
     setError("");
-    const message = [
-      "Organisation Resources Request",
-      `Organisation: ${org.trim()}`,
-      `Organisation Type: ${orgType}`,
-      `Resource of Interest: ${resource || "Not specified"}`,
-    ].join("\n");
     try {
-      const res = await fetch("/api/support", {
+      const res = await fetch("/api/resources-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), message }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          org: org.trim(),
+          orgType,
+          resource,
+        }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
