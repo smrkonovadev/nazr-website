@@ -70,10 +70,11 @@ export const GUIDES: Guide[] = [];
 // "06 Resources for Organisations" (desktop 426:18939, mobile 426:19996). In Figma it sits beside the page frames,
 // its list items are placeholders ("[Approved campus safety material]") and its form layer reads "show if access
 // process is confirmed". Add each approved material's name here: the section stays hidden while the list is empty.
-export const ORG_RESOURCES: string[] = [];
+// These are the Figma placeholders without their brackets: swap in the real material names once they are approved.
+export const ORG_RESOURCES: string[] = ["Campus safety material", "Workplace awareness material", "Institution guide"];
 
-// Turn on once someone owns these requests: shows the "Get Business Resources" form (sent like the Business
-// page's demo form). While it is off, "Request Access" goes to that demo form instead.
-export const ORG_ACCESS_CONFIRMED: boolean = false;
+// Shows the "Get Business Resources" form; requests go to origin@nazrco.in through /api/resources-request
+// (QA-09). While it is off, "Request Access" goes to the Business page's demo form instead.
+export const ORG_ACCESS_CONFIRMED: boolean = true;
 
 export const ORG_TYPES = ["College", "Company", "Institution"];

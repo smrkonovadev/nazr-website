@@ -44,11 +44,11 @@ export function NavigationMenu() {
     { name: "Community", path: "/community" },
     { name: "About", path: "/about" },
     { name: "Resources", path: "/resources" },
+    { name: "Blog", path: "/blog" },
     { name: "Help", path: "/help" },
     { name: "Why Nazr", path: "/whynazrexists", hidden: true },
     { name: "Helpline", path: "/helpline", hidden: true },
     { name: "Support", path: "/support", hidden: true },
-    { name: "Blog", path: "/resources", hidden: true },
   ];
 
   return (
