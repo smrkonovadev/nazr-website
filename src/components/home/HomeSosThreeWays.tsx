@@ -155,7 +155,7 @@ export function HomeSosThreeWays() {
               onMouseLeave={() => setHoveredCard(null)}
               onClick={() => setActiveCard((cur) => (cur === way.id ? null : way.id))}
               className={`relative grid grid-cols-[auto_1fr] items-center gap-x-[14px] rounded-[14px] bg-white pl-[23px] pr-[18px] py-5 cursor-pointer select-none transition-shadow duration-300 md:block md:p-0 md:h-[153px] ${
-                isActive ? "shadow-[0_8px_24px_rgba(22,22,22,0.10)]" : ""
+                isActive ? "shadow-[0_18px_44px_rgba(22,22,22,0.22),0_6px_14px_rgba(22,22,22,0.12),0_10px_32px_rgba(230,0,126,0.16)]" : ""
               }`}
             >
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] rounded-l-[14px] md:rounded-[2px] bg-[#E6007E]" />

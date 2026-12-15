@@ -4,11 +4,15 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 // The footer's cinematic photo as a scroll-driven frame sequence (from "Footer video.mp4", 53 frames at 30 fps).
-// The women start looking to the side, and they have turned to face the camera by the time the whole photo is
-// on screen (or the page ends, if that comes first). Scrolling back up turns them away again.
+// The women look to the side until the photo has scrolled most of the way into view, then turn to face the camera
+// as you keep scrolling (finishing by the end of the page at the latest). Scrolling back up turns them away again.
 // Two frame sets: "wide" is the full 16:9 frame, "narrow" a centred 4:5 crop for phones.
 
 const FRAME_COUNT = 53;
+/** The turn starts once the photo's top has scrolled up to this fraction of the screen height. */
+const START_AT = 0.3;
+/** ...and plays over this many screen heights of scrolling. */
+const TURN = 0.6;
 const SETS = {
   wide: "/images/footer/sequence/wide",
   narrow: "/images/footer/sequence/narrow",
@@ -34,15 +38,16 @@ export function FooterSequence({ alt }: { alt: string }) {
     let current = 0; // eased progress, 0 to 1
     let raf = 0;
 
-    // Frame 0 while the photo's top is at the bottom of the screen; the last frame once the whole photo is in view,
-    // or at the end of the page if the page cannot scroll that far.
+    // Frame 0 until the photo has come well up the screen (its top START_AT of the way down, so most of it is in
+    // view); then the women turn over the next TURN screen-heights of scrolling, or by the end of the page if that
+    // comes first.
     const target = () => {
       if (reduceMotion.matches) return 1;
       const r = wrap.getBoundingClientRect();
       const vh = window.innerHeight;
       const scrollLeft = Math.max(0, document.documentElement.scrollHeight - vh - window.scrollY);
-      const start = Math.min(vh, r.top + window.scrollY);
-      const end = Math.max(0, vh - r.height, r.top - scrollLeft);
+      const start = Math.min(vh * START_AT, r.top + window.scrollY);
+      const end = Math.max(start - vh * TURN, r.top - scrollLeft);
       if (start <= end) return 1;
       return Math.min(1, Math.max(0, (start - r.top) / (start - end)));
     };

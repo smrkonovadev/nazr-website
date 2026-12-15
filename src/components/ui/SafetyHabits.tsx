@@ -107,7 +107,7 @@ export function SafetyHabits() {
     >
       {/* Title Block (Figma frame 394, 80, 659 wide; texts are cap-trimmed, so tops are offset) */}
       <div className="w-full flex flex-col items-center gap-6 text-center text-[#FFF9EB] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
-        <h2 className="font-[family-name:var(--font-anton)] font-normal m-0 text-[36px] leading-[36px] md:absolute md:left-0 md:top-[73.4px] md:w-[659px] md:text-[64px] md:leading-[70px]">
+        <h2 className="font-[family-name:var(--font-anton)] font-normal uppercase m-0 text-[36px] leading-[36px] md:absolute md:left-0 md:top-[73.4px] md:w-[659px] md:text-[64px] md:leading-[70px]">
           The Safety Habits You Already Have. <span className="text-[#E6007E]">Upgraded.</span>
         </h2>
         <p className="font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[22.4px] tracking-[-0.03em] md:absolute md:left-[29px] md:top-[231px] md:w-[601px] md:text-[18px] md:leading-[25.2px]">

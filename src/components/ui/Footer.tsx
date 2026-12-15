@@ -299,7 +299,7 @@ export function Footer() {
         <p className={`${INTER} m-0 text-[12px] leading-[18px] text-[#BDBDBD] md:absolute md:left-[80px] md:top-[1357px] md:text-[13px] md:leading-[normal] md:whitespace-nowrap`}>
           © 2026 Lumina Hospitality Private Limited · Supreme Business Park, Hiranandani Gardens, Powai, Mumbai 400076
         </p>
-        <ul className="list-none m-0 p-0 flex gap-5 md:block">
+        <ul className="list-none m-0 p-0 flex w-full justify-evenly md:w-auto md:justify-start md:block">
           {SOCIALS.map((s) => (
             <li key={s.label} className={`md:absolute md:top-[1357px] ${s.x}`}>
               <a

@@ -12,28 +12,21 @@ const ROWS = [
     title: "COMMUNITY STORIES",
     body: "Meet the women behind NAZR",
     href: "/blog",
-    // Figma places each row title slightly differently; these follow it.
-    titlePos: "md:left-[21px] md:top-[36px]",
-    bodyTop: "md:top-[96px]",
-    image: "/images/home/community-stories.png",
+        image: "/images/home/community-stories.png",
     imageAlt: "Four women from the NAZR community sitting together",
   },
   {
     title: "FIELD NOTES",
     body: "Explore stories and perspectives",
     href: "/blog",
-    titlePos: "md:left-[21px] md:top-[45px]",
-    bodyTop: "md:top-[96px]",
-    image: "/images/home/community-field-notes.png",
+        image: "/images/home/community-field-notes.png",
     imageAlt: "Hands typing field notes on a red typewriter",
   },
   {
     title: "JOIN THE COMMUNITY",
     body: "Be part of what comes next",
     href: "https://www.instagram.com/nazr.360/",
-    titlePos: "md:left-[18px] md:top-[47px]",
-    bodyTop: "md:top-[95px]",
-    image: "/images/home/community-join.png",
+        image: "/images/home/community-join.png",
     imageAlt: "NAZR flyers and notes spread across a table",
   },
 ];
@@ -110,25 +103,25 @@ export function HomeCommunity() {
         </div>
       </article>
 
-      {/* Rows: photo 208 x 150 + panel 344 x 150 at x 816, y 270 / 440 / 610 */}
-      <ul className="list-none p-0 m-0 mt-4 grid grid-cols-3 gap-2 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[270px] md:w-[552px] md:gap-[20px]">
+      {/* Rows: three equal rows filling the events card's height (270 to 776), so both columns end on one line. */}
+      <ul className="list-none p-0 m-0 mt-4 grid grid-cols-3 gap-2 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[270px] md:w-[552px] md:h-[506px] md:gap-[20px]">
         {ROWS.map((row) => (
-          <li key={row.title} className="min-w-0">
-            <RowLink href={row.href} className="group flex h-[84px] md:h-[150px]">
+          <li key={row.title} className="min-w-0 md:flex-1">
+            <RowLink href={row.href} className="group flex h-[84px] md:h-full">
               <span className="sr-only md:hidden">{row.title}</span>
               <div className="relative shrink-0 w-full h-full rounded-[10px] overflow-hidden md:rounded-none md:w-[208px] bg-[#252525]">
                 <Image src={row.image} alt={row.imageAlt} fill sizes="208px" className="object-cover" />
               </div>
               <div className="hidden md:block relative flex-1 bg-[#252525] md:w-[344px]">
                 <h3
-                  className={`${ANTON} m-0 text-[22px] leading-[30px] text-white md:absolute md:text-[32px] md:leading-[48px] md:whitespace-nowrap ${row.titlePos}`}
+                  className={`${ANTON} m-0 text-[22px] leading-[30px] text-white md:absolute md:text-[32px] md:leading-[48px] md:whitespace-nowrap md:left-[21px] md:top-[38px]`}
                 >
                   {row.title}
                 </h3>
-                <p className={`${INTER} m-0 mt-1 text-[14px] leading-[19px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[21px] md:text-[16px] md:whitespace-nowrap ${row.bodyTop}`}>
+                <p className={`${INTER} m-0 mt-1 text-[14px] leading-[19px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[21px] md:text-[16px] md:whitespace-nowrap md:top-[94px]`}>
                   {row.body}
                 </p>
-                <LongArrow className="absolute right-[16px] bottom-[14px] w-[24px] h-[18px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:right-auto md:bottom-auto md:left-[299px] md:top-[113px]" />
+                <LongArrow className="absolute right-[16px] bottom-[14px] w-[24px] h-[18px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:right-auto md:left-[299px] md:top-auto md:bottom-[20px]" />
               </div>
             </RowLink>
           </li>
