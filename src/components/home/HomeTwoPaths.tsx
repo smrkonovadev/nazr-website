@@ -30,7 +30,7 @@ export function HomeTwoPaths() {
         THE NAZR ECOSYSTEM
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-white md:absolute md:left-[68.7px] md:top-[84px] md:text-[64px] md:leading-[96px]`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-white md:absolute md:left-[68.7px] md:top-[67px] md:text-[64px] md:leading-[96px]`}
       >
         SAFETY YOUR WAY
       </h2>

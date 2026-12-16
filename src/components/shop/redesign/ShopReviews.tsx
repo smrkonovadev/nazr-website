@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ANTON, INTER } from "@/components/home/shared";
+import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { REVIEW_SUMMARY, STORE_ALL_PRODUCTS } from "./products";
 
 // Figma WebReDesign "Women who stare back reviews" (node 260:1003), 599px tall. The Figma frame is
@@ -60,14 +60,14 @@ function ReviewRow({
         } group-hover:[animation-play-state:paused] motion-reduce:[animation:none] will-change-transform`}
         style={{ animationDuration: duration }}
       >
-        <ul className="list-none m-0 p-0 flex items-center shrink-0 gap-[8.473px] pr-[8.473px] md:gap-[16px] md:pr-[16px]">
+        <ul className="list-none m-0 p-0 flex items-center shrink-0 gap-[10px] pr-[10px] md:gap-[16px] md:pr-[16px]">
           {reviews.map((review) => (
             <ReviewPill key={`t1-${review.name}`} review={review} dark={dark} />
           ))}
         </ul>
         <ul
           aria-hidden="true"
-          className="list-none m-0 p-0 flex items-center shrink-0 gap-[8.473px] pr-[8.473px] md:gap-[16px] md:pr-[16px]"
+          className="list-none m-0 p-0 flex items-center shrink-0 gap-[10px] pr-[10px] md:gap-[16px] md:pr-[16px]"
         >
           {reviews.map((review) => (
             <ReviewPill key={`t2-${review.name}`} review={review} dark={dark} />
@@ -80,8 +80,8 @@ function ReviewRow({
 
 export function ShopReviews() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#E6007E] py-12 md:p-0 md:h-[599px]">
-      <div className={`${INTER} font-medium flex flex-col items-center gap-6 md:absolute md:left-[-19px] md:top-0 md:w-[1467px] md:gap-[40px] md:pt-[60px]`}>
+    <section className="relative w-full overflow-hidden bg-[#E6007E] py-12 md:py-[60px]">
+      <div className={`${INTER} font-medium w-full flex flex-col items-center gap-6 md:gap-[40px]`}>
         <div className="flex flex-col items-center gap-2 text-center md:w-[650px] md:gap-[8px]">
           <p className="m-0 text-[18px] leading-[22px] tracking-[1.44px] text-[#FFF8F2] md:text-[19px] md:leading-[23px] md:tracking-normal">
             <span aria-hidden="true">★★★★★</span>
@@ -96,16 +96,17 @@ export function ShopReviews() {
           </h2>
         </div>
 
-        <div className="w-full flex flex-col gap-[8.473px] md:gap-[16px]">
+        <div className="w-full flex flex-col gap-[10px] md:gap-[16px]">
           <ReviewRow reviews={LIGHT} duration="32s" />
           <ReviewRow reviews={DARK} dark reverse duration="34s" />
         </div>
 
         <a
           href={STORE_ALL_PRODUCTS}
-          className="flex items-center justify-center w-[200px] h-[50px] rounded-full bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] transition-colors md:w-[218px] md:h-[52px] md:text-[16px] md:leading-[19px]"
+          className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] uppercase transition-colors md:w-[218px] md:h-[52px] md:rounded-[9px] md:text-[16px] md:leading-[19px]"
         >
-          Shop Nazr
+          <span>SHOP NAZR</span>
+          <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
         </a>
       </div>
     </section>

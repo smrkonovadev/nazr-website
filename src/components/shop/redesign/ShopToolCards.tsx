@@ -57,7 +57,7 @@ function ToolCard({ card }: { card: Card }) {
     >
       <div className={`relative shrink-0 w-[140px] h-full rounded-[16px] overflow-hidden md:absolute md:left-0 md:top-0 md:w-[226px] md:h-[282px] ${card.panel}`}>
         <div className={`absolute inset-3 md:inset-auto ${card.imageBox}`}>
-          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 120px, 190px" className="object-contain md:object-fill" />
+          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 120px, 190px" className="object-contain" />
         </div>
       </div>
 
@@ -95,10 +95,10 @@ function ToolCard({ card }: { card: Card }) {
         <a
           href={`#${product.id}`}
           aria-label={`Shop ${product.name}`}
-          className="relative block mt-3 w-[158px] h-[46px] shrink-0 rounded-[7px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
+          className="mt-3 w-[158px] h-[46px] shrink-0 flex items-center justify-center gap-[8px] rounded-[7px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
         >
-          <span className={`${ANTON} absolute left-[35.5px] top-[12.1px] text-[17px] leading-[26px] whitespace-nowrap`}>Shop Now</span>
-          <SmallArrow className="absolute left-[119.3px] top-[17.1px] w-[13.8px] h-[11.8px]" />
+          <span className={`${ANTON} text-[17px] leading-[26px] whitespace-nowrap`}>Shop Now</span>
+          <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
         </a>
       </div>
     </article>

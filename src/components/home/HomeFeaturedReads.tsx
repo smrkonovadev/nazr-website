@@ -21,7 +21,6 @@ const SIDE_READS = [
     art: "glass" as const,
     mobileArt: "/images/home-mobile/blog-sip-smart.svg",
     label: "SIP SMART.",
-    top: "md:top-[215px]",
   },
   {
     eyebrow: "TECH & SAFETY",
@@ -30,7 +29,6 @@ const SIDE_READS = [
     art: "circle" as const,
     mobileArt: "/images/home-mobile/blog-stay-close.svg",
     label: "STAY CLOSE.",
-    top: "md:top-[480px]",
   },
 ];
 
@@ -47,11 +45,12 @@ function ReadMore({ href, size, className }: { href: string; size: 15 | 17; clas
   return (
     <Link
       href={href}
-      className={`${INTER} group relative inline-flex items-center gap-[12px] font-bold text-[#111111] hover:text-[#E6007E] transition-colors ${
+      className={`${INTER} group relative inline-flex items-center gap-[8px] font-bold text-[#111111] hover:text-[#E6007E] transition-colors ${
         size === 17 ? "text-[17px] leading-[21px]" : "text-[16px] leading-[19px] md:text-[15px] md:leading-[18px]"
       } ${className ?? ""}`}
     >
-      Read more
+      <span>Read more</span>
+      <ArrowUpRight className="w-[14px] h-[14px] text-[#EC008C] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
 }
@@ -122,118 +121,122 @@ function CircleArt() {
 
 export function HomeFeaturedReads() {
   return (
-    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[790px]">
-      <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold text-[#EC008C] md:absolute md:left-[80px] md:top-[62px]`}>
+    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[760px]">
+      <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
         THE NAZR BLOG
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[76px] md:text-[85px] md:leading-[128px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[78px] md:text-[85px] md:leading-[96px] md:whitespace-nowrap`}
       >
         FEATURED READS
       </h2>
       <Link
         href="/resources"
-        className={`${INTER} order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[5px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-[1127px] md:top-[107px] md:text-[18px]`}
+        className={`${INTER} group order-last self-start inline-flex items-center gap-[10px] h-[48px] px-5 rounded-[5px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:right-[80px] md:top-[116px] md:text-[18px]`}
       >
-        View all articles
+        <span>View all articles</span>
         <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />
-        <ArrowUpRight className="hidden md:block md:absolute md:left-[192.3px] md:top-[-6px] md:w-[21.71px] md:h-[21.71px]" />
+        <ArrowUpRight className="hidden md:block w-[16px] h-[16px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
 
       <div aria-hidden="true" className="hidden md:block h-px bg-[#C8C8C8] md:absolute md:left-[80px] md:top-[182px] md:w-[1280px]" />
 
-      {/* Feature article: card 80, 215, 730 x 350 */}
-      <article className="flex flex-col gap-[10px] md:block">
-        <Link
-          href={FEATURE.href}
-          className="block relative w-full h-[171.6px] rounded-[8px] bg-[#E9E5E3] overflow-hidden md:absolute md:left-[80px] md:top-[215px] md:w-[730px] md:h-[350px]"
-        >
-          <Image unoptimized src="/images/home-mobile/blog-on-the-move.svg" alt="" fill className="md:hidden object-cover" />
-          <span className="hidden md:contents">
-          <RingsArt />
-          <span className="absolute left-[18px] bottom-[18px] md:left-[27px] md:top-[206.4px] md:bottom-auto">
-            <Image
-              unoptimized
-              src="/images/home/blog-on-the.svg"
-              alt=""
-              width={226}
-              height={59}
-              className="block w-[136px] h-auto md:w-[225.84px] md:h-[58.8px]"
-            />
-            <Image
-              unoptimized
-              src="/images/home/blog-move.svg"
-              alt=""
-              width={204}
-              height={59}
-              className="block mt-[10px] w-[123px] h-auto md:mt-[6.8px] md:ml-[1.4px] md:w-[203.84px] md:h-[58.96px]"
-            />
-          </span>
-          </span>
-          <span className="sr-only">{FEATURE.title}</span>
-        </Link>
-        <p className={`${INTER} m-0 text-[14px] leading-[20.3px] md:leading-[17px] font-bold text-[#EC008C] md:absolute md:left-[80px] md:top-[587px]`}>
-          {FEATURE.eyebrow}
-        </p>
-        <h3
-          className={`${INTER} m-0 text-[28px] leading-[35px] font-bold text-[#111111] md:absolute md:left-[80px] md:top-[614px] md:text-[26px] md:leading-[31.5px] md:whitespace-nowrap`}
-        >
-          <Link href={FEATURE.href} className="hover:text-[#E6007E] transition-colors">
-            {FEATURE.title}
-          </Link>
-        </h3>
-        <p className={`${INTER} m-0 text-[17px] leading-[24.65px] md:leading-[21px] text-[#555555] md:absolute md:left-[80px] md:top-[658px] md:text-[17px]`}>
-          {FEATURE.excerpt}
-        </p>
-        <div className="flex items-center md:block">
-          <ReadMore href={FEATURE.href} size={17} className="md:absolute md:left-[80px] md:top-[704px]" />
-          <ArrowUpRight className="hidden md:block text-[#EC008C] md:absolute md:left-[189.3px] md:top-[695px] md:w-[21.71px] md:h-[21.71px]" />
-        </div>
-      </article>
-
-      {/* Side reads: card 850, 215 / 480 (230 x 168), copy at x 1100, rules at 415 and 680 */}
-      {SIDE_READS.map((read) => (
-        <article key={read.label} className={`relative flex items-start gap-[14px] border-t border-[#DDDDDD] pt-4 md:border-0 md:pt-0 md:block md:absolute md:left-[850px] md:w-[510px] md:h-[168px] ${read.top}`}>
+      {/* Cards grid: 1280px wide on desktop (730px feature + 32px gap + 518px side stack) */}
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-[730px_1fr] md:gap-[32px] md:items-stretch md:absolute md:left-[80px] md:top-[214px] md:w-[1280px]">
+        {/* Feature article card */}
+        <article className="flex flex-col rounded-[12px] border border-[#C8C8C8] bg-white p-4 md:p-[24px] transition-colors hover:border-[#999999]">
           <Link
-            href={read.href}
-            className={`relative shrink-0 block w-[130px] h-[95px] rounded-[8px] overflow-hidden md:absolute md:left-0 md:top-0 md:w-[230px] md:h-[168px] ${
-              read.art === "glass" ? "bg-[#E6007E]" : "bg-[#252525]"
-            }`}
+            href={FEATURE.href}
+            className="block relative w-full h-[171.6px] rounded-[8px] bg-[#E9E5E3] overflow-hidden md:h-[296px]"
           >
-            <Image unoptimized src={read.mobileArt} alt="" fill className="md:hidden object-cover" />
-            <span className="hidden md:contents">{read.art === "glass" ? <GlassArt /> : <CircleArt />}</span>
-            <span
-              aria-hidden="true"
-              className={`${ANTON} hidden md:block absolute left-[12px] bottom-[8px] text-[13px] leading-[20px] text-white md:left-[21px] md:top-[111.5px] md:bottom-auto md:text-[18px] md:leading-[27px] md:whitespace-nowrap`}
-            >
-              {read.label}
+            <Image unoptimized src="/images/home-mobile/blog-on-the-move.svg" alt="" fill className="md:hidden object-cover" />
+            <span className="hidden md:contents">
+              <RingsArt />
+              <span className="absolute left-[18px] bottom-[18px] md:left-[27px] md:bottom-[26px]">
+                <Image
+                  unoptimized
+                  src="/images/home/blog-on-the.svg"
+                  alt=""
+                  width={226}
+                  height={59}
+                  className="block w-[136px] h-auto md:w-[225.84px] md:h-[58.8px]"
+                />
+                <Image
+                  unoptimized
+                  src="/images/home/blog-move.svg"
+                  alt=""
+                  width={204}
+                  height={59}
+                  className="block mt-[10px] w-[123px] h-auto md:mt-[6.8px] md:ml-[1.4px] md:w-[203.84px] md:h-[58.96px]"
+                />
+              </span>
             </span>
-            <span className="sr-only">{read.lines.join(" ")}</span>
+            <span className="sr-only">{FEATURE.title}</span>
           </Link>
-          <div className="flex flex-1 min-w-0 flex-col gap-[6px] md:block md:absolute md:left-[250px] md:top-0 md:w-[260px] md:h-[168px]">
-            <p className={`${INTER} m-0 text-[12px] leading-[14.5px] md:text-[13px] md:leading-[16px] font-bold text-[#E6007E] md:absolute md:left-0 md:top-[11px]`}>
-              {read.eyebrow}
+          <div className="mt-4 md:mt-[20px] flex flex-col flex-1">
+            <p className={`${INTER} m-0 text-[13px] leading-[17px] md:text-[14px] font-bold tracking-[0.02em] text-[#EC008C]`}>
+              {FEATURE.eyebrow}
             </p>
-            <h3
-              className={`${INTER} m-0 text-[20px] leading-[25px] font-bold text-[#111111] md:absolute md:left-0 md:top-[42px] md:text-[19px] md:whitespace-nowrap`}
-            >
-              <Link href={read.href} className="hover:text-[#E6007E] transition-colors">
-                {read.lines.map((line) => (
-                  <span key={line} className="md:block">
-                    {line}{" "}
-                  </span>
-                ))}
+            <h3 className={`${INTER} m-0 mt-[8px] text-[24px] leading-[30px] md:text-[26px] md:leading-[32px] font-bold text-[#111111]`}>
+              <Link href={FEATURE.href} className="hover:text-[#E6007E] transition-colors">
+                {FEATURE.title}
               </Link>
             </h3>
-            <div className="flex items-center md:block">
-              <ReadMore href={read.href} size={15} className="md:absolute md:left-0 md:top-[117px]" />
-              <ArrowUpRight className="hidden md:block text-[#EC008C] md:absolute md:left-[207.3px] md:top-[108px] md:w-[21.71px] md:h-[21.71px]" />
+            <p className={`${INTER} m-0 mt-[8px] text-[15px] leading-[22px] md:text-[17px] md:leading-[24px] text-[#555555]`}>
+              {FEATURE.excerpt}
+            </p>
+            <div className="mt-auto pt-[16px] flex items-center">
+              <ReadMore href={FEATURE.href} size={17} />
             </div>
           </div>
         </article>
-      ))}
-      <div aria-hidden="true" className="hidden md:block absolute left-[850px] top-[415px] w-[510px] h-px bg-[#C8C8C8]" />
-      <div aria-hidden="true" className="hidden md:block absolute left-[850px] top-[680px] w-[510px] h-px bg-[#C8C8C8]" />
+
+        {/* Side reads stack */}
+        <div className="flex flex-col gap-4 md:gap-[24px] md:h-full">
+          {SIDE_READS.map((read) => (
+            <article
+              key={read.label}
+              className="flex flex-1 items-start gap-[14px] rounded-[12px] border border-[#C8C8C8] bg-white p-4 md:items-stretch md:gap-[20px] md:p-[20px] transition-colors hover:border-[#999999]"
+            >
+              <Link
+                href={read.href}
+                className={`relative shrink-0 block w-[130px] h-[95px] rounded-[8px] overflow-hidden md:w-[230px] md:h-[168px] md:self-center ${
+                  read.art === "glass" ? "bg-[#E6007E]" : "bg-[#252525]"
+                }`}
+              >
+                <Image unoptimized src={read.mobileArt} alt="" fill className="md:hidden object-cover" />
+                <span className="hidden md:contents">{read.art === "glass" ? <GlassArt /> : <CircleArt />}</span>
+                <span
+                  aria-hidden="true"
+                  className={`${ANTON} hidden md:block absolute left-[12px] bottom-[8px] text-[13px] leading-[20px] text-white md:left-[21px] md:top-[111.5px] md:bottom-auto md:text-[18px] md:leading-[27px] md:whitespace-nowrap`}
+                >
+                  {read.label}
+                </span>
+                <span className="sr-only">{read.lines.join(" ")}</span>
+              </Link>
+              <div className="flex flex-1 min-w-0 flex-col justify-between py-[2px] md:py-[6px]">
+                <div className="flex flex-col gap-[8px]">
+                  <p className={`${INTER} m-0 text-[12px] leading-[15px] md:text-[13px] md:leading-[16px] font-bold tracking-[0.02em] text-[#E6007E]`}>
+                    {read.eyebrow}
+                  </p>
+                  <h3 className={`${INTER} m-0 text-[18px] leading-[23px] md:text-[20px] md:leading-[26px] font-bold text-[#111111]`}>
+                    <Link href={read.href} className="hover:text-[#E6007E] transition-colors">
+                      {read.lines.map((line) => (
+                        <span key={line} className="md:block">
+                          {line}{" "}
+                        </span>
+                      ))}
+                    </Link>
+                  </h3>
+                </div>
+                <div className="pt-[12px] flex items-center">
+                  <ReadMore href={read.href} size={15} />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

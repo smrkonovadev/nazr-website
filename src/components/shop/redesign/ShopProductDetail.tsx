@@ -81,9 +81,10 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     { label: "In hand", kind: "photo", src: "/shoppagehero/3.webp", alt: "Hand taking On Me sprays out of a jeans pocket", position: "50% 40%" },
     {
       label: "On a bag",
-      kind: "cutout",
-      src: { pink: "/onme/pinkbagspray.png", silver: "/onme/Frame 1073716575 white.png" },
-      alt: "On Me spray clipped to a red handbag",
+      kind: "photo",
+      src: "/images/shop-new/on-me-on-bag.jpg",
+      alt: "On Me safety spray clipped onto a black tote bag",
+      position: "50% 50%",
     },
     { label: "Details", kind: "cutout", src: "/onme/pinkimageforp.png", alt: "On Me physical features: bag clip loop, owl head cap, side handle and nozzle" },
   ],
@@ -230,7 +231,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               <div
                 className={`absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-(--ix) md:top-(--iy) md:w-(--iw) md:h-(--ih) ${mobile.imageBox}`}
               >
-                <Image src={src} alt={view.alt} fill sizes="(max-width: 767px) 250px, 440px" className="object-contain" />
+                <Image src={src} alt={view.alt} fill sizes="(max-width: 767px) 250px, 440px" className="object-contain scale-90" />
               </div>
             </>
           )}
@@ -287,7 +288,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               <span className="text-[28px] leading-none font-bold md:absolute md:left-0 md:top-[283px] md:text-[54px] md:leading-[65px]">
                 {formatPrice(product.price)}
               </span>
-              <span className="relative text-[15px] leading-[18px] text-[#777777] md:absolute md:left-(--wx) md:top-(--wy) md:text-[24px] md:leading-[29px] after:absolute after:left-0 after:top-[9px] after:w-full after:h-px after:bg-[#777777] md:after:top-[14px] md:after:h-[2px] md:after:w-[calc(70px*var(--s))]">
+              <span className="relative inline-block w-fit text-[15px] leading-[18px] text-[#777777] md:absolute md:left-(--wx) md:top-(--wy) md:text-[24px] md:leading-[29px] after:absolute after:left-0 after:top-[9px] after:w-full after:h-px after:bg-[#777777] md:after:top-[14px] md:after:h-[2px]">
                 <span className="sr-only">Was </span>
                 {formatPrice(product.originalPrice)}
               </span>

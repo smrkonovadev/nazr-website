@@ -84,13 +84,14 @@ function MomentLink({ moment }: { moment: Moment }) {
   );
 }
 
-// Desktop geometry (Figma px): cards are 203 wide with a 14.6 gap, and the timeline starts 84px in from the
-// section's left edge (78 padding + 6 margin), so the rail runs 84px past it on the left and 65px on the right.
+// Desktop geometry (Figma px): cards are 203 wide with a 14.6 gap; the rail spans from the center
+// of the first node (8 AM) to the center of the last node (1 AM).
 const CARD_W = 203;
 const GAP = 14.6;
-const RAIL_LEFT = 84;
-const RAIL_RIGHT = 65;
 const dotX = (i: number) => i * (CARD_W + GAP) + CARD_W / 2;
+const RAIL_START = dotX(0);
+const RAIL_END = dotX(MOMENTS.length - 1);
+const RAIL_WIDTH = RAIL_END - RAIL_START;
 
 const STEP_MS = 1700;
 const TRAVEL_MS = 900;
@@ -123,7 +124,8 @@ export function HomeDayTimeline() {
     return () => clearTimeout(timer);
   }, [inView, paused, active]);
 
-  const reached = active >= 0 ? RAIL_LEFT + dotX(active) : 0;
+  const clampedActive = Math.min(active, MOMENTS.length - 1);
+  const reached = clampedActive >= 0 ? dotX(clampedActive) - RAIL_START : 0;
 
   return (
     <section
@@ -135,7 +137,7 @@ export function HomeDayTimeline() {
           <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C]`}>
             A DAY WITH NAZR
           </p>
-          <h2 className={`${ANTON} m-0 mt-[14px] md:-ml-[4px] md:mt-[5px] text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
+          <h2 className={`${ANTON} m-0 mt-4 md:-ml-[4px] md:mt-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
@@ -146,11 +148,11 @@ export function HomeDayTimeline() {
 
       {/* Timeline */}
       <div className="relative mt-[22px] md:mt-[18px] md:ml-[6px] md:w-[1291px]">
-        {/* Desktop rail: edge to edge. A dim track, and the full gradient revealed up to the active dot. */}
+        {/* Desktop rail: bounded from 8 AM node center to 1 AM node center. */}
         <div
           aria-hidden="true"
           className="hidden md:block absolute top-[63px] h-[4px]"
-          style={{ left: -RAIL_LEFT, right: -RAIL_RIGHT }}
+          style={{ left: RAIL_START, width: RAIL_WIDTH }}
         >
           <span className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#FFFFFF_0%,#F7A8D4_35%,#EC008C_100%)] opacity-25" />
           <span
@@ -173,16 +175,17 @@ export function HomeDayTimeline() {
           onMouseLeave={() => setPaused(false)}
         >
           {MOMENTS.map((moment, i) => {
-            const isActive = i === active;
-            const passed = active >= 0 && i <= active;
+            const isActive = i === clampedActive;
+            const passed = clampedActive >= 0 && i <= clampedActive;
             const pick = () => {
               setPaused(true);
-              setActive(i);
+              setActive(Math.max(0, Math.min(i, MOMENTS.length - 1)));
             };
             return (
               <li
                 key={moment.time}
-                className="relative md:w-[203px] md:shrink-0"
+                className="relative cursor-pointer md:w-[203px] md:shrink-0"
+                onClick={pick}
                 onMouseEnter={pick}
                 onFocus={pick}
                 onBlur={() => setPaused(false)}

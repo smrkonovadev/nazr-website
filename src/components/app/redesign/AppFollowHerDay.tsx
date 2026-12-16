@@ -47,7 +47,7 @@ const STOPS: Stop[] = [
     tag: "SOS",
     text: "Packed train, hands full? Press volume 3 times and your Trusted Circle gets an SOS with your live location.",
     short: "Hands full? Press volume 3× to send an SOS.",
-    photo: "/images/app-new/follow/photo-0845.jpg",
+    photo: "/images/app-new/follow/follow1.png",
     avatar: "/images/app-new/follow/avatar-0845.jpg",
     x: 150.2,
     y: 438.2,
@@ -63,7 +63,7 @@ const STOPS: Stop[] = [
     tag: "TRUSTED CIRCLE",
     text: "Share your live location with up to five people. They need the app to follow along.",
     short: "Share your live location with up to five people.",
-    photo: "/images/app-new/follow/photo-1330.jpg",
+    photo: "/images/app-new/follow/follow2.png",
     avatar: "/images/app-new/follow/avatar-1330.jpg",
     x: 477.2,
     y: 208.7,
@@ -79,7 +79,7 @@ const STOPS: Stop[] = [
     tag: "HELPLINE DIRECTORY",
     text: "See the closest right numbers and call in one tap.",
     short: "See the closest right numbers and call in one tap.",
-    photo: "/images/app-new/follow/photo-1700.jpg",
+    photo: "/images/app-new/follow/follow3.png",
     avatar: "/images/app-new/follow/avatar-1700.jpg",
     x: 807.7,
     y: 409.4,
@@ -95,7 +95,7 @@ const STOPS: Stop[] = [
     tag: "SHIELD MODE",
     text: "Set your destination and check in along the way. Miss one and your circle is alerted.",
     short: "Set a destination and check in. Miss one and your circle is alerted.",
-    photo: "/images/app-new/follow/photo-2340.jpg",
+    photo: "/images/app-new/follow/follow4.png",
     avatar: "/images/app-new/follow/avatar-2340.jpg",
     x: 1104.2,
     y: 139.7,
@@ -155,10 +155,10 @@ function StopCard({ stop, dark, visible, className, style }: { stop: Stop; dark:
           className="ml-[3.19px] w-[269.8px] h-[172.42px] max-w-none rounded-[9.58px] object-cover"
         />
         <p className="m-0 mt-[9.58px] flex items-baseline gap-[6px] whitespace-nowrap">
-          <span className={`${BEBAS} text-[33.53px] leading-[40px] text-[#E6007E]`}>{stop.time}</span>
+          <span className={`${ANTON} text-[33.53px] leading-[40px] text-[#E6007E]`}>{stop.time}</span>
           <span className={`text-[12.77px] font-semibold transition-colors duration-500 ${dark ? "text-[#BDBDBD]" : "text-white"}`}>{stop.place}</span>
         </p>
-        <h3 className={`${BEBAS} m-0 -mt-[5px] text-[27.14px] leading-[33px] whitespace-nowrap`}>{stop.title}</h3>
+        <h3 className={`${ANTON} m-0 -mt-[5px] text-[27.14px] leading-[33px] whitespace-nowrap`}>{stop.title}</h3>
         <span className="mt-[7px] inline-flex items-center h-[23.95px] rounded-[4.79px] border-[1.6px] border-[#E6007E] px-[8px] text-[12.77px] leading-none font-bold">
           {stop.tag}
         </span>

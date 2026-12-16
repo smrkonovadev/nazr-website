@@ -32,7 +32,7 @@ export const ON_ME: ShopProduct = {
   rating: "4.9",
   reviewCount: 47,
   url: `${STORE_URL}/products/on-me-spray`,
-  image: "/images/shop-new/on-me.png",
+  image: "/images/shop-new/on-me-v3.svg",
   imageAlt: "Pink On Me safety spray with its owl clip on a white pedestal",
 };
 
@@ -58,7 +58,7 @@ export const NAZR_360: ShopProduct = {
   rating: "5.0",
   reviewCount: 18,
   url: `${STORE_URL}/products/bundle`,
-  image: "/images/shop-new/nazr-360.png",
+  image: "/images/shop-new/nazr-360.jpg",
   imageAlt: "NAZR 360° bundle: On Me spray, its box and Sip Check covers on a pedestal",
 };
 

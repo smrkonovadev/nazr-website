@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackMetaViewContent } from "@/components/MetaPixel";
@@ -38,7 +39,7 @@ const PRODUCTS: Product[] = [
     reviewCount: 47,
     price: 777,
     originalPrice: 999,
-    image: "/images/home/product-on-me.png",
+    image: "/images/shop-new/on-me-v3.svg",
     imageAlt: "Pink On Me safety spray with its owl clip on a white pedestal",
     imageBox: "left-[calc(50%-80px)] top-[10px] w-[160px] h-[220px] md:left-[96.7px] md:top-[18px] md:w-[174.6px] md:h-[240px]",
     href: SHOP_LINKS.onMe,
@@ -153,9 +154,84 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
+function EcosystemBadge({ className, sizes, imgClassName }: { className: string; sizes: string; imgClassName: string }) {
+  const [flipped, setFlipped] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleTap = () => {
+    setFlipped(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setFlipped(false), 900);
+  };
+
+  return (
+    <div
+      className={`ecosystem-perspective cursor-pointer select-none ${className}`}
+      data-flipped={flipped ? "true" : undefined}
+      onClick={handleTap}
+    >
+      <div className="ecosystem-bob">
+        <div className="ecosystem-flip">
+          <Image src="/images/home/badge-first-safety-ecosystem.png" alt="" fill sizes={sizes} className={imgClassName} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function HomeThreeTools() {
   return (
     <section className="relative w-full bg-[#111111] text-white overflow-hidden flex flex-col items-center gap-4 px-4 py-12 md:block md:p-0 md:h-[1000px]">
+      <style>{`
+        .ecosystem-perspective {
+          perspective: 800px;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .ecosystem-bob {
+          width: 100%;
+          height: 100%;
+          transform-style: preserve-3d;
+          animation: ecosystem-float 3.4s ease-in-out infinite;
+        }
+        .ecosystem-flip {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transform-style: preserve-3d;
+          transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform, filter;
+        }
+        .ecosystem-perspective:hover .ecosystem-bob,
+        .ecosystem-perspective:active .ecosystem-bob,
+        .ecosystem-perspective[data-flipped="true"] .ecosystem-bob {
+          animation-play-state: paused;
+        }
+        .ecosystem-perspective:hover .ecosystem-flip,
+        .ecosystem-perspective:active .ecosystem-flip,
+        .ecosystem-perspective[data-flipped="true"] .ecosystem-flip {
+          transform: rotateY(360deg) scale(1.08);
+          filter: drop-shadow(0 0 16px rgba(255, 0, 122, 0.55));
+        }
+        @keyframes ecosystem-float {
+          0%, 100% {
+            transform: translateY(-3px);
+          }
+          50% {
+            transform: translateY(3px);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ecosystem-bob {
+            animation: none;
+          }
+        }
+      `}</style>
       {/* Heading block */}
       <h2
         className={`${ANTON} m-0 self-stretch uppercase text-center text-[36px] leading-[1.05] text-white md:absolute md:left-[457px] md:top-[71px] md:w-[528px] md:text-[64px] md:leading-[70px]`}
@@ -172,7 +248,7 @@ export function HomeThreeTools() {
       {/* Stickers: a row under the copy on mobile, around the heading on desktop */}
       <div aria-hidden="true" className="flex w-full items-center justify-between md:hidden">
         <Image src="/images/home/sticker-stare-back.png" alt="" width={84} height={82} className="object-contain" />
-        <Image src="/images/home/badge-first-safety-ecosystem.png" alt="" width={118} height={70} className="object-contain" />
+        <EcosystemBadge className="relative w-[118px] h-[70px]" sizes="118px" imgClassName="object-contain" />
       </div>
       <div className="hidden md:block absolute left-[162.4px] top-[59px] w-[194px] h-[188px]">
         <Image
@@ -183,9 +259,11 @@ export function HomeThreeTools() {
           className="object-contain hover:animate-[spin_4s_linear_infinite]"
         />
       </div>
-      <div className="hidden md:block absolute left-[1087px] top-[74px] w-[196px] h-[117px]">
-        <Image src="/images/home/badge-first-safety-ecosystem.png" alt="" fill sizes="196px" className="object-cover" />
-      </div>
+      <EcosystemBadge
+        className="hidden md:block absolute left-[1087px] top-[74px] w-[196px] h-[117px]"
+        sizes="196px"
+        imgClassName="object-cover"
+      />
 
       {/* Cards */}
       <div className="relative w-full pt-2 flex flex-col gap-4 md:pt-0 md:absolute md:left-[80px] md:top-[290px] md:flex-row md:gap-[40px]">

@@ -10,9 +10,9 @@ import Image from "next/image";
 
 const FRAME_COUNT = 53;
 /** The turn starts once the photo's top has scrolled up to this fraction of the screen height. */
-const START_AT = 0.3;
-/** ...and plays over this many screen heights of scrolling. */
-const TURN = 0.6;
+const START_AT = 0.9;
+/** ...and plays over this many screen heights of scrolling, finishing right as Carry With Confidence reaches the top. */
+const TURN = 0.5;
 const SETS = {
   wide: "/images/footer/sequence/wide",
   narrow: "/images/footer/sequence/narrow",
@@ -116,7 +116,7 @@ export function FooterSequence({ alt }: { alt: string }) {
       }
     };
 
-    // Fetch the frames only when the footer is within two screens of the viewport.
+    // Preload all frames well before the user reaches the Carry With Confidence / Footer section.
     let started = false;
     const near = new IntersectionObserver(
       (entries) => {
@@ -126,7 +126,7 @@ export function FooterSequence({ alt }: { alt: string }) {
         current = target();
         load();
       },
-      { rootMargin: "200% 0px" },
+      { rootMargin: "350% 0px" },
     );
     near.observe(wrap);
 

@@ -9,24 +9,24 @@ import { ANTON, INTER } from "./shared";
 
 const ROWS = [
   {
-    title: "COMMUNITY STORIES",
+    title: "COMMUNITY STORIES.",
     body: "Meet the women behind NAZR",
     href: "/blog",
-        image: "/images/home/community-stories.png",
+        image: "/images/home/community2.png",
     imageAlt: "Four women from the NAZR community sitting together",
   },
   {
-    title: "FIELD NOTES",
+    title: "FIELD NOTES.",
     body: "Explore stories and perspectives",
     href: "/blog",
-        image: "/images/home/community-field-notes.png",
+        image: "/images/home/community3.png",
     imageAlt: "Hands typing field notes on a red typewriter",
   },
   {
-    title: "JOIN THE COMMUNITY",
+    title: "JOIN THE COMMUNITY.",
     body: "Be part of what comes next",
     href: "https://www.instagram.com/nazr.360/",
-        image: "/images/home/community-join.png",
+        image: "/images/home/community4.png",
     imageAlt: "NAZR flyers and notes spread across a table",
   },
 ];
@@ -62,7 +62,7 @@ export function HomeCommunity() {
         THE NAZR ECOSYSTEM
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[103px] md:text-[70px] md:leading-[105px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[88px] md:text-[70px] md:leading-[105px] md:whitespace-nowrap`}
       >
         <span className="block md:inline text-white">MORE THAN TOOLS.</span>
         <span className="md:hidden"> </span>
