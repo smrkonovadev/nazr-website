@@ -68,7 +68,7 @@ export function BusinessOnTheGroundSection() {
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 md:mb-3 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 md:mb-4 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ON THE GROUND
@@ -186,7 +186,7 @@ export function BusinessOnTheGroundSection() {
       <div className={`${INTER} flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4 md:w-[1200px]`}>
         <Link
           href="#book-demo"
-          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Book a Demo</span>
           <Image
@@ -200,7 +200,7 @@ export function BusinessOnTheGroundSection() {
 
         <Link
           href="/blog"
-          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] border border-white md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:border-white/75 hover:bg-white/10 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] border border-white md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:border-white/75 hover:bg-white/10 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Explore Our Resources</span>
           <Image

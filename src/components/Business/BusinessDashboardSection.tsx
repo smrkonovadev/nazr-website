@@ -132,7 +132,9 @@ export function BusinessDashboardSection() {
       {/* ---------- Row 1: Header + Right Intro ---------- */}
       <div className="flex flex-col gap-[16px] md:w-[1194px] md:min-h-[192px] md:flex-row md:items-start md:justify-between md:gap-[64px] opacity-100">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
-          <div className="flex flex-wrap items-center gap-3 md:mb-3">
+          {/* The 28px "Pilots open" pill centres the eyebrow in this row, so 9px under the row puts the
+              eyebrow text 16px above the heading. */}
+          <div className="flex flex-wrap items-center gap-3 md:mb-[9px]">
             <p
               className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
             >
@@ -498,7 +500,7 @@ export function BusinessDashboardSection() {
 
         <Link
           href="#book-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
         >
           <span>Book a Demo</span>
           <Image

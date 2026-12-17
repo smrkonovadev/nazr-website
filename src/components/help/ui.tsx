@@ -31,10 +31,10 @@ export function scrollToId(id: string, block: ScrollLogicalPosition = "start") {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block });
 }
 
-// Mobile buttons have 4px corners in Figma; desktop buttons are pills.
-export const PRIMARY_BUTTON = `${INTER} inline-flex items-center justify-center gap-[10px] rounded-full max-md:rounded-[4px] bg-[#E6007E] pl-7 pr-6 py-4 text-[15px] leading-[1.2] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#C4006B] disabled:opacity-60`;
+// Buttons have 4px corners at every size (Figma CTA/Primary).
+export const PRIMARY_BUTTON = `${INTER} inline-flex items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] pl-7 pr-6 py-4 text-[15px] leading-[1.2] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#C4006B] disabled:opacity-60`;
 
-export const OUTLINE_BUTTON = `${INTER} inline-flex items-center justify-center gap-[10px] rounded-full max-md:rounded-[4px] border-[1.5px] border-[#111111] pl-7 pr-6 py-4 text-[15px] leading-[1.2] font-semibold text-[#111111] whitespace-nowrap transition-colors hover:bg-[#111111] hover:text-white`;
+export const OUTLINE_BUTTON = `${INTER} inline-flex items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] pl-7 pr-6 py-4 text-[15px] leading-[1.2] font-semibold text-[#111111] whitespace-nowrap transition-colors hover:bg-[#111111] hover:text-white`;
 
 export function ButtonArrow({ className = "" }: { className?: string }) {
   return <Icon icon={ArrowRight} size={16} className={className} />;

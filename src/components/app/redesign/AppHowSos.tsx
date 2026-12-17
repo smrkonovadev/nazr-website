@@ -67,12 +67,12 @@ const STEPS: { n: string; who: string; title: string; text: string; short: strin
 // so they are drawn at the phone's aspect ratio and the wider canvas is cropped to the phone.
 const RENDERER = { preserveAspectRatio: "xMidYMid slice" };
 
-function PhoneLottie({ data, label }: { data: unknown; label: string }) {
+function PhoneLottie({ data, label, className = "" }: { data: unknown; label: string; className?: string }) {
   return (
-    <figure className="m-0 flex flex-col items-center gap-4 md:gap-5 md:w-[324px] md:shrink-0">
-      <figcaption className={`${ANTON} text-[28px] leading-[1.08] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
-      {/* Mobile: the Figma phone is 464px tall. */}
-      <div className="w-[229px] h-[464px] md:w-[318px] md:h-[644px]">
+    <figure className={`m-0 flex min-w-0 flex-1 flex-col items-center gap-3 md:flex-none md:gap-5 md:w-[324px] md:shrink-0 ${className}`}>
+      <figcaption className={`${ANTON} text-[20px] leading-[1.08] md:text-[28px] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
+      {/* Mobile: the two phones share a row, each at the animation's 198 x 401 ratio. */}
+      <div className="w-full aspect-[198/401] md:aspect-auto md:w-[318px] md:h-[644px]">
         {data ? (
           <Lottie animationData={data} loop autoplay rendererSettings={RENDERER} className="w-full h-full drop-shadow-2xl" />
         ) : (
@@ -125,8 +125,10 @@ export function AppHowSos() {
       className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-[72px] md:px-0 md:pt-[34px] md:pb-[34px] md:h-[1030px]"
     >
       <div className="flex flex-col items-center gap-4 text-center md:w-[982px]">
+        {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps, so the eyebrow box sits
+            4px above the heading box (md:-mb-3) for a 16px visible gap. */}
         <p
-          className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-anton)] md:font-normal md:text-[24px] md:leading-[36px] md:tracking-[0.96px]`}
+          className={`${INTER} m-0 md:-mb-3 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-anton)] md:font-normal md:text-[24px] md:leading-[36px] md:tracking-[0.96px]`}
         >
           <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
           HOW SOS WORKS
@@ -142,10 +144,16 @@ export function AppHowSos() {
         </p>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-4 md:flex-row md:w-[1192px] md:gap-16">
-        <PhoneLottie label="YOUR PHONE" data={data.trigger} />
+      <div className="flex w-full flex-col items-center gap-6 md:flex-row md:w-[1192px] md:gap-16">
+        {/* Mobile: both phones side by side on top, the steps below. Desktop: the wrapper dissolves
+            (md:contents) and order puts the steps between the phones. */}
+        <div className="flex w-full items-start gap-3 md:contents">
+          <PhoneLottie label="YOUR PHONE" data={data.trigger} className="md:order-1" />
+          {/* Keyed by animation so each guardian view starts from its first frame. */}
+          <PhoneLottie key={riyaKey} label="HER PHONE" data={data[riyaKey]} className="md:order-3" />
+        </div>
 
-        <ol className="list-none m-0 p-0 flex flex-col gap-5 w-full md:gap-10 md:w-[416px] md:shrink-0">
+        <ol className="list-none m-0 p-0 flex flex-col gap-5 w-full md:order-2 md:gap-10 md:w-[416px] md:shrink-0">
           {STEPS.map((step, i) => {
             const pink = i % 2 === 0;
             const isActive = i === active;
@@ -193,9 +201,6 @@ export function AppHowSos() {
             );
           })}
         </ol>
-
-        {/* Keyed by animation so each guardian view starts from its first frame. */}
-        <PhoneLottie key={riyaKey} label="RIYA'S PHONE" data={data[riyaKey]} />
       </div>
     </section>
   );

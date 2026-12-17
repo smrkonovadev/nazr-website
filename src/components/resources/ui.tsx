@@ -29,8 +29,8 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
 /** BUTTON_PRIMARY sized to its label on mobile as well (mobile "Explore Resources", "Request Access"). */
 export const BUTTON_PRIMARY_FIT = BUTTON_PRIMARY.replace(" w-full ", " ");
 
-/** "Button/Outline Light": white outline on dark sections; full width on mobile, a pill on desktop. */
-export const BUTTON_OUTLINE_LIGHT = `${INTER} inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-white px-6 text-[18px] leading-none font-semibold whitespace-nowrap text-white transition-colors hover:bg-white hover:text-[#111111] md:h-auto md:w-auto md:rounded-full md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
+/** "Button/Outline Light": white outline on dark sections; full width on mobile, auto width on desktop; 4px corners. */
+export const BUTTON_OUTLINE_LIGHT = `${INTER} inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-white px-6 text-[18px] leading-none font-semibold whitespace-nowrap text-white transition-colors hover:bg-white hover:text-[#111111] md:h-auto md:w-auto md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
 
 /** Filled pink pill with white caps (cards' category tag). */
 export const TOPIC_TAG = `${INTER} inline-flex items-center rounded-full bg-[#E6007E] px-[10px] py-[6px] text-[11px] leading-normal font-semibold tracking-[1.76px] text-white uppercase whitespace-nowrap md:px-3 md:py-[5px] md:text-[12px] md:leading-[1.2] md:tracking-[1.68px]`;

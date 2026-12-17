@@ -98,7 +98,7 @@ export function AboutValuesSection() {
     >
       {/* ---------- Label & Header Row ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col gap-[14px] md:w-[1200px] md:min-h-[174px] md:flex-row md:items-end md:justify-between opacity-100">
-        <div className="w-full md:w-[640px] md:min-h-[174px] flex flex-col justify-center gap-[14px] md:gap-[20px] opacity-100">
+        <div className="w-full md:w-[640px] md:min-h-[174px] flex flex-col justify-center gap-[14px] md:gap-[16px] opacity-100">
           <p
             className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
           >

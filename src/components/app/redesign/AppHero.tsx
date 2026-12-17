@@ -85,9 +85,11 @@ export function AppHero() {
       className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-8 md:block md:p-0 md:h-[772px]"
     >
       {/* ---------- Copy (Figma 32:123: x 106, y 189.5, 664 wide, 28px gaps) ---------- */}
-      <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[106px] md:top-[89.5px] md:w-[664px]">
+      {/* Desktop: the eyebrow sits 7px above the heading box; the 108px line-height adds 9px above the 90px caps,
+          so the visible gap is 16px. The block starts 21px lower so the heading and everything under it stay put. */}
+      <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[106px] md:top-[92.5px] md:w-[664px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-white md:gap-3 md:text-[14px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#BDBDBD]`}
+          className={`${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-white md:gap-3 md:text-[14px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#BDBDBD]`}
         >
           <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
           THE FREE NAZR APP
@@ -115,7 +117,7 @@ export function AppHero() {
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-full bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
+            className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-[4px] bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <DownloadIcon />
             <span className="flex flex-col whitespace-nowrap">
@@ -127,7 +129,7 @@ export function AppHero() {
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-full border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
+            className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-[4px] border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <PlayIcon />
             <span className="flex flex-col whitespace-nowrap">
@@ -143,24 +145,26 @@ export function AppHero() {
         </p>
       </div>
 
+      {/* Desktop alignment: the copy and the phone share a vertical centre, the phone sits midway between
+          the header and the helplines strip, and the right toast ends on the strip's right edge (x 1306). */}
       {/* ---------- Phone + toasts. Desktop: Figma phone 297 x 608 centred at (1059.5, 328); the
           lottie phone sits off-centre in its 372 x 625 canvas, so the wrapper is offset. Mobile:
           Figma phone 208 x 426 centred at (181, 233) of the 361 x 470 visual, so 0.7 of desktop. ---------- */}
       <div className="max-md:order-1 relative h-[470px] md:static md:h-auto">
-        <div className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[1033.4px] md:top-[357.7px] md:scale-[1.16]">
+        <div className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[983.4px] md:top-[367.2px] md:scale-[1.16]">
           <SosPhoneMockup effectiveCard={null} isInView preloaded={false} containerClass="w-[372px] h-[625px]" />
         </div>
         <Toast
           icon={<PinIcon />}
           title="Live location shared"
           text="Updating every few seconds"
-          className="left-0 top-[110px] md:left-[711px] md:top-[137.5px]"
+          className="left-0 top-[110px] md:left-[661px] md:top-[147px]"
         />
         <Toast
           icon={<PeopleIcon />}
           title="Trusted Circle alerted"
           text="Sent on WhatsApp, SMS backup"
-          className="right-0 top-[372px] md:right-auto md:left-[1120px] md:top-[530.5px]"
+          className="right-0 top-[372px] md:right-[134px] md:top-[540px]"
         />
       </div>
 

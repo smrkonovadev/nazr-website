@@ -264,7 +264,7 @@ export function AppFollowHerDay() {
       }`}
     >
       <p
-        className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.3] font-medium tracking-[1.44px] transition-colors duration-500 md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:tracking-normal md:text-[#E6007E] md:absolute md:left-[91px] md:top-[28px] md:text-[24px] md:leading-[normal] ${
+        className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.3] font-medium tracking-[1.44px] transition-colors duration-500 md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:tracking-normal md:text-[#E6007E] md:absolute md:left-[91px] md:top-[25px] md:text-[24px] md:leading-[normal] ${
           dark ? "text-white" : "text-[#111111]"
         }`}
       >

@@ -95,7 +95,7 @@ function ToolCard({ card }: { card: Card }) {
         <a
           href={`#${product.id}`}
           aria-label={`Shop ${product.name}`}
-          className="relative block mt-3 w-[158px] h-[46px] shrink-0 rounded-[7px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
+          className="relative block mt-3 w-[158px] h-[46px] shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
         >
           <span className={`${ANTON} absolute left-[35.5px] top-[12.1px] text-[17px] leading-[26px] whitespace-nowrap`}>Shop Now</span>
           <SmallArrow className="absolute left-[119.3px] top-[17.1px] w-[13.8px] h-[11.8px]" />
@@ -144,7 +144,7 @@ function MobileToolStrip() {
             <a
               href={`#${product.id}`}
               aria-label={`Shop ${product.name}`}
-              className={`${INTER} absolute left-[7px] right-[7px] top-[199px] h-[30px] flex items-center justify-center gap-[5px] rounded-[7px] bg-[#1B1B1B] hover:bg-black text-[#E6007E] text-[12px] leading-[15px] font-bold transition-colors`}
+              className={`${INTER} absolute left-[7px] right-[7px] top-[199px] h-[30px] flex items-center justify-center gap-[5px] rounded-[4px] bg-[#1B1B1B] hover:bg-black text-[#E6007E] text-[12px] leading-[15px] font-bold transition-colors`}
             >
               Shop Now
               <SmallArrow className="ml-px w-[11px] h-[9.4px]" />

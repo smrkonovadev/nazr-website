@@ -126,7 +126,7 @@ export function Footer() {
   }
 
   return (
-    <footer className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-7 md:p-0 md:h-[1390px]`}>
+    <footer className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-7 md:p-0 md:h-[1412px]`}>
       {/* ---------- Cinematic photo + scrim (Figma 1440 x 930.3 at the top) ---------- */}
       <div className="absolute left-0 top-0 w-full h-[580px] md:w-[1440px] md:h-[930.3px]">
         <FooterSequence alt="Rows of women in saris wearing white sunglasses, turning to stare straight ahead" />
@@ -206,13 +206,13 @@ export function Footer() {
           The world stares. We give you the tools to stare back.
         </p>
 
-        <p className={`${INTER} m-0 mt-6 text-[12px] leading-[normal] font-bold tracking-[0.72px] md:tracking-normal text-[#E6007E] md:mt-0 md:absolute md:left-[80px] md:top-[1184px]`}>
+        <p className={`${INTER} m-0 mt-6 text-[12px] leading-[normal] font-bold tracking-[0.72px] md:tracking-normal text-[#E6007E] md:mt-0 md:absolute md:left-[80px] md:top-[1177px]`}>
           GET DROPS AND EVENTS
         </p>
         {contactError && (
           <p
             role="alert"
-            className={`${INTER} m-0 mt-1 text-[12px] leading-[normal] text-[#FF5FB2] md:mt-0 md:absolute md:left-[240px] md:top-[1184px] md:whitespace-nowrap`}
+            className={`${INTER} m-0 mt-1 text-[12px] leading-[normal] text-[#FF5FB2] md:mt-0 md:absolute md:left-[240px] md:top-[1177px] md:whitespace-nowrap`}
           >
             {contactError}
           </p>
@@ -220,7 +220,7 @@ export function Footer() {
         <form
           onSubmit={handleJoin}
           noValidate
-          className="relative mt-[10px] w-full h-[50px] rounded-full border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[51px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors md:m-0 md:absolute md:left-[79.5px] md:top-[1209.5px] md:w-[421px]"
+          className="relative mt-[10px] w-full h-[50px] rounded-full border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[51px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors md:m-0 md:absolute md:left-[79.5px] md:top-[1203.5px] md:w-[421px]"
         >
           <label htmlFor="footer-contact" className="sr-only">
             Email or WhatsApp number
@@ -249,7 +249,7 @@ export function Footer() {
 
         {/* Badges */}
         <div className="mt-6 flex items-center gap-3 md:m-0 md:block">
-          <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[112px] md:h-[59px] md:bg-[#F5F5F5] md:absolute md:left-[81.9px] md:top-[1268px]">
+          <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[112px] md:h-[59px] md:bg-[#F5F5F5] md:absolute md:left-[81.9px] md:top-[1275px]">
             <Image
               src="/images/footer/make-in-india.png"
               alt="Make in India"
@@ -259,7 +259,7 @@ export function Footer() {
             />
           </div>
           <div
-            className={`${INTER} flex items-center gap-2 h-[36px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-[16px] md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)] md:absolute md:left-[253.5px] md:top-[1279.5px] md:w-[248px] md:p-0 md:block`}
+            className={`${INTER} flex items-center gap-2 h-[36px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-[16px] md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)] md:absolute md:left-[253.5px] md:top-[1286.5px] md:w-[248px] md:p-0 md:block`}
           >
             <span className="md:absolute md:left-[9.5px] md:top-[11.5px] flex">
               <IndiaFlag />
@@ -294,14 +294,14 @@ export function Footer() {
       </nav>
 
       {/* ---------- Bottom bar ---------- */}
-      <div aria-hidden="true" className="mx-4 mt-6 h-px bg-[rgba(247,241,232,0.12)] md:bg-[rgba(247,241,232,0.14)] md:m-0 md:absolute md:left-[80px] md:top-[1336px] md:w-[1280px]" />
+      <div aria-hidden="true" className="mx-4 mt-6 h-px bg-[rgba(247,241,232,0.12)] md:bg-[rgba(247,241,232,0.14)] md:m-0 md:absolute md:left-[80px] md:top-[1358px] md:w-[1280px]" />
       <div className="px-4 mt-6 flex flex-col-reverse gap-3 md:m-0 md:p-0 md:block">
-        <p className={`${INTER} m-0 text-[12px] leading-[18px] text-[#BDBDBD] md:absolute md:left-[80px] md:top-[1357px] md:text-[13px] md:leading-[normal] md:whitespace-nowrap`}>
+        <p className={`${INTER} m-0 text-[12px] leading-[18px] text-[#BDBDBD] md:absolute md:left-[80px] md:top-[1379px] md:text-[13px] md:leading-[normal] md:whitespace-nowrap`}>
           © 2026 Lumina Hospitality Private Limited · Supreme Business Park, Hiranandani Gardens, Powai, Mumbai 400076
         </p>
         <ul className="list-none m-0 p-0 flex w-full justify-evenly md:w-auto md:justify-start md:block">
           {SOCIALS.map((s) => (
-            <li key={s.label} className={`md:absolute md:top-[1357px] ${s.x}`}>
+            <li key={s.label} className={`md:absolute md:top-[1379px] ${s.x}`}>
               <a
                 href={s.href}
                 target="_blank"

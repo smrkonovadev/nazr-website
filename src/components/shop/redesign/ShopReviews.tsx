@@ -103,7 +103,7 @@ export function ShopReviews() {
 
         <a
           href={STORE_ALL_PRODUCTS}
-          className="flex items-center justify-center w-[200px] h-[50px] rounded-full bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] transition-colors md:w-[218px] md:h-[52px] md:text-[16px] md:leading-[19px]"
+          className="flex items-center justify-center w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] transition-colors md:w-[218px] md:h-[52px] md:text-[16px] md:leading-[19px]"
         >
           Shop Nazr
         </a>

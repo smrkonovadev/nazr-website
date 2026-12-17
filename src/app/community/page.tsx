@@ -7,7 +7,6 @@ import { CommunityCampaigns } from "@/components/community/CommunityCampaigns";
 import { CommunityEvents } from "@/components/community/CommunityEvents";
 import { CommunityStories } from "@/components/community/CommunityStories";
 import { CommunityJoin } from "@/components/community/CommunityJoin";
-import { CommunityStayConnected } from "@/components/community/CommunityStayConnected";
 
 const TITLE = "The NAZR Community | Safety Awareness, Workshops & Events";
 const DESCRIPTION =
@@ -59,9 +58,6 @@ export default function CommunityPage() {
       </DesktopScaler>
       <DesktopScaler bgColor="#E6007E">
         <CommunityJoin />
-      </DesktopScaler>
-      <DesktopScaler bgColor="#111111">
-        <CommunityStayConnected />
       </DesktopScaler>
     </main>
   );

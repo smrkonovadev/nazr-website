@@ -45,7 +45,7 @@ export function AboutHowItStartedSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[48px] px-[16px] flex flex-col items-center gap-[24px] md:w-[1440px] md:min-h-[1619px] md:p-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
-      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] md:min-h-[95px] flex flex-col items-start text-left md:items-center md:text-center gap-[14px] md:gap-[20px] opacity-100">
+      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] md:min-h-[95px] flex flex-col items-start text-left md:items-center md:text-center gap-[14px] md:gap-[16px] opacity-100">
         <p
           className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >

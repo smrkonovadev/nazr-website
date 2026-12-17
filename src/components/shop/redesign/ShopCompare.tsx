@@ -220,7 +220,7 @@ function CompareMobile() {
             key={product.id}
             href={`#${product.id}`}
             aria-label={`Shop ${product.name}`}
-            className={`${INTER} flex items-center justify-center h-[42px] rounded-[10px] text-white text-[12px] leading-[15px] font-bold transition-colors ${
+            className={`${INTER} flex items-center justify-center h-[42px] rounded-[4px] text-white text-[12px] leading-[15px] font-bold transition-colors ${
               best ? "bg-[#E6007E] hover:bg-[#cc0070]" : "bg-[#111111] hover:bg-black"
             }`}
           >

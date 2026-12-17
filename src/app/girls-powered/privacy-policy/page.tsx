@@ -67,7 +67,7 @@ export default function GirlsPoweredPrivacyPolicyPage() {
 
         {/* Hero Title */}
         <div className="mb-10">
-          <span className="text-xs font-mono tracking-widest text-[#FF0E97] uppercase block mb-2 font-semibold">
+          <span className="text-xs font-mono tracking-widest text-[#FF0E97] uppercase block mb-2 md:mb-4 font-semibold">
             Legal Documentation
           </span>
           <h1 className="font-[family-name:var(--font-bebas)] text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#f4f4f4] uppercase leading-none">

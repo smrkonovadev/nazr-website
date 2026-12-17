@@ -133,7 +133,7 @@ export function HomeFeaturedReads() {
       </h2>
       <Link
         href="/resources"
-        className={`${INTER} order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[5px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-[1127px] md:top-[107px] md:text-[18px]`}
+        className={`${INTER} order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-[1127px] md:top-[107px] md:text-[18px]`}
       >
         View all articles
         <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />

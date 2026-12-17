@@ -49,7 +49,7 @@ export function ShopHeroBanner() {
 
       <a
         href="#tools"
-        className={`${INTER} relative mt-4 flex items-center gap-[10px] w-[200px] h-[28px] px-[22px] rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:block md:px-0 md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:w-[262.55px] md:h-[54px] md:rounded-[15px] md:bg-[#E6007E] md:hover:bg-[#cc0070]`}
+        className={`${INTER} relative mt-4 flex items-center gap-[10px] w-[200px] h-[28px] px-[22px] rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:block md:px-0 md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:w-[262.55px] md:h-[54px] md:bg-[#E6007E] md:hover:bg-[#cc0070]`}
       >
         <span className="text-[16px] leading-[19px] font-bold whitespace-nowrap md:absolute md:left-[34.07px] md:top-[14px] md:text-[19px] md:leading-[23px]">
           Explore Products

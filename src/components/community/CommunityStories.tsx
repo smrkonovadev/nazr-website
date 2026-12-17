@@ -2,24 +2,31 @@ import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { STORIES } from "./communityData";
 
 // Figma "06 Voices of the Community" mobile (426:15153): six stacked quote cards.
-// Desktop "05 Community Stories (wall)" (426:15533), 1440 x 1116: two rows of three.
+// Desktop "15C_Voices of the Community (final quotes)" (754:22642), 1440 x 1155: 120px padding,
+// header (eyebrow + 88px Bebas heading, 20px apart) then 56px to a 3 x 2 grid with 24px gaps.
+// Each row grows to its tallest card.
 export function CommunityStories() {
   return (
     <section
       aria-labelledby="community-stories-heading"
-      className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:h-[1116px] md:gap-14 md:p-[120px]"
+      className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:min-h-[1155px] md:gap-14 md:p-[120px]"
     >
-      <Eyebrow>Voices of the Community</Eyebrow>
-      <h2 id="community-stories-heading" className={`${H2} md:w-[1000px] md:leading-[0.95]`}>
-        EVERY VOICE HAS A STORY.
-      </h2>
-      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 md:gap-x-6 md:gap-y-14">
+      <div className="flex flex-col gap-4">
+        <Eyebrow className="md:text-[#E6007E]! md:[&>span]:bg-[#E6007E]!">Voices of the Community</Eyebrow>
+        <h2
+          id="community-stories-heading"
+          className={`${H2} md:font-[family-name:var(--font-bebas)] md:text-[88px] md:leading-[0.95] md:font-normal`}
+        >
+          EVERY VOICE HAS A STORY.
+        </h2>
+      </div>
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 md:gap-6">
         {STORIES.map((story, i) => (
-          <li key={i}>
-            <figure className="m-0 flex h-full flex-col gap-4 rounded-[14px] bg-white/6 p-5 md:gap-5 md:rounded-[20px] md:bg-[#252525] md:px-8 md:pt-7 md:pb-8">
+          <li key={i} className="flex">
+            <figure className="m-0 flex w-full flex-col gap-4 rounded-[14px] bg-white/6 p-5 md:gap-5 md:rounded-[20px] md:bg-[#252525] md:p-8">
               <span
                 aria-hidden="true"
-                className={`${ANTON} block h-[34px] text-[48px] leading-[0.7] text-[#E6007E] md:h-[78px] md:font-[family-name:var(--font-bebas)] md:text-[112px] md:text-[#EC008C]`}
+                className={`${ANTON} block h-[34px] text-[48px] leading-[0.7] text-[#E6007E] md:h-[84px] md:font-[family-name:var(--font-bebas)] md:text-[112px] md:leading-[84px]`}
               >
                 &ldquo;
               </span>

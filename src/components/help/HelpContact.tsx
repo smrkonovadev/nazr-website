@@ -161,10 +161,12 @@ export function HelpContact() {
       <div className="mt-6 flex flex-col md:mt-0 md:flex-row md:items-start md:gap-16">
         {/* Desktop: heading and channels beside the form */}
         <div className="hidden flex-col items-start gap-5 md:flex md:w-[440px] md:shrink-0">
-          <Eyebrow>Contact Us</Eyebrow>
-          <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
-            WE&apos;RE HERE TO HELP.
-          </h2>
+          <div className="flex flex-col items-start gap-4">
+            <Eyebrow>Contact Us</Eyebrow>
+            <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
+              WE&apos;RE HERE TO HELP.
+            </h2>
+          </div>
           <p className="m-0 text-[16px] leading-[1.6] text-[#5C5C5C]">
             For general questions. Order problems go to Raise a Request above, so we can sort them faster.
           </p>

@@ -9,7 +9,7 @@ export function AboutMissionVisionSection() {
       {/* ---------- Left Container: OUR MISSION ---------- */}
       <div className="w-full max-w-[361px] min-h-[218px] py-[32px] px-[24px] rounded-[16px] gap-[16px] bg-[#E6007E] text-white opacity-100 flex flex-col justify-center md:max-w-none md:rounded-none md:w-[720px] md:min-h-[452px] md:pt-[120px] md:pr-[80px] md:pb-[120px] md:pl-[120px] md:gap-[24px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
+          className={`${INTER} m-0 md:-mb-2 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
           WHAT DRIVES US

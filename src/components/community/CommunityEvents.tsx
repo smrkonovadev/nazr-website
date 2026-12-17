@@ -10,10 +10,13 @@ export function CommunityEvents() {
       aria-labelledby="community-events-heading"
       className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-14 text-[#111111] md:h-[1047px] md:gap-14 md:p-[120px]"
     >
-      <Eyebrow>Where We Connect</Eyebrow>
-      <h2 id="community-events-heading" className={`${H2} md:w-[1000px] md:leading-[1.5]`}>
-        REAL CONVERSATIONS. REAL CONNECTIONS.
-      </h2>
+      {/* The 1.5 line-height adds 16px above the caps, so the box gap is 0 on desktop for a 16px visual gap. */}
+      <div className="flex flex-col gap-4 md:gap-0">
+        <Eyebrow>Where We Connect</Eyebrow>
+        <h2 id="community-events-heading" className={`${H2} md:w-[1000px] md:leading-[1.5]`}>
+          REAL CONVERSATIONS. REAL CONNECTIONS.
+        </h2>
+      </div>
       <ul className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 md:grid-cols-3 md:gap-6">
         {EVENTS.map((event, i) => (
           <li key={i} className="flex flex-col overflow-hidden rounded-[12px] bg-[#111111] md:rounded-[20px]">

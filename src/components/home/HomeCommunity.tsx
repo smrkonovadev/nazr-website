@@ -95,7 +95,7 @@ export function HomeCommunity() {
           </div>
           <Link
             href="/events"
-            className={`${INTER} relative self-start inline-flex items-center gap-[12px] h-[48px] px-[18px] rounded-[5px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-semibold transition-colors md:absolute md:left-[466px] md:top-[35px] md:w-[230px] md:items-start md:pt-[13.5px]`}
+            className={`${INTER} relative self-start inline-flex items-center gap-[12px] h-[48px] px-[18px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-semibold transition-colors md:absolute md:left-[466px] md:top-[35px] md:w-[230px] md:items-start md:pt-[13.5px]`}
           >
             See upcoming events
             <LongArrow className="w-[24px] h-[18px] md:absolute md:left-[189px] md:top-[15px]" />

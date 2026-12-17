@@ -50,8 +50,8 @@ export function Eyebrow({
 // Section headings: Anton caps, 40px on mobile and 64px on desktop.
 export const H2 = `${ANTON} m-0 uppercase text-[40px] leading-none md:text-[64px]`;
 
-// Mobile buttons are 52px tall with 4px corners and 18px labels; desktop buttons are 15px pills.
-const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 rounded-[4px] px-6 text-[18px] leading-[normal] font-semibold text-white whitespace-nowrap transition-colors md:h-auto md:gap-[10px] md:rounded-full md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
+// Mobile buttons are 52px tall with 4px corners and 18px labels; desktop buttons are 15px. 4px corners throughout (CTA/Primary).
+const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 rounded-[4px] px-6 text-[18px] leading-[normal] font-semibold text-white whitespace-nowrap transition-colors md:h-auto md:gap-[10px] md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
 
 export const BUTTON_STYLES = {
   pink: `${BUTTON} bg-[#E6007E] hover:bg-[#C4006B]`,

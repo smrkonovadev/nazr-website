@@ -147,7 +147,7 @@ export function AppPlanTonight() {
           href={APP_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center w-full h-12 rounded-[24px] bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:rounded-[24.97px] md:text-[18.73px]"
+          className="flex items-center justify-center w-full h-12 rounded-[4px] bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:text-[18.73px]"
         >
           App Store
         </a>
@@ -155,7 +155,7 @@ export function AppPlanTonight() {
           href={PLAY_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center w-full h-12 rounded-[24px] bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:rounded-[24.97px] md:text-[18.73px]"
+          className="flex items-center justify-center w-full h-12 rounded-[4px] bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:text-[18.73px]"
         >
           Google Play
         </a>

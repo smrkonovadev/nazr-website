@@ -26,7 +26,7 @@ const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:le
 const ANTON_TO_BEBAS = "font-[family-name:var(--font-anton)] md:font-[family-name:var(--font-bebas)]";
 
 /** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
-const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:rounded-full md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
+const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
 
 /* ---------- 01 Hero (426:18744) ---------- */
 
@@ -35,10 +35,12 @@ function Hero() {
     <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 pt-6 pb-12 md:px-[120px] md:pt-16 md:pb-[100px]">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-start gap-4 md:w-[596px] md:shrink-0 md:gap-6">
-          <Eyebrow>Resources &amp; Insights</Eyebrow>
-          <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
-            Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
-          </h1>
+          <div className="flex flex-col items-start gap-4">
+            <Eyebrow>Resources &amp; Insights</Eyebrow>
+            <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
+              Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
+            </h1>
+          </div>
           <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/[0.72] md:text-[18px] md:leading-[1.6] md:text-[#BDBDBD]`}>
             Blogs, safety guides and downloadable resources on personal safety, drink safety and everyday awareness, all in one
             place.
@@ -241,7 +243,7 @@ function GuideRow({ guide }: { guide: Guide }) {
       <a
         href={guide.href}
         download
-        className={`${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:rounded-full md:py-[14px] md:pr-[22px] md:pl-5`}
+        className={`${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:py-[14px] md:pr-[22px] md:pl-5`}
       >
         <Download aria-hidden="true" size={16} strokeWidth={2} absoluteStrokeWidth />
         Download
@@ -278,13 +280,15 @@ function FinalCta() {
       aria-labelledby="resources-cta-heading"
       className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-16 text-center md:gap-7 md:p-[120px]"
     >
-      <Eyebrow>Keep Learning</Eyebrow>
-      <h2
-        id="resources-cta-heading"
-        className={`${ANTON_TO_BEBAS} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}
-      >
-        Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
-      </h2>
+      <div className="flex flex-col items-center gap-4">
+        <Eyebrow>Keep Learning</Eyebrow>
+        <h2
+          id="resources-cta-heading"
+          className={`${ANTON_TO_BEBAS} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}
+        >
+          Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
+        </h2>
+      </div>
       <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:gap-4 md:pt-0">
         <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
           Explore NAZR Products
