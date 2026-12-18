@@ -55,7 +55,7 @@ export function ShopWhyNazr() {
         <div className="absolute inset-0 md:inset-auto md:left-0 md:top-[1px] md:w-[533px] md:h-[264px]">
           <Image
             src="/images/shop-new/why-nazr.jpg"
-            alt="Woman in sunglasses against a pink wall"
+            alt="Woman in sunglasses against a pink background"
             fill
             sizes="(max-width: 767px) 100vw, 533px"
             className="object-cover object-[50%_30%]"
@@ -71,10 +71,10 @@ export function ShopWhyNazr() {
         {POINTS.map((point, i) => (
           <li key={point.title} className="relative flex items-start gap-4 py-4 border-t border-white/[0.18] first:border-t-0 md:static md:block md:p-0 md:border-0">
             <span className={`shrink-0 mt-[2px] md:mt-0 md:absolute ${point.iconBox}`}>{point.icon}</span>
-            <span className="md:contents">
-              <span className={`block text-[18px] leading-[23px] font-bold md:absolute md:left-[1047.27px] md:text-[19px] md:whitespace-nowrap ${point.top}`}>
+            <div className="md:contents">
+              <h3 className={`block text-[18px] leading-[23px] font-bold md:absolute md:left-[1047.27px] md:text-[19px] md:whitespace-nowrap ${point.top}`}>
                 {point.title}
-              </span>
+              </h3>
               <span
                 className={`block mt-1 text-[15px] leading-[18px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[1047.27px] md:whitespace-nowrap ${
                   ["md:top-[60px]", "md:top-[138px]", "md:top-[216px]"][i]
@@ -82,7 +82,7 @@ export function ShopWhyNazr() {
               >
                 {point.text}
               </span>
-            </span>
+            </div>
             {i > 0 && (
               <span aria-hidden="true" className={`hidden md:block absolute left-[959.33px] w-[405.72px] h-px bg-white/[0.18] ${i === 1 ? "top-[96px]" : "top-[174px]"}`} />
             )}

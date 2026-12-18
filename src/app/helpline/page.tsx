@@ -7,6 +7,7 @@ import { ContactUsSection } from "@/components/ui/ContactUsSection";
 import { AutoMovingCarousel } from "@/components/ui/AutoMovingCarousel";
 
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Women's Safety Helpline Directory India | NAZR",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     canonical: "/helpline",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Women's Safety Helpline Directory India | NAZR",
     description: "A directory of India's official women's safety helplines, including the National Commission for Women, Domestic Violence Helpline (181), and Rape Crisis Helpline.",
     url: "https://www.nazrco.in/helpline",

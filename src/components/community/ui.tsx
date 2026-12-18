@@ -39,7 +39,7 @@ export function Eyebrow({
   const rule = tone === "pink" ? "bg-[#E6007E] md:bg-[#EC008C]" : "bg-[#111111] md:bg-white";
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] leading-[normal] font-medium tracking-[2.88px] uppercase md:leading-[1.2] md:font-semibold md:tracking-[1.68px] ${color} ${className}`}
+      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase ${color} ${className}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${rule}`} />
       {children}

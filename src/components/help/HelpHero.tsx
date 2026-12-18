@@ -163,7 +163,7 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
                   if (e.key === "Escape") setQuery("");
                 }}
                 placeholder="Search for help..."
-                aria-controls={listId}
+                aria-controls={showList ? listId : undefined}
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent text-[16px] leading-[1.6] text-[#111111] outline-none placeholder:text-[14px] placeholder:text-[#111111]/48 md:placeholder:text-[16px] md:placeholder:text-[#8A8A8A] [&::-webkit-search-cancel-button]:hidden"
               />
@@ -210,7 +210,7 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
         </div>
 
         <div className="flex w-full flex-col gap-3 rounded-[16px] bg-[#111111] p-5 md:w-[500px] md:shrink-0 md:gap-[10px] md:rounded-[24px] md:p-6">
-          <p className="m-0 text-[12px] leading-[1.2] font-semibold tracking-[1.68px] uppercase text-[#E6007E]">Quick actions</p>
+          <p className="m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">Quick actions</p>
           {ACTIONS.map((action) => (
             <QuickAction key={action.title} action={action} />
           ))}

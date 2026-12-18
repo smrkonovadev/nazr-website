@@ -26,7 +26,7 @@ export function HomeTwoPaths() {
       id="for-businesses"
       className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[690px] scroll-mt-4"
     >
-      <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[67px] md:top-[51px]`}>
+      <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[67px] md:top-[51px]`}>
         THE NAZR ECOSYSTEM
       </p>
       <h2
@@ -59,6 +59,7 @@ export function HomeTwoPaths() {
           </p>
           <Link
             href="/shop"
+            aria-label="Shop safety products"
             className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[343px] md:w-[154.5px] md:p-0 md:pl-[20px]`}
           >
             Shop
@@ -88,6 +89,7 @@ export function HomeTwoPaths() {
           </p>
           <Link
             href="/business"
+            aria-label="Safety solutions for businesses and campuses"
             className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[349px] md:w-[210.7px] md:p-0 md:pl-[20px]`}
           >
             For Businesses

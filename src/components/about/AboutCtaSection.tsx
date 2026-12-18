@@ -13,7 +13,7 @@ export function AboutCtaSection() {
     >
       <div className="flex flex-col items-center gap-[16px]">
         <p
-          className={`${INTER} m-0 flex items-center justify-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
           GET TO KNOW NAZR

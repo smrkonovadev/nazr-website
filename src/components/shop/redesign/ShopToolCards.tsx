@@ -8,6 +8,10 @@ import { MobileToolCarousel } from "./MobileToolCarousel";
 
 type Card = {
   product: ShopProduct;
+  /** Alt text for the card photo (SEO spec). */
+  alt: string;
+  /** Accessible name of the "Shop Now" button (SEO spec). */
+  shopLabel: string;
   lines: [string, string];
   note?: string;
   /** Card x on the 1440 canvas. */
@@ -20,6 +24,8 @@ type Card = {
 const CARDS: Card[] = [
   {
     product: ON_ME,
+    alt: "NAZR On Me silver safety spray, a pepper spray bag charm",
+    shopLabel: "Shop On Me safety spray",
     lines: ["Your everyday", "safety spray."],
     left: "md:left-[71px]",
     panel: "bg-[#EBD2DB]",
@@ -27,6 +33,8 @@ const CARDS: Card[] = [
   },
   {
     product: SIP_CHECK,
+    alt: "NAZR Sip Check anti-spiking drink sticker, a drink cover for your glass",
+    shopLabel: "Shop Sip Check anti-spiking drink sticker",
     lines: ["Anti-spiking", "drink sticker."],
     note: "Pack of 11",
     left: "md:left-[519px]",
@@ -35,6 +43,8 @@ const CARDS: Card[] = [
   },
   {
     product: NAZR_360,
+    alt: "NAZR 360° safety gift set with silver On Me safety spray and Sip Check stickers",
+    shopLabel: "Shop the NAZR 360° safety gift set",
     lines: ["Two safety tools.", "One bundle."],
     left: "md:left-[967px]",
     panel: "bg-[#111111]",
@@ -58,13 +68,13 @@ function ToolCard({ card }: { card: Card }) {
     >
       <div className={`relative shrink-0 w-[140px] h-full rounded-[16px] overflow-hidden md:absolute md:left-0 md:top-0 md:w-[226px] md:h-[282px] ${card.panel}`}>
         <div className={`absolute inset-3 md:inset-auto ${card.imageBox}`}>
-          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 120px, 190px" className="object-contain" />
+          <Image src={product.image} alt={card.alt} fill sizes="(max-width: 767px) 120px, 190px" className="object-contain" />
         </div>
       </div>
 
       <div className="flex flex-col justify-center min-w-0 py-4 pl-4 pr-3 md:contents">
         <h3 className={`${ANTON} m-0 text-[30px] leading-[40px] text-[#111111] md:absolute md:left-[248px] md:top-[20px] md:text-[36px] md:leading-[54px] md:whitespace-nowrap`}>
-          {product.name}
+          <a href={`#${product.id}`}>{product.name}</a>
         </h3>
         <p className={`${INTER} m-0 text-[14px] leading-[19px] text-[#252525] md:absolute md:left-[248px] md:top-[71.5px] md:text-[17px] md:leading-[24px] md:whitespace-nowrap`}>
           {card.lines[0]} <br className="hidden md:block" />
@@ -95,7 +105,7 @@ function ToolCard({ card }: { card: Card }) {
 
         <a
   href={`#${product.id}`}
-  aria-label={`Shop ${product.name}`}
+  aria-label={card.shopLabel}
   className="relative flex items-center justify-center gap-[10px] mt-3 w-[158px] h-[46px] shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
 >
   <span className={`${ANTON} text-[17px] leading-none whitespace-nowrap`}>
@@ -110,8 +120,9 @@ function ToolCard({ card }: { card: Card }) {
 
 export function ShopToolCards() {
   return (
-    // One anchor for both layouts: the hero's "Explore Products" button links to #tools.
-    <div id="tools">
+    // One anchor for both layouts: the hero's "Explore Products" button (and the reviews and final CTA
+    // buttons) link to #products.
+    <div id="products">
       <MobileToolCarousel />
       <ToolCardsDesktop />
     </div>

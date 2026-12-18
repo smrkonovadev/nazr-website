@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
-import { REVIEW_SUMMARY, STORE_ALL_PRODUCTS } from "./products";
+import { REVIEW_SUMMARY } from "./products";
 
 // Figma WebReDesign "Women who stare back reviews" (node 260:1003), 599px tall. The Figma frame is
 // 1467px wide starting at x -19, so its centred content sits on x 714.5; the review rows are wider
@@ -31,12 +31,14 @@ function ReviewPill({ review, dark }: { review: Review; dark?: boolean }) {
         dark ? "bg-[#090909] text-[#FFF8F2]" : "bg-[#FFF8F2] text-[#090909]"
       }`}
     >
-      <q className="whitespace-nowrap text-[11.863px] leading-[15px] md:flex-1 md:min-w-0 md:overflow-hidden md:text-ellipsis md:text-[16px] md:leading-[19px]">
-        {review.quote}
-      </q>
-      <span className="shrink-0 text-[9.321px] leading-[12px] text-[#F69BC3] whitespace-nowrap md:text-[12px] md:leading-[15px]">
+      {/* The full quote is always in the markup; on screen it may be cut off with an ellipsis. The inner
+          <q> keeps the quotation marks it has always shown; <cite> is reset from its default italic. */}
+      <blockquote className="whitespace-nowrap text-[11.863px] leading-[15px] md:flex-1 md:min-w-0 md:overflow-hidden md:text-ellipsis md:text-[16px] md:leading-[19px]">
+        <q>{review.quote}</q>
+      </blockquote>
+      <cite className="shrink-0 not-italic text-[9.321px] leading-[12px] text-[#F69BC3] whitespace-nowrap md:text-[12px] md:leading-[15px]">
         {review.name}
-      </span>
+      </cite>
     </li>
   );
 }
@@ -87,7 +89,7 @@ export function ShopReviews() {
             <span aria-hidden="true">★★★★★</span>
             <span className="sr-only">Rated {REVIEW_SUMMARY.average} out of 5</span>
           </p>
-          <p className="m-0 text-[13px] leading-[16px] tracking-[0.26px] uppercase text-[#FFF8F2] md:text-[18px] md:leading-[22px] md:tracking-normal md:whitespace-nowrap">
+          <p className="m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#FFF8F2] md:whitespace-nowrap">
             {REVIEW_SUMMARY.average} / 5 from {REVIEW_SUMMARY.total} verified reviews
           </p>
           <h2 className={`${ANTON} m-0 uppercase text-[46px] leading-[0.98] md:text-[78px]`}>
@@ -102,7 +104,8 @@ export function ShopReviews() {
         </div>
 
 <a
-  href={STORE_ALL_PRODUCTS}
+  href="#products"
+  aria-label="Shop NAZR safety products"
   className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] uppercase transition-colors md:w-[218px] md:h-[52px] md:rounded-[9px] md:text-[16px] md:leading-[19px]"
 >
   <span>SHOP NAZR</span>

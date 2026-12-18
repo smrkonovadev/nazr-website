@@ -8,7 +8,7 @@ import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Vo
 
 const BEBAS = "font-[family-name:var(--font-bebas)] font-normal";
 /** 16px semibold caps, 0.14em tracking, pink (the eyebrow and card labels). */
-const LABEL = `${INTER} m-0 text-[16px] leading-[1.2] font-semibold tracking-[0.14em] uppercase text-[#E6007E]`;
+const LABEL = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]`;
 const CAPTION = `${INTER} m-0 text-[12px] leading-[1.5]`;
 
 function Person({ voice, featured = false }: { voice: Voice; featured?: boolean }) {
@@ -85,7 +85,8 @@ export function CommunityStories() {
 
       {/* Story: "2 → 1" + copy, 40px 48px padding */}
       <div className="flex flex-col gap-4 rounded-[20px] bg-[#252525] p-6 md:min-h-[199px] md:flex-row md:items-center md:gap-12 md:px-12 md:py-10">
-        <p aria-label="2 to 1" className="m-0 flex shrink-0 items-center gap-3">
+        <p className="m-0 flex shrink-0 items-center gap-3">
+          <span className="sr-only">2 to 1</span>
           <span aria-hidden="true" className={`${BEBAS} text-[80px] leading-[0.92] text-white md:text-[112px]`}>2</span>
           <span aria-hidden="true" className={`${BEBAS} text-[48px] leading-[0.95] text-[#E6007E] md:text-[64px]`}>&rarr;</span>
           <span aria-hidden="true" className={`${BEBAS} text-[80px] leading-[0.92] text-[#E6007E] md:text-[112px]`}>1</span>

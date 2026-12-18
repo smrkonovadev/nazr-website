@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SosPhoneMockup } from "@/components/ui/HelpWithoutHoldUp";
 import { ANTON, INTER } from "@/components/home/shared";
-import { APP_STORE_URL, PLAY_STORE_URL } from "./links";
+import { APP_STORE_LABEL, APP_STORE_URL, PLAY_STORE_LABEL, PLAY_STORE_URL } from "./links";
 
 // Figma WebReDesign "Desktop - 3" (node 32:121), hero: copy (32:123), phone + toasts (75:254, 85:457)
 // and the helplines strip (32:183). The Figma hero runs from y 0 to 872 including its 78px nav; our
@@ -88,19 +88,19 @@ export function AppHero() {
       {/* Desktop: the eyebrow sits 7px above the heading box; the 108px line-height adds 9px above the 90px caps,
           so the visible gap is 16px. The block starts 21px lower so the heading and everything under it stay put. */}
       <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[106px] md:top-[92.5px] md:w-[664px]">
-        <p
-          className={`${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[16px] leading-[1.45] font-medium tracking-[1.44px] text-white md:gap-3 md:text-[16px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#BDBDBD]`}
-        >
-          <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
-          THE FREE NAZR APP
-        </p>
-
-        <h1
-          id="app-hero-heading"
-          className={`${ANTON} m-0 uppercase text-[48px] leading-[52px] md:text-[90px] md:leading-[108px] md:whitespace-nowrap`}
-        >
-          Safety, just a <br className="hidden md:block" />
-          <span className="text-[#E6007E]">Tap</span> away.
+        {/* One h1 holds the eyebrow and the headline; it repeats the column's flex and gaps so both
+            keep their place. */}
+        <h1 id="app-hero-heading" className="m-0 flex flex-col gap-4 md:gap-[28px]">
+          <span
+            className={`${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-white md:gap-3 md:text-[#BDBDBD]`}
+          >
+            <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
+            THE FREE NAZR APP
+          </span>{" "}
+          <span className={`${ANTON} m-0 uppercase text-[48px] leading-[52px] md:text-[90px] md:leading-[108px] md:whitespace-nowrap`}>
+            Safety, just a <br className="hidden md:block" />
+            <span className="text-[#E6007E]">Tap</span> away.
+          </span>
         </h1>
 
         <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:text-[18px] md:leading-[28px] md:text-[#F5F5F5]`}>
@@ -117,6 +117,7 @@ export function AppHero() {
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={APP_STORE_LABEL}
             className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-[4px] bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <DownloadIcon />
@@ -129,6 +130,7 @@ export function AppHero() {
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={PLAY_STORE_LABEL}
             className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-[4px] border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <PlayIcon />
@@ -151,7 +153,11 @@ export function AppHero() {
           lottie phone sits off-centre in its 372 x 625 canvas, so the wrapper is offset. Mobile:
           Figma phone 208 x 426 centred at (181, 233) of the 361 x 470 visual, so 0.7 of desktop. ---------- */}
       <div className="max-md:order-1 relative h-[470px] md:static md:h-auto">
-        <div className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[983.4px] md:top-[367.2px] md:scale-[1.16]">
+        <div
+          role="img"
+          aria-label="NAZR app home screen with the SOS button, Shield Mode and quick-dial helplines"
+          className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[983.4px] md:top-[367.2px] md:scale-[1.16]"
+        >
           <SosPhoneMockup effectiveCard={null} isInView preloaded={false} containerClass="w-[372px] h-[625px]" />
         </div>
         <Toast

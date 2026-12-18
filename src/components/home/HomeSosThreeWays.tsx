@@ -101,7 +101,7 @@ export function HomeSosThreeWays() {
           without the hold up.
         </h2>
         <p
-          className={`${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[15px] leading-[22.5px] md:text-[16px] md:leading-[19.4px] md:whitespace-nowrap text-[#161616]`}
+          className={`${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[15px] leading-[22.5px] md:text-[16px] md:leading-[19.4px] md:whitespace-nowrap font-bold text-[#161616]`}
         >
           Three ways to activate SOS. For whichever you can reach the fastest.
         </p>
@@ -109,11 +109,10 @@ export function HomeSosThreeWays() {
 
       {/* ---------- Dark card with rings + phone ---------- */}
       <div
-        aria-hidden="true"
         className="relative h-[414px] overflow-hidden rounded-[14.5px] bg-[#171717] md:rounded-[22px] md:absolute md:left-[64px] md:top-[225px] md:w-[545px] md:h-[625px]"
       >
         {/* Ring centre: Figma (336, 530) in the section = (272, 305) inside the card */}
-        <div className="md:hidden absolute left-1/2 top-[202px]">
+        <div aria-hidden="true" className="md:hidden absolute left-1/2 top-[202px]">
           {RINGS_MOBILE.map((d) => (
             <span
               key={d}
@@ -122,7 +121,7 @@ export function HomeSosThreeWays() {
             />
           ))}
         </div>
-        <div className="hidden md:block absolute left-[272px] top-[305px]">
+        <div aria-hidden="true" className="hidden md:block absolute left-[272px] top-[305px]">
           {RINGS.map((d) => (
             <span
               key={d}
@@ -188,6 +187,7 @@ export function HomeSosThreeWays() {
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 md:gap-0 md:absolute md:left-[639.5px] md:top-[798.5px] md:w-[571px] md:h-[53px]">
         <Link
           href="/nazrapp"
+          aria-label="Get the NAZR safety app"
           className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:justify-start md:gap-[9px] md:h-[53px] md:w-[181px] md:pl-[27px] md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
         >
           <Image
@@ -208,7 +208,7 @@ export function HomeSosThreeWays() {
           aria-label="Download on the App Store"
           className={`${INTER} relative block h-[49px] w-[170px] transition-opacity hover:opacity-85 md:h-[52px] md:w-[180px] md:rounded-[9px] md:border md:border-[#A6A6A6] md:bg-black md:hover:bg-[#1f1f1f] md:hover:opacity-100 text-white md:transition-colors md:absolute md:left-[196.5px] md:top-[0.5px]`}
         >
-          <Image unoptimized src="/images/home-mobile/badge-app-store.svg" alt="" width={170} height={49} className="md:hidden w-[170px] h-[49px]" />
+          <Image unoptimized src="/images/home-mobile/badge-app-store.svg" alt="Download on the App Store" width={170} height={49} className="md:hidden w-[170px] h-[49px]" />
           {/* Desktop positions are the Figma badge glyph boxes (logo 27.6 x 33 at 17,8) */}
           <span aria-hidden="true" className="hidden md:block">
             <AppleLogo className="absolute left-[10px] top-[1px] w-[43px] h-[43px]" />

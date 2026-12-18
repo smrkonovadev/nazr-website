@@ -76,7 +76,7 @@ export function RaiseRequest() {
         <header className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-10">
           <div className="flex flex-col gap-4">
             <p
-              className={`${INTER} m-0 flex items-center gap-3 text-[16px] leading-[1.2] font-medium tracking-[1.68px] uppercase text-[#E6007E]`}
+              className={`${INTER} m-0 flex items-center gap-3 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]`}
             >
               <span aria-hidden="true" className="block h-[2px] w-7 bg-[#E6007E]" />
               {request ? "Request submitted" : "Report a problem"}

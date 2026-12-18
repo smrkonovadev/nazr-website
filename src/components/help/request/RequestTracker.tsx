@@ -161,7 +161,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
           Request received
         </p>
         <div className="flex flex-col gap-1">
-          <p className={`${INTER} m-0 text-[12px] leading-[1.2] font-medium tracking-[1.68px] text-white/72 uppercase`}>Your ticket ID</p>
+          <p className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-white/72 uppercase`}>Your ticket ID</p>
           <p className={`${ANTON} m-0 text-[48px] leading-none md:text-[64px]`}>{request.ticket}</p>
         </div>
         <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-white/72`}>

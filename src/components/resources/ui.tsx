@@ -18,7 +18,7 @@ export {
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] leading-[20px] font-medium tracking-[2.88px] text-[#E6007E] uppercase md:font-semibold md:tracking-[1.68px] ${className}`}
+      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal text-[#E6007E] uppercase ${className}`}
     >
       <span aria-hidden="true" className="block h-[2px] w-7 shrink-0 bg-[#E6007E]" />
       {children}

@@ -28,6 +28,8 @@ type Stop = {
   /** Shorter copy for the mobile stop card. */
   short: string;
   photo: string;
+  /** What the photo shows; update it if the photo is swapped. */
+  alt: string;
   avatar: string;
   /** Point on the route, in map coordinates, and how far along the route it is (0 to 1). */
   x: number;
@@ -48,6 +50,7 @@ const STOPS: Stop[] = [
     text: "Packed train, hands full? Press volume 3 times and your Trusted Circle gets an SOS with your live location.",
     short: "Hands full? Press volume 3× to send an SOS.",
     photo: "/images/app-new/follow/follow1.png",
+    alt: "Woman walking along a station platform beside a local train",
     avatar: "/images/app-new/follow/avatar-0845.jpg",
     x: 150.2,
     y: 438.2,
@@ -64,6 +67,7 @@ const STOPS: Stop[] = [
     text: "Share your live location with up to five people. They need the app to follow along.",
     short: "Share your live location with up to five people.",
     photo: "/images/app-new/follow/follow2.png",
+    alt: "Woman smiling at a café table beside her laptop and a cup of coffee",
     avatar: "/images/app-new/follow/avatar-1330.jpg",
     x: 477.2,
     y: 208.7,
@@ -80,6 +84,7 @@ const STOPS: Stop[] = [
     text: "See the closest right numbers and call in one tap.",
     short: "See the closest right numbers and call in one tap.",
     photo: "/images/app-new/follow/follow3.png",
+    alt: "Woman with a backpack holding her phone on a hillside street by the sea",
     avatar: "/images/app-new/follow/avatar-1700.jpg",
     x: 807.7,
     y: 409.4,
@@ -96,6 +101,7 @@ const STOPS: Stop[] = [
     text: "Set your destination and check in along the way. Miss one and your circle is alerted.",
     short: "Set a destination and check in. Miss one and your circle is alerted.",
     photo: "/images/app-new/follow/follow4.png",
+    alt: "Woman out with friends on a lit-up street at night",
     avatar: "/images/app-new/follow/avatar-2340.jpg",
     x: 1104.2,
     y: 139.7,
@@ -149,7 +155,7 @@ function StopCard({ stop, dark, visible, className, style }: { stop: Stop; dark:
       <div className={`transition-opacity ease-out ${visible ? "opacity-100" : "opacity-0"}`} style={{ transitionDuration: `${FADE_MS}ms` }}>
         <Image
           src={stop.photo}
-          alt=""
+          alt={stop.alt}
           width={270}
           height={172}
           className="ml-[3.19px] w-[269.8px] h-[172.42px] max-w-none rounded-[9.58px] object-cover"
@@ -178,7 +184,7 @@ function MobileStopCard({ stop, dark, visible }: { stop: Stop; dark: boolean; vi
       }`}
     >
       <div className={`flex flex-col gap-1.5 transition-opacity ease-out ${visible ? "opacity-100" : "opacity-0"}`} style={{ transitionDuration: `${FADE_MS}ms` }}>
-        <Image src={stop.photo} alt="" width={297} height={116} className="w-full h-[116px] rounded-[10px] object-cover" />
+        <Image src={stop.photo} alt={stop.alt} width={297} height={116} className="w-full h-[116px] rounded-[10px] object-cover" />
         <p className="m-0 flex h-[26px] items-center gap-2">
           <span className={`${ANTON} text-[24px] leading-[1.08] text-[#E6007E]`}>{stop.time}</span>
           <span className="min-w-0 flex-1 line-clamp-2 text-[12px] leading-[1.2] font-semibold">{stop.place}</span>
@@ -264,7 +270,7 @@ export function AppFollowHerDay() {
       }`}
     >
       <p
-        className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] leading-[1.3] font-medium tracking-[1.44px] transition-colors duration-500 md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:tracking-normal md:text-[#E6007E] md:absolute md:left-[91px] md:top-[25px] md:text-[16px] md:leading-[normal] ${
+        className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal transition-colors duration-500 md:block md:text-[#E6007E] md:absolute md:left-[91px] md:top-[25px] ${
           dark ? "text-white" : "text-[#111111]"
         }`}
       >
@@ -414,6 +420,21 @@ export function AppFollowHerDay() {
       {/* ---------- Mobile card ---------- */}
       <MobileStopCard stop={STOPS[shown]} dark={dark} visible={visible} />
 
+      {/* The cards above show one stop at a time; the other stories stay in the page code (hidden) so
+          search engines read all four. Whichever stop is picked, each story is in the page once. */}
+      {STOPS.map((s, i) =>
+        i === shown ? null : (
+          <article key={s.time} hidden>
+            <p>
+              {s.time} {s.place}
+            </p>
+            <h3>{s.title}</h3>
+            <p>{s.tag}</p>
+            <p>{s.text}</p>
+          </article>
+        ),
+      )}
+
       {/* ---------- Tabs: 2 x 2 on mobile ---------- */}
       <div role="tablist" aria-label="Times of day" className="mt-4 grid grid-cols-2 gap-2 md:mt-0 md:block">
         {STOPS.map((s, i) => {
@@ -439,7 +460,7 @@ export function AppFollowHerDay() {
                 className={`${ANTON} text-[20px] leading-[24px] md:font-[family-name:var(--font-bebas)] md:absolute md:left-[19.16px] md:top-[10px] md:text-[26px] md:leading-[normal]`}
               >
                 {s.time}
-              </span>
+              </span>{" "}
               <span
                 className={`${INTER} text-[11px] leading-[15px] font-semibold md:absolute md:left-[19.16px] md:top-[44px] md:text-[13px] md:leading-[normal]`}
               >

@@ -41,7 +41,9 @@ function ArrowUpRight({ className }: { className: string }) {
   );
 }
 
-function ReadMore({ href, size, className }: { href: string; size: 15 | 17; className?: string }) {
+// "Read more" says nothing about the destination, so hidden text adds the article title ("Read more: <title>").
+// Not an aria-label: the accessible name has to start with the visible words, and crawlers read the text.
+function ReadMore({ href, title, size, className }: { href: string; title: string; size: 15 | 17; className?: string }) {
   return (
     <Link
       href={href}
@@ -49,7 +51,9 @@ function ReadMore({ href, size, className }: { href: string; size: 15 | 17; clas
         size === 17 ? "text-[17px] leading-[21px]" : "text-[16px] leading-[19px] md:text-[15px] md:leading-[18px]"
       } ${className ?? ""}`}
     >
-      <span>Read more</span>
+      <span>
+        Read more<span className="sr-only">: {title}</span>
+      </span>
       <ArrowUpRight className="w-[14px] h-[14px] text-[#EC008C] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
@@ -122,7 +126,7 @@ function CircleArt() {
 export function HomeFeaturedReads() {
   return (
     <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[760px]">
-      <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
+      <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
         THE NAZR BLOG
       </p>
       <h2
@@ -174,7 +178,7 @@ export function HomeFeaturedReads() {
             <span className="sr-only">{FEATURE.title}</span>
           </Link>
           <div className="mt-4 md:mt-[20px] flex flex-col flex-1">
-            <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] font-bold tracking-[0.02em] text-[#EC008C]`}>
+            <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] font-bold tracking-normal text-[#EC008C]`}>
               {FEATURE.eyebrow}
             </p>
             <h3 className={`${INTER} m-0 mt-[16px] text-[24px] leading-[30px] md:text-[26px] md:leading-[32px] font-bold text-[#111111]`}>
@@ -186,7 +190,7 @@ export function HomeFeaturedReads() {
               {FEATURE.excerpt}
             </p>
             <div className="mt-auto pt-[16px] flex items-center">
-              <ReadMore href={FEATURE.href} size={17} />
+              <ReadMore href={FEATURE.href} title={FEATURE.title} size={17} />
             </div>
           </div>
         </article>
@@ -216,7 +220,7 @@ export function HomeFeaturedReads() {
               </Link>
               <div className="flex flex-1 min-w-0 flex-col justify-between py-[2px] md:py-[6px]">
                 <div className="flex flex-col gap-[16px]">
-                  <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] md:leading-[20px] font-bold tracking-[0.02em] text-[#E6007E]`}>
+                  <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] md:leading-[20px] font-bold tracking-normal text-[#E6007E]`}>
                     {read.eyebrow}
                   </p>
                   <h3 className={`${INTER} m-0 text-[18px] leading-[23px] md:text-[20px] md:leading-[26px] font-bold text-[#111111]`}>
@@ -230,7 +234,7 @@ export function HomeFeaturedReads() {
                   </h3>
                 </div>
                 <div className="pt-[12px] flex items-center">
-                  <ReadMore href={read.href} size={15} />
+                  <ReadMore href={read.href} title={read.lines.join(" ")} size={15} />
                 </div>
               </div>
             </article>

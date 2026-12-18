@@ -23,11 +23,13 @@ export function CommunityJoin() {
       <p className={`${INTER} m-0 text-[14px] leading-[1.5] md:w-[600px] md:text-[18px] md:leading-[1.6]`}>
         Be part of a community that believes awareness, conversations and everyday action can help create safer environments.
       </p>
-      <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:justify-center md:gap-4">
-        <ButtonLink href={CONNECT_HREF} variant="black" className="w-full md:w-auto">
+      {/* Desktop: two equal columns, so both buttons take the wider label's width and the same height
+          (the black one gets a matching 1.5px border, the same colour as its fill). */}
+      <div className="grid w-full grid-cols-1 gap-3 md:w-auto md:grid-cols-[1fr_1fr] md:gap-4">
+        <ButtonLink href={CONNECT_HREF} variant="black" className="w-full border-[1.5px] border-[#111111] hover:border-[#2E2E2E]">
           Connect With NAZR
         </ButtonLink>
-        <ButtonLink href={INSTAGRAM_URL} variant="outlineLight" className="w-full md:w-auto">
+        <ButtonLink href={INSTAGRAM_URL} variant="outlineLight" className="w-full">
           Follow Us on Instagram
         </ButtonLink>
       </div>

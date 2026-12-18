@@ -7,6 +7,7 @@ import { CommunityCampaigns } from "@/components/community/CommunityCampaigns";
 import { CommunityEvents } from "@/components/community/CommunityEvents";
 import { CommunityStories } from "@/components/community/CommunityStories";
 import { CommunityJoin } from "@/components/community/CommunityJoin";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const TITLE = "The NAZR Community | Safety Awareness, Workshops & Events";
 const DESCRIPTION =
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     canonical: "/community",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: "https://www.nazrco.in/community",

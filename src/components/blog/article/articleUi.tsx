@@ -7,8 +7,8 @@ import { ANTON, INTER } from "@/components/home/shared";
 export { ANTON, INTER };
 export const BEBAS = "font-[family-name:var(--font-bebas)]";
 
-/** 16px semibold caps with 1.68 tracking ("Eyebrow" style). */
-export const EYEBROW = `${INTER} m-0 text-[16px] leading-[1.2] font-semibold tracking-[1.68px] uppercase`;
+/** Eyebrow: Inter bold 16px caps, line-height 100%, no letter-spacing. */
+export const EYEBROW = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase`;
 
 const PILL_BASE = `${INTER} inline-flex items-center rounded-full py-[6px] text-[12px] leading-[1.2] font-semibold uppercase whitespace-nowrap`;
 export const TOPIC_PILL = `${PILL_BASE} px-[14px] tracking-[1.68px] bg-[#E6007E] text-white`;

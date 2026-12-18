@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GirlsPoweredEvent } from "@/components/ui/GirlsPoweredEvent";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "GIRLS.POWERED. BY NAZR - Sunday Movement & Boxing Pad Work in Delhi",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: "/girls-powered",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "GIRLS.POWERED. BY NAZR - Sep 27, 2026 Delhi",
     description:
       "A NAZR Sunday built around movement, confidence and community. Beginner-friendly pad work, coaches, gloves and energy.",

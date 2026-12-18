@@ -16,7 +16,7 @@ export function HelpRaiseRequest() {
       aria-labelledby="raise-request-heading"
       className={`${INTER} hidden w-full scroll-mt-4 bg-white text-[#111111] md:block md:px-[120px] md:py-10`}
     >
-      <p className="m-0 flex items-center gap-[16px] text-[16px] leading-[20px] font-bold uppercase text-[#E6007E]">
+      <p className="m-0 flex items-center gap-[16px] text-[16px] font-bold tracking-normal leading-none uppercase text-[#E6007E]">
         <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
         Report a problem
       </p>

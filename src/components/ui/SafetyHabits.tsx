@@ -62,6 +62,7 @@ export function SafetyHabits() {
       withNazr:
         "Set a check-in for your trip. If you miss it, your Trusted Circle is alerted within minutes, and SOS triggers on its own.",
       lottieSrc: "/lottie/homepage/sh_sm_arm.lottie",
+      phoneAlt: "NAZR app Shield Mode screen for check-ins during a trip",
       lottieScale: "scale-[0.96]",
     },
     {
@@ -71,6 +72,7 @@ export function SafetyHabits() {
       before: ["Sharing your location with whoever you", "remember."],
       withNazr: ["Choose up to five people once. They get", "your alerts and live location by SMS, and", "they don't need the app."],
       lottieSrc: "/lottie/homepage/sh_trusted_circle.lottie",
+      phoneAlt: "NAZR app Trusted Circle screen with up to five emergency contacts",
       lottieScale: "scale-[0.96]",
     },
     {
@@ -79,6 +81,7 @@ export function SafetyHabits() {
       before: ["“Searching for the right number when it matters", "most.”"],
       withNazr: ["Verified helplines, from police to women's", "helplines, one tap away."],
       lottieSrc: "/lottie/homepage/sh_trigger.lottie",
+      phoneAlt: "NAZR app Helpline Directory listing police and women's helplines",
       lottieScale: "scale-[0.96]",
     },
   ];
@@ -171,6 +174,7 @@ export function SafetyHabits() {
         <div className="flex justify-center items-center mt-[42px] z-30 md:mt-0 md:absolute md:left-[638px] md:top-[1028px]">
           <Link
             href="/nazrapp"
+            aria-label="Get the NAZR safety app"
             className="flex items-center justify-center gap-[8px] h-[42px] px-[20px] md:gap-[10px] md:h-[42px] md:w-[171px] md:px-0 md:[word-spacing:1px] bg-[#E6007E] hover:bg-[#cc0070] border border-[#E6007E] text-[#FFF1EB] rounded-[4px] transition-colors active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[1.5]"
           >
             <Image
@@ -211,6 +215,8 @@ type HabitCard = {
   before: string | string[];
   withNazr: string | string[];
   lottieSrc: string;
+  /** Alt text for the phone animation (it is a canvas, so the wrapper carries it). */
+  phoneAlt: string;
   lottieScale: string;
 };
 
@@ -266,13 +272,18 @@ function HabitCardItem({
         } ${isCardPlaying ? "shadow-[0_0_10px_rgba(248,0,144,0.55)]" : "shadow-[0_0_8px_rgba(248,0,144,0.35)]"}`}
       >
         {/* Lottie: the Figma phone sits in the box's inner 330px column */}
-        <div className="absolute left-0 top-0 w-full h-[335px] flex items-center justify-center overflow-hidden md:w-[330px]">
+        <div
+          role="img"
+          aria-label={card.phoneAlt}
+          className="absolute left-0 top-0 w-full h-[335px] flex items-center justify-center overflow-hidden md:w-[330px]"
+        >
           {isInView && (
             <DynamicDotLottie
               src={card.lottieSrc}
               loop={true}
               isActive={isCardPlaying}
               onDurationMeasured={onDurationMeasured}
+              fallbackAlt={card.phoneAlt}
               className={`w-full h-full object-contain ${card.lottieScale} transform-gpu z-10`}
             />
           )}

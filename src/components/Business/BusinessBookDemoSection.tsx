@@ -177,7 +177,7 @@ export function BusinessBookDemoSection() {
         <div className="w-full md:w-[460px] shrink-0 bg-[#E6007E] md:bg-[#EC008C] text-white py-[28px] px-[20px] md:p-[48px] flex flex-col justify-between gap-[16px] md:gap-10">
           <div className="flex flex-col items-start gap-[16px] md:gap-0">
             <p
-              className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-white`}
+              className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
               BOOK A DEMO
@@ -265,7 +265,7 @@ export function BusinessBookDemoSection() {
 
           {status === "success" ? (
             <div className="my-auto rounded-[16px] border border-[#EC008C]/40 bg-[#FFEDF7] p-8 flex flex-col items-start gap-3">
-              <span className={`${INTER} font-semibold text-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}>
+              <span className={`${INTER} text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}>
                 REQUEST RECEIVED
               </span>
               <h4 className={`${ANTON} m-0 text-[32px] leading-[1.1] uppercase text-[#111111]`}>
@@ -514,7 +514,7 @@ export function BusinessBookDemoSection() {
                 />
                 <span className="text-[12px] leading-[1.5] text-[#111111] md:text-[#4A4A4A]">
                   I agree to NAZR contacting me about my enquiry.{" "}
-                  <Link href="/privacy-policy" className="text-[#111111] md:text-[#EC008C] hover:underline">
+                  <Link href="/privacy-policy" className="text-[#111111] md:text-[#EC008C] underline underline-offset-2">
                     Privacy Policy
                   </Link>{" "}
                   *

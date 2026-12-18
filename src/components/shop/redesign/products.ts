@@ -32,7 +32,7 @@ export const ON_ME: ShopProduct = {
   rating: "4.9",
   reviewCount: 47,
   url: `${STORE_URL}/products/on-me-spray`,
-  image: "/images/shop-new/on-me-v3.svg",
+  image: "/images/shop-new/on-me-v3.webp",
   imageAlt: "Pink On Me safety spray with its owl clip on a white pedestal",
 };
 

@@ -197,12 +197,12 @@ export function DeferredDotLottie({
       {/* Underlying lightweight placeholder: only shown before Lottie is ready */}
       {fallbackImage && (readySrc !== src || failedSrc === src) && (
         <div className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none">
+          {/* Optimised and sized: the placeholder used to ship at full size (new8.webp, 180 KB). */}
           <Image
-            unoptimized
-            quality={100}
             src={fallbackImage}
             alt={fallbackAlt}
             fill
+            sizes="(max-width: 767px) 70vw, 480px"
             className={fallbackClassName}
           />
         </div>

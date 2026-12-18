@@ -10,6 +10,8 @@ type Moment = {
   body: string;
   tag: string;
   cta: string;
+  /** Fuller link name for search engines and screen readers; the visible text stays `cta`. */
+  ctaLabel: string;
   href: string;
 };
 
@@ -20,6 +22,7 @@ const MOMENTS: Moment[] = [
     body: "On Me clips onto your bag, so it's always within reach.",
     tag: "ON ME",
     cta: "Shop On Me",
+    ctaLabel: "Shop On Me safety spray bag charm",
     href: SHOP_LINKS.onMe,
   },
   {
@@ -28,6 +31,7 @@ const MOMENTS: Moment[] = [
     body: "NAZR 360° puts On Me and Sip Check in your bag together.",
     tag: "NAZR 360°",
     cta: "Shop the bundle",
+    ctaLabel: "Shop the NAZR 360° safety gift set",
     href: SHOP_LINKS.bundle,
   },
   {
@@ -36,6 +40,7 @@ const MOMENTS: Moment[] = [
     body: "Press the volume button three times to send an SOS, no unlocking needed.",
     tag: "NAZR APP",
     cta: "Get the app",
+    ctaLabel: "Get the NAZR safety app",
     href: "/nazrapp",
   },
   {
@@ -44,6 +49,7 @@ const MOMENTS: Moment[] = [
     body: "Peel, stick, sip. Sip Check seals your drink in seconds.",
     tag: "SIP CHECK",
     cta: "Shop Sip Check",
+    ctaLabel: "Shop Sip Check drink cover stickers",
     href: SHOP_LINKS.sipCheck,
   },
   {
@@ -52,6 +58,7 @@ const MOMENTS: Moment[] = [
     body: "Shield Mode checks in on your trip. Miss one and your Trusted Circle is alerted.",
     tag: "NAZR APP",
     cta: "Get the app",
+    ctaLabel: "Get the NAZR safety app",
     href: "/nazrapp",
   },
   {
@@ -60,6 +67,7 @@ const MOMENTS: Moment[] = [
     body: "On Me glows in the dark, so it is easy to find on a dark street.",
     tag: "ON ME",
     cta: "Shop On Me",
+    ctaLabel: "Shop On Me safety spray bag charm",
     href: SHOP_LINKS.onMe,
   },
 ];
@@ -74,11 +82,11 @@ function MomentLink({ moment }: { moment: Moment }) {
     </>
   );
   return moment.href.startsWith("http") ? (
-    <a href={moment.href} className={className}>
+    <a href={moment.href} aria-label={moment.ctaLabel} className={className}>
       {content}
     </a>
   ) : (
-    <Link href={moment.href} className={className}>
+    <Link href={moment.href} aria-label={moment.ctaLabel} className={className}>
       {content}
     </Link>
   );
@@ -134,7 +142,7 @@ export function HomeDayTimeline() {
     >
       <div className="border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
         <div className="flex flex-col gap-[16px]">
-          <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C]`}>
+          <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C]`}>
             A DAY WITH NAZR
           </p>
           <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
@@ -216,11 +224,10 @@ export function HomeDayTimeline() {
                   }`}
                 >
                   <div className="flex items-baseline gap-[10px] md:block">
-                    <span aria-hidden="true" className={`${ANTON} md:hidden text-[28px] leading-[28px] text-white`}>
+                    <span className={`${ANTON} md:hidden text-[28px] leading-[28px] text-white`}>
                       {moment.time}
                     </span>
                     <h3 className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[17px] md:leading-[21px] font-bold text-white`}>
-                      <span className="sr-only md:hidden">{moment.time}: </span>
                       {moment.title}
                     </h3>
                   </div>

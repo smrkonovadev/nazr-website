@@ -104,7 +104,7 @@ export function AboutJourneySection() {
       {/* ---------- Label & Header Container ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-start gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
           THE NAZR JOURNEY

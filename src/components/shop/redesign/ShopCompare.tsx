@@ -8,10 +8,11 @@ import { NAZR_360, ON_ME, SIP_CHECK, formatPrice } from "./products";
 // dividers (x 899 and 1141), so the product columns are centred on 786, 1020 and 1263. The heading,
 // copy and table are desktop only; mobile has its own block below.
 
+// viewLabel: accessible name of each "View Product" link (SEO spec).
 const COLUMNS = [
-  { product: ON_ME, thumb: "w-[26px] md:w-[37.91px]" },
-  { product: SIP_CHECK, thumb: "w-[44px] md:w-[63.46px]" },
-  { product: NAZR_360, thumb: "w-[51px] md:w-[74.12px]" },
+  { product: ON_ME, thumb: "w-[26px] md:w-[37.91px]", viewLabel: "View On Me safety spray" },
+  { product: SIP_CHECK, thumb: "w-[44px] md:w-[63.46px]", viewLabel: "View Sip Check" },
+  { product: NAZR_360, thumb: "w-[51px] md:w-[74.12px]", viewLabel: "View NAZR 360° bundle" },
 ];
 
 const ICON = { fill: "none", stroke: "#E6007E", strokeWidth: 1.6, strokeLinejoin: "round" as const };
@@ -98,10 +99,11 @@ const ROWS: Row[] = [
 
 // Mobile: "Compare" (423:11006) of "ShopPage - mobile". Three price cards, then each row as a white bar
 // whose three cells sit under the cards.
+// shopLabel: accessible name of each "Shop now" link, as on the tool cards (SEO spec).
 const CARDS = [
-  { product: ON_ME, tag: "01", image: "top-[7px] w-[49.4px] h-[94px]", best: false },
-  { product: SIP_CHECK, tag: "02", image: "top-[7px] w-[82.9px] h-[94px]", best: false },
-  { product: NAZR_360, tag: "BEST VALUE", image: "top-[9.8px] w-[91px] h-[88.4px]", best: true },
+  { product: ON_ME, tag: "01", image: "top-[7px] w-[49.4px] h-[94px]", best: false, shopLabel: "Shop On Me safety spray" },
+  { product: SIP_CHECK, tag: "02", image: "top-[7px] w-[82.9px] h-[94px]", best: false, shopLabel: "Shop Sip Check anti-spiking drink sticker" },
+  { product: NAZR_360, tag: "BEST VALUE", image: "top-[9.8px] w-[91px] h-[88.4px]", best: true, shopLabel: "Shop the NAZR 360° safety gift set" },
 ];
 
 const COLS = "grid grid-cols-3 gap-[10.5px] px-[2px]";
@@ -157,7 +159,7 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`${INTER} m-0 flex items-center gap-2 text-[16px] leading-[20px] font-bold text-[#E6007E]`}>
+      <p className={`${INTER} m-0 flex items-center gap-2 text-[16px] font-bold tracking-normal leading-none text-[#E6007E]`}>
         <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
         COMPARE THE TOOLS
       </p>
@@ -215,11 +217,11 @@ function CompareMobile() {
       ))}
 
       <div className={`mt-[22px] ${COLS}`}>
-        {CARDS.map(({ product, best }) => (
+        {CARDS.map(({ product, best, shopLabel }) => (
           <a
             key={product.id}
             href={`#${product.id}`}
-            aria-label={`Shop ${product.name}`}
+            aria-label={shopLabel}
             className={`${INTER} flex items-center justify-center h-[42px] rounded-[4px] text-white text-[12px] leading-[15px] font-bold transition-colors ${
               best ? "bg-[#E6007E] hover:bg-[#cc0070]" : "bg-[#111111] hover:bg-black"
             }`}
@@ -264,7 +266,7 @@ export function ShopCompare() {
             {COLUMNS.map(({ product, thumb }) => (
               <th key={product.id} scope="col" className="p-0 pb-2 align-top text-center font-normal md:h-[116px] md:pb-0">
                 <span className={`relative block mx-auto h-[50px] md:h-[72px] ${thumb}`}>
-                  <Image src={product.image} alt="" fill sizes="75px" className="object-fill" />
+                  <Image src={product.image} alt="" fill sizes="75px" className="object-cover" />
                 </span>
                 <span className={`${ANTON} block mt-[6px] text-[15px] leading-[22px] whitespace-nowrap md:mt-[8px] md:text-[22px] md:leading-[33px]`}>
                   {product.name}
@@ -291,11 +293,11 @@ export function ShopCompare() {
           ))}
           <tr>
             <td className="p-0" />
-            {COLUMNS.map(({ product }) => (
+            {COLUMNS.map(({ product, viewLabel }) => (
               <td key={product.id} className="p-0 pt-4 text-center md:pt-[20px]">
                 <a
                   href={`#${product.id}`}
-                  aria-label={`View ${product.name}`}
+                  aria-label={viewLabel}
                   className="group inline-flex items-start gap-1 md:gap-[7px] text-[#EC008C] font-bold"
                 >
                   <span className="border-b-[1.4px] border-[#EC008C] pb-[2px] text-[13px] md:text-[15px] whitespace-nowrap">

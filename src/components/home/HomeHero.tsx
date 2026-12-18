@@ -9,7 +9,7 @@ const HERO_IMAGE = "/images/home/hero-photo.png";
 // Mobile ("Homepage - Mobile", node 168:312) uses its own crop: 361 x 400, rounded, above the copy.
 const HERO_IMAGE_MOBILE = "/images/home-mobile/hero.png";
 const HERO_ALT =
-  "A hand holding a drink sealed with a Sip Check sticker, with the On Me safety spray clipped to a black leather bag";
+  "Woman holding a drink sealed with a Sip Check anti-spiking sticker, with an On Me safety spray clipped to her handbag";
 
 const STROKE = {
   fill: "none",
@@ -114,7 +114,7 @@ export function HomeHero() {
         {/* ---------- Copy (desktop: every child is placed at its Figma position) ---------- */}
         <div className="relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
           <p
-            className={`${INTER} m-0 text-[16px] leading-[20px] font-medium tracking-[0.04em] text-white md:absolute md:left-[78px] md:top-[212px]`}
+            className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
           >
             SHOP • STYLE • STAY SAFE
           </p>
@@ -134,6 +134,7 @@ export function HomeHero() {
           <div className="pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
             <a
               href={SHOP_LINKS.bundle}
+              aria-label="Shop the NAZR 360° safety gift set"
               className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[543px] md:w-[260px] md:h-[56px] md:px-0 md:pl-[56.3px] md:justify-start`}
             >
               Shop NAZR 360°
@@ -141,6 +142,7 @@ export function HomeHero() {
             </a>
             <Link
               href="/nazrapp"
+              aria-label="Get the NAZR safety app"
               className={`${INTER} group inline-flex items-center h-[32px] gap-2 text-white text-[14px] leading-[17px] font-bold md:h-auto md:items-start md:gap-[8.5px] md:text-[15px] md:leading-[18px] md:absolute md:left-[364.6px] md:top-[563px]`}
             >
               <span className="md:pb-[3px] md:border-b-[1.3px] md:border-white/60 md:group-hover:border-white transition-colors">

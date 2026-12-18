@@ -2,40 +2,210 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { ORG_TYPES } from "./resourcesData";
-import { ANTON, INTER } from "./ui";
+import { ORG_RESOURCES, ORG_TYPES } from "./resourcesData";
+import { Arrow, INTER } from "./ui";
 
-const input = `${INTER} h-12 w-full min-w-0 rounded-[8px] border border-neutral-300 bg-white px-4 text-[14px] text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-[#E6007E]`;
+// The "Get Business Resources" card from "06 Resources for Organisations" (Figma desktop 426:18939, the md:
+// classes; mobile 426:19996, the base classes), shown inside ResourceAccessPanel. Sending it unlocks that
+// article for the session.
 
-export function ResourceAccessForm({ slug, category, title, onSuccess }: { slug: string; category: string; title: string; onSuccess: () => void }) {
-  const label = category.replace(/-/g, " ").toUpperCase();
+const LABEL = `${INTER} text-[14px] leading-normal font-medium text-[#111111] md:leading-[1.4]`;
+// Text colour and right padding are set per control (inputs, and selects with or without a choice).
+const CONTROL = `${INTER} h-[47px] w-full rounded-[8px] border border-[#111111]/[0.12] bg-white pl-4 text-[14px] leading-normal outline-none placeholder:text-[#111111]/[0.48] focus:border-[#E6007E] md:h-12 md:rounded-[10px] md:border-[#E2E2E2] md:leading-[1.55] md:placeholder:text-[#8A8A8A]`;
+const INPUT = `${CONTROL} pr-[14px] text-[#111111]`;
+const SUBMIT = `${INTER} group inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[18px] leading-none font-semibold text-white transition-colors hover:bg-[#C4006B] disabled:opacity-60 md:h-auto md:py-4 md:pr-6 md:pl-7 md:text-[15px] md:leading-[1.2]`;
+
+export const unlockKey = (slug: string) => `nazr-resource-access:${slug}`;
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="flex min-w-0 flex-col gap-2">
+      <span className={LABEL}>{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function Select({
+  name,
+  placeholder,
+  options,
+  required,
+  value,
+  onChange,
+}: {
+  name: string;
+  placeholder: string;
+  options: string[];
+  required?: boolean;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <span className="relative block">
+      <select
+        name={name}
+        required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${CONTROL} cursor-pointer appearance-none pr-10 ${value ? "text-[#111111]" : "text-[#111111]/[0.48] md:text-[#8A8A8A]"}`}
+      >
+        <option value="" disabled>
+          {placeholder}
+        </option>
+        {options.map((o) => (
+          <option key={o} value={o} className="text-[#111111]">
+            {o}
+          </option>
+        ))}
+      </select>
+      <ChevronDown
+        aria-hidden="true"
+        size={18}
+        strokeWidth={1.75}
+        className="pointer-events-none absolute top-1/2 right-[14px] -translate-y-1/2 text-[#111111]/[0.64]"
+      />
+    </span>
+  );
+}
+
+export function ResourceAccessForm({
+  slug,
+  topic,
+  title,
+  headingId,
+  headingAs: Heading = "h2",
+  nameInputId,
+  autoFocus = false,
+  onSuccess,
+}: {
+  slug: string;
+  topic: string;
+  title: string;
+  headingId?: string;
+  headingAs?: "h2" | "h3";
+  nameInputId?: string;
+  autoFocus?: boolean;
+  onSuccess: () => void;
+}) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [org, setOrg] = useState("");
+  const [orgType, setOrgType] = useState("");
+  const [resource, setResource] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
-  const [email, setEmail] = useState("");
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setStatus("sending"); setError("");
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setError("");
     try {
-      const response = await fetch("/api/resources-request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.get("name"), email, org: form.get("org"), orgType: form.get("orgType"), resource: `${label} — ${title}`, articleSlug: slug, category }) });
-      const data = await response.json().catch(() => ({}));
-      if (response.status !== 200) throw new Error(data.error || "Unable to send your request right now.");
-      sessionStorage.setItem(`nazr-resource-access:${slug}`, "unlocked");
+      const res = await fetch("/api/resources-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          org: org.trim(),
+          orgType,
+          // "Resource of interest" is optional; without a pick the request names the article.
+          resource: resource || `${topic.toUpperCase()}: ${title}`,
+          articleSlug: slug,
+          category: topic,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Unable to send your request right now.");
+      }
+      try {
+        sessionStorage.setItem(unlockKey(slug), "unlocked");
+      } catch {
+        // Private mode can block storage; the article still opens for this visit.
+      }
       setStatus("sent");
       onSuccess();
-    } catch (err) { setError(err instanceof Error ? err.message : "Something went wrong. Please try again."); setStatus("error"); }
-  }
-  return <div className="w-full rounded-[16px] bg-white p-5 text-neutral-900 md:rounded-[24px] md:p-10">
-    <h2 className={`${ANTON} mb-5 text-[28px] leading-none uppercase text-[#111111]`}>Get {label} Resources</h2>
-    {status === "sent" ? <p role="status" className={`${INTER} text-[14px] text-neutral-700`}>Request received. Opening your article…</p> :
-      <form onSubmit={submit} className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <label className={`${INTER} flex min-w-0 flex-col gap-2 text-[14px] text-neutral-700`}>Full name *<input required name="name" autoComplete="name" placeholder="Your full name" className={input} /></label>
-        <label className={`${INTER} flex min-w-0 flex-col gap-2 text-[14px] text-neutral-700`}>Work email *<input required type="email" name="email" autoComplete="email" placeholder="name@organisation.com" value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></label>
-        <label className={`${INTER} flex min-w-0 flex-col gap-2 text-[14px] text-neutral-700`}>Organisation name *<input required name="org" autoComplete="organization" placeholder="Your organisation" className={input} /></label>
-        <label className={`${INTER} flex min-w-0 flex-col gap-2 text-[14px] text-neutral-700`}>Organisation type *<span className="relative"><select required name="orgType" defaultValue="" className={`${input} appearance-none`}><option disabled value="">College, company, institution</option>{ORG_TYPES.map((type) => <option key={type}>{type}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-3 text-neutral-700" size={18} /></span></label>
-        <label className={`${INTER} flex min-w-0 flex-col gap-2 text-[14px] text-neutral-700 md:col-span-2`}>Resource of interest<input readOnly value={`${label} — ${title}`} className={`${input} bg-[#F5F5F5]`} /></label>
-        {status === "error" && <p role="alert" className="m-0 text-sm text-[#C4006B] md:col-span-2">{error}</p>}
-        <button disabled={status === "sending"} className={`${INTER} h-12 rounded bg-[#E6007E] text-white disabled:opacity-60 md:col-span-2`}>{status === "sending" ? "Sending…" : "Request Access"}</button>
-      </form>}
-  </div>;
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    }
+  };
+
+  return (
+    <div className="flex w-full flex-col gap-[14px] rounded-[16px] bg-white p-5 md:gap-4 md:rounded-[24px] md:px-10 md:pt-10 md:pb-9">
+      <Heading id={headingId} className={`${INTER} m-0 text-[20px] leading-normal font-semibold text-[#111111] md:text-[22px] md:leading-[1.3] md:font-bold`}>
+        Get Business Resources
+      </Heading>
+      {status === "sent" ? (
+        <p role="status" className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6]`}>
+          Thank you. We have your request and will reply to {email.trim()}. Opening your article…
+        </p>
+      ) : (
+        <form onSubmit={submit} className="flex flex-col gap-[14px] md:gap-4">
+          <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2 md:gap-4">
+            <Field label="Full name *">
+              <input
+                id={nameInputId}
+                name="name"
+                required
+                autoFocus={autoFocus}
+                autoComplete="name"
+                placeholder="Your full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className={INPUT}
+              />
+            </Field>
+            <Field label="Work email *">
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="name@organisation.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={INPUT}
+              />
+            </Field>
+            <Field label="Organisation name *">
+              <input
+                name="organisation"
+                required
+                autoComplete="organization"
+                placeholder="Your organisation"
+                value={org}
+                onChange={(e) => setOrg(e.target.value)}
+                className={INPUT}
+              />
+            </Field>
+            <Field label="Organisation type *">
+              <Select
+                name="organisationType"
+                required
+                placeholder="College, company, institution"
+                options={ORG_TYPES}
+                value={orgType}
+                onChange={setOrgType}
+              />
+            </Field>
+          </div>
+          <Field label="Resource of interest">
+            <Select name="resource" placeholder="Select a resource" options={ORG_RESOURCES} value={resource} onChange={setResource} />
+          </Field>
+          {status === "error" && (
+            <p role="alert" className={`${INTER} m-0 text-[14px] leading-[1.4] text-[#C4006B]`}>
+              {error}
+            </p>
+          )}
+          <button type="submit" disabled={status === "sending"} className={SUBMIT}>
+            {status === "sending" ? "Sending…" : "Get Resources"}
+            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          </button>
+        </form>
+      )}
+    </div>
+  );
 }

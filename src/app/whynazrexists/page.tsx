@@ -9,6 +9,7 @@ import { ContactUsSection } from "@/components/ui/ContactUsSection";
 import { AutoMovingCarousel } from "@/components/ui/AutoMovingCarousel";
 
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Why NAZR Exists – The Case for Everyday Readiness",
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     canonical: "/whynazrexists",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Why NAZR Exists – The Case for Everyday Readiness",
     description: "Indian women have always built their own safety systems through instinct and routine. NAZR exists to give those habits an ecosystem, not an afterthought.",
     url: "https://www.nazrco.in/whynazrexists",

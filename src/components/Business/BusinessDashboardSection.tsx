@@ -136,7 +136,7 @@ export function BusinessDashboardSection() {
               eyebrow text 16px above the heading. */}
           <div className="flex flex-wrap items-center gap-3 md:mb-[9px]">
             <p
-              className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
               PARTNER DASHBOARD
@@ -283,7 +283,7 @@ export function BusinessDashboardSection() {
             className="border-t-2 border-[#EC008C] pt-[20px] flex flex-col gap-[10px] opacity-100 md:w-[280.5px] md:min-h-[151px]"
           >
             <span
-              className={`${INTER} font-semibold text-[16px] leading-[1.2] text-[#EC008C]`}
+              className={`${INTER} font-bold text-[16px] leading-[1.2] text-[#EC008C]`}
             >
               {pillar.number}
             </span>
@@ -304,7 +304,7 @@ export function BusinessDashboardSection() {
       {/* ---------- Row 5 & Row 6: WHAT IT CAN DO ---------- */}
       <div className="flex flex-col gap-[12px] md:gap-6 md:w-[1194px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block md:hidden w-7 h-[2px] bg-[#E6007E]" />
           WHAT IT CAN DO
@@ -328,7 +328,7 @@ export function BusinessDashboardSection() {
               </div>
               <div className="flex flex-col gap-[2px] min-w-0">
                 <div className={`${INTER} flex items-center gap-[8px]`}>
-                  <span className="font-semibold text-[16px] leading-[1.3] text-[#E6007E]">
+                  <span className="font-bold text-[16px] leading-[1.3] text-[#E6007E]">
                     {cap.number}
                   </span>
                   <h3 className="m-0 font-semibold text-[15px] leading-[1.3] tracking-[0] text-[#111111]">
@@ -467,7 +467,7 @@ export function BusinessDashboardSection() {
       {/* ---------- AND WHEN YOU NEED Pill Chips (Desktop only) ---------- */}
       <div className="hidden md:flex flex-col gap-4 md:w-[1194px]">
         <p
-          className={`${INTER} m-0 font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
         >
           AND WHEN YOU NEED
         </p>

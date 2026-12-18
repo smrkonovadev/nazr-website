@@ -143,7 +143,7 @@ export function BusinessFaqSection() {
       {/* ---------- Header ---------- */}
       <div className="w-full md:w-[880px] mx-auto flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3">
         <p
-          className={`${INTER} m-0 mb-4 flex items-center md:justify-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 mb-4 flex items-center md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           FAQS

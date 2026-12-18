@@ -60,7 +60,8 @@ export function HelpFaqs({
         </div>
       </div>
 
-      <ul id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${tab}`} className="m-0 mt-6 list-none p-0 md:mt-10">
+      <div id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${tab}`} className="mt-6 md:mt-10">
+      <ul className="m-0 list-none p-0">
         {items.map((item, i) => {
           const isOpen = open === i;
           const id = faqRowId(tab, i);
@@ -113,6 +114,7 @@ export function HelpFaqs({
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

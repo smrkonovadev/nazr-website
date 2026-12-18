@@ -11,6 +11,7 @@ import { BusinessWhyDifferentSection } from "@/components/Business/BusinessWhyDi
 import { BusinessOnTheGroundSection } from "@/components/Business/BusinessOnTheGroundSection";
 import { BusinessFaqSection } from "@/components/Business/BusinessFaqSection";
 import { BusinessBookDemoSection } from "@/components/Business/BusinessBookDemoSection";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "NAZR for Businesses & Organisations | Campus, Workplace & Venue Safety",
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     canonical: "/business",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "NAZR for Businesses & Organisations",
     description:
       "One safety partner for everyone you look after — everyday safety tools, drink seals, safety app, partner dashboard, and on-ground workshops.",

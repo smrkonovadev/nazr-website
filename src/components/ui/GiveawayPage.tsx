@@ -392,7 +392,7 @@ export function GiveawayPage() {
           {/* Typography Titles & Copy */}
           <div className="w-full flex flex-col items-center text-center z-10 mt-1">
             {/* Giveaway Category Tag */}
-            <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.22em] uppercase text-[#E6007E] mb-1">
+            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] mb-1">
               THE NAZR GIVEAWAY • MMASFH
             </span>
 
@@ -479,7 +479,7 @@ export function GiveawayPage() {
         <section id="how-to-enter" className="w-full bg-[#FCEEF4] text-[#171717] px-4 py-8 flex flex-col">
           {/* Header */}
           <div className="flex flex-col gap-1.5 mb-5 px-1">
-            <span className="font-sans font-extrabold text-[16px] leading-[20px] tracking-[0.12em] uppercase text-[#262626]">
+            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#262626]">
               HOW TO ENTER
             </span>
             <h2 className="font-[family-name:var(--font-bebas)] text-[46px] leading-[44px] tracking-[-0.025em] uppercase text-[#0A0A0A]">
@@ -705,7 +705,7 @@ export function GiveawayPage() {
         >
           {/* Header */}
           <div className="flex flex-col gap-1 mb-5 px-1">
-            <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.2em] uppercase text-[#E6007E]">
+            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
               LAST STEP
             </span>
             <h2 className="font-[family-name:var(--font-bebas)] text-[36px] leading-[45px] text-white">
@@ -1024,7 +1024,7 @@ export function GiveawayPage() {
           {/* Header */}
           <div className="flex flex-col gap-2 mb-6">
             <div className="flex items-center justify-between">
-              <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.18em] uppercase text-[#E6007E]">
+              <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
                 OUR ECOSYSTEM
               </span>
               <Link
@@ -1220,7 +1220,7 @@ export function GiveawayPage() {
         <section className="w-full bg-[#f4f4f4] text-black px-6 py-9 flex flex-col border-t border-[#E5DFD5]">
           {/* Header */}
           <div className="flex flex-col gap-1 mb-8">
-            <span className="font-sans font-extrabold text-[16px] leading-[20px] tracking-[0.1em] uppercase text-[#111111]">
+            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#111111]">
               WHAT HAPPENS WHEN
             </span>
             <h2 className="font-[family-name:var(--font-bebas)] text-[44px] leading-[41.8px] tracking-[0.025em] uppercase text-[#111111] m-0">

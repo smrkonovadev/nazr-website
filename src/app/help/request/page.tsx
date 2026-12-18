@@ -3,6 +3,7 @@ import { Header } from "@/components/ui/Header";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
 import { HelpSafetyStrip } from "@/components/help/HelpPolicies";
 import { RaiseRequest } from "@/components/help/request/RaiseRequest";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const TITLE = "Raise a Request | NAZR Help Centre";
 const DESCRIPTION =
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     canonical: "/help/request",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: "https://www.nazrco.in/help/request",

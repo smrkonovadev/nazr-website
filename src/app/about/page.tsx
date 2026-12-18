@@ -10,6 +10,7 @@ import { AboutValuesSection } from "@/components/about/AboutValuesSection";
 import { AboutFoundersSection } from "@/components/about/AboutFoundersSection";
 import { AboutJourneySection } from "@/components/about/AboutJourneySection";
 import { AboutCtaSection } from "@/components/about/AboutCtaSection";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About NAZR - Our Story, Mission & Founding Team in India",
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     canonical: "/about",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "About NAZR - Our Story, Mission & Founding Team in India",
     description:
       "Meet the team building NAZR, India's women's safety ecosystem, and our mission to shift the narrative from fear-reaction to everyday readiness.",

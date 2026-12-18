@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/ui/Header";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "NAZR FAQs | Pepper Spray, Sip Check & App Questions ",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: "/faq",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "NAZR FAQs | Pepper Spray, Sip Check & App Questions ",
     description: "Answers to common NAZR questions: is pepper spray legal in India, how Sip Check works, how SOS auto-escalation functions, and app location privacy.",
     url: "https://www.nazrco.in/faq",

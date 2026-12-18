@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title,
     description: post.excerpt,
-    alternates: { canonical: `/resources/${post.slug}` },
+    // Same article as /blog/<slug>, but behind the access form here, so the open blog copy is the canonical one.
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title,
       description: post.excerpt,
@@ -46,7 +47,7 @@ export default async function ResourceArticlePage({ params }: Params) {
     <main className="flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler bgColor="#111111">
         <Header />
-        <ArticleAccessGate slug={post.slug}><BlogArticle post={post} basePath="/resources" /></ArticleAccessGate>
+        <ArticleAccessGate slug={post.slug} topic={post.topic} title={post.title}><BlogArticle post={post} basePath="/resources" /></ArticleAccessGate>
       </DesktopScaler>
     </main>
   );

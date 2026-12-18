@@ -68,7 +68,7 @@ export function BusinessOnTheGroundSection() {
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ON THE GROUND
@@ -176,7 +176,7 @@ export function BusinessOnTheGroundSection() {
       </div>
 
       <p
-        className={`${INTER} hidden md:block m-0 font-normal text-[12px] leading-[1.5] tracking-[0] text-[#EC008C] md:w-[1200px]`}
+        className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.5] tracking-[0] text-[#EC008C] md:w-[1200px]`}
       >
         Stats row and testimonials are built and hidden. Switch them on once figures
         and written permissions are confirmed. No partner names or logos for now.

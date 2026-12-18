@@ -76,7 +76,7 @@ function BagIcon() {
 
 function CartLink({ className }: { className: string }) {
   return (
-    <a href={SHOP_URLS.cart} aria-label="Your cart" className={`text-white hover:text-[#EC008C] transition-colors ${className}`}>
+    <a href={SHOP_URLS.cart} aria-label="Cart" className={`text-white hover:text-[#EC008C] transition-colors ${className}`}>
       <BagIcon />
       <span
         aria-hidden="true"
@@ -213,13 +213,13 @@ export function Header({ overlay = false }: HeaderProps) {
           </svg>
         </Link>
         <div className="flex items-center gap-5">
-          <a href={SHOP_URLS.search} aria-label="Search the shop" className="block text-white hover:text-[#EC008C] transition-colors">
+          <a href={SHOP_URLS.search} aria-label="Search" className="block text-white hover:text-[#EC008C] transition-colors">
             <svg viewBox="0 0 20 20" className="block w-[20px] h-[20px]" aria-hidden="true">
               <path {...STROKE} d="M15.36 8.09C15.36 12.11 12.11 15.36 8.09 15.36C4.07 15.36 0.82 12.11 0.82 8.09C0.82 4.07 4.07 0.82 8.09 0.82C12.11 0.82 15.36 4.07 15.36 8.09Z" />
               <path {...STROKE} d="M13.55 13.55L19 19" />
             </svg>
           </a>
-          <a href={SHOP_URLS.cart} aria-label="Your cart" className="block text-white hover:text-[#EC008C] transition-colors">
+          <a href={SHOP_URLS.cart} aria-label="Cart" className="block text-white hover:text-[#EC008C] transition-colors">
             <svg viewBox="0 0 24 28" className="block w-[24px] h-[28px]" aria-hidden="true">
               <path {...STROKE} d="M0.7 14H16.18L14.63 27.22H2.25L0.7 14Z" />
               <path {...STROKE} d="M3.79 14V11.67C3.79 10.43 4.28 9.24 5.16 8.37C6.02 7.49 7.21 7 8.44 7C9.67 7 10.85 7.49 11.72 8.37C12.6 9.24 13.08 10.43 13.08 11.67V14" />
@@ -246,6 +246,7 @@ export function Header({ overlay = false }: HeaderProps) {
       <nav aria-label="Primary" className="hidden md:block relative w-[1440px] h-[100px]">
         <Link
           href="/"
+          aria-label="NAZR home"
           className={`${ANTON} absolute left-[78px] top-[34px] text-[40px] leading-[60px] text-[#E6007E] hover:opacity-85 transition-opacity`}
         >
           NAZR
@@ -275,14 +276,14 @@ export function Header({ overlay = false }: HeaderProps) {
 
         <a
           href={SHOP_URLS.search}
-          aria-label="Search the shop"
+          aria-label="Search"
           className="absolute left-[1268px] top-[51px] text-white hover:text-[#EC008C] transition-colors"
         >
           <SearchIcon />
         </a>
         <a
           href={SHOP_URLS.account}
-          aria-label="Your account"
+          aria-label="My account"
           className="absolute left-[1320px] top-[49px] text-white hover:text-[#EC008C] transition-colors"
         >
           <AccountIcon />

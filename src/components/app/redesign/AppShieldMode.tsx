@@ -28,7 +28,11 @@ export function AppCtaBand() {
  *  mobile rings and tags (Figma 426:13974 to 426:14036) drawn around it at full size. */
 function ShieldVisual() {
   return (
-    <div aria-hidden="true" className="relative h-[440px] overflow-hidden md:overflow-visible md:w-[520px] md:h-[760px]">
+    <div
+      role="img"
+      aria-label="NAZR app Shield Mode with live GPS and check-ins active"
+      className="relative h-[440px] overflow-hidden md:overflow-visible md:w-[520px] md:h-[760px]"
+    >
       <span className="md:hidden absolute left-1/2 top-[10px] -translate-x-1/2 size-[420px] rounded-full border border-white/8" />
       <span className="md:hidden absolute left-1/2 top-[60px] -translate-x-1/2 size-[320px] rounded-full border border-white/10" />
       <span className="md:hidden absolute left-1/2 top-[105px] -translate-x-1/2 size-[230px] rounded-full bg-[#E6007E]/18 blur-[20px]" />
@@ -80,17 +84,18 @@ export function AppShieldMode() {
 
       <div className="relative flex flex-col items-start gap-4 md:flex-1 md:gap-7">
         {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps, so a 4px box gap reads as 16px. */}
-        <div className="flex flex-col gap-4 md:gap-1">
-          <p
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:text-[16px] md:leading-[normal] md:tracking-[0.96px]`}
+        {/* One h2 holds the eyebrow and the heading, so the feature name is in the heading. */}
+        <h2 id="shield-mode-heading" className="m-0 flex flex-col gap-4 md:gap-1">
+          <span
+            className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:block`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
             SHIELD MODE
-          </p>
-          <h2 id="shield-mode-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
+          </span>{" "}
+          <span className={`${ANTON} m-0 text-[40px] leading-[1.08] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
             YOUR SAFETY NET FOR EVERY TRIP.
-          </h2>
-        </div>
+          </span>
+        </h2>
         <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
@@ -99,26 +104,27 @@ export function AppShieldMode() {
         </p>
 
         {/* Mobile: 2 x 2 outlined cards. Desktop: a ruled 2 x 2 table. */}
-        <dl className={`${INTER} m-0 grid w-full grid-cols-2 gap-2 md:gap-0 md:border-t md:border-[#BDBDBD]/[0.18]`}>
+        {/* A list, each big number (strong) with its line. ANTON sets font-normal, so strong stays regular. */}
+        <ul role="list" className={`${INTER} m-0 grid w-full grid-cols-2 gap-2 md:gap-0 md:border-t md:border-[#BDBDBD]/[0.18]`}>
           {STATS.map((s, i) => (
-            <div
+            <li
               key={i}
               className={`flex flex-col gap-[6px] max-md:rounded-[12px] max-md:border max-md:border-white/12 max-md:p-[14px] md:gap-[10px] md:py-7 ${
                 i % 2 === 0 ? "md:pr-8 md:border-r md:border-[#BDBDBD]/[0.18]" : "md:px-8"
               } ${i < 2 ? "md:border-b md:border-b-[#BDBDBD]/[0.18]" : ""}`}
             >
-              <dt
+              <strong
                 className={`${ANTON} text-[40px] leading-[1.08] md:text-[54px] md:leading-[72px] whitespace-nowrap ${s.pink ? "text-[#E6007E]" : ""}`}
               >
                 {s.value}
-              </dt>
-              <dd className="m-0 text-[12px] leading-[1.45] text-white/72 md:text-[15px] md:leading-[23px] md:text-[#BDBDBD]">
+              </strong>{" "}
+              <span className="m-0 text-[12px] leading-[1.45] text-white/72 md:text-[15px] md:leading-[23px] md:text-[#BDBDBD]">
                 <span className="md:hidden">{s.short}</span>
                 <span className="hidden md:inline">{s.text}</span>
-              </dd>
-            </div>
+              </span>
+            </li>
           ))}
-        </dl>
+        </ul>
 
         <p
           className={`${INTER} m-0 rounded-full border-[1.5px] border-white/72 px-4 py-[10px] text-[12px] leading-[1.45] font-semibold whitespace-nowrap md:border-[#BDBDBD] md:px-[18px] md:text-[14px] md:leading-[17px]`}

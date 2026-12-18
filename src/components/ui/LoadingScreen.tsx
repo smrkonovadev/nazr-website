@@ -181,8 +181,9 @@ export function LoadingScreen({ onComplete, duration = 1200, autoHide = true }: 
 
         {/* ---- CENTER: NAZR (1sec Font Cycle) + PROGRESS BAR ---- */}
         <div className="w-full flex flex-col justify-center items-center flex-1 my-auto py-2">
-          <div className="h-[clamp(90px,22vw,300px)] flex items-center justify-center overflow-hidden">
-            <h1
+          {/* Decorative, so not a heading: an h1 here put "नझर" ahead of every page's real h1 in the HTML. */}
+          <div aria-hidden="true" className="h-[clamp(90px,22vw,300px)] flex items-center justify-center overflow-hidden">
+            <div
               className="font-normal text-center text-[#f4f4f4] select-none uppercase tracking-tight m-0"
               style={{
                 fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
@@ -195,7 +196,7 @@ export function LoadingScreen({ onComplete, duration = 1200, autoHide = true }: 
               }}
             >
               {words[wordIndex]}
-            </h1>
+            </div>
           </div>
 
           {/* Centered Loading Bar directly below NAZR */}

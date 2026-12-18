@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ANTON, INTER } from "@/components/home/shared";
-import { APP_STORE_URL, PLAY_STORE_URL } from "./links";
+import { APP_STORE_LABEL, APP_STORE_URL, GET_APP_ID, PLAY_STORE_LABEL, PLAY_STORE_URL } from "./links";
 
 // Figma WebReDesign "What's the plan tonight?" (nodes 162:1080 to 162:1105 on frame 32:121):
 // 1440 x 649.2 from Figma y 4656.5, so desktop positions are the Figma y values minus 4656.5.
@@ -80,7 +80,7 @@ export function AppPlanTonight() {
       </h2>
 
       <div
-        role="group"
+        role="tablist"
         aria-label="Pick a plan"
         className={`${INTER} grid grid-cols-2 gap-2 md:flex md:flex-wrap md:gap-[15px] md:absolute md:left-[114.45px] md:top-[303.81px]`}
       >
@@ -90,7 +90,8 @@ export function AppPlanTonight() {
             <button
               key={p.chip}
               type="button"
-              aria-pressed={isActive}
+              role="tab"
+              aria-selected={isActive}
               onClick={() => pick(i)}
               className={`h-11 rounded-[22px] border-2 text-[15px] leading-[1.45] font-semibold whitespace-nowrap transition-colors md:h-[43.7px] md:rounded-[22.89px] md:border-[2.08px] md:px-[18.73px] md:text-[16.65px] md:leading-normal ${
                 isActive ? "border-[#E6007E] bg-[#E6007E]" : "border-white/50 hover:border-white md:border-[#8A8A8A]"
@@ -107,12 +108,12 @@ export function AppPlanTonight() {
         aria-live={autoplay ? "off" : "polite"}
         className={`${INTER} rounded-[12px] bg-[#111111] p-4 md:rounded-[12.49px] md:absolute md:left-[114.45px] md:top-[376.65px] md:w-[657.57px] md:px-[27.05px] md:pt-[27.05px] md:pb-[25px]`}
       >
-        <p className="m-0 text-[16px] leading-[1.45] font-semibold tracking-[1px] text-white/72 md:text-[16px] md:leading-[20px] md:tracking-[1.08px] md:text-[#BDBDBD]">
+        <p className="m-0 text-[16px] font-bold leading-none tracking-normal text-white/72 md:text-[#BDBDBD]">
           NAZR HAS YOU COVERED WITH
         </p>
         {/* key restarts the fade for each plan */}
         <div key={active} className="motion-safe:animate-plan-in">
-          <p className={`${ANTON} m-0 mt-1 text-[24px] leading-[1.08] text-[#E6007E] md:mt-[4.81px] md:text-[45.78px] md:leading-[69px]`}>{plan.feature}</p>
+          <h3 className={`${ANTON} m-0 mt-1 text-[24px] leading-[1.08] text-[#E6007E] md:mt-[4.81px] md:text-[45.78px] md:leading-[69px]`}>{plan.feature}</h3>
           <p className="m-0 mt-1 text-[14px] leading-[1.45] font-medium md:-mt-[8.66px] md:text-[17.69px] md:leading-[29.13px]">
             {plan.short ? (
               <>
@@ -126,12 +127,26 @@ export function AppPlanTonight() {
         </div>
       </div>
 
-      {/* ---------- App card (Figma 162:1094: 339.2 x 478.6 at x 994) ---------- */}
-      <div
-        id="get-the-app"
+      {/* The cards above show one plan at a time; the other plans stay in the page code (hidden) so
+          search engines read all four. */}
+      {PLANS.map((p, i) =>
+        i === active ? null : (
+          <div key={p.chip} hidden>
+            <h3>{p.feature}</h3>
+            <p>{p.text}</p>
+          </div>
+        ),
+      )}
+
+      {/* ---------- App card (Figma 162:1094: 339.2 x 478.6 at x 994): the #download target ---------- */}
+      <section
+        id={GET_APP_ID}
+        aria-labelledby="get-the-app-heading"
         className={`${INTER} relative flex w-full scroll-mt-24 flex-col items-center gap-3 rounded-[14px] bg-[#111111] p-5 md:gap-0 md:w-[339.19px] md:rounded-[14.57px] md:px-[31.9px] md:pt-[23.37px] md:pb-0 md:absolute md:left-[994px] md:top-[89px] md:h-[478.61px]`}
       >
-        <h3 className={`${ANTON} m-0 text-[24px] leading-[1.08] text-center md:text-[31.21px] md:leading-[47px]`}>GET THE NAZR APP</h3>
+        <h2 id="get-the-app-heading" className={`${ANTON} m-0 text-[24px] leading-[1.08] text-center md:text-[31.21px] md:leading-[47px]`}>
+          GET THE NAZR APP
+        </h2>
         {/* Mobile: 160 x 172 white tile with the code fitted inside (Figma 426:14245). */}
         <div className="relative flex items-center justify-center w-[160px] h-[172px] overflow-hidden rounded-[6px] bg-white md:block md:mt-[6.6px] md:w-[199.77px] md:h-[199.77px] md:rounded-[6.24px]">
           <Image
@@ -147,6 +162,7 @@ export function AppPlanTonight() {
           href={APP_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={APP_STORE_LABEL}
           className="flex items-center justify-center w-full h-12 rounded-[4px] bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:text-[18.73px]"
         >
           App Store
@@ -155,11 +171,12 @@ export function AppPlanTonight() {
           href={PLAY_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={PLAY_STORE_LABEL}
           className="flex items-center justify-center w-full h-12 rounded-[4px] bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:text-[18.73px]"
         >
           Google Play
         </a>
-      </div>
+      </section>
     </section>
   );
 }

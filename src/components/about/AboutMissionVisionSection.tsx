@@ -10,7 +10,7 @@ export function AboutMissionVisionSection() {
       {/* ---------- Left Container: OUR MISSION ---------- */}
       <div className="relative z-10 w-full max-w-[361px] min-h-[218px] py-[28px] px-[24px] rounded-none gap-[16px] bg-[#E6007E] text-white opacity-100 flex flex-col justify-center transition-shadow duration-300 md:max-w-none md:min-h-[360px] md:bg-transparent md:px-[120px] md:py-[56px] md:gap-[16px] md:hover:shadow-[0_0_80px_rgba(236,0,140,0.28)]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-white`}
+          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-white" />
           WHAT DRIVES US
@@ -32,12 +32,6 @@ export function AboutMissionVisionSection() {
 
       {/* ---------- Right Container: OUR VISION ---------- */}
       <div className="relative z-10 w-full max-w-[361px] min-h-[218px] py-[28px] px-[24px] rounded-none gap-[16px] bg-transparent text-white opacity-100 flex flex-col justify-center transition-shadow duration-300 md:max-w-none md:min-h-[360px] md:px-[120px] md:py-[56px] md:gap-[20px] md:hover:shadow-[0_0_80px_rgba(236,0,140,0.28)]">
-        <p
-          className={`${INTER} m-0 font-normal text-[12px] leading-[1.5] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
-        >
-          Proposed. Founder approval needed.
-        </p>
-
         <h2
           className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] md:text-[64px] md:leading-[0.92] tracking-[0] uppercase text-white`}
         >

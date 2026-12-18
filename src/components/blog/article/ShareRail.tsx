@@ -32,7 +32,7 @@ export function ShareRail({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-x-[6px] gap-y-2 border-b border-[#E2E2E2] pb-5 md:sticky md:top-6 md:w-[160px] md:shrink-0 md:flex-col md:flex-nowrap md:items-stretch md:gap-3 md:self-start md:border-0 md:pb-0">
-      <p id="share-label" className={`${INTER} m-0 text-[12px] leading-[1.2] font-semibold tracking-[1.2px] text-[#8A8A8A] uppercase md:tracking-[1.68px]`}>
+      <p id="share-label" className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-[#8A8A8A] uppercase`}>
         Share
       </p>
       {/* contents on mobile so the pills wrap in the same row as the label */}

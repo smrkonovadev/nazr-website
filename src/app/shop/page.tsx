@@ -9,36 +9,74 @@ import { ShopReviews } from "@/components/shop/redesign/ShopReviews";
 import { ShopWhyNazr } from "@/components/shop/redesign/ShopWhyNazr";
 import { ShopFinalCta } from "@/components/shop/redesign/ShopFinalCta";
 import { ShopGoodToKnow } from "@/components/shop/redesign/ShopGoodToKnow";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, breadcrumbList } from "@/lib/seo";
 
+const TITLE = "Shop Personal Safety Products for Women | NAZR";
 const DESCRIPTION =
-  "Shop NAZR's safety essentials: the On Me safety spray (₹777), Sip Check drink covers (₹444) and the NAZR 360° bundle (₹999), designed for your everyday.";
+  "Shop the On Me safety spray, Sip Check anti-spiking drink sticker and the NAZR 360° bundle. Everyday personal safety essentials, made in India.";
+const OG_TITLE = "Shop NAZR: Your safety. Your way.";
+const OG_IMAGE = { url: "/og/shop.jpg", width: 1200, height: 630, alt: "NAZR On Me safety sprays and Sip Check drink stickers" };
 
 export const metadata: Metadata = {
-  title: "Shop NAZR – Pepper Spray, Sip Check & Safety Kits",
+  title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "buy pepper spray India",
-    "On Me pepper spray price",
-    "Sip Check drink cover",
-    "NAZR 360 bundle",
-    "women's safety products online India",
+    "buy safety products online",
+    "personal safety products India",
+    "personal safety kit for women",
+    "women safety gadgets",
+    "pepper spray for women",
+    "anti spiking drink sticker",
+    "safety gift for women",
   ],
+  // Picking a colour or pack size never changes the URL, so /shop stays the one canonical.
   alternates: {
     canonical: "/shop",
   },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Shop NAZR – Pepper Spray, Sip Check & Safety Kits",
+    title: OG_TITLE,
     description: DESCRIPTION,
-    url: "https://www.nazrco.in/shop",
+    url: `${SITE_URL}/shop`,
     siteName: "NAZR",
     locale: "en_IN",
     type: "website",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shop NAZR – Pepper Spray, Sip Check & Safety Kits",
+    title: OG_TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
+};
+
+// Breadcrumb + an item list of the three products. The products don't have their own www pages yet, so
+// the list points at their sections on this page. Full Product schema (price, stock, reviews) is meant
+// for standalone product pages and needs Shopify data, so it isn't added here.
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Shop", path: "/shop" },
+    ]),
+    {
+      "@type": "ItemList",
+      name: "NAZR personal safety products",
+      itemListElement: [
+        { name: "On Me Safety Spray", anchor: "on-me" },
+        { name: "Sip Check Anti-Spiking Drink Sticker", anchor: "sip-check" },
+        { name: "NAZR 360° Bundle", anchor: "nazr-360" },
+      ].map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: `${SITE_URL}/shop#${item.anchor}`,
+      })),
+    },
+  ],
 };
 
 // Figma WebReDesign "Desktop - 6" (node 260:783) and "ShopPage - mobile" (423:10752). The footer comes
@@ -46,6 +84,7 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <main className="flex flex-col min-h-screen w-full bg-[#F5F5F5]">
+      <JsonLd data={SCHEMA} />
       <DesktopScaler bgColor="#111111">
         <Header />
       </DesktopScaler>

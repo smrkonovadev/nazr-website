@@ -62,11 +62,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.nazrco.in"),
   title: "NAZR – India's First Women's Safety Ecosystem | SOS App, Smart Safety & Personal Protection",
   description: "NAZR is India's first connected women's safety ecosystem combining smart SOS technology, trusted guardians, live location sharing, personal safety products, and emergency support to help women stay safe every day.",
-  icons: {
-    icon: "/images/Favicon-round.webp",
-    shortcut: "/images/Favicon-round.webp",
-    apple: "/images/Favicon-round.webp",
+  // Fallback share card for pages that don't set their own Open Graph block.
+  openGraph: {
+    siteName: "NAZR",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: "NAZR women's safety products" }],
   },
+  // Icons come from the file conventions in this folder: favicon.ico (16/32/48), icon.png (512) and
+  // apple-icon.png (180). The old 2380px /images/Favicon-round.webp cost 160 KB on every page.
 };
 
 export default function RootLayout({
@@ -76,6 +80,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Window width for DesktopScaler's CSS zoom, set before the first paint so pages don't jump. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;function s(){d.style.setProperty('--ds-w',String(window.innerWidth))}s();addEventListener('resize',s)})()",
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} ${anton.variable} ${inter.variable} ${roboto.variable} ${signPainter.variable} antialiased bg-white`}
         suppressHydrationWarning

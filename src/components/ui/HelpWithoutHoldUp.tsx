@@ -396,6 +396,14 @@ export function HelpWithoutHoldUp() {
   );
 }
 
+const SOS_PHONE_ALT = "NAZR app SOS screen with the emergency button and Trusted Circle contacts";
+
+// The placeholder photo (/images/new8.webp) would fill the whole box, but the animated phone is drawn
+// smaller and off-centre (its layer in the lottie canvas, times the 2.05 scale below). These values put
+// the photo exactly where the animated phone sits, so the phone does not jump in size when the
+// animation loads and does not run into the section under it (the App hero helplines strip).
+const PHONE_FALLBACK_CLASS = "object-contain translate-x-[5.77%] -translate-y-[4.15%] scale-[0.859]";
+
 export function SosPhoneMockup({
   effectiveCard,
   isInView,
@@ -408,7 +416,11 @@ export function SosPhoneMockup({
   containerClass: string;
 }) {
   return (
-    <div className={`relative ${containerClass} flex items-center justify-center overflow-visible pointer-events-none`}>
+    <div
+      role="img"
+      aria-label={SOS_PHONE_ALT}
+      className={`relative ${containerClass} flex items-center justify-center overflow-visible pointer-events-none`}
+    >
       {/* Default Static Phone / Lottie */}
       <div
         className={`absolute inset-0 w-full h-full flex items-center justify-center transition-opacity duration-500 ease-in-out ${
@@ -420,18 +432,18 @@ export function SosPhoneMockup({
             src="/lottie/homepage/sos_default.lottie"
             isActive={!effectiveCard}
             fallbackImage="/images/new8.webp"
-            fallbackAlt="NAZR SOS App Interface"
+            fallbackAlt={SOS_PHONE_ALT}
+            fallbackClassName={PHONE_FALLBACK_CLASS}
             maxDpr={1}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         ) : (
           <Image
-            unoptimized
-            quality={100}
             src="/images/new8.webp"
-            alt="NAZR SOS App Interface"
+            alt={SOS_PHONE_ALT}
             fill
-            className="object-contain"
+            sizes="(max-width: 767px) 70vw, 480px"
+            className={PHONE_FALLBACK_CLASS}
           />
         )}
       </div>
@@ -445,6 +457,7 @@ export function SosPhoneMockup({
         {isInView && (effectiveCard === 1 || preloaded) && (
           <DynamicDotLottie
             src="/lottie/homepage/sos2.lottie"
+            fallbackClassName={PHONE_FALLBACK_CLASS}
             isActive={effectiveCard === 1}
             maxDpr={1}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
@@ -461,6 +474,7 @@ export function SosPhoneMockup({
         {isInView && (effectiveCard === 2 || preloaded) && (
           <DynamicDotLottie
             src="/lottie/homepage/sos_hand.lottie"
+            fallbackClassName={PHONE_FALLBACK_CLASS}
             isActive={effectiveCard === 2}
             maxDpr={1}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
@@ -477,6 +491,7 @@ export function SosPhoneMockup({
         {isInView && (effectiveCard === 3 || preloaded) && (
           <DynamicDotLottie
             src="/lottie/homepage/sos3.lottie"
+            fallbackClassName={PHONE_FALLBACK_CLASS}
             isActive={effectiveCard === 3}
             maxDpr={1}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"

@@ -52,7 +52,7 @@ export function AppFaq() {
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-20">
         <div className="max-md:contents flex flex-col items-start md:gap-6 md:w-[400px] md:shrink-0">
           <p
-            className={`${INTER} order-1 m-0 md:-mb-2 flex items-center gap-[10px] text-[16px] leading-[1.45] font-medium tracking-[1.44px] text-[#111111] md:gap-3 md:text-[16px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#252525]`}
+            className={`${INTER} order-1 m-0 md:-mb-2 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-[#111111] md:gap-3 md:text-[#252525]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             NEED TO KNOW?
@@ -73,6 +73,7 @@ export function AppFaq() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Chat with NAZR on WhatsApp"
             className={`${INTER} order-5 rounded-[4px] border-2 border-[#111111] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold transition-colors hover:bg-[#111111] hover:text-white md:py-4 md:text-[20px] md:leading-[24px] md:font-bold`}
           >
             Chat on WhatsApp

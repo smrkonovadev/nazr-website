@@ -1,15 +1,48 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { unlockKey } from "./ResourceAccessForm";
+import { ResourceAccessPanel } from "./ResourceAccessPanel";
 
-export function ArticleAccessGate({ slug, children }: { slug: string; children: ReactNode }) {
-  const [unlocked, setUnlocked] = useState(false);
-  useEffect(() => setUnlocked(sessionStorage.getItem(`nazr-resource-access:${slug}`) === "unlocked"), [slug]);
-  if (unlocked) return <>{children}</>;
-  return <main className="flex min-h-[70vh] flex-col items-center justify-center gap-5 bg-[#F5F5F5] px-5 text-center">
-    <p className="m-0 text-sm uppercase tracking-[0.14em] text-[#E6007E]">Resource access</p>
-    <h1 className="m-0 text-3xl font-semibold">Request access to continue reading</h1>
-    <Link className="rounded bg-[#E6007E] px-6 py-4 font-semibold text-white" href="/resources">Back to Resources</Link>
-  </main>;
+// A resource article opens once access is requested (in this session). Until then the page shows the
+// same "Get Business Resources" pop-up that "Read more" opens on /resources.
+export function ArticleAccessGate({
+  slug,
+  topic,
+  title,
+  children,
+}: {
+  slug: string;
+  topic: string;
+  title: string;
+  children: ReactNode;
+}) {
+  const [state, setState] = useState<"checking" | "locked" | "unlocked">("checking");
+
+  useEffect(() => {
+    let unlocked = false;
+    try {
+      unlocked = sessionStorage.getItem(unlockKey(slug)) === "unlocked";
+    } catch {
+      // Storage blocked: ask for access.
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage only exists in the browser
+    setState(unlocked ? "unlocked" : "locked");
+  }, [slug]);
+
+  if (state === "unlocked") return <>{children}</>;
+
+  return (
+    <main className="flex min-h-[70vh] w-full items-center justify-center bg-black/60 px-4 py-10 md:px-8">
+      {state === "locked" && (
+        <ResourceAccessPanel
+          slug={slug}
+          topic={topic}
+          title={title}
+          closeHref="/resources"
+          onSuccess={() => setState("unlocked")}
+        />
+      )}
+    </main>
+  );
 }

@@ -8,7 +8,7 @@ import { ANTON, INTER, Icon } from "../ui";
 export { ANTON, INTER, Icon };
 
 /** 12px medium caps in pink, as the Figma step and card eyebrows. */
-export const CAPS = `${INTER} m-0 text-[16px] leading-[1.2] font-medium tracking-[1.68px] uppercase text-[#E6007E]`;
+export const CAPS = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]`;
 
 export const LABEL = `${INTER} text-[14px] leading-[1.5] font-medium text-[#111111]`;
 

@@ -157,7 +157,7 @@ export function BusinessWhyDifferentSection() {
       <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT MAKES NAZR DIFFERENT
@@ -229,7 +229,7 @@ export function BusinessWhyDifferentSection() {
         {/* Right 2x2 White Cards */}
         <div className="grid grid-cols-2 gap-[8px] md:gap-[24px]">
           <article {...cardProps(0)}>
-            <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
               01
             </span>
             <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
@@ -254,7 +254,7 @@ export function BusinessWhyDifferentSection() {
           </article>
 
           <article {...cardProps(1)}>
-            <span className={`${INTER} md:hidden font-semibold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
               02
             </span>
             <Image
@@ -278,7 +278,7 @@ export function BusinessWhyDifferentSection() {
           </article>
 
           <article {...cardProps(2)}>
-            <span className={`${INTER} md:hidden font-semibold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
               03
             </span>
             <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
@@ -297,7 +297,7 @@ export function BusinessWhyDifferentSection() {
           </article>
 
           <article {...cardProps(3)}>
-            <span className={`${INTER} md:hidden font-semibold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
               04
             </span>
             <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">

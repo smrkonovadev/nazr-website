@@ -14,20 +14,20 @@ type CollagePhoto = { src: string; alt: string; cx: number; cy: number; w: numbe
 
 // Back to front, as layered in the Figma "Lifestyle Collage" (423:10775).
 const COLLAGE: CollagePhoto[] = [
-    { src: "/shoppagehero/6.webp", alt: "Hands reaching for a cocktail sealed with a Sip Check cover", cx: 50.22, cy: 151.64, w: 78, h: 104, rotate: -6, position: "50% 30%" },
-    { src: "/shoppagehero/4.webp", alt: "Drinks with Sip Check covers on a pink sofa", cx: 310.35, cy: 153.79, w: 78, h: 104, rotate: 6, position: "50% 50%" },
-    { src: "/shoppagehero/1.webp", alt: "On Me spray held against a sneaker", cx: 106.6, cy: 133.55, w: 90, h: 140, rotate: -3, position: "35% 50%" },
-    { src: "/shoppagehero/3.webp", alt: "Pink and white On Me sprays in a jeans pocket", cx: 254.27, cy: 134.26, w: 90, h: 140, rotate: 3, position: "50% 30%" },
-    { src: "/shoppagehero/2.webp", alt: "Friends holding drinks covered with Sip Check", cx: 180, cy: 124, w: 104, h: 180, rotate: 0, position: "50% 20%" },
+    { src: "/shoppagehero/6.webp", alt: "Hands passing a cocktail sealed with a Sip Check anti-spiking sticker", cx: 50.22, cy: 151.64, w: 78, h: 104, rotate: -6, position: "50% 30%" },
+    { src: "/shoppagehero/4.webp", alt: "Two drinks sealed with Sip Check stickers on a pink table", cx: 310.35, cy: 153.79, w: 78, h: 104, rotate: 6, position: "50% 50%" },
+    { src: "/shoppagehero/1.webp", alt: "On Me safety spray held next to a white sneaker", cx: 106.6, cy: 133.55, w: 90, h: 140, rotate: -3, position: "35% 50%" },
+    { src: "/shoppagehero/pocket-silver-pink.webp", alt: "Silver and pink On Me safety sprays in a back jeans pocket", cx: 254.27, cy: 134.26, w: 90, h: 140, rotate: 3, position: "50% 30%" },
+    { src: "/shoppagehero/2.webp", alt: "Friends holding drinks sealed with purple Sip Check stickers", cx: 180, cy: 124, w: 104, h: 180, rotate: 0, position: "50% 20%" },
 ];
 
 // The Figma crops are low-res slices of a collage; these are the full-res originals, framed to match.
 const PHOTOS: Photo[] = [
-    { src: "/shoppagehero/6.webp", alt: "Hands reaching for a cocktail sealed with a Sip Check cover", x: 463.62, y: 136.41, w: 204.33, h: 246.09, position: "50% 22%" },
-    { src: "/shoppagehero/1.webp", alt: "On Me spray held against a sneaker", x: 632.72, y: 98.44, w: 195.88, h: 292.5, position: "30% 50%" },
-    { src: "/shoppagehero/2.webp", alt: "Friends holding drinks covered with Sip Check", x: 794.78, y: 57.66, w: 201.51, h: 344.53, position: "50% 0%" },
-    { src: "/shoppagehero/3.webp", alt: "Pink and white On Me sprays in a jeans pocket", x: 980.79, y: 102.66, w: 190.24, h: 288.28, position: "50% 25%" },
-    { src: "/shoppagehero/4.webp", alt: "Drinks with Sip Check covers on a pink sofa", x: 1163.98, y: 150.47, w: 183.19, h: 233.44, position: "50% 55%" },
+    { src: "/shoppagehero/6.webp", alt: "Hands passing a cocktail sealed with a Sip Check anti-spiking sticker", x: 463.62, y: 136.41, w: 204.33, h: 246.09, position: "50% 22%" },
+    { src: "/shoppagehero/1.webp", alt: "On Me safety spray held next to a white sneaker", x: 632.72, y: 98.44, w: 195.88, h: 292.5, position: "30% 50%" },
+    { src: "/shoppagehero/2.webp", alt: "Friends holding drinks sealed with purple Sip Check stickers", x: 794.78, y: 57.66, w: 201.51, h: 344.53, position: "50% 0%" },
+    { src: "/shoppagehero/pocket-silver-pink.webp", alt: "Silver and pink On Me safety sprays in a back jeans pocket", x: 980.79, y: 102.66, w: 190.24, h: 288.28, position: "50% 25%" },
+    { src: "/shoppagehero/4.webp", alt: "Two drinks sealed with Sip Check stickers on a pink table", x: 1163.98, y: 150.47, w: 183.19, h: 233.44, position: "50% 55%" },
 ];
 
 export function ShopHeroBanner() {
@@ -70,7 +70,8 @@ export function ShopHeroBanner() {
             </p>
 
             <a
-                href="#tools"
+                href="#products"
+                aria-label="Explore NAZR safety products"
                 className={`${INTER} mt-4 inline-flex items-center justify-center gap-3 px-7 h-[54px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] font-bold transition-colors whitespace-nowrap md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:h-[56px] md:text-[18px]`}
             >
                 <span>Explore Products</span>

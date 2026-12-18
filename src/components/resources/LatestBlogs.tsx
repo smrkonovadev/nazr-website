@@ -4,8 +4,8 @@ import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
-import { ResourceAccessForm } from "./ResourceAccessForm";
+import { unlockKey } from "./ResourceAccessForm";
+import { ResourceAccessPanel } from "./ResourceAccessPanel";
 import { ANTON, Arrow, INTER, TEXT_LINK, TOPIC_TAG } from "./ui";
 
 // "03 Latest Blogs" (Figma 426:18764, mobile 426:19765): category filters and a three-column card grid
@@ -79,6 +79,18 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
     };
   }, [selectedPost]);
 
+  // An article already unlocked this session opens straight away; otherwise the access form pops up.
+  const openPost = (post: CardPost) => {
+    let unlocked = false;
+    try {
+      unlocked = sessionStorage.getItem(unlockKey(post.slug)) === "unlocked";
+    } catch {
+      // Storage blocked: ask for access as usual.
+    }
+    if (unlocked) router.push(`/resources/${encodeURIComponent(post.slug)}`);
+    else setSelectedPost(post);
+  };
+
   // "All" leaves out the featured article shown above; a category shows every article in it.
   const shown = active === "all" ? posts.filter((p) => !p.featured) : posts.filter((p) => p.category === active);
 
@@ -115,20 +127,29 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
       <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-[14px] p-0 md:grid-cols-3 md:gap-y-8">
         {shown.map((post) => (
           <li key={post.slug} className="min-w-0">
-          <BlogCard post={post} onReadMore={setSelectedPost} />
+          <BlogCard post={post} onReadMore={openPost} />
           </li>
         ))}
       </ul>
       {selectedPost && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/60 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedPost(null); }}>
-          <div role="dialog" aria-modal="true" aria-label={`Get ${selectedPost.topic.toUpperCase()} Resources`} className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[668px] flex-col gap-2 overflow-y-auto">
-            <button type="button" aria-label="Close access request" onClick={() => setSelectedPost(null)} className="flex size-10 shrink-0 self-end items-center justify-center rounded-full bg-white text-[#111111] shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6007E]">
-              <X size={20} />
-            </button>
-            <ResourceAccessForm
+        <div
+          className="fixed inset-0 z-[1000] overflow-y-auto overscroll-contain bg-black/60"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedPost(null);
+          }}
+        >
+          <div
+            className="flex min-h-full items-center justify-center p-4 md:p-8"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setSelectedPost(null);
+            }}
+          >
+            <ResourceAccessPanel
+              key={selectedPost.slug}
               slug={selectedPost.slug}
-              category={selectedPost.topic}
+              topic={selectedPost.topic}
               title={selectedPost.title}
+              onClose={() => setSelectedPost(null)}
               onSuccess={() => router.push(`/resources/${encodeURIComponent(selectedPost.slug)}`)}
             />
           </div>

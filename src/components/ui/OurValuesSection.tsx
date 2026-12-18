@@ -75,7 +75,7 @@ export function OurValuesSection() {
                   loop
                   autoplay
                   style={{ width: "100%", height: "100%" }}
-                  rendererSettings={{ preserveAspectRatio: "xMidYMid contain" }}
+                  rendererSettings={{ preserveAspectRatio: "xMidYMid meet" }}
                 />
               </div>
 
@@ -161,7 +161,7 @@ export function OurValuesSection() {
                 autoplay
                 className="w-full h-full object-contain scale-[1.1] md:scale-[1.15]"
                 style={{ width: "100%", height: "100%" }}
-                rendererSettings={{ preserveAspectRatio: "xMidYMid contain" }}
+                rendererSettings={{ preserveAspectRatio: "xMidYMid meet" }}
               />
             </div>
           ))}

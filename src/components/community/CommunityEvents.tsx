@@ -34,7 +34,7 @@ export function CommunityEvents() {
                 </span>
               </p>
               <p
-                className={`${INTER} m-0 text-[16px] leading-[normal] font-medium tracking-[2.88px] uppercase text-[#E6007E] md:leading-[1.2] md:font-semibold md:tracking-[1.68px] md:text-[#EC008C]`}
+                className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
               >
                 {event.kind}
               </p>

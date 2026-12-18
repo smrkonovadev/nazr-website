@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/ui/Header";
 import { SupportSection } from "@/components/ui/SupportSection";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Support & Contact Us | NAZR",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     canonical: "/support",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Support & Contact Us | NAZR",
     description: "Reach out to NAZR support. Whether you have a question, need support, or want to report an issue, our team is here to help.",
     url: "https://www.nazrco.in/support",

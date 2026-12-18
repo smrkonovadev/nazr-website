@@ -39,8 +39,8 @@ const PRODUCTS: Product[] = [
     reviewCount: 47,
     price: 777,
     originalPrice: 999,
-    image: "/images/shop-new/on-me-v3.svg",
-    imageAlt: "Pink On Me safety spray with its owl clip on a white pedestal",
+    image: "/images/shop-new/on-me-v3.webp",
+    imageAlt: "NAZR On Me pink safety spray bag charm, a pepper spray keychain that glows in the dark",
     imageBox: "left-[calc(50%-80px)] top-[10px] w-[160px] h-[220px] md:left-[96.7px] md:top-[18px] md:w-[174.6px] md:h-[240px]",
     href: SHOP_LINKS.onMe,
     name: "On Me Safety Spray",
@@ -55,7 +55,7 @@ const PRODUCTS: Product[] = [
     price: 444,
     originalPrice: 555,
     image: "/images/home/product-sip-check.png",
-    imageAlt: "Purple Sip Check anti-spiking drink sticker on a white pedestal",
+    imageAlt: "NAZR Sip Check anti-spiking drink sticker, a drink cover that seals your glass",
     imageBox: "left-[calc(50%-60.5px)] top-[62px] w-[121px] h-[134px] md:left-[90.1px] md:top-[40px] md:w-[187.8px] md:h-[208px]",
     href: SHOP_LINKS.sipCheck,
     name: "Sip Check Anti Drink Spike Stickers",
@@ -70,7 +70,7 @@ const PRODUCTS: Product[] = [
     price: 999,
     originalPrice: 1111,
     image: "/images/home/product-nazr-360.png",
-    imageAlt: "NAZR 360° bundle: On Me spray and Sip Check stickers on a pedestal with chrome stars",
+    imageAlt: "NAZR 360° safety gift set with On Me safety spray and Sip Check drink stickers",
     imageBox: "left-[calc(50%-174px)] top-[-45px] w-[314px] h-[301px] md:left-[-20.1px] md:top-[-59.5px] md:w-[373.8px] md:h-[358.1px]",
     href: SHOP_LINKS.bundle,
     name: "NAZR 360° Bundle Pack",
@@ -90,6 +90,14 @@ function CartIcon() {
 }
 
 function ProductCard({ product }: { product: Product }) {
+  const trackView = () =>
+    trackMetaViewContent({
+      content_name: product.name,
+      content_ids: [product.id],
+      content_type: "product",
+      value: product.price,
+      currency: "INR",
+    });
   return (
     <article
       className={`relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[590px] ${
@@ -103,8 +111,12 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
-        <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold tracking-[0.24px] text-[#EC008C] md:tracking-normal`}>{product.eyebrow}</p>
-        <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>{product.title}</h3>
+        <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold tracking-normal text-[#EC008C]`}>{product.eyebrow}</p>
+        <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>
+          <a href={product.href} onClick={trackView}>
+            {product.title}
+          </a>
+        </h3>
         <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:text-[15px] md:leading-[22px]`}>
           {product.lines.map((line) => (
             <span key={line} className="md:block md:whitespace-nowrap">
@@ -134,15 +146,7 @@ function ProductCard({ product }: { product: Product }) {
 
       <a
         href={product.href}
-        onClick={() =>
-          trackMetaViewContent({
-            content_name: product.name,
-            content_ids: [product.id],
-            content_type: "product",
-            value: product.price,
-            currency: "INR",
-          })
-        }
+        onClick={trackView}
         className={`${INTER} flex items-center justify-center gap-2 h-[46px] md:mt-[3px] md:justify-start md:pl-[134px] md:gap-[9px] w-full rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[15px] leading-[18px] font-bold transition-colors`}
       >
         <span className="md:mt-[2.8px]">
@@ -178,7 +182,7 @@ function EcosystemBadge({ className, sizes, imgClassName }: { className: string;
     >
       <div className="ecosystem-bob">
         <div className="ecosystem-flip">
-          <Image src="/images/home/badge-first-safety-ecosystem.png" alt="" fill sizes={sizes} className={imgClassName} />
+          <Image src="/images/home/badge-first-safety-ecosystem.png" alt="India's first safety ecosystem" fill sizes={sizes} className={imgClassName} />
         </div>
       </div>
     </div>
@@ -302,6 +306,7 @@ export function HomeThreeTools() {
       <div className="relative flex justify-center md:absolute md:left-[599.35px] md:top-[907.35px]">
         <Link
           href="/shop"
+          aria-label="View all women's safety products"
           className={`${INTER} inline-flex items-center justify-center gap-2 h-[50px] px-5 rounded-[4px] md:gap-[6.4px] md:h-[51.3px] md:w-[241.3px] md:px-0 md:rounded-[4.65px] border-[1.3px] border-white text-white text-[16px] leading-[19px] font-bold hover:bg-white hover:text-[#111111] transition-colors`}
         >
           View all products

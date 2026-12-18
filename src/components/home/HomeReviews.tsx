@@ -21,7 +21,8 @@ const REVIEWS = [
 // Inter (16px featured, 14px cards), so the stars are smaller and closer there.
 function ReviewStars({ star, gap }: { star: string; gap: string }) {
   return (
-    <span className={`flex items-center ${gap}`} role="img" aria-label="5 out of 5 stars">
+    <span className={`flex items-center ${gap}`}>
+      <span className="sr-only">5 out of 5 stars</span>
       {Array.from({ length: 5 }).map((_, i) => (
         <svg key={i} viewBox="0 0 15.22 14.47" className={`${star} md:w-[15.22px] md:h-[14.47px]`} aria-hidden="true">
           <path
@@ -38,7 +39,7 @@ export function HomeReviews() {
   return (
     <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[752px]">
       {/* Header */}
-      <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
+      <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
         CUSTOMER REVIEWS
       </p>
       <h2

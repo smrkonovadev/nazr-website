@@ -19,7 +19,7 @@ export function Icon({ icon: Glyph, size, className }: { icon: LucideIcon; size:
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] leading-[20px] font-semibold tracking-[1.68px] uppercase text-[#E6007E] ${className}`}
+      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] ${className}`}
     >
       <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
       {children}

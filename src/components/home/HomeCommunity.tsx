@@ -14,7 +14,7 @@ const ROWS = [
     mobileLabel: "Stories",
     href: "/blog",
         image: "/images/home/community2.png",
-    imageAlt: "Four women from the NAZR community sitting together",
+    imageAlt: "Group of young women from the NAZR community",
   },
   {
     title: "FIELD NOTES.",
@@ -22,7 +22,8 @@ const ROWS = [
     mobileLabel: "Field notes",
     href: "/blog",
         image: "/images/home/community3.png",
-    imageAlt: "Hands typing field notes on a red typewriter",
+    // Decorative: the row title already says what the card is.
+    imageAlt: "",
   },
   {
     title: "JOIN THE COMMUNITY.",
@@ -30,7 +31,8 @@ const ROWS = [
     mobileLabel: "Join us",
     href: "https://www.instagram.com/nazr.360/",
         image: "/images/home/community4.png",
-    imageAlt: "NAZR flyers and notes spread across a table",
+    // Decorative: the row title already says what the card is.
+    imageAlt: "",
   },
 ];
 
@@ -61,7 +63,7 @@ export function HomeCommunity() {
       id="community"
       className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[850px] scroll-mt-4"
     >
-      <p className={`${INTER} hidden md:block m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
+      <p className={`${INTER} hidden md:block m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
         THE NAZR ECOSYSTEM
       </p>
       <h2
@@ -82,7 +84,7 @@ export function HomeCommunity() {
         <div className="relative w-full h-[196px] rounded-[14px] overflow-hidden md:rounded-none md:h-[390px] bg-[#252525]">
           <Image
             src="/images/home/community-events.png"
-            alt="Hands holding pink and silver On Me sprays on a table with party accessories"
+            alt="Women's hands holding pink and silver On Me safety sprays at a NAZR community event"
             fill
             sizes="(max-width: 767px) 350px, 720px"
             className="object-cover"
@@ -111,7 +113,7 @@ export function HomeCommunity() {
         {ROWS.map((row) => (
           <li key={row.title} className="min-w-0 md:flex-1">
             <RowLink href={row.href} className="group flex h-[84px] md:h-full">
-              <span className="sr-only md:hidden">{row.title}</span>
+              <h3 className="sr-only md:hidden">{row.title}</h3>
               <div className="relative shrink-0 w-full h-full rounded-[10px] overflow-hidden md:rounded-none md:w-[208px] bg-[#252525]">
                 <Image src={row.image} alt={row.imageAlt} fill sizes="208px" className="object-cover" />
                 <span className={`${INTER} absolute inset-x-0 bottom-0 bg-black/70 px-1 py-1 text-center text-[9px] font-semibold leading-3 text-white md:hidden`}>

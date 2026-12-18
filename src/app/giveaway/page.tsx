@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GiveawayPage } from "@/components/ui/GiveawayPage";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "THE NAZR MYSTERY BOX GIVEAWAY • MMASFH | Only 3 Exist",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: "/giveaway",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "THE NAZR MYSTERY BOX GIVEAWAY • MMASFH",
     description:
       "Only 3 exist. One could be yours. Follow, download, and enter for a mystery box worth ₹2,000.",

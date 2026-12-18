@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import { POSTS, type Post } from "@/components/blog/posts";
 import { LatestBlogs, type CardPost } from "./LatestBlogs";
-import { OrgResources } from "./OrgResources";
 import { CATEGORIES, GUIDES, articleCount, categorySlug, postsIn, type Guide } from "./resourcesData";
 import {
   ANTON,
@@ -312,7 +311,6 @@ export function ResourcesPage({ category }: { category: string }) {
       <LatestSection category={category} />
       <ExploreByCategory />
       <GuidesSection />
-      <OrgResources />
       <FinalCta />
     </div>
   );

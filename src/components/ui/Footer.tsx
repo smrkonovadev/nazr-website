@@ -149,7 +149,7 @@ export function Footer() {
     <footer ref={footerRef} className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-16 md:pb-12 md:h-[1412px] motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-none md:opacity-100 md:translate-y-0 md:blur-none md:transition-none transition-[opacity,transform,filter] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${footerVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-5 blur-[8px]"}`}>
       {/* ---------- Cinematic photo + scrim (Figma 1440 x 930.3 at the top) ---------- */}
       <div className="absolute left-0 top-0 w-full h-[580px] md:w-[1440px] md:h-[930.3px]">
-        <FooterSequence alt="Rows of women in saris wearing white sunglasses, turning to stare straight ahead" />
+        <FooterSequence alt="Rows of women in saris and white sunglasses staring at the camera" />
         <div
           aria-hidden="true"
           className="absolute inset-0 md:hidden bg-[linear-gradient(180deg,rgba(11,11,11,0.15)_0%,rgba(11,11,11,0.25)_45%,rgba(11,11,11,0.95)_100%)]"
@@ -159,12 +159,12 @@ export function Footer() {
 
       {/* ---------- Title card ---------- */}
       <div className="relative z-10 h-[580px] flex flex-col items-center justify-end gap-[14px] px-4 pb-[44px] text-center md:h-auto md:block md:static md:m-0 md:p-0">
-        <h2
+        <p
           className={`${ANTON} m-0 self-stretch text-[48px] leading-[48px] md:absolute md:left-0 md:top-[794px] md:w-[1440px] md:text-[64px] md:leading-[96.4px] md:whitespace-nowrap`}
         >
           <span className="text-white md:text-[#F7F1E8] max-md:block">THE WORLD STARES. </span>
           <span className="text-[#E6007E] max-md:block">STARE BACK.</span>
-        </h2>
+        </p>
         <p
           className={`${INTER} m-0 text-[14px] leading-[20.3px] text-white md:text-[rgba(247,241,232,0.85)] md:absolute md:left-0 md:top-[883px] md:w-[1440px] md:text-[17px] md:leading-[normal] md:whitespace-nowrap`}
         >
@@ -174,6 +174,7 @@ export function Footer() {
         <div className="self-stretch flex flex-wrap items-center justify-center gap-x-[10px] gap-y-[14px] md:m-0 md:block">
           <Link
             href="/shop"
+            aria-label="Shop women's safety products"
             className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[normal] font-bold transition-colors md:absolute md:left-[388px] md:top-[930px] md:w-[210px] md:h-[54px] md:p-0 md:block md:text-[16px]`}
           >
             <span className="md:absolute md:left-[38.5px] md:top-[15.8px]">Shop the tools</span>
@@ -181,13 +182,15 @@ export function Footer() {
           </Link>
           <Link
             href="/nazrapp"
+            aria-label="Get the NAZR safety app"
             className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full border border-[#F7F1E8] md:border-[1.2px] md:border-[rgba(247,241,232,0.7)] md:bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(247,241,232,0.12)] text-[#F7F1E8] text-[16px] leading-[normal] font-bold transition-colors md:absolute md:left-[611.4px] md:top-[929.4px] md:w-[181.2px] md:h-[55.2px] md:p-0 md:block md:text-[16px]`}
           >
             <span className="md:absolute md:left-[32.4px] md:top-[15.2px]">Get the App</span>
             <SmallArrow strokeWidth={1.7} className="w-[13.7px] h-[11.7px] md:absolute md:left-[132.45px] md:top-[20.55px]" />
           </Link>
           <Link
-            href="/support"
+            href="/business"
+            aria-label="Campus safety programme for colleges"
             className={`${INTER} group relative inline-flex items-center gap-[8px] py-[6px] w-full justify-center text-white md:text-[#F7F1E8] text-[16px] leading-[normal] font-bold md:m-0 md:py-0 md:w-auto md:absolute md:left-[820px] md:top-[946px] md:block md:text-[16px]`}
           >
             <span className="relative inline-block pb-[2px] md:pb-0">
@@ -227,7 +230,7 @@ export function Footer() {
             The world stares. We give you the tools to stare back.
           </p>
 
-          <p className={`${INTER} m-0 text-[12px] leading-[16px] font-bold tracking-[0.72px] md:tracking-normal text-[#E6007E]`}>
+          <p className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-[#E6007E]`}>
             GET DROPS AND EVENTS
           </p>
         </div>
@@ -263,6 +266,7 @@ export function Footer() {
           />
           <button
             type="submit"
+            aria-label={isSubmitted ? "Joined NAZR drops and events" : "Join NAZR drops and events"}
             className={`${INTER} absolute right-[4px] top-[4px] px-[22px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[85px] h-[40px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-[16px] md:text-[14px] leading-[normal] font-bold text-white cursor-pointer transition-colors`}
           >
             {isSubmitted ? "Joined ✓" : "Join"}

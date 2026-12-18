@@ -30,7 +30,9 @@ type View = ViewImage & {
 
 interface ProductDetailConfig {
   product: ShopProduct;
-  index: string;
+  /** Product name for the buy buttons' hidden labels ("Add On Me safety spray to cart"). */
+  cartName: string;
+  /** Shown above the name and read with it as one heading. */
   eyebrow: string;
   tagline: string;
   body: string;
@@ -56,7 +58,7 @@ interface ProductDetailConfig {
 
 const ON_ME_DETAIL: ProductDetailConfig = {
   product: ON_ME,
-  index: "01",
+  cartName: "On Me safety spray",
   eyebrow: "01 / PERSONAL SAFETY SPRAY",
   tagline: "Everyday safety, designed to go with you.",
   body: "A compact safety spray that clips onto your bag or keys.",
@@ -79,24 +81,25 @@ const ON_ME_DETAIL: ProductDetailConfig = {
       label: "Product",
       kind: "product",
       src: "/images/shop-new/on-me-silver-with-platform.webp",
-      alt: "Silver On Me safety spray on a white pedestal",
+      // The view the section opens on, so it carries the spec's main-photo alt. Silver doesn't glow; Pink does.
+      alt: "NAZR On Me silver safety spray, a pepper spray bag charm",
       imagesByColour: {
         pink: {
           src: "/images/shop-new/on-me-pink-with-platform.webp",
-          alt: "Pink On Me safety spray on a white pedestal",
+          alt: "NAZR On Me pink safety spray, a pepper spray bag charm that glows in the dark",
         },
       },
     },
     {
       label: "In hand",
       kind: "photo",
-      src: "/images/shop-new/on-me-silver-in-hand.webp",
+      src: "/onme/on-me-silver-in-hand.webp",
       alt: "Hand holding the silver On Me safety spray",
-      position: "50% top",
+      position: "50% 40%",
       imagesByColour: {
         pink: {
-          src: "/images/shop-new/on-me-pink-in-hand.webp",
-          alt: "Hand picking up the pink On Me spray beside the silver spray in a jeans pocket",
+          src: "/onme/on-me-pink-in-hand.webp",
+          alt: "Hand holding the pink On Me safety spray",
           position: "50% 40%",
         },
       },
@@ -104,25 +107,24 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     {
       label: "On a bag",
       kind: "photo",
-      src: "/images/shop-new/on-me-silver-on-bag.webp",
-      alt: "Silver On Me safety spray clipped onto a black tote bag",
+      src: "/onme/on-me-silver-on-tote.webp",
+      alt: "Silver On Me safety spray clipped to a black tote bag as a bag charm",
       imagesByColour: {
         pink: {
-          src: "/shoppagehero/5.webp",
-          alt: "Pink On Me safety spray clipped onto a handbag",
-          position: "50% 45%",
+          src: "/onme/on-me-pink-on-tote.webp",
+          alt: "Pink On Me safety spray clipped to a black tote bag as a bag charm",
         },
       },
     },
     {
       label: "Details",
       kind: "cutout",
-      src: "/images/shop-new/on-me-on-bag.jpg",
-      alt: "Silver On Me clipped to a bag, with feature callouts for the clip and nozzle",
+      src: "/onme/on-me-silver-features.webp",
+      alt: "Silver On Me safety spray key features: clip-on access, 11 ft range and a precision spray nozzle",
       imagesByColour: {
         pink: {
-          src: "/onme/pinkimageforp.png",
-          alt: "Pink On Me physical features: bag clip loop, owl head cap, side handle and nozzle",
+          src: "/onme/on-me-pink-features.webp",
+          alt: "Pink On Me safety spray key features: clip-on access, 11 ft range and a precision spray nozzle",
         },
       },
     },
@@ -138,7 +140,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
 
 const SIP_CHECK_DETAIL: ProductDetailConfig = {
   product: SIP_CHECK,
-  index: "02",
+  cartName: "Sip Check",
   eyebrow: "02 / TAMPER-EVIDENT DRINK COVER",
   tagline: "A peel-and-stick cover for your drink.",
   body: "Designed for social settings, with a slot for your straw.",
@@ -152,10 +154,18 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
   pair: { title: "Pair it with ON ME.", text: "NAZR 360° bundle · ₹999", href: "#nazr-360" },
   footnote: "Does not detect substances.",
   views: [
-    { label: "Pack", kind: "product", src: SIP_CHECK.image, alt: "Sip Check drink cover" },
-    { label: "On a glass", kind: "cutout", src: "/SIPCHECK/glasses-with-sip-check.png", alt: "Four drinks sealed with pink and purple Sip Check covers" },
-    { label: "In hand", kind: "photo", src: "/shoppagehero/2.webp", alt: "Friends holding drinks covered with Sip Check", position: "50% 30%" },
-    { label: "Pack of 11", kind: "cutout", src: "/SIPCHECK/dsf.png", alt: "Sip Check pack with its covers" },
+    { label: "Pack", kind: "product", src: SIP_CHECK.image, alt: "NAZR Sip Check anti-spiking drink sticker, a drink cover for your glass" },
+    // The spec's "On a glass" and "In hand" alts don't fit these photos (no straw in the first; the second
+    // shows drinks being held, not a sticker), so these use the spec's words for what is actually shown.
+    { label: "On a glass", kind: "cutout", src: "/SIPCHECK/glasses-with-sip-check.png", alt: "Sip Check stickers sealing four glasses" },
+    {
+      label: "In hand",
+      kind: "photo",
+      src: "/shoppagehero/2.webp",
+      alt: "Hands holding drinks sealed with Sip Check stickers, with straws through the slot",
+      position: "50% 30%",
+    },
+    { label: "Pack of 11", kind: "cutout", src: "/SIPCHECK/dsf.png", alt: "Pack of 11 Sip Check anti-spiking drink stickers" },
   ],
   cardClass: "bg-[#EEDDFF]",
   ringClass: "md:border-white/[0.77]",
@@ -168,7 +178,7 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
 
 const NAZR_360_DETAIL: ProductDetailConfig = {
   product: NAZR_360,
-  index: "03",
+  cartName: "NAZR 360° bundle",
   eyebrow: "03 / THE BUNDLE",
   tagline: "Two safety tools. One bundle.",
   body: "ON ME and SIP CHECK, together for your everyday.",
@@ -189,22 +199,39 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
     {
       label: "Kit",
       kind: "product",
-      src: "/images/shop-new/nazr-360-transparent.png",
-      alt: "NAZR 360° kit with silver ON ME and SIP CHECK on a white pedestal",
+      src: "/product360/bundle-kit-silver.webp",
+      alt: "NAZR 360° bundle: silver On Me safety spray and a pack of 11 Sip Check anti-spiking drink stickers",
       imagesByColour: {
-        pink: { src: "/product360/secondbundle.png", alt: "NAZR 360° bundle" },
+        pink: {
+          src: "/product360/bundle-kit-pink-v2.webp",
+          alt: "NAZR 360° bundle: pink On Me safety spray and a pack of 11 Sip Check anti-spiking drink stickers",
+        },
       },
     },
-    { label: "On a bag", kind: "photo", src: "/product360/on-a-bag.webp", alt: "Silver ON ME spray clipped to a black handbag strap", position: "50% 50%" },
-    { label: "Night out", kind: "photo", src: "/shoppagehero/4.webp", alt: "Drinks with Sip Check covers on a pink sofa", position: "50% 55%" },
+    {
+      label: "On a bag",
+      kind: "photo",
+      src: "/onme/on-me-silver-on-handbag.webp",
+      alt: "Silver On Me safety spray clipped to a handbag as a bag charm",
+      position: "50% 45%",
+      imagesByColour: {
+        pink: {
+          src: "/shoppagehero/5.webp",
+          alt: "Pink On Me safety spray clipped to a handbag as a bag charm",
+          position: "50% 45%",
+        },
+      },
+    },
+    { label: "Night out", kind: "photo", src: "/product360/night-out.webp", alt: "Hands raising four drinks sealed with pink and purple Sip Check anti-spiking drink stickers", position: "50% 50%" },
   ],
   cardClass: "bg-[#111111]",
   ringClass: "md:border-white/[0.28]",
   frame: { dx: -5, s: 1 },
   titleX: 764.27,
   was: { x: 933, y: 311 },
-  imageBox: { x: 117, y: 135, w: 433, h: 436 },
-  mobile: { padding: "py-7", title: "text-[42px]", body: "text-[14px]", imageBox: "top-[30px] w-[246px] h-[248px]" },
+  // Sized up so the kit fills the rings the way the On Me cut-out does.
+  imageBox: { x: 60, y: 90, w: 540, h: 540 },
+  mobile: { padding: "py-7", title: "text-[42px]", body: "text-[14px]", imageBox: "top-[8px] w-[300px] h-[300px]" },
 };
 
 function ProductDetail({ config }: { config: ProductDetailConfig }) {
@@ -213,7 +240,33 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
   const [colourId, setColourId] = useState(config.colours?.options[0].id ?? "");
 
   const view = config.views[viewIndex];
-  const { src, alt, position } = view.imagesByColour?.[colourId] ?? view;
+  const active = view.imagesByColour?.[colourId] ?? view;
+  // Every colour's image for this view stays mounted and loaded, so picking a colour swaps instantly in
+  // either direction instead of waiting on (and briefly showing the wrong) download. Keyed by src, so a
+  // tab change mounts fresh images rather than leaving the previous photo up while the next one loads.
+  const colourIds = config.colours?.options.map((c) => c.id) ?? [colourId];
+  const layers = [
+    ...new Map(colourIds.map((id) => {
+      const img = view.imagesByColour?.[id] ?? view;
+      return [img.src, img] as const;
+    })).values(),
+  ];
+  const imageStack = (sizes: string, className: string) =>
+    layers.map((img) => {
+      const on = img.src === active.src;
+      return (
+        <Image
+          key={img.src}
+          src={img.src}
+          alt={on ? img.alt : ""}
+          aria-hidden={on ? undefined : true}
+          fill
+          sizes={sizes}
+          className={`${className} transition-opacity duration-300 motion-reduce:transition-none ${on ? "opacity-100" : "opacity-0"}`}
+          style={img.position ? { objectPosition: img.position } : undefined}
+        />
+      );
+    });
   const colour = config.colours?.options.find((c) => c.id === colourId);
   const variantId = colour?.variantId ?? config.variantId!;
 
@@ -239,11 +292,13 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       currency: "INR",
     });
 
-  const label = `${INTER} m-0 text-[12px] leading-[15px] tracking-[0.48px] font-bold text-[#E6007E] md:text-[14px] md:leading-[17px] md:tracking-normal`;
+  const label = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-[#E6007E]`;
+  const headingId = `${product.id}-heading`;
 
   return (
     <section
       id={product.id}
+      aria-labelledby={headingId}
       style={vars}
       className={`relative w-full bg-[#F5F5F5] text-[#111111] overflow-hidden px-4 md:p-0 md:h-[820px] ${mobile.padding}`}
     >
@@ -254,7 +309,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
         >
           {view.kind === "photo" && (
             <>
-              <Image src={src} alt={alt} fill sizes="(max-width: 767px) 360px, 654px" className="object-cover" style={{ objectPosition: position }} />
+              {imageStack("(max-width: 767px) 360px, 654px", "object-cover")}
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/40 to-transparent" />
             </>
           )}
@@ -272,22 +327,16 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               <div
                 className={`absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-(--ix) md:top-(--iy) md:w-(--iw) md:h-(--ih) ${mobile.imageBox}`}
               >
-                <Image src={src} alt={alt} fill sizes="(max-width: 767px) 250px, 440px" className="object-contain scale-90" />
+                {imageStack("(max-width: 767px) 250px, 440px", "object-contain scale-90")}
               </div>
             </>
           )}
 
           {view.kind === "cutout" && (
             <div className="absolute left-4 right-4 top-10 bottom-[64px] md:inset-auto md:left-[calc(40px*var(--s))] md:top-[60px] md:w-[calc(570px*var(--s))] md:h-[560px]">
-              <Image src={src} alt={alt} fill sizes="(max-width: 767px) 330px, 574px" className="object-contain" />
+              {imageStack("(max-width: 767px) 330px, 574px", "object-contain")}
             </div>
           )}
-
-          <p
-            className={`${INTER} absolute left-4 top-4 m-0 text-[16px] leading-[20px] tracking-[0.44px] font-bold text-white md:left-[calc(30px*var(--s))] md:top-[29px] md:text-[16px] md:leading-[20px] md:tracking-normal`}
-          >
-            {config.index} / THE NAZR COLLECTION
-          </p>
 
           <div
             role="tablist"
@@ -314,17 +363,21 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
         {/* ---------- Details ---------- */}
         <div className="mt-[18px] flex flex-col gap-3 md:mt-0 md:block md:absolute md:left-[calc(758px*var(--s))] md:top-0 md:w-[calc(634px*var(--s))] md:h-[820px]">
-          <p
-            className={`${INTER} m-0 text-[16px] leading-[19px] tracking-[0.48px] font-bold text-[#E6007E] md:absolute md:left-0 md:top-[74px] md:text-[16px] md:leading-[19px] md:tracking-normal md:whitespace-nowrap`}
-          >
-            {config.eyebrow}
-          </p>
-
-          <div className="flex items-end justify-between gap-3 md:contents">
-            <h2
-              className={`${ANTON} m-0 leading-none whitespace-nowrap md:absolute md:left-(--tx) md:top-[108.9px] md:text-[64px] md:leading-[82px] ${mobile.title}`}
-            >
-              {product.name}
+          {/* One heading holds the label and the name (as the specs ask), without moving either: the h2 is
+              display:contents, so on mobile its two spans sit in this grid (label across the top, then the
+              name and price at either end, as the old column + row did) and on desktop they stay absolute. */}
+          <div className="grid grid-cols-[auto_auto] items-end justify-between gap-3 md:contents">
+            <h2 id={headingId} className="contents">
+              <span
+                className={`${INTER} col-span-2 m-0 text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
+              >
+                {config.eyebrow}
+              </span>{" "}
+              <span
+                className={`${ANTON} m-0 leading-none whitespace-nowrap md:absolute md:left-(--tx) md:top-[108.9px] md:text-[64px] md:leading-[82px] ${mobile.title}`}
+              >
+                {product.name}
+              </span>
             </h2>
             <p className={`${INTER} m-0 flex flex-row-reverse items-center gap-2 md:block`}>
               <span className="text-[28px] leading-none font-bold md:absolute md:left-0 md:top-[283px] md:text-[54px] md:leading-[65px]">
@@ -348,7 +401,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           <span aria-hidden="true" className="block h-px bg-[#E0E0E0] md:bg-[#D8D8D8] md:absolute md:left-0 md:top-[362px] md:w-full" />
 
-          <p className={`${label} md:absolute md:left-0 md:top-[384px]`}>THE DETAILS</p>
+          <h3 className={`${label} md:absolute md:left-0 md:top-[384px]`}>THE DETAILS</h3>
           <ul className="list-none m-0 p-0 flex flex-wrap gap-2 md:absolute md:left-0 md:top-[414px] md:flex-nowrap md:gap-[calc(10px*var(--s))]">
             {config.chips.map((chip) => (
               <li
@@ -367,7 +420,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                 {config.colours.label}
               </p>
               <div
-                role="radiogroup"
+                role="group"
                 aria-label={config.colours.label}
                 className="flex gap-2 md:absolute md:left-0 md:top-[507px] md:gap-[calc(10px*var(--s))]"
               >
@@ -377,8 +430,8 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                     <button
                       key={c.id}
                       type="button"
-                      role="radio"
-                      aria-checked={selected}
+                      aria-label={c.label}
+                      aria-pressed={selected}
                       onClick={() => setColourId(c.id)}
                       className={`${INTER} relative flex items-center gap-2 h-[40px] px-[14px] rounded-[8px] bg-white text-left transition-colors md:block md:px-0 md:w-[calc(112px*var(--s))] md:h-[44px] md:border ${
                         selected ? "border-[1.5px] border-[#111111]" : "border border-[#E0E0E0] md:border-[#D0D0D0] hover:border-[#888888]"
@@ -399,7 +452,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           {config.steps && (
             <>
-              <p className={`${label} md:absolute md:left-0 md:top-[479px]`}>HOW IT WORKS</p>
+              <h3 className={`${label} md:absolute md:left-0 md:top-[479px]`}>HOW IT WORKS</h3>
               <ol className="list-none m-0 p-0 flex gap-2 md:absolute md:left-0 md:top-[507px] md:gap-[calc(11px*var(--s))]">
                 {config.steps.map((step) => (
                   <li
@@ -418,6 +471,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               href={addToCartUrl(variantId)}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Add ${config.cartName} to cart`}
               onClick={track}
               className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
@@ -427,6 +481,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               href={buyNowUrl(variantId)}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Buy ${config.cartName} now`}
               onClick={track}
               className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >

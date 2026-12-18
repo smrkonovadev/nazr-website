@@ -61,11 +61,11 @@ export function FaqSection() {
         
         {/* Header Block */}
         <div className="flex flex-col gap-1 mb-[48px]">
-          <h2
+          <h1
             className="font-[family-name:var(--font-bebas)] text-[#161616] max-md:text-[40px] max-md:leading-[120%] max-md:tracking-normal md:text-[115px] md:leading-[0.85] md:tracking-[-0.03em] uppercase m-0 font-normal"
           >
             FAQS
-          </h2>
+          </h1>
           <p
             className="font-['Inter',_sans-serif] text-[#161616] max-md:text-[16px] max-md:leading-[150%] max-md:tracking-normal md:text-[17px] m-0 font-normal"
           >

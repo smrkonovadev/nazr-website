@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ShippingContent } from "@/components/legal/ShippingContent";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Shipping Policy | NAZR",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     canonical: "/shipping",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Shipping Policy | NAZR",
     description: "Everything you need to know about NAZR order shipping: dispatch timelines, delivery partners, tracking, and shipping charges across India.",
     url: "https://www.nazrco.in/shipping",
