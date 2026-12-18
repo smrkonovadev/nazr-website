@@ -163,7 +163,7 @@ export function AboutCollage() {
           </div>
         </motion.div>
 
-        {/* 6. Bottom-Left Legs & Socks (DOWNLEFT.svg) */}
+        {/* 6. Bottom-Left Legs (DOWNLEFT.svg) */}
         <motion.div
           className="absolute max-md:w-[132px] max-md:h-[161px] max-md:left-[6%] max-md:bottom-[8%] z-20 overflow-hidden max-md:rounded-[16px]"
           style={{
