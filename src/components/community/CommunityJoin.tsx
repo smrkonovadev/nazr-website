@@ -10,7 +10,7 @@ export function CommunityJoin() {
       aria-labelledby="community-join-heading"
       className="flex w-full scroll-mt-4 flex-col items-center justify-center gap-4 bg-[#E6007E] px-4 py-10 text-center text-white md:gap-5 md:px-[120px] md:py-16"
     >
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-[16px]">
         <Eyebrow tone="join">Be Part of the Movement</Eyebrow>
         <h2
           id="community-join-heading"

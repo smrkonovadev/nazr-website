@@ -5,27 +5,29 @@ export function AboutCtaSection() {
   return (
     <section
       aria-labelledby="about-cta-heading"
-      className="w-full border-t border-[#FFFFFF1F] md:border-t-0 text-white opacity-100 py-[56px] px-[16px] flex flex-col items-center justify-center text-center gap-[24px] md:min-h-[519px] md:px-[120px] md:py-[48px] md:gap-[28px]"
+      className="w-full border-t border-[#FFFFFF1F] md:border-t-0 text-white opacity-100 py-12 px-[16px] flex flex-col items-center justify-center text-center gap-6 md:px-[120px] md:py-20 md:gap-8"
       style={{
         background:
           "linear-gradient(180deg, rgba(17, 17, 17, 0.2) 0%, rgba(17, 17, 17, 0.95) 100%), #252525",
       }}
     >
-      <p
-        className={`${INTER} m-0 md:-mb-3 flex items-center justify-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
-      >
-        <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
-        GET TO KNOW NAZR
-      </p>
+      <div className="flex flex-col items-center gap-[16px]">
+        <p
+          className={`${INTER} m-0 flex items-center justify-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}
+        >
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
+          GET TO KNOW NAZR
+        </p>
 
-      <h2
-        id="about-cta-heading"
-        className={`${ANTON} m-0 max-w-full font-normal text-[40px] leading-[1.05] tracking-[0] text-center uppercase text-white md:max-w-[1120px] md:text-[80px] md:leading-[90px]`}
-      >
-        BE PART OF A MORE SAFETY-
-        <br className="hidden md:block"/>
-        CONSCIOUS WORLD.
-      </h2>
+        <h2
+          id="about-cta-heading"
+          className={`${ANTON} m-0 max-w-full font-normal text-[40px] leading-[1.05] tracking-[0] text-center uppercase text-white md:max-w-[1120px] md:text-[80px] md:leading-[90px]`}
+        >
+          BE PART OF A MORE SAFETY-
+          <br className="hidden md:block"/>
+          CONSCIOUS WORLD.
+        </h2>
+      </div>
 
       <p
         className={`${INTER} m-0 max-w-[361px] md:max-w-[540px] font-normal text-[14px] md:text-[18px] leading-[1.6] tracking-[0] text-center text-[#FFFFFFB8] md:text-[#BDBDBD]`}

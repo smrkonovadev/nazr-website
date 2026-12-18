@@ -126,7 +126,7 @@ export function HomeFeaturedReads() {
         THE NAZR BLOG
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[78px] md:text-[85px] md:leading-[96px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[83px] md:text-[85px] md:leading-[80px] md:whitespace-nowrap`}
       >
         FEATURED READS
       </h2>
@@ -177,7 +177,7 @@ export function HomeFeaturedReads() {
             <p className={`${INTER} m-0 text-[13px] leading-[17px] md:text-[14px] font-bold tracking-[0.02em] text-[#EC008C]`}>
               {FEATURE.eyebrow}
             </p>
-            <h3 className={`${INTER} m-0 mt-[8px] text-[24px] leading-[30px] md:text-[26px] md:leading-[32px] font-bold text-[#111111]`}>
+            <h3 className={`${INTER} m-0 mt-[16px] text-[24px] leading-[30px] md:text-[26px] md:leading-[32px] font-bold text-[#111111]`}>
               <Link href={FEATURE.href} className="hover:text-[#E6007E] transition-colors">
                 {FEATURE.title}
               </Link>
@@ -215,7 +215,7 @@ export function HomeFeaturedReads() {
                 <span className="sr-only">{read.lines.join(" ")}</span>
               </Link>
               <div className="flex flex-1 min-w-0 flex-col justify-between py-[2px] md:py-[6px]">
-                <div className="flex flex-col gap-[8px]">
+                <div className="flex flex-col gap-[16px]">
                   <p className={`${INTER} m-0 text-[12px] leading-[15px] md:text-[13px] md:leading-[16px] font-bold tracking-[0.02em] text-[#E6007E]`}>
                     {read.eyebrow}
                   </p>

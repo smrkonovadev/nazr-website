@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ANTON, INTER } from "@/components/home/shared";
 
@@ -59,17 +62,51 @@ const MILESTONES: JourneyMilestone[] = [
 ];
 
 export function AboutJourneySection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(MILESTONES.length - 1);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % MILESTONES.length), 1700);
+    return () => window.clearTimeout(timer);
+  }, [active, inView, paused]);
+
+  const selectMilestone = (index: number) => {
+    setActive(index);
+    setPaused(true);
+  };
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="nazr-journey-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:min-h-[100vh] md:px-[max(32px,calc((100vw-1600px)/2))] md:pt-[48px] md:pb-[48px] md:gap-[28px]"
+      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:py-20 md:gap-10"
+      onMouseLeave={(event) => {
+        if (!event.currentTarget.contains(document.activeElement)) setPaused(false);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-start gap-[14px] md:gap-[12px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-start gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
           THE NAZR JOURNEY
         </p>
 
@@ -85,26 +122,40 @@ export function AboutJourneySection() {
 
       {/* ---------- Horizontal Timeline Connector ---------- */}
       <div
-        aria-hidden="true"
-        className="hidden md:flex items-center justify-between relative w-full h-[14px] opacity-100"
+        aria-label="Journey milestones"
+        className="hidden md:grid md:grid-cols-5 gap-4 items-center relative w-full h-[22px]"
       >
-        <span className="absolute left-[7px] right-[7px] top-1/2 -translate-y-1/2 h-px bg-[#2C2C2C]" />
+        <div aria-hidden="true" className="absolute left-[calc((100%-64px)/10)] right-[calc((100%-64px)/10)] top-1/2 -translate-y-1/2 h-[4px] rounded-full bg-[#EC008C]/20">
+          <span className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#FFFFFF_0%,#F7A8D4_35%,#EC008C_100%)] shadow-[0_0_14px_rgba(236,0,140,0.55)] transition-[width] duration-[900ms] ease-in-out motion-reduce:transition-none" style={{ width: `${active / (MILESTONES.length - 1) * 100}%` }} />
+          <span className="absolute top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 blur-[6px] transition-[left] duration-[900ms] ease-in-out motion-reduce:transition-none" style={{ left: `${active / (MILESTONES.length - 1) * 100}%` }} />
+        </div>
         {MILESTONES.map((item, idx) => (
-          <span
+          <button
+            type="button"
             key={`${item.date}-${idx}`}
-            className={`relative z-10 w-[14px] h-[14px] rounded-full ${
-              item.active ? "bg-[#EC008C]" : "bg-[#2C2C2C]"
+            aria-label={`${item.date}: ${item.title}`}
+            aria-pressed={active === idx}
+            onMouseEnter={() => selectMilestone(idx)}
+            onFocus={() => selectMilestone(idx)}
+            onClick={() => selectMilestone(idx)}
+            className={`relative z-10 mx-auto flex w-[22px] h-[22px] items-center justify-center rounded-full border-2 border-[#EC008C] transition-[background-color,box-shadow,transform] duration-500 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white motion-reduce:transition-none ${
+              active === idx ? "bg-[#EC008C] scale-125 shadow-[0_0_0_6px_rgba(236,0,140,0.25),0_0_22px_rgba(236,0,140,0.9)]" : "bg-[#111111]"
             }`}
-          />
+          >
+            <span aria-hidden="true" className={`w-[10px] h-[10px] rounded-full ${active === idx ? "bg-white" : "bg-[#EC008C]"}`} />
+          </button>
         ))}
       </div>
 
       {/* ---------- 5 Milestone Cards ---------- */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:justify-between md:gap-4 opacity-100">
-        {MILESTONES.map((item) => (
+        {MILESTONES.map((item, index) => (
           <article
             key={item.title}
-            className="w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:min-h-0 md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col opacity-100"
+            tabIndex={0}
+            onMouseEnter={() => selectMilestone(index)}
+            onFocus={() => selectMilestone(index)}
+            className={`w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:min-h-0 md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col transition-[box-shadow,transform] duration-500 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${active === index ? "ring-1 ring-[#EC008C]/60 shadow-[0_0_30px_rgba(236,0,140,0.22)] md:-translate-y-[6px]" : "ring-1 ring-transparent"}`}
           >
             {/* Card Image */}
             <div
@@ -125,7 +176,7 @@ export function AboutJourneySection() {
             <div className="p-5 flex-1 flex flex-col gap-3 md:gap-2.5">
               <div className="flex items-center md:items-baseline justify-start md:justify-between gap-3 md:gap-2">
                 <span
-                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[1] tracking-[0] md:text-[#EC008C]`}
+                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[1] tracking-[0] md:text-[#EC008C] transition-[text-shadow] duration-500 ${active === index ? "[text-shadow:0_0_18px_rgba(236,0,140,0.85)]" : ""}`}
                 >
                   {item.date}
                 </span>

@@ -104,7 +104,7 @@ function ProductCard({ product }: { product: Product }) {
 
       <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
         <p className={`${INTER} m-0 text-[12px] leading-[15px] font-bold tracking-[0.24px] text-[#EC008C] md:tracking-normal`}>{product.eyebrow}</p>
-        <h3 className={`${ANTON} m-0 text-[28px] leading-[1.1] text-white md:mt-[3px] md:-ml-[2px] md:text-[36px] md:leading-[54px]`}>{product.title}</h3>
+        <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>{product.title}</h3>
         <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:text-[15px] md:leading-[22px]`}>
           {product.lines.map((line) => (
             <span key={line} className="md:block md:whitespace-nowrap">
@@ -284,12 +284,12 @@ export function HomeThreeTools() {
             </div>
           ))}
         </div>
-        <div className="mt-4 grid w-full grid-cols-[1fr_auto_1fr] items-center">
-          <button type="button" onClick={() => moveMobileProduct(-1)} aria-label="Previous product" className="mr-4 flex h-9 w-9 justify-self-end items-center justify-center rounded-full border border-white/25 text-xl text-white">‹</button>
+        <div className="mt-4 flex w-full items-center justify-center gap-4">
+          <button type="button" onClick={() => moveMobileProduct(-1)} aria-label="Previous product" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl leading-none text-white">‹</button>
           <div className="flex items-center gap-2" aria-label={`Product ${mobileProduct + 1} of ${PRODUCTS.length}`}>
             {PRODUCTS.map((product, index) => <button key={product.id} type="button" onClick={() => setMobileProduct(index)} aria-label={`Show ${product.title}`} aria-current={mobileProduct === index ? "true" : undefined} className={`h-2 rounded-full transition-all ${mobileProduct === index ? "w-7 bg-[#E6007E]" : "w-2 bg-white/35"}`} />)}
           </div>
-          <button type="button" onClick={() => moveMobileProduct(1)} aria-label="Next product" className="ml-4 flex h-9 w-9 justify-self-start items-center justify-center rounded-full border border-white/25 text-xl text-white">›</button>
+          <button type="button" onClick={() => moveMobileProduct(1)} aria-label="Next product" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl leading-none text-white">›</button>
         </div>
       </div>
 

@@ -33,13 +33,13 @@ export function HelpPolicies() {
     <>
       <nav
         aria-label="Policies"
-        className={`${INTER} hidden h-[158px] w-full items-center gap-4 border-y border-[#E2E2E2] bg-white px-[120px] md:flex`}
+        className={`${INTER} hidden w-full items-center gap-4 border-y border-[#E2E2E2] bg-white px-[120px] py-6 md:flex`}
       >
-        <p className="m-0 flex items-center gap-4 text-[12px] leading-[1.2] font-semibold tracking-[1.68px] uppercase text-[#5C5C5C]">
+        <p className="m-0 flex items-center gap-[16px] text-[12px] leading-[16px] font-semibold tracking-[1.68px] uppercase text-[#5C5C5C]">
           <Icon icon={Lock} size={18} className="text-[#E6007E]" />
           Policies
         </p>
-        <ul className="m-0 ml-auto flex list-none gap-4 p-0">
+        <ul className="m-0 ml-auto flex flex-wrap items-center justify-between gap-3 p-0 lg:justify-end">
           {POLICIES.map((p) => (
             <li key={p.label}>
               <Link
@@ -55,8 +55,8 @@ export function HelpPolicies() {
       </nav>
 
       {/* Mobile */}
-      <div className={`${INTER} flex w-full flex-col items-start gap-6 bg-[#111111] px-4 py-14 md:hidden`}>
-        <div className="flex flex-col gap-3">
+      <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#111111] px-4 py-10 text-center md:hidden`}>
+        <div className="flex flex-col items-center gap-4">
           <Eyebrow>We&apos;re just a message away</Eyebrow>
           <h2 className={`${ANTON} m-0 text-[40px] leading-none text-white`}>
             STILL NEED <span className="text-[#E6007E]">HELP?</span>
@@ -72,7 +72,7 @@ export function HelpPolicies() {
       </div>
 
       {/* Desktop */}
-      <div className={`${INTER} hidden w-full items-center justify-between bg-[#111111] px-[120px] py-9 md:flex`}>
+      <div className={`${INTER} hidden w-full items-center justify-between bg-[#111111] px-[120px] py-6 md:flex`}>
         <p className="m-0 flex items-center gap-4">
           <span className={`${ANTON} text-[30px] leading-none text-white`}>STILL NEED HELP?</span>
           <span className="text-[16px] leading-[1.6] text-[#BDBDBD]">We&apos;re just a message away.</span>

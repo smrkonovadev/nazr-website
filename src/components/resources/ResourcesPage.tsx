@@ -23,7 +23,7 @@ import {
 const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:leading-[0.95]`;
 
 /** Anton on mobile, Bebas Neue on desktop (the desktop design's category and closing headings). */
-const ANTON_TO_BEBAS = "font-[family-name:var(--font-anton)] md:font-[family-name:var(--font-bebas)]";
+const DISPLAY = ANTON;
 
 /** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
 const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
@@ -32,7 +32,7 @@ const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-
 
 function Hero() {
   return (
-    <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 pt-6 pb-12 md:px-[120px] md:pt-16 md:pb-[100px]">
+    <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 py-10 md:px-[120px] md:py-14">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-start gap-4 md:w-[596px] md:shrink-0 md:gap-6">
           <div className="flex flex-col items-start gap-4">
@@ -70,7 +70,7 @@ function Hero() {
 
 function FeaturedBlog({ post }: { post: Post }) {
   return (
-    <section aria-label="Featured blog" className="flex w-full flex-col gap-5 bg-white px-4 py-12 md:gap-12 md:p-[120px]">
+    <section aria-label="Featured blog" className="flex w-full flex-col gap-5 bg-white px-4 py-10 md:gap-10 md:px-[120px] md:py-14">
       <Eyebrow>Featured Blog</Eyebrow>
       {/* Figma's card is 1220 wide (527 image + 693 copy), 20px past the right margin. */}
       <Link
@@ -129,7 +129,7 @@ function LatestSection({ category }: { category: string }) {
   const initial = filters.some((f) => f.slug === category) ? category : "all";
 
   return (
-    <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-14 md:gap-12 md:p-[120px]">
+    <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-10 md:gap-10 md:px-[120px] md:py-14">
       <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
         <div className="flex flex-col gap-4">
           <Eyebrow>Latest Blogs</Eyebrow>
@@ -153,10 +153,10 @@ function LatestSection({ category }: { category: string }) {
 function ExploreByCategory() {
   const cards = CATEGORIES.filter((c) => c.image);
   return (
-    <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 py-14 md:gap-12 md:p-[120px]">
+    <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 pt-10 pb-6 md:gap-10 md:px-[120px] md:pt-14 md:pb-8">
       <div className="flex flex-col gap-4">
         <Eyebrow>Explore by Category</Eyebrow>
-        <h2 id="category-heading" className={`${ANTON_TO_BEBAS} m-0 text-[40px] leading-none uppercase text-white md:text-[64px] md:leading-[0.95]`}>
+        <h2 id="category-heading" className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[64px] md:leading-[0.95]`}>
           Find what matters to you.
         </h2>
       </div>
@@ -180,7 +180,7 @@ function ExploreByCategory() {
                 </div>
                 <div className="flex min-h-[84px] flex-1 items-start justify-between gap-1 pt-3 pr-12 pb-[14px] pl-3 md:min-h-0 md:items-center md:pt-5 md:pr-[22px] md:pb-[22px] md:pl-[22px]">
                   <div className="flex min-w-0 flex-col gap-[6px] md:gap-1">
-                    <h3 className={`${ANTON_TO_BEBAS} m-0 text-[18px] leading-none uppercase text-white md:text-[32px]`}>{c.label}</h3>
+                    <h3 className={`${DISPLAY} m-0 text-[18px] leading-none uppercase text-white md:text-[32px]`}>{c.label}</h3>
                     <p className={`${INTER} m-0 text-[12px] leading-normal text-white/[0.48] md:leading-[1.5] md:text-[#BDBDBD]`}>
                       {articleCount(count)}
                     </p>
@@ -218,10 +218,10 @@ function GuideRow({ guide }: { guide: Guide }) {
         >
           <div className="contents md:flex md:flex-col md:gap-[10px]">
             <span className="block h-[3px] w-5 bg-[#E6007E] md:h-1 md:w-8" />
-            <span className={`${ANTON_TO_BEBAS} text-[11px] leading-none text-white uppercase md:text-[22px]`}>{guide.kind}</span>
+            <span className={`${DISPLAY} text-[11px] leading-none text-white uppercase md:text-[22px]`}>{guide.kind}</span>
           </div>
           <span className="flex items-baseline gap-[2px]">
-            <span className={`${ANTON_TO_BEBAS} text-[14px] leading-none text-white md:text-[32px]`}>NAZR</span>
+            <span className={`${DISPLAY} text-[14px] leading-none text-white md:text-[32px]`}>NAZR</span>
             <span className={`${INTER} text-[7px] font-semibold tracking-[0.84px] text-[#E6007E] md:hidden`}>PDF</span>
           </span>
         </div>
@@ -256,7 +256,7 @@ function GuideRow({ guide }: { guide: Guide }) {
 function GuidesSection() {
   if (GUIDES.length === 0) return null;
   return (
-    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:p-[120px]">
+    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-10 md:gap-8 md:px-[120px] md:py-14">
       <div className="flex flex-col gap-4">
         <Eyebrow>Safety Guides &amp; Downloads</Eyebrow>
         <h2 id="guides-heading" className={`${H2} text-[#111111]`}>
@@ -278,13 +278,13 @@ function FinalCta() {
   return (
     <section
       aria-labelledby="resources-cta-heading"
-      className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-16 text-center md:gap-7 md:p-[120px]"
+      className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-10 text-center md:gap-6 md:px-[120px] md:py-14"
     >
       <div className="flex flex-col items-center gap-4">
         <Eyebrow>Keep Learning</Eyebrow>
         <h2
           id="resources-cta-heading"
-          className={`${ANTON_TO_BEBAS} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}
+          className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}
         >
           Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
         </h2>

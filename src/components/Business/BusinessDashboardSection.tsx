@@ -127,7 +127,7 @@ export function BusinessDashboardSection() {
   return (
     <section
       aria-labelledby="partner-dashboard-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-[48px] flex flex-col gap-[24px] md:w-[1434px] md:mx-auto md:min-h-[3006px] md:p-[120px] md:gap-[56px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1434px] md:mx-auto md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
       <div className="flex flex-col gap-[16px] md:w-[1194px] md:min-h-[192px] md:flex-row md:items-start md:justify-between md:gap-[64px] opacity-100">
@@ -136,7 +136,7 @@ export function BusinessDashboardSection() {
               eyebrow text 16px above the heading. */}
           <div className="flex flex-wrap items-center gap-3 md:mb-[9px]">
             <p
-              className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
               PARTNER DASHBOARD
@@ -304,7 +304,7 @@ export function BusinessDashboardSection() {
       {/* ---------- Row 5 & Row 6: WHAT IT CAN DO ---------- */}
       <div className="flex flex-col gap-[12px] md:gap-6 md:w-[1194px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block md:hidden w-7 h-[2px] bg-[#E6007E]" />
           WHAT IT CAN DO

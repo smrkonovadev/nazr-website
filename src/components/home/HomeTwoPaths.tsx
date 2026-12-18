@@ -30,7 +30,7 @@ export function HomeTwoPaths() {
         THE NAZR ECOSYSTEM
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-white md:absolute md:left-[68.7px] md:top-[67px] md:text-[64px] md:leading-[96px]`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-white md:absolute md:left-[67px] md:top-[83px] md:text-[64px] md:leading-[72px]`}
       >
         SAFETY YOUR WAY
       </h2>
@@ -42,12 +42,12 @@ export function HomeTwoPaths() {
 
       <div className="pt-2 flex flex-col gap-4 md:pt-0">
         {/* For you: 69, 236, 650 x 447 */}
-        <div className="relative flex flex-col gap-[14px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#E6007E] px-5 py-6 md:block md:p-0 md:absolute md:left-[69px] md:top-[236px] md:w-[650px] md:h-[447px]">
+        <div className="relative flex flex-col gap-[16px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#E6007E] px-5 py-6 md:block md:p-0 md:absolute md:left-[69px] md:top-[236px] md:w-[650px] md:h-[447px]">
           <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-white md:absolute md:left-[31.3px] md:top-[31px]`}>
             01 / SHOP
           </p>
           <h3
-            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[31px] md:top-[37px] md:text-[96px] md:leading-[145px] md:whitespace-nowrap`}
+            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[31px] md:top-[63px] md:text-[96px] md:leading-[96px] md:whitespace-nowrap`}
           >
             FOR YOU
           </h3>
@@ -68,12 +68,12 @@ export function HomeTwoPaths() {
         </div>
 
         {/* For your organisation: 734, 236, 645 x 447 */}
-        <div className="relative flex flex-col gap-[14px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#252525] px-5 py-6 md:block md:p-0 md:absolute md:left-[734px] md:top-[236px] md:w-[645px] md:h-[447px]">
+        <div className="relative flex flex-col gap-[16px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#252525] px-5 py-6 md:block md:p-0 md:absolute md:left-[734px] md:top-[236px] md:w-[645px] md:h-[447px]">
           <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[31.6px] md:top-[31px]`}>
             02 / FOR BUSINESSES
           </p>
           <h3
-            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[59.7px] md:text-[64px] md:leading-[73px] md:whitespace-nowrap`}
+            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[63px] md:text-[64px] md:leading-[73px] md:whitespace-nowrap`}
           >
             FOR YOUR
             <br />

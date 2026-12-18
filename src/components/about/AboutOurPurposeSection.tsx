@@ -31,14 +31,14 @@ export function AboutOurPurposeSection() {
   return (
     <section
       aria-labelledby="our-purpose-heading"
-      className="w-full bg-[#E6007E] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[682px] md:p-[120px] md:gap-[40px]"
+      className="w-full bg-[#E6007E] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Header Block ---------- */}
-      <div className="flex flex-col items-start gap-[14px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:gap-4 md:w-[1200px]">
+      <div className="flex flex-col items-start gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
+          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-white`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-white" />
           OUR PURPOSE
         </p>
 

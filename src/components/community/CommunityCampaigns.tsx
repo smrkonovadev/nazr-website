@@ -8,7 +8,7 @@ export function CommunityCampaigns() {
       className="w-full bg-[#252525] px-4 py-10 text-white sm:px-8 md:py-14 lg:px-[120px]"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-8 flex flex-col gap-3 md:mb-8 md:gap-4">
+        <div className="mb-8 flex flex-col gap-[16px] md:mb-8">
           <Eyebrow>Our Campaigns</Eyebrow>
           <h2
             id="community-campaigns-heading"
@@ -21,9 +21,9 @@ export function CommunityCampaigns() {
           </p>
         </div>
 
-        <ul className="m-0 grid list-none grid-cols-1 justify-items-center gap-8 p-0 md:grid-cols-2 md:items-start md:gap-6 lg:gap-8">
+        <ul className="mx-auto m-0 grid w-full max-w-[960px] list-none grid-cols-1 justify-items-center gap-8 p-0 md:grid-cols-2 md:items-start md:gap-8 lg:gap-12">
           {CAMPAIGNS.map((campaign, index) => (
-            <li key={campaign.name} className="w-full max-w-[320px]">
+            <li key={campaign.name} className="w-full max-w-[400px]">
               <CampaignTile campaign={campaign} index={index} />
             </li>
           ))}
@@ -35,20 +35,26 @@ export function CommunityCampaigns() {
 
 function CampaignTile({ campaign, index }: { campaign: Campaign; index: number }) {
   return (
-    <article className="group">
-      <div className="overflow-hidden rounded-[20px] bg-[#171717] ring-1 ring-white/10 transition-colors group-hover:ring-[#E6007E]/70 sm:rounded-[24px]">
-        <video
-          className="block aspect-[9/16] w-full object-cover"
-          controls
-          playsInline
-          preload="metadata"
-          aria-label={`${campaign.name} campaign video`}
-        >
-          <source src={campaign.videoUrl} type="video/mp4" />
-          Your browser does not support embedded videos.
-        </video>
+    <article className="campaign-video-card group">
+      <div className="relative isolate mx-auto w-full max-w-[292px] rounded-[28px] border border-white/10 bg-white/[0.035] p-[2px] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-2 -z-10 rounded-[32px] bg-[conic-gradient(from_0deg,rgba(255,31,142,0.42),rgba(236,72,153,0.2),rgba(124,58,237,0.32),rgba(255,31,142,0.42))] opacity-30 blur-2xl transition-[filter,transform] duration-700 motion-safe:animate-[pulse_5s_ease-in-out_infinite] motion-reduce:animate-none group-hover:scale-[1.03] group-hover:brightness-125"
+        />
+        <div className="relative aspect-[9/16] max-h-[520px] w-full overflow-hidden rounded-[26px] bg-[#09090b]">
+          <video
+            className="block size-full object-cover"
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`${campaign.name} campaign video`}
+          >
+            <source src={campaign.videoUrl} type="video/mp4" />
+            Your browser does not support embedded videos.
+          </video>
+        </div>
       </div>
-      <div className="mt-3 flex items-start gap-3 sm:mt-4 sm:gap-4">
+      <div className="mx-auto mt-5 flex w-full max-w-[292px] items-start gap-3 sm:gap-4">
         <span
           aria-hidden="true"
           className={`${INTER} mt-0.5 shrink-0 text-xs font-semibold tracking-[0.2em] text-[#EC008C]`}

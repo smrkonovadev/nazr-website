@@ -36,8 +36,8 @@ const CATEGORIES: { title: string; text: string; mobileText: string; icon: Lucid
 
 export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void }) {
   return (
-    <section aria-labelledby="help-categories-heading" className={`${INTER} w-full bg-[#111111] px-4 py-14 md:px-[120px] md:py-24`}>
-      <div className="flex flex-col gap-3 md:gap-4">
+    <section aria-labelledby="help-categories-heading" className={`${INTER} w-full bg-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
+      <div className="flex flex-col gap-4">
         <Eyebrow>Find what you need</Eyebrow>
         <h2 id="help-categories-heading" className={`${ANTON} m-0 text-[40px] leading-none text-white md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
           WHAT DO YOU NEED HELP WITH?
@@ -73,7 +73,7 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
       </ul>
 
       {/* Desktop: four tiles */}
-      <ul className="m-0 mt-12 hidden list-none grid-cols-4 gap-5 p-0 md:grid">
+      <ul className="m-0 mt-8 hidden list-none grid-cols-4 gap-5 p-0 md:grid">
         {CATEGORIES.map((c, i) => (
           <li key={c.title}>
             <button

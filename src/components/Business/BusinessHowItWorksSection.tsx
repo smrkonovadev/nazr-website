@@ -92,12 +92,12 @@ export function BusinessHowItWorksSection() {
   return (
     <section
       aria-labelledby="how-it-works-heading"
-      className="w-full bg-white text-[#111111] opacity-100 px-[16px] py-[48px] flex flex-col items-stretch md:items-center gap-[24px] md:w-[1440px] md:min-h-[1079px] md:p-[120px] md:gap-[56px]"
+      className="w-full bg-white text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Header ---------- */}
       <div className="flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 md:mb-1 flex items-center md:justify-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 mb-4 flex items-center md:justify-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           HOW IT WORKS

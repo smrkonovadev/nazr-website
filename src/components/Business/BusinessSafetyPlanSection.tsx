@@ -251,14 +251,14 @@ export function BusinessSafetyPlanSection() {
     <section
       id="safety-plan-quiz"
       aria-labelledby="safety-plan-heading"
-      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-[48px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[1554px] md:p-[120px] md:gap-[56px]"
+      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Row 1: Intro Left + Interactive Quiz Card Right ---------- */}
       <div className="flex flex-col gap-[24px] md:w-[1200px] md:h-[644px] md:flex-row md:items-start md:gap-[64px]">
         {/* Left Column */}
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1 md:min-w-0">
           <p
-            className={`${INTER} m-0 flex items-center gap-[12px] md:w-[233px] md:h-[14px] opacity-100 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] opacity-100 font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C] shrink-0" />
             BUILD YOUR SAFETY PLAN

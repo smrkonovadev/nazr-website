@@ -4,6 +4,7 @@ import { Header } from "@/components/ui/Header";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
 import { BlogArticle } from "@/components/blog/article/BlogArticle";
 import { POSTS, SITE_URL, getPost } from "@/components/blog/posts";
+import { ArticleAccessGate } from "@/components/resources/ArticleAccessGate";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -45,7 +46,7 @@ export default async function ResourceArticlePage({ params }: Params) {
     <main className="flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler bgColor="#111111">
         <Header />
-        <BlogArticle post={post} basePath="/resources" />
+        <ArticleAccessGate slug={post.slug}><BlogArticle post={post} basePath="/resources" /></ArticleAccessGate>
       </DesktopScaler>
     </main>
   );

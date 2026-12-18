@@ -40,8 +40,7 @@ export function CommunityInitiatives() {
       aria-labelledby="community-initiatives-heading"
       className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-10 text-white md:gap-8 md:px-[120px] md:py-14"
     >
-      {/* The 1.5 line-height adds 16px above the caps, so the box gap is 0 on desktop for a 16px visual gap. */}
-      <div className="flex flex-col gap-4 md:gap-0">
+      <div className="flex flex-col gap-[16px]">
         <Eyebrow>What We Stand For</Eyebrow>
         <h2 id="community-initiatives-heading" className={`${H2} md:w-[552px] md:leading-[1.1]`}>
           <span className="block">CREATING AWARENESS.</span>
@@ -94,7 +93,7 @@ export function CommunityInitiatives() {
           id="initiative-panel"
           role="tabpanel"
           aria-labelledby={`initiative-tab-${active}`}
-          className="flex min-w-0 flex-col gap-3 md:flex-1 md:gap-5"
+          className="flex min-w-0 flex-col md:flex-1"
         >
           <div className="relative h-[208px] w-full overflow-hidden rounded-[12px] md:h-[400px] md:rounded-[24px]">
             {/* All photos stay mounted so switching tabs is a cross-fade, not a fresh load. */}
@@ -118,8 +117,8 @@ export function CommunityInitiatives() {
               />
             ))}
           </div>
-          <h3 className={`${ANTON} m-0 text-[24px] leading-none text-white md:text-[32px]`}>{current.title}</h3>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/72 md:w-[600px] md:text-[16px] md:leading-[1.6] md:text-[#BDBDBD]`}>
+          <h3 className={`${ANTON} mb-0 mt-3 text-[24px] leading-none text-white md:mt-4 md:text-[32px]`}>{current.title}</h3>
+          <p className={`${INTER} mb-0 mt-3 text-[14px] leading-[1.5] text-white/72 md:mt-4 md:w-full md:max-w-[600px] md:text-[16px] md:leading-[1.6] md:text-[#BDBDBD]`}>
             {current.body}
           </p>
         </div>

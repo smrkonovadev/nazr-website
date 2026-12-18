@@ -29,12 +29,12 @@ export function BusinessHero() {
       aria-labelledby="business-hero-heading"
       className="relative w-full bg-[#111111] text-white overflow-hidden flex flex-col"
     >
-      <div className="w-full pt-[24px] pr-[16px] pb-[48px] pl-[16px] md:h-[723px] md:px-[120px] md:py-[35px] md:flex md:items-center">
-        <div className="flex flex-col gap-[20px] max-w-[361px] mx-auto md:max-w-none md:w-[1200px] md:h-[653px] md:mx-auto md:flex-row md:items-center md:gap-[64px]">
+      <div className="w-full px-[16px] py-10 md:px-[120px] md:py-14 md:flex md:items-center">
+        <div className="flex flex-col gap-[20px] max-w-[361px] mx-auto md:max-w-none md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-10 lg:gap-14">
         {/* ---------- Left Column: Copy, CTAs & Sector Tags ---------- */}
         <div className="order-2 md:order-1 flex flex-col items-start gap-[16px] md:gap-0 md:flex-1 md:min-w-0">
           <p
-            className={`${INTER} m-0 md:mb-4 flex items-center gap-3 text-[12px] leading-[1.2] font-medium md:font-semibold tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[12px] leading-[16px] font-medium md:font-semibold tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             <span>
@@ -134,7 +134,7 @@ export function BusinessHero() {
         </div>
 
         {/* ---------- Right Column: Hero Photo Card ---------- */}
-        <div className="order-1 md:order-2 relative w-full h-[360px] pb-[12px] pl-[12px] pt-0 pr-0 rounded-[12px] md:mx-0 md:w-[473px] md:h-[620px] md:max-w-none shrink-0 md:aspect-[473/620] md:rounded-[24px] md:p-[24px] opacity-100 overflow-hidden flex flex-col justify-end">
+        <div className="order-1 md:order-2 relative w-full h-[360px] pb-[12px] pl-[12px] pt-0 pr-0 rounded-[12px] md:mx-0 md:w-[473px] md:h-[520px] md:max-w-none shrink-0 md:rounded-[24px] md:p-[24px] opacity-100 overflow-hidden flex flex-col justify-end">
           <Image
             src={HERO_IMAGE}
             alt={HERO_ALT}

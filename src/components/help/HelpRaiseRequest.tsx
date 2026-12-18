@@ -14,20 +14,20 @@ export function HelpRaiseRequest() {
     <section
       id={SECTION.request}
       aria-labelledby="raise-request-heading"
-      className={`${INTER} hidden w-full scroll-mt-4 bg-white text-[#111111] md:block md:px-[120px] md:pt-[45px] md:pb-12`}
+      className={`${INTER} hidden w-full scroll-mt-4 bg-white text-[#111111] md:block md:px-[120px] md:py-10`}
     >
-      <p className="m-0 flex items-center gap-3 text-[12px] leading-[15px] font-bold uppercase text-[#E6007E]">
+      <p className="m-0 flex items-center gap-[16px] text-[12px] leading-[16px] font-bold uppercase text-[#E6007E]">
         <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
         Report a problem
       </p>
-      <h2 id="raise-request-heading" className={`${ANTON} m-0 mt-3 text-[40px] leading-[0.95] md:mt-4 md:text-[64px]`}>
+      <h2 id="raise-request-heading" className={`${ANTON} m-0 mt-4 text-[40px] leading-[0.95] md:text-[64px]`}>
         RAISE A REQUEST.
       </h2>
       <p className="m-0 mt-3 text-[16px] leading-[1.2] text-[#5C5C5C] md:mt-[6px]">
         Something not right with your order? We&apos;re here to help.
       </p>
 
-      <div className="mt-6 flex flex-col gap-4 md:flex-row">
+      <div className="mt-6 flex flex-col items-stretch gap-4 md:flex-row">
         <div className="flex flex-col gap-5 rounded-[20px] bg-[#F4F4F4] p-6 md:h-[128px] md:w-[720px] md:flex-row md:items-center md:justify-between md:gap-6 md:py-0">
           <div className="flex items-start gap-4 md:self-start md:pt-6">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-[#E6007E] text-white">

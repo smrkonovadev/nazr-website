@@ -35,10 +35,12 @@ export function CommunityStayConnected() {
       aria-labelledby="community-stay-heading"
       className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-14 text-white md:h-[671px] md:gap-10 md:p-[120px]"
     >
-      <Eyebrow>Stay in the Loop</Eyebrow>
-      <h2 id="community-stay-heading" className={`${H2} text-center md:leading-[0.95] md:whitespace-nowrap`}>
-        KEEP THE CONVERSATION GOING.
-      </h2>
+      <div className="flex flex-col items-center gap-[16px]">
+        <Eyebrow>Stay in the Loop</Eyebrow>
+        <h2 id="community-stay-heading" className={`${H2} text-center md:leading-[0.95] md:whitespace-nowrap`}>
+          KEEP THE CONVERSATION GOING.
+        </h2>
+      </div>
       <ul className="m-0 grid w-full list-none grid-cols-2 gap-2 p-0 md:flex md:gap-4">
         {Array.from({ length: SLOTS }, (_, i) => {
           const post = posts?.[i];

@@ -89,7 +89,7 @@ function HeroPicture() {
         srcSet={mobileSrcSet}
         loading="eager"
         fetchPriority="high"
-        className="object-cover object-center"
+        className="object-cover object-[38%_25%] md:object-[45%_20%]"
       />
     </picture>
   );
@@ -119,7 +119,7 @@ export function HomeHero() {
             SHOP • STYLE • STAY SAFE
           </p>
           <h1
-            className={`${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[245px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
+            className={`${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
           >
             <span className="block text-white">The world stares.</span>
             <span className="block text-[#E6007E] md:ml-[1px]">Stare back.</span>

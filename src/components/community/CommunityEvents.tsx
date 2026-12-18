@@ -10,8 +10,7 @@ export function CommunityEvents() {
       aria-labelledby="community-events-heading"
       className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-10 text-[#111111] md:gap-8 md:px-[120px] md:py-14"
     >
-      {/* The 1.5 line-height adds 16px above the caps, so the box gap is 0 on desktop for a 16px visual gap. */}
-      <div className="flex flex-col gap-4 md:gap-0">
+      <div className="flex flex-col gap-[16px]">
         <Eyebrow>Where We Connect</Eyebrow>
         <h2 id="community-events-heading" className={`${H2} md:w-[1000px] md:leading-[1.1]`}>
           REAL CONVERSATIONS. REAL CONNECTIONS.

@@ -32,14 +32,14 @@ export function AboutFoundersSection() {
   return (
     <section
       aria-labelledby="about-founders-heading"
-      className="w-full bg-white md:bg-[#F5F5F5] text-[#111111] opacity-100 py-[48px] px-[16px] flex flex-col items-center gap-[24px] md:w-[1440px] md:min-h-[707px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-white md:bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] md:max-w-none md:w-[1100px] md:min-h-[91px] flex flex-col items-start text-left md:items-center md:text-center gap-[14px] md:gap-[16px] opacity-100">
+      <div className="w-full max-w-[361px] md:max-w-none md:w-[1100px] flex flex-col items-start text-left md:items-center md:text-center gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
           THE PEOPLE BEHIND THE BRAND
         </p>
 

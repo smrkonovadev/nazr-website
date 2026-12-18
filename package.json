@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "copy:dotlottie-wasm": "node scripts/copy-dotlottie-wasm.mjs",
+    "postinstall": "npm run copy:dotlottie-wasm",
+    "predev": "npm run copy:dotlottie-wasm",
+    "prebuild": "npm run copy:dotlottie-wasm",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

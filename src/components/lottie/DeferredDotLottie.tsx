@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import type { DotLottie } from "@lottiefiles/dotlottie-react";
+import { initializeLottie, warnOnce } from "./runtime";
 
 type LottieData = ArrayBuffer | Record<string, unknown>;
 
@@ -11,16 +12,16 @@ type LottieData = ArrayBuffer | Record<string, unknown>;
 // unmounting it (page change, hot reload) never aborts a fetch: dotlottie-web logs every aborted
 // fetch as "Failed to load animation data from URL ... AbortError".
 const lottieCache = new Map<string, Promise<LottieData>>();
+const failedPlayers = new Set<string>();
 
 function loadLottie(src: string): Promise<LottieData> {
   let pending = lottieCache.get(src);
   if (!pending) {
-    pending = fetch(src).then((res) => {
+    pending = fetch(src, { signal: AbortSignal.timeout(15000) }).then((res) => {
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       return src.endsWith(".json") ? res.json() : res.arrayBuffer();
     });
-    // Let a failed download be retried by the next mount.
-    pending.catch(() => lottieCache.delete(src));
+    // Keep failures cached as well, so a later mount cannot restart a failed request.
     lottieCache.set(src, pending);
   }
   return pending;
@@ -46,7 +47,7 @@ export function DeferredDotLottie({
   loop = true,
   className = "w-full h-full object-contain",
   containerClassName = "w-full h-full relative flex items-center justify-center",
-  fallbackImage,
+  fallbackImage = "/images/new8.webp",
   fallbackAlt = "Animation preview",
   fallbackClassName = "object-contain",
   isActive = true,
@@ -57,18 +58,28 @@ export function DeferredDotLottie({
 }: DeferredDotLottieProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const dotLottieRef = useRef<DotLottie | null>(null);
-  const [isReady, setIsReady] = useState(false);
+  const [readySrc, setReadySrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<{ src: string; data: LottieData } | null>(null);
   const isInViewRef = useRef(false);
+  const listenersRef = useRef<(() => void) | null>(null);
+  const callbacksRef = useRef({ isActive, onDurationMeasured, dotLottieRefCallback });
+
+  useEffect(() => {
+    callbacksRef.current = { isActive, onDurationMeasured, dotLottieRefCallback };
+  }, [isActive, onDurationMeasured, dotLottieRefCallback]);
 
   useEffect(() => {
     let cancelled = false;
-    loadLottie(src)
+    if (failedPlayers.has(src)) return;
+    initializeLottie()
+      .then(() => loadLottie(src))
       .then((data) => {
         if (!cancelled) setLoaded({ src, data });
       })
       .catch((err) => {
-        if (!cancelled) console.warn(`Could not load animation ${src}:`, err);
+        warnOnce(err);
+        if (!cancelled) setFailedSrc(src);
       });
     return () => {
       cancelled = true;
@@ -76,38 +87,53 @@ export function DeferredDotLottie({
   }, [src]);
   const data = loaded?.src === src ? loaded.data : null;
 
-  // Sync internal ref and user callback
+  // Stable across playback/callback changes; detach listeners before replacing a player.
   const handleDotLottieRef = useCallback(
     (instance: DotLottie | null) => {
+      if (dotLottieRef.current === instance) return;
+      listenersRef.current?.();
+      listenersRef.current = null;
       dotLottieRef.current = instance;
-      if (dotLottieRefCallback) {
-        dotLottieRefCallback(instance);
-      }
+      callbacksRef.current.dotLottieRefCallback?.(instance);
 
       if (instance) {
-        const handleReadyOrLoad = () => {
-          setIsReady(true);
-          if (instance.duration && instance.duration > 0 && onDurationMeasured) {
-            onDurationMeasured(instance.duration);
+        const handleLoad = () => {
+          if (!instance.isLoaded) return;
+          setReadySrc(src);
+          if (instance.duration > 0) {
+            callbacksRef.current.onDurationMeasured?.(instance.duration);
           }
 
           // If already in view and active, play now
-          if (isInViewRef.current && isActive) {
+          if (isInViewRef.current && callbacksRef.current.isActive) {
             instance.play();
           } else {
             instance.pause();
           }
         };
 
-        instance.addEventListener("ready", handleReadyOrLoad);
-        instance.addEventListener("load", handleReadyOrLoad);
+        const handleError = (event: unknown) => {
+          failedPlayers.add(src);
+          setFailedSrc(src);
+          setReadySrc(null);
+          instance.pause();
+          warnOnce(event);
+        };
+        instance.addEventListener("load", handleLoad);
+        instance.addEventListener("loadError", handleError);
+        instance.addEventListener("renderError", handleError);
+        listenersRef.current = () => {
+          instance.removeEventListener("load", handleLoad);
+          instance.removeEventListener("loadError", handleError);
+          instance.removeEventListener("renderError", handleError);
+        };
 
-        if (instance.isLoaded || instance.isReady) {
-          handleReadyOrLoad();
+        if (instance.isLoaded) {
+          handleLoad();
         }
       }
     },
-    [isActive, onDurationMeasured, dotLottieRefCallback]
+    [src]
   );
 
   // Each Lottie instance has its OWN dedicated IntersectionObserver instance
@@ -155,7 +181,7 @@ export function DeferredDotLottie({
   return (
     <div ref={containerRef} className={containerClassName}>
       {/* Underlying lightweight placeholder: only shown before Lottie is ready */}
-      {fallbackImage && !isReady && (
+      {fallbackImage && (readySrc !== src || failedSrc === src) && (
         <div className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none">
           <Image
             unoptimized
@@ -169,7 +195,7 @@ export function DeferredDotLottie({
       )}
 
       {/* WASM Lottie Player initialized with autoplay: false, once its file has downloaded */}
-      {data && (
+      {data && failedSrc !== src && !failedPlayers.has(src) && (
         <DotLottieReact
           key={src}
           data={data}

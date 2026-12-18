@@ -189,9 +189,9 @@ export function OrgResources() {
     <section
       id="organisations"
       aria-labelledby="org-heading"
-      className="flex w-full flex-col gap-8 bg-[#F5F5F5] px-4 py-14 md:flex-row md:items-start md:gap-[72px] md:p-[120px]"
+      className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 pt-6 pb-10 md:flex-row md:items-start md:gap-14 md:px-[120px] md:pt-8 md:pb-14"
     >
-      <div className="flex flex-col items-start gap-4 md:w-[460px] md:shrink-0 md:gap-[22px]">
+      <div className="flex flex-col items-start gap-4 md:w-[460px] md:shrink-0 md:gap-5">
         <div className="flex flex-col items-start gap-4">
           <Eyebrow>Resources for Organisations</Eyebrow>
           <h2 id="org-heading" className={`${ANTON} m-0 text-[40px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>
@@ -201,7 +201,7 @@ export function OrgResources() {
         <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
           Approved materials for colleges, companies and institutions.
         </p>
-        <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-[22px]">
+        <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-3">
           {ORG_RESOURCES.map((r) => (
             <li key={r} className={`${INTER} flex items-center gap-3 text-[14px] leading-[1.3] text-[#111111] md:text-[16px] md:leading-[1.6]`}>
               <Check aria-hidden="true" size={18} strokeWidth={2} className="shrink-0 text-[#E6007E]" />

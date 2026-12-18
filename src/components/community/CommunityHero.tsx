@@ -15,7 +15,7 @@ export function CommunityHero() {
           when the column is bottom-aligned with the photo. Mobile order and gaps are unchanged. */}
       <div className="max-md:contents md:flex md:items-end md:gap-12">
         <div className="flex flex-col items-start gap-4 max-md:order-3 md:w-[645px] md:shrink-0 md:gap-7">
-          <div className="flex flex-col items-start gap-4">
+          <div className="flex flex-col items-start gap-[16px]">
             <Eyebrow>The NAZR Community</Eyebrow>
             <h1
               id="community-hero-heading"

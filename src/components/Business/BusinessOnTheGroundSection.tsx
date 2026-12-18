@@ -62,13 +62,13 @@ export function BusinessOnTheGroundSection() {
   return (
     <section
       aria-labelledby="on-the-ground-heading"
-      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-[48px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[1347px] md:p-[120px] md:gap-[56px]"
+      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 md:mb-4 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ON THE GROUND

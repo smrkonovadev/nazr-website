@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { X } from "lucide-react";
+import { ResourceAccessForm } from "./ResourceAccessForm";
 import { ANTON, Arrow, INTER, TEXT_LINK, TOPIC_TAG } from "./ui";
 
 // "03 Latest Blogs" (Figma 426:18764, mobile 426:19765): category filters and a three-column card grid
 // (one column of white cards on mobile).
-// Each card opens the article's own page; full articles never sit on this page.
+// Article access requests open in a dialog so the listing and selected filter stay in place.
 
 export type CardPost = {
   slug: string;
@@ -23,12 +26,9 @@ export type CardPost = {
 
 export type Filter = { slug: string; label: string };
 
-function BlogCard({ post }: { post: CardPost }) {
+function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: CardPost) => void }) {
   return (
-    <Link
-      href={`/resources/${post.slug}`}
-      className="group flex flex-col gap-3 rounded-[14px] bg-white px-3 pt-3 pb-5 md:gap-4 md:rounded-none md:bg-transparent md:p-0"
-    >
+    <article className="group flex h-full min-w-0 flex-col gap-3 overflow-hidden rounded-[14px] bg-white px-3 pt-3 pb-5 md:gap-4 md:rounded-none md:bg-transparent md:p-0">
       <div className="relative h-[200px] w-full overflow-hidden rounded-[12px] bg-[#E2E2E2] md:h-[260px] md:rounded-[16px]">
         <Image
           src={post.image}
@@ -46,22 +46,38 @@ function BlogCard({ post }: { post: CardPost }) {
           {post.readTime}
         </span>
       </div>
-      <h3 className={`${ANTON} m-0 text-[24px] leading-none uppercase text-[#111111] md:text-[28px] md:leading-[1.1] md:text-[#333333]`}>
+      <h3 className={`${ANTON} m-0 min-h-[2.2em] text-[24px] leading-none uppercase text-[#111111] md:text-[28px] md:leading-[1.1] md:text-[#333333]`}>
         {post.title}
       </h3>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
+      <p className={`${INTER} m-0 flex-1 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
         {post.excerpt}
       </p>
-      <span className={TEXT_LINK}>
+      <button type="button" onClick={() => onReadMore(post)} className={`${TEXT_LINK} self-start`}>
         Read More
         <Arrow className="transition-transform group-hover:translate-x-0.5" />
-      </span>
-    </Link>
+      </button>
+    </article>
   );
 }
 
 export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; filters: Filter[]; initial: string }) {
   const [active, setActive] = useState(initial);
+  const [selectedPost, setSelectedPost] = useState<CardPost | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!selectedPost) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedPost(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [selectedPost]);
 
   // "All" leaves out the featured article shown above; a category shows every article in it.
   const shown = active === "all" ? posts.filter((p) => !p.featured) : posts.filter((p) => p.category === active);
@@ -96,13 +112,29 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
           })}
         </div>
       )}
-      <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-[14px] p-0 md:grid-cols-3 md:gap-y-12">
+      <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-[14px] p-0 md:grid-cols-3 md:gap-y-8">
         {shown.map((post) => (
           <li key={post.slug} className="min-w-0">
-            <BlogCard post={post} />
+          <BlogCard post={post} onReadMore={setSelectedPost} />
           </li>
         ))}
       </ul>
+      {selectedPost && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/60 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedPost(null); }}>
+          <div role="dialog" aria-modal="true" aria-label={`Get ${selectedPost.topic.toUpperCase()} Resources`} className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[668px] flex-col gap-2 overflow-y-auto">
+            <button type="button" aria-label="Close access request" onClick={() => setSelectedPost(null)} className="flex size-10 shrink-0 self-end items-center justify-center rounded-full bg-white text-[#111111] shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6007E]">
+              <X size={20} />
+            </button>
+            <ResourceAccessForm
+              slug={selectedPost.slug}
+              category={selectedPost.topic}
+              title={selectedPost.title}
+              onSuccess={() => router.push(`/resources/${encodeURIComponent(selectedPost.slug)}`)}
+            />
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }

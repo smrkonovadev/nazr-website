@@ -8,7 +8,7 @@ export function CommunityStories() {
       className="w-full bg-[#111111] px-4 py-10 text-white sm:px-6 md:px-[clamp(48px,8.33vw,120px)] md:py-14"
     >
       <div className="mx-auto flex max-w-[1440px] flex-col">
-        <header className="mb-6 flex flex-col gap-3 md:mb-6 md:gap-2">
+        <header className="mb-6 flex flex-col gap-[16px] md:mb-6">
           <Eyebrow className="md:text-[#E6007E]! md:[&>span]:bg-[#E6007E]!">
             Voices of the Community
           </Eyebrow>

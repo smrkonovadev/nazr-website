@@ -153,7 +153,7 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
   footnote: "Does not detect substances.",
   views: [
     { label: "Pack", kind: "product", src: SIP_CHECK.image, alt: "Sip Check drink cover" },
-    { label: "On a glass", kind: "cutout", src: "/SIPCHECK/dsd.png", alt: "Glasses sealed with Sip Check covers" },
+    { label: "On a glass", kind: "cutout", src: "/SIPCHECK/glasses-with-sip-check.png", alt: "Four drinks sealed with pink and purple Sip Check covers" },
     { label: "In hand", kind: "photo", src: "/shoppagehero/2.webp", alt: "Friends holding drinks covered with Sip Check", position: "50% 30%" },
     { label: "Pack of 11", kind: "cutout", src: "/SIPCHECK/dsf.png", alt: "Sip Check pack with its covers" },
   ],

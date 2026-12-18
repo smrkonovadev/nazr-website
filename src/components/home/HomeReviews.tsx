@@ -42,7 +42,7 @@ export function HomeReviews() {
         CUSTOMER REVIEWS
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[72px] md:top-[58px] md:text-[64px] md:leading-[96px]`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[72px] md:top-[74px] md:text-[64px] md:leading-[80px]`}
       >
         WHAT WOMEN ARE SAYING.
       </h2>
@@ -105,14 +105,14 @@ export function HomeReviews() {
       <div className="relative bg-[#111111] rounded-[10px] p-5 flex flex-col gap-[10px] md:p-0 md:block md:absolute md:left-[72px] md:top-[578px] md:w-[1296px] md:h-[116px]">
         <div className="md:absolute md:left-[28px] md:top-[17px]">
           <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C]`}>SAFETY PARTNER</p>
-          <p className={`${INTER} m-0 mt-[10px] text-[24px] leading-[29px] font-bold text-white md:mt-[14px] md:text-[26px] md:leading-[31px]`}>
+          <p className={`${INTER} m-0 mt-[16px] text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>
             Jai Hind College, Mumbai
           </p>
         </div>
         <span aria-hidden="true" className="hidden md:block absolute left-[748px] top-[23px] w-px h-[70px] bg-[#555555]" />
         <div className="flex items-center gap-4 pt-[6px] md:block md:pt-0">
           <p
-            className={`${ANTON} relative -top-[2.4px] m-0 w-[74px] shrink-0 text-[28px] leading-[37px] text-white md:w-auto md:absolute md:left-[797px] md:top-[10px] md:text-[64px] md:leading-[96px]`}
+            className={`${ANTON} relative -top-[2.4px] m-0 w-[74px] shrink-0 text-[28px] leading-[37px] text-white md:w-auto md:absolute md:left-[797px] md:top-[10px] md:text-[64px] md:leading-[80px]`}
           >
             4.95/5
           </p>

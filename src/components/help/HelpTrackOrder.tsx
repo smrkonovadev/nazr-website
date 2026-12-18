@@ -39,14 +39,14 @@ export function HelpTrackOrder() {
     <section
       id={SECTION.track}
       aria-labelledby="track-heading"
-      className={`${INTER} w-full scroll-mt-4 bg-[#111111] text-white px-4 py-14 md:bg-[#F5F5F5] md:text-[#111111] md:px-[120px] md:py-24`}
+      className={`${INTER} w-full scroll-mt-4 bg-[#111111] text-white px-4 py-10 md:bg-[#F5F5F5] md:text-[#111111] md:px-[120px] md:py-14`}
     >
-      <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-5">
-        <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white md:p-4">
-          <Icon icon={Package} size={32} className="md:size-7" />
-        </span>
-        <div className="flex flex-col gap-3 md:gap-4">
-          <Eyebrow>Order Support</Eyebrow>
+      <div className="flex flex-col items-start gap-4">
+        <Eyebrow>Order Support</Eyebrow>
+        <div className="flex items-center gap-4 md:gap-5">
+          <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white md:p-4">
+            <Icon icon={Package} size={32} className="md:size-7" />
+          </span>
           <h2 id="track-heading" className={`${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             WHERE&apos;S YOUR NAZR ORDER?
           </h2>
@@ -58,7 +58,7 @@ export function HelpTrackOrder() {
       </p>
 
       <form
-        className="mt-6 flex flex-col gap-3 md:mt-12 md:flex-row md:items-center md:rounded-full md:border md:border-[#E2E2E2] md:bg-white md:p-3"
+        className="mt-6 flex flex-col gap-3 md:mt-8 md:flex-row md:items-center md:rounded-full md:border md:border-[#E2E2E2] md:bg-white md:p-3"
         onSubmit={(e) => {
           e.preventDefault();
           const text = `Hi NAZR, please share the status of my order.\nOrder ID: ${orderId.trim()}\nPhone or email: ${contact.trim()}`;
@@ -108,7 +108,7 @@ export function HelpTrackOrder() {
       </ul>
 
       {/* Desktop: four notes and the marketplace note */}
-      <ul className="m-0 mt-12 hidden list-none grid-cols-4 gap-4 p-0 md:grid">
+      <ul className="m-0 mt-8 hidden list-none grid-cols-4 gap-4 p-0 md:grid">
         {NOTES.map((n) => (
           <li key={n.title} className="flex flex-col gap-2 rounded-[16px] bg-white px-[18px] py-4">
             <p className="m-0 flex items-center gap-2 text-[15px] leading-[1.2] font-semibold">
@@ -120,7 +120,7 @@ export function HelpTrackOrder() {
         ))}
       </ul>
 
-      <p className="m-0 mt-12 hidden items-center gap-3 rounded-[14px] bg-[#111111] px-5 py-4 text-[14px] leading-[1.55] text-white md:flex">
+      <p className="m-0 mt-8 hidden items-center gap-3 rounded-[14px] bg-[#111111] px-5 py-4 text-[14px] leading-[1.55] text-white md:flex">
         <Icon icon={TriangleAlert} size={18} className="text-[#E6007E]" />
         Bought on Amazon or Blinkit? Please track and raise returns there. Website tracking only covers orders placed on the
         NAZR website.

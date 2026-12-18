@@ -94,15 +94,15 @@ export function AboutValuesSection() {
   return (
     <section
       aria-labelledby="about-values-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:min-h-[820px] md:px-[max(32px,calc((100vw-1600px)/2))] md:py-[88px] md:gap-[36px]"
+      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Label & Header Row ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col gap-[14px] md:w-full md:flex-row md:items-end md:justify-between opacity-100">
-        <div className="w-full md:w-[640px] flex flex-col justify-center gap-[14px] md:gap-[16px] opacity-100">
+        <div className="w-full md:w-[640px] flex flex-col justify-center gap-[16px] opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}
           >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
+            <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
             WHAT WE BELIEVE IN
           </p>
 

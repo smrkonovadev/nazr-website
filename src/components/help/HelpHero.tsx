@@ -127,10 +127,10 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
   };
 
   return (
-    <section aria-labelledby="help-heading" className={`${INTER} w-full bg-white text-[#111111] px-4 py-10 md:px-[120px] md:py-[88px]`}>
+    <section aria-labelledby="help-heading" className={`${INTER} w-full bg-white text-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-16">
-        <div className="flex flex-col items-start gap-6 md:flex-1">
-          <Eyebrow className="-mb-3 md:-mb-2">NAZR Support</Eyebrow>
+        <div className="flex flex-col items-start gap-4 md:flex-1">
+          <Eyebrow>NAZR Support</Eyebrow>
           <h1 id="help-heading" className={`${ANTON} m-0 text-[48px] leading-none md:w-[497px] md:text-[80px] md:leading-[90px]`}>
             HOW CAN WE <span className="text-[#E6007E]">HELP</span> YOU?
           </h1>

@@ -25,7 +25,7 @@ function Channel({
   external?: boolean;
 }) {
   return (
-    <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-[18px]">
+    <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-6 md:p-7">
       <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px] text-white">
         <Icon icon={icon} size={20} />
       </span>
@@ -119,10 +119,10 @@ export function HelpContact() {
   };
 
   return (
-    <section id={SECTION.contact} aria-labelledby="contact-heading" className={`${INTER} w-full scroll-mt-4 bg-[#F5F5F5] text-[#111111] px-4 py-14 md:p-[120px]`}>
+    <section id={SECTION.contact} aria-labelledby="contact-heading" className={`${INTER} w-full scroll-mt-4 bg-[#F5F5F5] text-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
       {/* Mobile: centred header and the three contact options */}
       <div className="flex flex-col gap-6 md:hidden">
-        <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex flex-col items-center gap-4 text-center">
           <Eyebrow>Need Personal Assistance?</Eyebrow>
           <h2 className={`${ANTON} m-0 text-[40px] leading-none`}>WE&apos;RE HERE TO HELP.</h2>
           <p className="m-0 text-[14px] leading-[1.5] text-[#111111]/64">
@@ -158,9 +158,9 @@ export function HelpContact() {
         </ul>
       </div>
 
-      <div className="mt-6 flex flex-col md:mt-0 md:flex-row md:items-start md:gap-16">
+      <div className="mt-6 flex flex-col md:mt-0 md:grid md:grid-cols-[440px_minmax(0,1fr)] md:items-stretch md:gap-16">
         {/* Desktop: heading and channels beside the form */}
-        <div className="hidden flex-col items-start gap-5 md:flex md:w-[440px] md:shrink-0">
+        <div className="hidden flex-col items-stretch justify-between gap-5 md:flex md:w-[440px] md:shrink-0">
           <div className="flex flex-col items-start gap-4">
             <Eyebrow>Contact Us</Eyebrow>
             <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
@@ -181,7 +181,7 @@ export function HelpContact() {
         <form
           id="contact-form"
           onSubmit={submit}
-          className="flex scroll-mt-4 flex-col gap-4 rounded-[16px] bg-white px-5 py-6 md:flex-1 md:gap-[18px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9"
+          className="flex scroll-mt-4 flex-col gap-4 rounded-[16px] bg-white p-6 md:flex-1 md:gap-[18px] md:rounded-[24px] md:p-7"
         >
           <h3 className="m-0 text-[18px] leading-[1.3] font-bold md:text-[22px]">Send us a message</h3>
           <div className="flex flex-col gap-4 md:flex-row">

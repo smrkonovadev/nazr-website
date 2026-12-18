@@ -42,14 +42,14 @@ export function AboutHowItStartedSection() {
   return (
     <section
       aria-labelledby="how-it-started-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[48px] px-[16px] flex flex-col items-center gap-[24px] md:w-[1440px] md:min-h-[1619px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Header ---------- */}
-      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] md:min-h-[95px] flex flex-col items-start text-left md:items-center md:text-center gap-[14px] md:gap-[16px] opacity-100">
+      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-start text-left md:items-center md:text-center gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           HOW IT STARTED
         </p>
 
@@ -62,15 +62,15 @@ export function AboutHowItStartedSection() {
       </div>
 
       {/* ---------- 3 Story Chapters ---------- */}
-      <div className="flex flex-col gap-[24px] md:gap-[48px] w-full max-w-[361px] md:max-w-none md:w-[1200px]">
+      <div className="flex flex-col gap-6 md:gap-10 w-full max-w-[361px] md:max-w-none md:w-[1200px]">
         {CHAPTERS.map((item) => (
           <article
             key={item.chapter}
-            className="w-full flex flex-col gap-[16px] md:w-[1200px] md:h-[380px] md:flex-row md:items-center md:gap-[80px] opacity-100"
+            className="w-full flex flex-col gap-[16px] md:w-[1200px] md:h-[360px] md:flex-row md:items-center md:gap-10 lg:gap-14 opacity-100"
           >
             {/* Image Card */}
             <div
-              className={`relative w-full h-[240px] md:w-[560px] md:h-[380px] rounded-[12px] md:rounded-[24px] border-0 md:border md:border-black p-0 md:p-[20px] gap-[10px] overflow-hidden shrink-0 opacity-100 ${
+              className={`relative w-full h-[240px] md:w-[560px] md:h-[360px] rounded-[12px] md:rounded-[24px] border-0 md:border md:border-black p-0 md:p-[20px] gap-[10px] overflow-hidden shrink-0 opacity-100 ${
                 item.reverseDesktop ? "md:order-2" : "md:order-1"
               }`}
             >

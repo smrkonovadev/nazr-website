@@ -2,37 +2,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 
-const ABOUT_HERO_IMAGE = "/images/About/114 1.png";
+const ABOUT_HERO_IMAGE = "/images/About/about-hero-community.png";
 const ABOUT_HERO_ALT =
-  "Women conversing warmly at a NAZR community event";
+  "Women gathered around a table at a NAZR community event";
 
 export function AboutHeroSection() {
   return (
     <section
       aria-labelledby="about-hero-heading"
-      className="w-full bg-[#111111] text-white overflow-hidden pt-[16px] pr-[16px] pb-[48px] pl-[16px] md:px-[120px] md:pt-2 md:pb-12"
+      className="w-full bg-[#111111] text-white overflow-hidden px-[16px] py-10 md:px-[120px] md:py-10"
     >
-      <div className="flex flex-col gap-[24px] md:w-[1200px] md:h-[640px] md:mx-auto md:flex-row md:items-center md:gap-[64px] opacity-100">
-        {/* ---------- Left Image Container ---------- */}
-        <div className="w-full max-w-[361px] h-[380px] mx-auto rounded-[12px] p-0 bg-transparent md:mx-0 md:w-[560px] md:h-[640px] md:max-w-none shrink-0 md:rounded-[24px] md:p-[20px] md:bg-[#252525] flex items-center justify-center gap-[10px] opacity-100 overflow-hidden">
-          <div className="relative w-full h-[380px] md:w-[512px] md:h-[640px] shrink-0 rounded-[12px] md:rounded-[70px] overflow-hidden opacity-100">
-            <Image
-              src={ABOUT_HERO_IMAGE}
-              alt={ABOUT_HERO_ALT}
-              fill
-              priority
-              sizes="(max-width: 767px) 361px, 512px"
-              className="object-cover"
-            />
-          </div>
+      <div className="flex flex-col gap-[24px] md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-10 lg:gap-14 opacity-100">
+        {/* ---------- Right Image (above the copy on mobile) ---------- */}
+        <div className="relative order-1 md:order-2 w-full max-w-[361px] h-[400px] mx-auto rounded-[12px] md:mx-0 md:w-[560px] md:h-[600px] md:max-w-none shrink-0 md:rounded-[24px] overflow-hidden">
+          <Image
+            src={ABOUT_HERO_IMAGE}
+            alt={ABOUT_HERO_ALT}
+            fill
+            priority
+            sizes="(max-width: 767px) 361px, 560px"
+            className="object-cover"
+          />
         </div>
 
-        {/* ---------- Right Contents Container ---------- */}
-        <div className="flex flex-col items-start justify-center gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:gap-[24px] md:w-[576px] md:min-h-[569px] opacity-100">
+        {/* ---------- Left Contents Container ---------- */}
+        <div className="order-2 md:order-1 flex flex-col items-start justify-center gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:flex-1 md:min-w-0 opacity-100">
           <p
-            className={`${INTER} m-0 md:-mb-2 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}
           >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
+            <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
             ABOUT NAZR
           </p>
 

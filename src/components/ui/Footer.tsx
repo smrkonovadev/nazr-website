@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -97,10 +97,30 @@ const DESKTOP_SCRIM = [
 ].join(", ");
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const [footerVisible, setFooterVisible] = useState(false);
   const pathname = usePathname();
   const [contactInput, setContactInput] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [contactError, setContactError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 767px)");
+    if (reducedMotion.matches || !mobile.matches) {
+      setFooterVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setFooterVisible(true);
+      observer.disconnect();
+    }, { threshold: 0.1 });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   const handleJoin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,7 +146,7 @@ export function Footer() {
   }
 
   return (
-    <footer className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-7 md:p-0 md:h-[1412px]`}>
+    <footer ref={footerRef} className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-16 md:pb-12 md:h-[1412px] motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-none md:opacity-100 md:translate-y-0 md:blur-none md:transition-none transition-[opacity,transform,filter] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${footerVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-5 blur-[8px]"}`}>
       {/* ---------- Cinematic photo + scrim (Figma 1440 x 930.3 at the top) ---------- */}
       <div className="absolute left-0 top-0 w-full h-[580px] md:w-[1440px] md:h-[930.3px]">
         <FooterSequence alt="Rows of women in saris wearing white sunglasses, turning to stare straight ahead" />
@@ -189,8 +209,8 @@ export function Footer() {
       <div aria-hidden="true" className="hidden md:block h-px bg-[rgba(247,241,232,0.14)] md:absolute md:left-[80px] md:top-[1030px] md:w-[1280px]" />
 
       {/* ---------- Brand column ---------- */}
-      <div className="px-4 pt-9 md:m-0 md:p-0 md:static">
-        <Link href="/" aria-label="NAZR home" className="block w-fit md:absolute md:left-[80.25px] md:top-[1070.24px]">
+      <div className="flex flex-col gap-3 px-4 pt-9 md:m-0 md:p-0 md:absolute md:left-[80px] md:top-[1070px] md:w-[421px]">
+        <Link href="/" aria-label="NAZR home" className="block w-fit">
           <Image
             unoptimized
             src="/images/footer/nazr-lockup.svg"
@@ -200,19 +220,21 @@ export function Footer() {
             className="block w-[142.2px] h-auto md:w-[165.82px] md:h-[49.65px]"
           />
         </Link>
-        <p
-          className={`${INTER} m-0 mt-3 text-[14px] leading-[20.3px] text-white md:text-[15px] md:leading-[normal] md:text-[rgba(247,241,232,0.75)] md:mt-0 md:absolute md:left-[80px] md:top-[1135px] md:whitespace-nowrap`}
-        >
-          The world stares. We give you the tools to stare back.
-        </p>
+        <div className="flex flex-col gap-1">
+          <p
+            className={`${INTER} m-0 text-[14px] leading-[20.3px] text-white md:text-[15px] md:leading-[21px] md:text-[rgba(247,241,232,0.75)]`}
+          >
+            The world stares. We give you the tools to stare back.
+          </p>
 
-        <p className={`${INTER} m-0 mt-6 text-[12px] leading-[normal] font-bold tracking-[0.72px] md:tracking-normal text-[#E6007E] md:mt-0 md:absolute md:left-[80px] md:top-[1177px]`}>
-          GET DROPS AND EVENTS
-        </p>
+          <p className={`${INTER} m-0 text-[12px] leading-[16px] font-bold tracking-[0.72px] md:tracking-normal text-[#E6007E]`}>
+            GET DROPS AND EVENTS
+          </p>
+        </div>
         {contactError && (
           <p
             role="alert"
-            className={`${INTER} m-0 mt-1 text-[12px] leading-[normal] text-[#FF5FB2] md:mt-0 md:absolute md:left-[240px] md:top-[1177px] md:whitespace-nowrap`}
+            className={`${INTER} m-0 text-[12px] leading-[16px] text-[#FF5FB2]`}
           >
             {contactError}
           </p>
@@ -220,7 +242,7 @@ export function Footer() {
         <form
           onSubmit={handleJoin}
           noValidate
-          className="relative mt-[10px] w-full h-[50px] rounded-full border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[51px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors md:m-0 md:absolute md:left-[79.5px] md:top-[1203.5px] md:w-[421px]"
+          className="relative w-full max-w-[421px] h-[50px] rounded-full border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[51px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors"
         >
           <label htmlFor="footer-contact" className="sr-only">
             Email or WhatsApp number
@@ -248,8 +270,8 @@ export function Footer() {
         </form>
 
         {/* Badges */}
-        <div className="mt-6 flex items-center gap-3 md:m-0 md:block">
-          <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[112px] md:h-[59px] md:bg-[#F5F5F5] md:absolute md:left-[81.9px] md:top-[1275px]">
+        <div className="flex w-full max-w-[421px] items-center gap-3">
+          <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[112px] md:h-[59px] md:bg-[#F5F5F5]">
             <Image
               src="/images/footer/make-in-india.png"
               alt="Make in India"
@@ -259,12 +281,12 @@ export function Footer() {
             />
           </div>
           <div
-            className={`${INTER} flex items-center gap-2 h-[36px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-[16px] md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)] md:absolute md:left-[253.5px] md:top-[1286.5px] md:w-[248px] md:p-0 md:block`}
+            className={`${INTER} flex flex-1 items-center justify-center gap-2 h-[36px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-3 md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)]`}
           >
-            <span className="md:absolute md:left-[9.5px] md:top-[11.5px] flex">
+            <span className="flex">
               <IndiaFlag />
             </span>
-            <span className="text-[12px] leading-[normal] font-bold text-[#F7F1E8] whitespace-nowrap md:absolute md:left-[43.5px] md:top-[10px]">
+            <span className="text-[12px] leading-[normal] font-bold text-[#F7F1E8] whitespace-nowrap">
               PROUDLY MADE IN INDIA
             </span>
           </div>
@@ -272,10 +294,10 @@ export function Footer() {
       </div>
 
       {/* ---------- Link columns ---------- */}
-      <div aria-hidden="true" className="md:hidden mx-4 mt-6 h-px bg-[rgba(247,241,232,0.12)]" />
-      <nav aria-label="Footer" className="px-4 mt-6 grid grid-cols-2 gap-x-4 gap-y-7 md:m-0 md:p-0 md:block">
+      <div aria-hidden="true" className="md:hidden mx-4 my-6 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <nav aria-label="Footer" className="px-4 mt-6 grid grid-cols-2 items-start gap-x-8 gap-y-7 md:m-0 md:p-0 md:grid md:grid-cols-4 md:gap-x-12 md:top-[1074px] md:left-[640px] md:absolute">
         {COLUMNS.map((col) => (
-          <div key={col.title} className={`md:absolute md:top-[1074px] ${col.x}`}>
+          <div key={col.title} className="min-w-0">
             <p className={`${INTER} m-0 text-[11px] leading-[13.3px] tracking-[0.66px] md:text-[12px] md:leading-[14.5px] md:tracking-normal font-bold text-[#E6007E] whitespace-nowrap`}>{col.title}</p>
             <ul className="list-none m-0 p-0 mt-3 flex flex-col gap-3 md:mt-[20.5px] md:gap-[14px]">
               {col.links.map((link) => (

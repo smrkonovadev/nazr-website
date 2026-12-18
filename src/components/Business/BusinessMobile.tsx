@@ -12,7 +12,7 @@ export const MOBILE_ASSETS = "/images/Business/mobile";
 export function MobileEyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-3 font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase whitespace-nowrap ${
+      className={`${INTER} m-0 flex items-center gap-[16px] font-medium text-[12px] leading-[16px] tracking-[0.14em] uppercase whitespace-nowrap ${
         light ? "text-white" : "text-[#E6007E]"
       }`}
     >

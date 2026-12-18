@@ -65,7 +65,7 @@ export function HomeCommunity() {
         THE NAZR ECOSYSTEM
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[88px] md:text-[70px] md:leading-[105px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[104px] md:text-[70px] md:leading-[88px] md:whitespace-nowrap`}
       >
         <span className="block md:inline text-white">MORE THAN TOOLS.</span>
         <span className="md:hidden"> </span>
@@ -89,35 +89,25 @@ export function HomeCommunity() {
           />
           <Link href="/events" aria-label="See upcoming events" className="md:hidden absolute inset-0" />
         </div>
-        <div className="mt-3 flex w-full flex-wrap items-center justify-center gap-2 md:hidden">
-          <Link href="/events" className={`${INTER} inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#E6007E] px-4 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[#cc0070]`}>
-            See upcoming events
-            <LongArrow className="h-3 w-4 shrink-0" />
-          </Link>
-          <Link href="/community" className={`${INTER} inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] border border-white/70 px-4 text-center text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-[#111111]`}>
-            Explore community
-            <LongArrow className="h-3 w-4 shrink-0" />
-          </Link>
-        </div>
-        <div className="hidden md:block relative bg-[#252525] md:h-[116px]">
-          <div className="md:absolute md:left-[25px] md:top-[16px]">
+        <div className="relative mt-3 flex justify-center md:mt-0 md:block md:bg-[#252525] md:h-[116px]">
+          <div className="hidden md:block md:absolute md:left-[25px] md:top-[16px]">
             <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
-            <h3 className={`${ANTON} m-0 mt-1 text-[32px] leading-[44px] text-white md:mt-[10px] md:text-[40px] md:leading-[60px] md:whitespace-nowrap`}>
+            <h3 className={`${ANTON} m-0 mt-[16px] text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[60px] md:whitespace-nowrap`}>
               SHOW UP. CONNECT.
             </h3>
           </div>
           <Link
-            href="/events"
-            className={`${INTER} relative self-start inline-flex items-center gap-[12px] h-[48px] px-[18px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-semibold transition-colors md:absolute md:left-[466px] md:top-[35px] md:w-[230px] md:items-start md:pt-[13.5px]`}
+            href="/community"
+            className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-[466px] md:top-[35px]`}
           >
-            See upcoming events
-            <LongArrow className="w-[24px] h-[18px] md:absolute md:left-[189px] md:top-[15px]" />
+            Explore community
+            <LongArrow className="w-[24px] h-[18px] shrink-0" />
           </Link>
         </div>
       </article>
 
       {/* Rows: three equal rows filling the events card's height (270 to 776), so both columns end on one line. */}
-      <ul className="list-none p-0 m-0 mt-4 grid grid-cols-3 gap-2 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[270px] md:w-[552px] md:h-[506px] md:gap-[20px]">
+      <ul className="list-none p-0 m-0 mt-3 grid grid-cols-3 gap-3 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[270px] md:w-[552px] md:h-[506px] md:gap-[20px]">
         {ROWS.map((row) => (
           <li key={row.title} className="min-w-0 md:flex-1">
             <RowLink href={row.href} className="group flex h-[84px] md:h-full">

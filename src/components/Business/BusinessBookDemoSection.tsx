@@ -170,14 +170,14 @@ export function BusinessBookDemoSection() {
     <section
       id="book-demo"
       aria-labelledby="book-demo-heading"
-      className="w-full bg-[#F5F5F5] md:bg-[#EFEFEF] text-[#111111] opacity-100 px-[16px] py-[48px] flex items-center justify-center md:w-[1440px] md:min-h-[1211px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#F5F5F5] md:bg-[#EFEFEF] text-[#111111] opacity-100 px-[16px] py-12 flex items-center justify-center md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       <div className="w-full md:w-[1200px] md:min-h-[971px] rounded-[16px] md:rounded-[24px] overflow-hidden bg-white shadow-[0_8px_40px_rgba(0,0,0,0.06)] flex flex-col md:flex-row">
         {/* ---------- Left / Top Pink Column ---------- */}
         <div className="w-full md:w-[460px] shrink-0 bg-[#E6007E] md:bg-[#EC008C] text-white py-[28px] px-[20px] md:p-[48px] flex flex-col justify-between gap-[16px] md:gap-10">
           <div className="flex flex-col items-start gap-[16px] md:gap-0">
             <p
-              className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
+              className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-white`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
               BOOK A DEMO

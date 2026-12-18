@@ -73,10 +73,10 @@ export function HelpOrderInfo() {
     <section
       id={SECTION.info}
       aria-labelledby="order-info-heading"
-      className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-14 md:bg-[#111111] md:text-white md:p-[120px]`}
+      className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-10 md:bg-[#111111] md:text-white md:px-[120px] md:py-14`}
     >
       <div className="flex flex-col md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-3 md:gap-4">
+        <div className="flex flex-col gap-4">
           <Eyebrow>Delivery Information</Eyebrow>
           <h2 id="order-info-heading" className={`${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             EVERYTHING ABOUT YOUR ORDER.
@@ -129,7 +129,7 @@ export function HelpOrderInfo() {
       </div>
 
       {/* Desktop */}
-      <div className="mt-10 hidden grid-cols-3 gap-5 md:grid">
+      <div className="mt-8 hidden grid-cols-3 gap-5 md:grid">
         {COLUMNS.map((col) => (
           <div key={col.title} className="flex flex-col gap-[14px] rounded-[20px] bg-[#252525] p-7">
             <h3 className="m-0 flex items-center gap-3 whitespace-nowrap text-[22px] leading-[1.3] font-bold">
@@ -150,7 +150,7 @@ export function HelpOrderInfo() {
         ))}
       </div>
 
-      <div className="mt-10 hidden items-center gap-3 rounded-[14px] bg-[#E6007E] px-5 py-4 text-[15px] leading-[1.2] font-semibold md:flex">
+      <div className="mt-8 hidden items-center gap-3 rounded-[14px] bg-[#E6007E] px-5 py-4 text-[15px] leading-[1.2] font-semibold md:flex">
         <p className="m-0 flex flex-1 items-center gap-3">
           <Icon icon={TriangleAlert} size={18} />
           Bought on Amazon or Blinkit? Please raise returns there.

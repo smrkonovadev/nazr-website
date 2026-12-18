@@ -84,10 +84,10 @@ function MomentLink({ moment }: { moment: Moment }) {
   );
 }
 
-// Desktop geometry (Figma px): cards are 203 wide with a 14.6 gap; the rail spans from the center
+// Desktop geometry: cards are 206px wide with a 12px gap; the rail spans from the center
 // of the first node (8 AM) to the center of the last node (1 AM).
-const CARD_W = 203;
-const GAP = 14.6;
+const CARD_W = 206;
+const GAP = 12;
 const dotX = (i: number) => i * (CARD_W + GAP) + CARD_W / 2;
 const RAIL_START = dotX(0);
 const RAIL_END = dotX(MOMENTS.length - 1);
@@ -96,8 +96,8 @@ const RAIL_WIDTH = RAIL_END - RAIL_START;
 const STEP_MS = 1700;
 const TRAVEL_MS = 900;
 
-// Mobile follows "Day_Timeline_Mobile_393" (node 295:3494): a vertical rail with dots at x 24 and
-// 140px cards whose top row is the time and title on one baseline.
+// Mobile uses a dedicated 48px track gutter beside cards with a 140px minimum height.
+// Each rail segment joins adjacent nodes, including when a card grows to fit its copy.
 //
 // The pink fill travels along the rail from dot to dot while the section is on screen; when it reaches a
 // dot, that moment's tag glows. Hovering or focusing a card jumps the fill there and pauses the tour.
@@ -130,14 +130,14 @@ export function HomeDayTimeline() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#252525] text-white overflow-hidden px-4 pt-12 pb-9 md:px-[78px] md:pt-[91px] md:pb-0 md:h-[703px]"
+      className="relative w-full bg-[#252525] text-white overflow-hidden px-4 pt-12 pb-9 md:px-[72px] md:pt-[91px] md:pb-0 md:h-[703px]"
     >
-      <div className="md:flex md:items-end md:justify-between">
-        <div>
+      <div className="border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
+        <div className="flex flex-col gap-[16px]">
           <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C]`}>
             A DAY WITH NAZR
           </p>
-          <h2 className={`${ANTON} m-0 mt-4 md:-ml-[4px] md:mt-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
+          <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
@@ -147,7 +147,7 @@ export function HomeDayTimeline() {
       </div>
 
       {/* Timeline */}
-      <div className="relative mt-[22px] md:mt-[18px] md:ml-[6px] md:w-[1291px]">
+      <div className="relative mt-6">
         {/* Desktop rail: bounded from 8 AM node center to 1 AM node center. */}
         <div
           aria-hidden="true"
@@ -165,13 +165,8 @@ export function HomeDayTimeline() {
             style={{ left: reached, transitionDuration: `${TRAVEL_MS}ms` }}
           />
         </div>
-        <div
-          aria-hidden="true"
-          className="md:hidden absolute left-[6.5px] top-[26px] bottom-[114px] w-[3px] bg-[linear-gradient(180deg,#FFFFFF_0%,#F7A8D4_35%,#EC008C_100%)]"
-        />
-
         <ol
-          className="relative list-none p-0 m-0 flex flex-col gap-3 pl-7 md:pl-0 md:flex-row md:gap-[14.6px]"
+          className="relative list-none p-0 m-0 flex flex-col gap-4 pl-12 md:pl-0 md:flex-row md:gap-3"
           onMouseLeave={() => setPaused(false)}
         >
           {MOMENTS.map((moment, i) => {
@@ -184,7 +179,7 @@ export function HomeDayTimeline() {
             return (
               <li
                 key={moment.time}
-                className="relative cursor-pointer md:w-[203px] md:shrink-0"
+                className="relative cursor-pointer md:w-[206px] md:shrink-0"
                 onClick={pick}
                 onMouseEnter={pick}
                 onFocus={pick}
@@ -198,10 +193,13 @@ export function HomeDayTimeline() {
                   {moment.time}
                 </p>
 
+                {i < MOMENTS.length - 1 && (
+                  <span aria-hidden="true" className="absolute left-[-29.5px] top-[26px] bottom-[-42px] w-[3px] bg-[#EC008C]/40 md:hidden" />
+                )}
                 {/* dot */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[31px] top-[15px] md:static md:mx-auto md:mt-[-5px] flex items-center justify-center w-[22px] h-[22px] rounded-full border-2 border-[#EC008C] transition-[background-color,box-shadow,transform] duration-500 ${
+                  className={`absolute -left-[39px] top-[15px] md:static md:mx-auto md:mt-[-5px] flex items-center justify-center w-[22px] h-[22px] rounded-full border-2 border-[#EC008C] transition-[background-color,box-shadow,transform] duration-500 ${
                     isActive
                       ? "bg-[#EC008C] scale-125 shadow-[0_0_0_6px_rgba(236,0,140,0.25),0_0_22px_rgba(236,0,140,0.9)]"
                       : "bg-[#252525]"

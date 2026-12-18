@@ -62,14 +62,14 @@ export function AboutApproachSection() {
   return (
     <section
       aria-labelledby="nazr-approach-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[40px] px-[16px] flex flex-col gap-[24px] md:min-h-[100vh] md:px-[max(32px,calc((100vw-1600px)/2))] md:py-[48px] md:gap-[28px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-start gap-[14px] md:gap-[12px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-start gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           THE NAZR APPROACH
         </p>
 
