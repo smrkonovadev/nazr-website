@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ANTON, INTER } from "./shared";
 
 // Figma WebReDesign "NAZR_Community_01_Editorial" (node 245:2000), 1440 x 850.
-// Desktop values are Figma px; row text positions are relative to each row's 344 x 150 panel.
+// Desktop values are row text positions are relative to each row's 344 x 150 panel.
 // Mobile follows "Community" (node 168:816): heading, copy, the events photo and three thumbnails,
 // each still linking where its desktop row goes.
 
