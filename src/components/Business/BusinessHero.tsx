@@ -34,7 +34,7 @@ export function BusinessHero() {
         {/* ---------- Left Column: Copy, CTAs & Sector Tags ---------- */}
         <div className="order-2 md:order-1 flex flex-col items-start gap-[16px] md:gap-0 md:flex-1 md:min-w-0">
           <p
-            className={`${INTER} m-0 md:mb-[18px] flex items-center gap-3 text-[12px] leading-[1.2] font-medium md:font-semibold tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 md:mb-4 flex items-center gap-3 text-[12px] leading-[1.2] font-medium md:font-semibold tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             <span>
@@ -78,7 +78,7 @@ export function BusinessHero() {
           <div className={`${INTER} w-full md:w-auto md:mt-6 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4`}>
             <Link
               href="#book-demo"
-              className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:rounded-full md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
             >
               <span>Book a Demo</span>
               <SmallArrow strokeWidth={2} className="w-[13px] h-[11px]" />
@@ -86,7 +86,7 @@ export function BusinessHero() {
 
             <Link
               href="/help"
-              className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[57px] py-[16px] px-[20px] rounded-[4px] border-[1.5px] border-white hover:bg-white/10 text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[54px] md:rounded-full md:border md:border-white/75 md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[57px] py-[16px] px-[20px] rounded-[4px] border-[1.5px] border-white hover:bg-white/10 text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[54px] md:border md:border-white/75 md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
             >
               <span className="md:hidden">Explore Solutions</span>
               <span className="hidden md:inline">Get in Touch</span>

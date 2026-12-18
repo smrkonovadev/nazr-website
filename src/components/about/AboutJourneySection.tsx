@@ -34,7 +34,7 @@ const MILESTONES: JourneyMilestone[] = [
     title: "Products launch",
     description:
       "On Me and Sip Check went live, made in India, with Sip Check as India's first anti-spiking drink seal.",
-    image: "/images/About/Vector (2).png",
+    image: "/images/About/nazr-360.jpg",
     alt: "Official launch packaging for On Me pepper spray and Sip Check drink covers",
     imageBgClass: "bg-white",
   },
@@ -62,10 +62,10 @@ export function AboutJourneySection() {
   return (
     <section
       aria-labelledby="nazr-journey-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[1032px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#111111] text-white opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:min-h-[100vh] md:px-[max(32px,calc((100vw-1600px)/2))] md:pt-[48px] md:pb-[48px] md:gap-[28px]"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[174px] flex flex-col items-start gap-[14px] md:gap-[20px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-start gap-[14px] md:gap-[12px] opacity-100">
         <p
           className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
         >
@@ -86,7 +86,7 @@ export function AboutJourneySection() {
       {/* ---------- Horizontal Timeline Connector ---------- */}
       <div
         aria-hidden="true"
-        className="hidden md:flex items-center justify-between relative w-[1200px] h-[14px] opacity-100"
+        className="hidden md:flex items-center justify-between relative w-full h-[14px] opacity-100"
       >
         <span className="absolute left-[7px] right-[7px] top-1/2 -translate-y-1/2 h-px bg-[#2C2C2C]" />
         {MILESTONES.map((item, idx) => (
@@ -100,15 +100,15 @@ export function AboutJourneySection() {
       </div>
 
       {/* ---------- 5 Milestone Cards ---------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[481px] md:justify-between md:gap-[16.25px] opacity-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:justify-between md:gap-4 opacity-100">
         {MILESTONES.map((item) => (
           <article
             key={item.title}
-            className="w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:w-[227px] md:min-h-[481px] md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col opacity-100"
+            className="w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:min-h-0 md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col opacity-100"
           >
             {/* Card Image */}
             <div
-              className={`relative w-full h-[200px] md:h-[156px] shrink-0 overflow-hidden ${
+              className={`relative w-full h-[200px] md:h-[clamp(120px,16vh,200px)] shrink-0 overflow-hidden ${
                 item.imageBgClass ?? "bg-[#1A1A1A]"
               }`}
             >

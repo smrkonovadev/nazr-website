@@ -121,7 +121,7 @@ export default function GiveawayTermsPage() {
 
         {/* Hero Header */}
         <header className="flex flex-col gap-2.5 mb-8">
-          <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#E6007E]/15 border border-[#E6007E]/30 text-[#E6007E] font-sans font-bold text-[11px] tracking-[0.18em] uppercase">
+          <div className="inline-flex items-center gap-2 self-start md:mb-1.5 px-3 py-1 rounded-full bg-[#E6007E]/15 border border-[#E6007E]/30 text-[#E6007E] font-sans font-bold text-[11px] tracking-[0.18em] uppercase">
             <ShieldCheck className="w-3.5 h-3.5" />
             OFFICIAL RULES & TERMS
           </div>
@@ -178,7 +178,7 @@ export default function GiveawayTermsPage() {
         {/* Bottom CTA & Support Card */}
         <section className="w-full p-6 sm:p-8 rounded-[24px] bg-gradient-to-br from-[#1C0F1E] to-[#0E0610] border border-[#E6007E]/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="flex flex-col gap-1 text-center sm:text-left">
-            <span className="font-sans font-bold text-[11px] tracking-[0.18em] uppercase text-[#E6007E]">
+            <span className="md:mb-3 font-sans font-bold text-[11px] tracking-[0.18em] uppercase text-[#E6007E]">
               READY TO PARTICIPATE?
             </span>
             <h3 className="font-[family-name:var(--font-bebas)] text-[32px] sm:text-[36px] leading-[34px] uppercase text-white m-0">
@@ -191,7 +191,7 @@ export default function GiveawayTermsPage() {
 
           <Link
             href="/giveaway#entry-form"
-            className="w-full sm:w-auto px-6 py-3.5 bg-[#E6007E] hover:bg-[#c4006c] text-white font-sans font-bold text-[13px] tracking-[0.08em] uppercase rounded-[12px] text-center transition-all shadow-lg shadow-[#E6007E]/25 shrink-0"
+            className="w-full sm:w-auto px-6 py-3.5 bg-[#E6007E] hover:bg-[#c4006c] text-white font-sans font-bold text-[13px] tracking-[0.08em] uppercase rounded-[4px] text-center transition-all shadow-lg shadow-[#E6007E]/25 shrink-0"
           >
             ENTER THE GIVEAWAY NOW
           </Link>

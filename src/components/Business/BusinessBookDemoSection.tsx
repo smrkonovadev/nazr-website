@@ -185,7 +185,7 @@ export function BusinessBookDemoSection() {
 
             <h2
               id="book-demo-heading"
-              className={`${ANTON} m-0 md:mt-5 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[68px]`}
+              className={`${ANTON} m-0 md:mt-4 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[68px]`}
             >
               <span className="md:hidden">
                 LET&apos;S BUILD YOUR
@@ -531,7 +531,7 @@ export function BusinessBookDemoSection() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="mt-1 md:mt-2 w-full h-[54px] md:h-[52px] py-[16px] px-[20px] md:p-0 rounded-[4px] md:rounded-[999px] bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] disabled:opacity-60 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] inline-flex items-center justify-center gap-[10px] transition-colors cursor-pointer"
+                className="mt-1 md:mt-2 w-full h-[54px] md:h-[52px] py-[16px] px-[20px] md:p-0 rounded-[4px] bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] disabled:opacity-60 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] inline-flex items-center justify-center gap-[10px] transition-colors cursor-pointer"
               >
                 <span className="md:hidden">
                   {status === "submitting" ? "Submitting..." : "Request a Custom Proposal"}

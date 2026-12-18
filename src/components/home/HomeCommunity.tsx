@@ -11,6 +11,7 @@ const ROWS = [
   {
     title: "COMMUNITY STORIES.",
     body: "Meet the women behind NAZR",
+    mobileLabel: "Stories",
     href: "/blog",
         image: "/images/home/community2.png",
     imageAlt: "Four women from the NAZR community sitting together",
@@ -18,6 +19,7 @@ const ROWS = [
   {
     title: "FIELD NOTES.",
     body: "Explore stories and perspectives",
+    mobileLabel: "Field notes",
     href: "/blog",
         image: "/images/home/community3.png",
     imageAlt: "Hands typing field notes on a red typewriter",
@@ -25,6 +27,7 @@ const ROWS = [
   {
     title: "JOIN THE COMMUNITY.",
     body: "Be part of what comes next",
+    mobileLabel: "Join us",
     href: "https://www.instagram.com/nazr.360/",
         image: "/images/home/community4.png",
     imageAlt: "NAZR flyers and notes spread across a table",
@@ -86,6 +89,16 @@ export function HomeCommunity() {
           />
           <Link href="/events" aria-label="See upcoming events" className="md:hidden absolute inset-0" />
         </div>
+        <div className="mt-3 flex w-full flex-wrap items-center justify-center gap-2 md:hidden">
+          <Link href="/events" className={`${INTER} inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#E6007E] px-4 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[#cc0070]`}>
+            See upcoming events
+            <LongArrow className="h-3 w-4 shrink-0" />
+          </Link>
+          <Link href="/community" className={`${INTER} inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] border border-white/70 px-4 text-center text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-[#111111]`}>
+            Explore community
+            <LongArrow className="h-3 w-4 shrink-0" />
+          </Link>
+        </div>
         <div className="hidden md:block relative bg-[#252525] md:h-[116px]">
           <div className="md:absolute md:left-[25px] md:top-[16px]">
             <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
@@ -95,7 +108,7 @@ export function HomeCommunity() {
           </div>
           <Link
             href="/events"
-            className={`${INTER} relative self-start inline-flex items-center gap-[12px] h-[48px] px-[18px] rounded-[5px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-semibold transition-colors md:absolute md:left-[466px] md:top-[35px] md:w-[230px] md:items-start md:pt-[13.5px]`}
+            className={`${INTER} relative self-start inline-flex items-center gap-[12px] h-[48px] px-[18px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-semibold transition-colors md:absolute md:left-[466px] md:top-[35px] md:w-[230px] md:items-start md:pt-[13.5px]`}
           >
             See upcoming events
             <LongArrow className="w-[24px] h-[18px] md:absolute md:left-[189px] md:top-[15px]" />
@@ -111,6 +124,9 @@ export function HomeCommunity() {
               <span className="sr-only md:hidden">{row.title}</span>
               <div className="relative shrink-0 w-full h-full rounded-[10px] overflow-hidden md:rounded-none md:w-[208px] bg-[#252525]">
                 <Image src={row.image} alt={row.imageAlt} fill sizes="208px" className="object-cover" />
+                <span className={`${INTER} absolute inset-x-0 bottom-0 bg-black/70 px-1 py-1 text-center text-[9px] font-semibold leading-3 text-white md:hidden`}>
+                  {row.mobileLabel} →
+                </span>
               </div>
               <div className="hidden md:block relative flex-1 bg-[#252525] md:w-[344px]">
                 <h3

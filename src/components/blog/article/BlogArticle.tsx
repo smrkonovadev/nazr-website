@@ -150,10 +150,12 @@ function KeyTakeaways({ items }: { items: string[] }) {
   return (
     <section aria-labelledby="takeaways-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
       <div className="flex flex-col gap-4 rounded-[16px] bg-[#111111] px-5 py-8 md:w-[960px] md:gap-7 md:rounded-[24px] md:px-14 md:py-12">
-        <p className={`${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
-        <h2 id="takeaways-heading" className={`${SECTION_TITLE} text-white`}>
-          The short version
-        </h2>
+        <div className="flex flex-col gap-4">
+          <p className={`${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
+          <h2 id="takeaways-heading" className={`${SECTION_TITLE} text-white`}>
+            The short version
+          </h2>
+        </div>
         <ol className="m-0 flex list-none flex-col p-0 md:gap-7">
           {items.map((item, i) => (
             <li
@@ -205,7 +207,7 @@ function RelatedArticles({ posts, basePath = "/blog" }: { posts: Post[]; basePat
   return (
     <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 md:gap-4">
           <p className={`${EYEBROW} text-[#E6007E]`}>Related articles</p>
           <h2 id="related-heading" className={`${SECTION_TITLE} text-[#111111]`}>
             Keep reading
@@ -256,7 +258,7 @@ const PRODUCTS = [
 function ExploreNazr() {
   return (
     <section aria-labelledby="explore-heading" className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 py-12 md:gap-12 md:bg-white md:px-[120px] md:py-24">
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 md:gap-4">
         <p className={`${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
         <h2 id="explore-heading" className={`${SECTION_TITLE} text-[#111111]`}>
           Prepared never looked so good

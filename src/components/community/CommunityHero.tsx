@@ -9,19 +9,23 @@ export function CommunityHero() {
   return (
     <section
       aria-labelledby="community-hero-heading"
-      className="flex w-full flex-col gap-4 bg-[#111111] px-4 pt-6 pb-14 text-white md:block md:h-[634px] md:px-[120px] md:pt-20 md:pb-16"
+      className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-10 text-white md:block md:px-[120px] md:py-14"
     >
-      <Eyebrow className="max-md:order-2">The NAZR Community</Eyebrow>
-      <div className="max-md:contents md:mt-10 md:flex md:items-end md:gap-16">
+      {/* The eyebrow sits in the copy column (above the heading, 16px apart) so it stays with the heading
+          when the column is bottom-aligned with the photo. Mobile order and gaps are unchanged. */}
+      <div className="max-md:contents md:flex md:items-end md:gap-12">
         <div className="flex flex-col items-start gap-4 max-md:order-3 md:w-[645px] md:shrink-0 md:gap-7">
-          <h1
-            id="community-hero-heading"
-            className={`${ANTON} m-0 text-[48px] leading-none md:w-[666px] md:text-[90px] md:leading-[90px] md:tracking-[-1.8px]`}
-          >
-            <span className="whitespace-nowrap">TOGETHER, WE MAKE</span>
-            <br />
-            SAFETY <span className="text-[#E6007E]">LOUDER.</span>
-          </h1>
+          <div className="flex flex-col items-start gap-4">
+            <Eyebrow>The NAZR Community</Eyebrow>
+            <h1
+              id="community-hero-heading"
+              className={`${ANTON} m-0 text-[48px] leading-none md:w-[666px] md:text-[90px] md:leading-[90px] md:tracking-[-1.8px]`}
+            >
+              <span className="whitespace-nowrap">TOGETHER, WE MAKE</span>
+              <br />
+              SAFETY <span className="text-[#E6007E]">LOUDER.</span>
+            </h1>
+          </div>
           <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/72 md:w-[480px] md:text-[18px] md:leading-[1.6] md:text-[#BDBDBD]`}>
             Building a community where safety conversations matter, awareness grows and people look out for one another.
           </p>

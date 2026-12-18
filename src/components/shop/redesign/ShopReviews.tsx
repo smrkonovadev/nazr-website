@@ -101,13 +101,13 @@ export function ShopReviews() {
           <ReviewRow reviews={DARK} dark reverse duration="34s" />
         </div>
 
-        <a
-          href={STORE_ALL_PRODUCTS}
-          className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] uppercase transition-colors md:w-[218px] md:h-[52px] md:rounded-[9px] md:text-[16px] md:leading-[19px]"
-        >
-          <span>SHOP NAZR</span>
-          <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
-        </a>
+<a
+  href={STORE_ALL_PRODUCTS}
+  className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] uppercase transition-colors md:w-[218px] md:h-[52px] md:rounded-[9px] md:text-[16px] md:leading-[19px]"
+>
+  <span>SHOP NAZR</span>
+  <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
+</a>
       </div>
     </section>
   );

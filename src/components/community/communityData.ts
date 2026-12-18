@@ -51,14 +51,23 @@ export const INITIATIVES: Initiative[] = [
   },
 ];
 
-export type Campaign = { year: string; name: string; videoUrl?: string };
+export type Campaign = {
+  name: string;
+  description: string;
+  videoUrl: string;
+};
 
-// Add a videoUrl (for example an Instagram reel) to make a tile open its video.
 export const CAMPAIGNS: Campaign[] = [
-  { year: "[Year]", name: "[CAMPAIGN NAME 1]" },
-  { year: "[Year]", name: "[CAMPAIGN NAME 2]" },
-  { year: "[Year]", name: "[CAMPAIGN NAME 3]" },
-  { year: "[Year]", name: "[CAMPAIGN NAME 4]" },
+  {
+    name: "Self-defence in action",
+    description: "Practical training that helps women build confidence and everyday safety skills.",
+    videoUrl: "/videos/community-self-defence.mp4",
+  },
+  {
+    name: "Safety starts with a conversation",
+    description: "Students come together to explore safety through questions, activities and shared ideas.",
+    videoUrl: "/videos/community-safety-conversations.mp4",
+  },
 ];
 
 export type CommunityEvent = {
@@ -103,10 +112,35 @@ export const EVENTS: CommunityEvent[] = [
 
 export type Story = { quote: string; name: string; context: string; photo?: string };
 
-const STORY_PLACEHOLDER: Story = {
-  quote: "[Short quote or story, shared with permission]",
-  name: "[Name, if approved]",
-  context: "[Workshop or event]",
-};
-
-export const STORIES: Story[] = Array.from({ length: 6 }, () => STORY_PLACEHOLDER);
+export const STORIES: Story[] = [
+  {
+    quote: "Need for today.",
+    name: "Student",
+    context: "Jai Hind College safety session",
+  },
+  {
+    quote: "Very useful app for women.",
+    name: "Student",
+    context: "Jai Hind College safety session",
+  },
+  {
+    quote: "Eye-opener.",
+    name: "Student",
+    context: "Jai Hind College safety session",
+  },
+  {
+    quote: "96 people, primarily women, visited WCMMA and Combat Lab in one weekend, including women trying combat training for the first time.",
+    name: "Community milestone",
+    context: "WCMMA × Combat Lab weekend",
+  },
+  {
+    quote: '“Amazing.” The word three different students chose to describe NAZR.',
+    name: "Student feedback",
+    context: "Jai Hind College safety session",
+  },
+  {
+    quote: "Two women from Girls. Powered. By NAZR showed keen interest in Combat Lab’s free self-defence classes. When we followed up, one said she was looking to join Combat Lab to train.",
+    name: "Community follow-up",
+    context: "Girls. Powered. By NAZR × Combat Lab",
+  },
+];

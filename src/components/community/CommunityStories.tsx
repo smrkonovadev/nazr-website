@@ -1,51 +1,51 @@
 import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { STORIES } from "./communityData";
 
-// Figma "06 Voices of the Community" mobile (426:15153): six stacked quote cards.
-// Desktop "05 Community Stories (wall)" (426:15533), 1440 x 1116: two rows of three.
 export function CommunityStories() {
   return (
     <section
       aria-labelledby="community-stories-heading"
-      className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:h-[1116px] md:gap-14 md:p-[120px]"
+      className="w-full bg-[#111111] px-4 py-10 text-white sm:px-6 md:px-[clamp(48px,8.33vw,120px)] md:py-14"
     >
-      <Eyebrow>Voices of the Community</Eyebrow>
-      <h2 id="community-stories-heading" className={`${H2} md:w-[1000px] md:leading-[0.95]`}>
-        EVERY VOICE HAS A STORY.
-      </h2>
-      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 md:gap-x-6 md:gap-y-14">
-        {STORIES.map((story, i) => (
-          <li key={i}>
-            <figure className="m-0 flex h-full flex-col gap-4 rounded-[14px] bg-white/6 p-5 md:gap-5 md:rounded-[20px] md:bg-[#252525] md:px-8 md:pt-7 md:pb-8">
-              <span
-                aria-hidden="true"
-                className={`${ANTON} block h-[34px] text-[48px] leading-[0.7] text-[#E6007E] md:h-[78px] md:font-[family-name:var(--font-bebas)] md:text-[112px] md:text-[#EC008C]`}
-              >
-                &ldquo;
-              </span>
-              <blockquote className={`${INTER} m-0 text-[14px] leading-[1.5] text-white md:text-[18px] md:leading-[1.6]`}>{story.quote}</blockquote>
-              <span aria-hidden="true" className="block h-px w-full bg-white/12 md:bg-white" />
-              <figcaption className="flex items-center gap-3 md:gap-3.5">
-                {story.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={story.photo} alt="" width={48} height={48} className="size-11 shrink-0 rounded-full object-cover md:size-12" />
-                ) : (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/community/avatar-mobile.svg" alt="" width={44} height={44} className="size-11 shrink-0 md:hidden" />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/community/avatar.svg" alt="" width={48} height={48} className="hidden size-12 shrink-0 md:block" />
-                  </>
-                )}
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className={`${INTER} text-[14px] leading-[normal] font-medium text-white/72 md:leading-[1.4] md:text-[#BDBDBD]`}>{story.name}</span>
-                  <span className={`${INTER} text-[12px] leading-[normal] text-white/48 md:leading-[1.5] md:text-[#BDBDBD]`}>{story.context}</span>
+      <div className="mx-auto flex max-w-[1440px] flex-col">
+        <header className="mb-6 flex flex-col gap-3 md:mb-6 md:gap-2">
+          <Eyebrow className="md:text-[#E6007E]! md:[&>span]:bg-[#E6007E]!">
+            Voices of the Community
+          </Eyebrow>
+          <h2
+            id="community-stories-heading"
+            className={`${H2} md:text-[clamp(48px,5vw,72px)] md:leading-[0.95]`}
+          >
+            EVERY VOICE HAS A STORY.
+          </h2>
+        </header>
+
+        <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 md:grid-cols-3 md:grid-rows-2 md:gap-4">
+          {STORIES.map((story, i) => (
+            <li key={`${story.name}-${i}`} className="flex">
+              <figure className="m-0 flex w-full flex-col rounded-[14px] border border-white/[0.06] bg-[#222222] p-4 sm:p-5 md:rounded-[18px] md:p-5">
+                <span
+                  aria-hidden="true"
+                  className={`${ANTON} mb-2 block h-7 text-[44px] leading-[0.8] text-[#E6007E] md:mb-1 md:text-[48px]`}
+                >
+                  &ldquo;
                 </span>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+                <blockquote className={`${INTER} m-0 flex-1 text-[15px] leading-[1.5] text-white/90 md:text-[14px] md:leading-[1.45] lg:text-[15px]`}>
+                  {story.quote}
+                </blockquote>
+                <figcaption className="mt-4 border-t border-white/20 pt-3 md:mt-3 md:pt-2.5">
+                  <span className={`${INTER} block text-[12px] leading-[1.35] font-semibold text-white/80`}>
+                    {story.name}
+                  </span>
+                  <span className={`${INTER} mt-0.5 block text-[11px] leading-[1.35] text-white/50`}>
+                    {story.context}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

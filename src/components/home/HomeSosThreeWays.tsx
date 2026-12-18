@@ -188,7 +188,7 @@ export function HomeSosThreeWays() {
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 md:gap-0 md:absolute md:left-[639.5px] md:top-[798.5px] md:w-[571px] md:h-[53px]">
         <Link
           href="/nazrapp"
-          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[6px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:justify-start md:gap-[9px] md:h-[53px] md:w-[181px] md:pl-[27px] md:rounded-[4px] md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
+          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:justify-start md:gap-[9px] md:h-[53px] md:w-[181px] md:pl-[27px] md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
         >
           <Image
             unoptimized

@@ -351,7 +351,7 @@ export function GirlsPoweredEvent() {
                 <span className="font-[family-name:var(--font-inter)] text-xs md:text-sm text-white uppercase tracking-[0.25em] font-medium block">
                   DRESS CODE
                 </span>
-                <h2 className="font-[family-name:var(--font-bebas)] text-white text-[40px] md:text-[86px] leading-[100%] md:leading-[90%] tracking-normal md:tracking-[-0.02em] uppercase mt-2 mb-6 md:mb-8">
+                <h2 className="font-[family-name:var(--font-bebas)] text-white text-[40px] md:text-[86px] leading-[100%] md:leading-[90%] tracking-normal md:tracking-[-0.02em] uppercase mt-2 md:mt-4 mb-6 md:mb-8">
                   READY TO MOVE
                 </h2>
 

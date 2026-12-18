@@ -40,7 +40,7 @@ export function HomeFinalCta() {
       <div className="pt-2 flex flex-col gap-3 md:pt-0 md:block">
         <Link
           href="/shop"
-          className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[52px] px-5 rounded-[5px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:justify-start md:gap-[16px] md:h-[58px] md:text-[17px] md:leading-[21px] md:absolute md:left-[844.7px] md:top-[188px] md:w-[232px] md:p-0 md:pl-[22.2px]`}
+          className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:justify-start md:gap-[16px] md:h-[58px] md:text-[17px] md:leading-[21px] md:absolute md:left-[844.7px] md:top-[187px] md:w-[232px] md:p-0 md:pl-[22.2px]`}
         >
           Shop products
           <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />
@@ -48,7 +48,7 @@ export function HomeFinalCta() {
         </Link>
         <Link
           href="/nazrapp"
-          className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[52px] px-5 rounded-[5px] border-[1.3px] md:border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-[16px] leading-[19px] font-bold transition-colors md:justify-start md:gap-[16px] md:h-[58px] md:text-[17px] md:leading-[21px] md:absolute md:left-[1092.9px] md:top-[188px] md:w-[207px] md:p-0 md:pl-[21.2px]`}
+          className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[52px] px-5 rounded-[4px] border-[1.3px] md:border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white text-[16px] leading-[19px] font-bold transition-colors md:justify-start md:gap-[16px] md:h-[58px] md:text-[17px] md:leading-[21px] md:absolute md:left-[1092.9px] md:top-[187px] md:w-[207px] md:p-0 md:pl-[21.2px]`}
         >
           Get the app
           <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />

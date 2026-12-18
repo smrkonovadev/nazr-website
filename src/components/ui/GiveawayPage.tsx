@@ -465,7 +465,7 @@ export function GiveawayPage() {
             {/* Primary Action Button */}
             <button
               onClick={scrollToEntry}
-              className="w-full bg-[#E6007E] hover:bg-[#d00072] text-white font-sans font-extrabold text-[15px] leading-[22.5px] tracking-[0.05em] uppercase py-[14px] rounded-[10px] shadow-[0px_4px_20px_0px_rgba(230,0,122,0.35)] transition-all active:scale-[0.98] cursor-pointer"
+              className="w-full bg-[#E6007E] hover:bg-[#d00072] text-white font-sans font-extrabold text-[15px] leading-[22.5px] tracking-[0.05em] uppercase py-[14px] rounded-[4px] shadow-[0px_4px_20px_0px_rgba(230,0,122,0.35)] transition-all active:scale-[0.98] cursor-pointer"
             >
               ENTER THE GIVEAWAY
             </button>
@@ -532,7 +532,7 @@ export function GiveawayPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setStep1Checked(true)}
-                className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] leading-[18px] tracking-[0.05em] uppercase py-3.5 rounded-[12px] flex items-center justify-center gap-2 mb-3 transition-colors text-center"
+                className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] leading-[18px] tracking-[0.05em] uppercase py-3.5 rounded-[4px] flex items-center justify-center gap-2 mb-3 transition-colors text-center"
               >
                 FOLLOW ON INSTAGRAM
                 <ExternalLink className="w-3.5 h-3.5 opacity-70" />
@@ -589,7 +589,7 @@ export function GiveawayPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setStep2Checked(true)}
-                className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] leading-[18px] tracking-[0.05em] uppercase py-3.5 rounded-[12px] flex items-center justify-center gap-2 mb-3 transition-colors text-center"
+                className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] leading-[18px] tracking-[0.05em] uppercase py-3.5 rounded-[4px] flex items-center justify-center gap-2 mb-3 transition-colors text-center"
               >
                 FOLLOW ON LINKEDIN
                 <ExternalLink className="w-3.5 h-3.5 opacity-70" />
@@ -641,7 +641,7 @@ export function GiveawayPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setStep3Checked(true)}
-                  className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] leading-[18px] tracking-[0.05em] uppercase py-3.5 rounded-[12px] flex items-center justify-center gap-2 transition-colors text-center"
+                  className="w-full bg-black hover:bg-neutral-800 text-white font-sans font-bold text-[12px] leading-[18px] tracking-[0.05em] uppercase py-3.5 rounded-[4px] flex items-center justify-center gap-2 transition-colors text-center"
                 >
                   DOWNLOAD THE APP
                 </a>
@@ -653,7 +653,7 @@ export function GiveawayPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setStep3Checked(true)}
-                    className="flex-1 py-2 px-3 border border-black hover:bg-black hover:text-white rounded-[10px] text-center font-sans font-semibold text-[11px] leading-[16.5px] text-[#262626] transition-colors"
+                    className="flex-1 py-2 px-3 border border-black hover:bg-black hover:text-white rounded-[4px] text-center font-sans font-semibold text-[11px] leading-[16.5px] text-[#262626] transition-colors"
                   >
                     App Store
                   </a>
@@ -662,7 +662,7 @@ export function GiveawayPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setStep3Checked(true)}
-                    className="flex-1 py-2 px-3 border border-black hover:bg-black hover:text-white rounded-[10px] text-center font-sans font-semibold text-[11px] leading-[16.5px] text-[#262626] transition-colors"
+                    className="flex-1 py-2 px-3 border border-black hover:bg-black hover:text-white rounded-[4px] text-center font-sans font-semibold text-[11px] leading-[16.5px] text-[#262626] transition-colors"
                   >
                     Google Play
                   </a>
@@ -927,7 +927,7 @@ export function GiveawayPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#E6007E] hover:bg-[#d00072] disabled:opacity-50 text-white font-sans font-bold text-[13px] leading-[19.5px] tracking-[0.05em] uppercase py-[13.5px] rounded-[12px] transition-all shadow-[0_4px_14px_rgba(230,0,122,0.3)] mt-2 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full bg-[#E6007E] hover:bg-[#d00072] disabled:opacity-50 text-white font-sans font-bold text-[13px] leading-[19.5px] tracking-[0.05em] uppercase py-[13.5px] rounded-[4px] transition-all shadow-[0_4px_14px_rgba(230,0,122,0.3)] mt-2 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -1007,7 +1007,7 @@ export function GiveawayPage() {
                       window.location.hash = "#meet-nazr";
                     }
                   }}
-                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-bebas)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[12px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center uppercase cursor-pointer"
+                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-bebas)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center uppercase cursor-pointer"
                 >
                   EXPLORE NAZR
                 </button>
@@ -1089,7 +1089,7 @@ export function GiveawayPage() {
                   href="https://shop.nazrco.in/products/on-me-spray"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 w-full py-2.5 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[11px] leading-[14px] tracking-[0.08em] uppercase rounded-[10px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
+                  className="mt-1 w-full py-2.5 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[11px] leading-[14px] tracking-[0.08em] uppercase rounded-[4px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
                 >
                   CARRY IT <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
@@ -1141,7 +1141,7 @@ export function GiveawayPage() {
                   href="https://shop.nazrco.in/products/sip-check"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 w-full py-2.5 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[11px] leading-[14px] tracking-[0.08em] uppercase rounded-[10px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
+                  className="mt-1 w-full py-2.5 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[11px] leading-[14px] tracking-[0.08em] uppercase rounded-[4px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
                 >
                   GET YOURS <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
@@ -1194,7 +1194,7 @@ export function GiveawayPage() {
                     href="https://apps.apple.com/in/app/nazr-women-safety-app/id6787188929"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[10px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
+                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[4px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
                   >
                     App Store <ExternalLink className="w-2.5 h-2.5 opacity-70" />
                   </a>
@@ -1202,7 +1202,7 @@ export function GiveawayPage() {
                     href="https://play.google.com/store/apps/details?id=com.nazr.app"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[10px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
+                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[4px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
                   >
                     Google Play <ExternalLink className="w-2.5 h-2.5 opacity-70" />
                   </a>

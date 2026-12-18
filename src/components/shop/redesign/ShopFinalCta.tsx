@@ -37,7 +37,7 @@ export function ShopFinalCta() {
 
       <a
         href={STORE_ALL_PRODUCTS}
-        className="relative flex items-center gap-[10px] h-[50px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:block md:px-0 md:w-[250px] md:rounded-[7px] md:absolute md:left-[608px] md:top-[91px]"
+        className="relative flex items-center gap-[10px] h-[50px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:block md:px-0 md:w-[250px] md:absolute md:left-[608px] md:top-[91px]"
       >
         <span className={`${ANTON} text-[16px] leading-[24px] whitespace-nowrap md:absolute md:left-[11px] md:top-[10px] md:w-[134px] md:text-center md:text-[19px] md:leading-[29px]`}>
           Shop All Products

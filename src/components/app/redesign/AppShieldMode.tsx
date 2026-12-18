@@ -16,7 +16,7 @@ export function AppCtaBand() {
       </h2>
       <a
         href={GET_APP_HREF}
-        className={`${INTER} inline-flex w-full justify-center items-center rounded-full bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px] md:absolute md:left-[1040px] md:top-[27px]`}
+        className={`${INTER} inline-flex w-full justify-center items-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px] md:absolute md:left-[1040px] md:top-[27px]`}
       >
         Get the Nazr App
       </a>
@@ -79,7 +79,8 @@ export function AppShieldMode() {
       </div>
 
       <div className="relative flex flex-col items-start gap-4 md:flex-1 md:gap-7">
-        <div className="flex flex-col gap-4 md:gap-3">
+        {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps, so a 4px box gap reads as 16px. */}
+        <div className="flex flex-col gap-4 md:gap-1">
           <p
             className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:text-[24px] md:leading-[normal] md:tracking-[0.96px]`}
           >
@@ -127,7 +128,7 @@ export function AppShieldMode() {
         </p>
         <a
           href={GET_APP_HREF}
-          className={`${INTER} w-full text-center rounded-full bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
+          className={`${INTER} w-full text-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
         >
           Get the Nazr App
         </a>

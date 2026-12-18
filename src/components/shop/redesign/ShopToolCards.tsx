@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { NAZR_360, ON_ME, SIP_CHECK, formatPrice, type ShopProduct } from "./products";
+import { MobileToolCarousel } from "./MobileToolCarousel";
 
 // Figma WebReDesign shop page, "EXPLORE THE THREE TOOLS." and cards 260:814 / 260:832 / 260:851.
 // The section runs from y 496 to 913 of the Figma page (1440 x 417).
@@ -93,66 +94,17 @@ function ToolCard({ card }: { card: Card }) {
         </p>
 
         <a
-          href={`#${product.id}`}
-          aria-label={`Shop ${product.name}`}
-          className="mt-3 w-[158px] h-[46px] shrink-0 flex items-center justify-center gap-[8px] rounded-[7px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
-        >
-          <span className={`${ANTON} text-[17px] leading-[26px] whitespace-nowrap`}>Shop Now</span>
-          <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
-        </a>
+  href={`#${product.id}`}
+  aria-label={`Shop ${product.name}`}
+  className="relative flex items-center justify-center gap-[10px] mt-3 w-[158px] h-[46px] shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
+>
+  <span className={`${ANTON} text-[17px] leading-none whitespace-nowrap`}>
+    Shop Now
+  </span>
+  <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
+</a>
       </div>
     </article>
-  );
-}
-
-// Mobile: "Frame 1073716686" (423:10783) of "ShopPage - mobile", a dark 393 x 354 strip of three small
-// cards. The Figma card art stretches each product to its box; here they keep their proportions.
-const STRIP: { product: ShopProduct; imageBox: string }[] = [
-  { product: ON_ME, imageBox: "left-[23px] top-[4px] w-[72px] h-[104px]" },
-  { product: SIP_CHECK, imageBox: "left-[8px] top-[8px] w-[99px] h-[104px]" },
-  { product: NAZR_360, imageBox: "left-[8px] top-[8px] w-[99px] h-[104px]" },
-];
-
-function MobileToolStrip() {
-  return (
-    <section aria-label="The three tools" className="relative w-full bg-[#111111] px-4 pt-[66px] pb-[30px] md:hidden">
-      <span aria-hidden="true" className="block h-px bg-[#252525]" />
-      <ul className="list-none m-0 p-0 mt-[15px] grid grid-cols-3 gap-2">
-        {STRIP.map(({ product, imageBox }) => (
-          <li key={product.id} className="relative h-[242px] rounded-[10px] bg-[#252525]">
-            <div className="absolute left-px top-px right-px h-[119px] rounded-[9px] bg-[#1B1B1B]">
-              <div className={`absolute ${imageBox}`}>
-                <Image src={product.image} alt={product.imageAlt} fill sizes="100px" className="object-contain" />
-              </div>
-            </div>
-            <span aria-hidden="true" className="absolute left-[8px] top-[4px] w-1 h-1 rounded-full bg-[#E6007E]" />
-            <span aria-hidden="true" className="absolute left-[9px] right-[9px] top-[119px] h-[2px] rounded-full bg-[#E6007E]" />
-
-            <h3 className={`${ANTON} absolute left-[8px] top-[126px] m-0 text-[20px] leading-[26px] text-white whitespace-nowrap`}>
-              {product.name}
-            </h3>
-            <p className={`${INTER} absolute left-[9px] top-[152px] m-0 flex items-center gap-[5px] text-[12px] leading-[15px] text-[#BDBDBD]`}>
-              <Star className="w-[10.4px] h-[9.9px]" />
-              <span>
-                <span className="sr-only">Rated </span>
-                {product.rating}
-              </span>
-            </p>
-            <p className={`${INTER} absolute left-[8px] top-[171px] m-0 text-[16px] leading-[19px] font-bold text-white`}>
-              {formatPrice(product.price)}
-            </p>
-            <a
-              href={`#${product.id}`}
-              aria-label={`Shop ${product.name}`}
-              className={`${INTER} absolute left-[7px] right-[7px] top-[199px] h-[30px] flex items-center justify-center gap-[5px] rounded-[7px] bg-[#1B1B1B] hover:bg-black text-[#E6007E] text-[12px] leading-[15px] font-bold transition-colors`}
-            >
-              Shop Now
-              <SmallArrow className="ml-px w-[11px] h-[9.4px]" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 
@@ -160,7 +112,7 @@ export function ShopToolCards() {
   return (
     // One anchor for both layouts: the hero's "Explore Products" button links to #tools.
     <div id="tools">
-      <MobileToolStrip />
+      <MobileToolCarousel />
       <ToolCardsDesktop />
     </div>
   );

@@ -21,9 +21,9 @@ const APPROACH_CARDS: ApproachCard[] = [
       "Everyday safety tools designed with convenience and accessibility in mind.",
     linkLabel: "Go to Shop",
     href: "/shop",
-    image: "/images/About/Media_ Actual product image.png",
+    image: "/images/About/nazr-360.jpg",
     alt: "On Me safety spray and Sip Check drink cover kit",
-    imageObjectClass: "object-contain",
+    imageObjectClass: "object-cover",
   },
   {
     number: "02",
@@ -31,7 +31,7 @@ const APPROACH_CARDS: ApproachCard[] = [
     description: "Digital safety support through the NAZR app.",
     linkLabel: "Go to The App",
     href: "/nazrapp",
-    image: "/images/About/Media_ Real app screenshot.png",
+    image: "/images/About/Vector (3).png",
     alt: "Hand holding smartphone running the NAZR SOS and Shield Mode app",
     imageObjectClass: "object-cover",
   },
@@ -52,7 +52,7 @@ const APPROACH_CARDS: ApproachCard[] = [
     description: "Making personal safety part of everyday routines.",
     linkLabel: "Go to Shop",
     href: "/shop",
-    image: "/images/About/Media_ Everyday carry lifestyle photo.png",
+    image: "/images/About/on-me-on-bag.jpg",
     alt: "On Me safety spray clipped onto a black everyday tote bag",
     imageObjectClass: "object-cover",
   },
@@ -62,10 +62,10 @@ export function AboutApproachSection() {
   return (
     <section
       aria-labelledby="nazr-approach-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[48px] px-[16px] flex flex-col gap-[24px] md:w-[1440px] md:min-h-[1046px] md:p-[120px] md:gap-[48px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[40px] px-[16px] flex flex-col gap-[24px] md:min-h-[100vh] md:px-[max(32px,calc((100vw-1600px)/2))] md:py-[48px] md:gap-[28px]"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[174px] flex flex-col items-start gap-[14px] md:gap-[20px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-start gap-[14px] md:gap-[12px] opacity-100">
         <p
           className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
@@ -87,14 +87,14 @@ export function AboutApproachSection() {
       </div>
 
       {/* ---------- 4 Approach Cards ---------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px] md:min-h-[591px] md:gap-[24px] opacity-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:gap-[24px] opacity-100">
         {APPROACH_CARDS.map((card) => (
           <article
             key={card.number}
-            className="w-full min-h-[480px] pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-[16px] border-0 md:p-0 md:pb-5 md:rounded-none md:w-[282px] md:min-h-[591px] md:border md:border-[#111111] bg-white flex flex-col gap-[16px] opacity-100 overflow-hidden"
+            className="w-full min-h-[480px] pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-none border-0 md:p-0 md:pb-4 md:rounded-none md:min-h-0 md:border md:border-[#111111] bg-white flex flex-col gap-[12px] opacity-100 overflow-hidden"
           >
             {/* Card Image */}
-            <div className="relative w-full h-[280px] rounded-[12px] p-0 md:w-[280px] md:h-[380px] md:rounded-[20px] md:p-[20px] gap-[10px] overflow-hidden shrink-0 bg-white opacity-100">
+            <div className="relative w-full h-[280px] rounded-none p-0 md:h-[clamp(220px,40vh,360px)] md:rounded-none md:p-0 gap-[10px] overflow-hidden shrink-0 bg-white opacity-100">
               <Image
                 src={card.image}
                 alt={card.alt}

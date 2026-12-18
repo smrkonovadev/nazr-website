@@ -38,15 +38,18 @@ export function CommunityInitiatives() {
     <section
       id={SECTION.initiatives}
       aria-labelledby="community-initiatives-heading"
-      className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:h-[1056px] md:gap-14 md:p-[120px]"
+      className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-10 text-white md:gap-8 md:px-[120px] md:py-14"
     >
-      <Eyebrow>What We Stand For</Eyebrow>
-      <h2 id="community-initiatives-heading" className={`${H2} md:w-[552px] md:leading-[1.5]`}>
-        <span className="block">CREATING AWARENESS.</span>
-        <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>
-      </h2>
+      {/* The 1.5 line-height adds 16px above the caps, so the box gap is 0 on desktop for a 16px visual gap. */}
+      <div className="flex flex-col gap-4 md:gap-0">
+        <Eyebrow>What We Stand For</Eyebrow>
+        <h2 id="community-initiatives-heading" className={`${H2} md:w-[552px] md:leading-[1.1]`}>
+          <span className="block">CREATING AWARENESS.</span>
+          <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>
+        </h2>
+      </div>
 
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-16">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-12">
         <div
           role="tablist"
           aria-label="Our initiatives"

@@ -6,20 +6,14 @@ import Image from "next/image";
 // The footer's cinematic photo as a scroll-driven frame sequence (from "Footer video.mp4", 53 frames at 30 fps).
 // The women look to the side until the photo has scrolled most of the way into view, then turn to face the camera
 // as you keep scrolling (finishing by the end of the page at the latest). Scrolling back up turns them away again.
-// Two frame sets: "wide" is the full 16:9 frame, "narrow" a centred 4:5 crop for phones.
+// Use the full frames so the mobile crop can follow the two women in the top row.
 
 const FRAME_COUNT = 53;
 /** The turn starts once the photo's top has scrolled up to this fraction of the screen height. */
 const START_AT = 0.9;
 /** ...and plays over this many screen heights of scrolling, finishing right as Carry With Confidence reaches the top. */
 const TURN = 0.5;
-const SETS = {
-  wide: "/images/footer/sequence/wide",
-  narrow: "/images/footer/sequence/narrow",
-} as const;
-type SetName = keyof typeof SETS;
-
-const frameSrc = (set: SetName, i: number) => `${SETS[set]}/${String(i + 1).padStart(3, "0")}.webp`;
+const frameSrc = (i: number) => `/images/footer/sequence/wide/${String(i + 1).padStart(3, "0")}.webp`;
 
 export function FooterSequence({ alt }: { alt: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -32,8 +26,8 @@ export function FooterSequence({ alt }: { alt: string }) {
     if (!wrap || !canvas || !ctx) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let set: SetName | null = null;
-    let frames: (HTMLImageElement | null)[] = [];
+    const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
+    let disposed = false;
     let shown = -1; // frame index on the canvas
     let current = 0; // eased progress, 0 to 1
     let raf = 0;
@@ -71,11 +65,12 @@ export function FooterSequence({ alt }: { alt: string }) {
         canvas.width = w;
         canvas.height = h;
       }
-      // object-fit: cover, centred
+      // Match the fallback image's cover crop, including its mobile focal point.
       const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
       const dw = img.naturalWidth * s;
       const dh = img.naturalHeight * s;
-      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      const x = parseFloat(getComputedStyle(wrap).getPropertyValue("--footer-frame-x")) / 100;
+      ctx.drawImage(img, (w - dw) * x, (h - dh) / 2, dw, dh);
       shown = i;
       canvas.style.opacity = "1";
     };
@@ -95,20 +90,14 @@ export function FooterSequence({ alt }: { alt: string }) {
     };
 
     const load = () => {
-      const r = wrap.getBoundingClientRect();
-      const next: SetName = r.width / Math.max(1, r.height) > 0.85 ? "wide" : "narrow";
-      if (next === set) return;
-      set = next;
-      frames = new Array(FRAME_COUNT).fill(null);
-      shown = -1;
       for (let i = 0; i < FRAME_COUNT; i++) {
         const img = new window.Image();
         img.decoding = "async";
-        img.src = frameSrc(next, i);
+        img.src = frameSrc(i);
         img
           .decode()
           .then(() => {
-            if (set !== next) return;
+            if (disposed) return;
             frames[i] = img;
             schedule();
           })
@@ -133,7 +122,6 @@ export function FooterSequence({ alt }: { alt: string }) {
     const onResize = () => {
       if (!started) return;
       shown = -1; // repaint at the new canvas size
-      load();
       schedule();
     };
     const resize = new ResizeObserver(onResize);
@@ -153,19 +141,19 @@ export function FooterSequence({ alt }: { alt: string }) {
       window.removeEventListener("scroll", onScroll);
       reduceMotion.removeEventListener("change", onScroll);
       cancelAnimationFrame(raf);
-      frames = [];
+      disposed = true;
     };
   }, []);
 
   return (
-    <div ref={wrapRef} className="absolute inset-0">
+    <div ref={wrapRef} className="absolute inset-0 [--footer-frame-x:56%] md:[--footer-frame-x:50%]">
       {/* First frame, shown until the sequence has loaded (and without JavaScript). */}
       <Image
-        src={frameSrc("wide", 0)}
+        src={frameSrc(0)}
         alt={alt}
         fill
-        sizes="(max-width: 767px) 400px, 1440px"
-        className="object-cover object-center"
+        sizes="(max-width: 767px) 1032px, 1440px"
+        className="object-cover object-[var(--footer-frame-x)_50%]"
       />
       <canvas
         ref={canvasRef}

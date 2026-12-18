@@ -59,7 +59,7 @@ export function HomeTwoPaths() {
           </p>
           <Link
             href="/shop"
-            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[5px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[343px] md:w-[154.5px] md:p-0 md:pl-[20px]`}
+            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[343px] md:w-[154.5px] md:p-0 md:pl-[20px]`}
           >
             Shop
             <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />
@@ -88,7 +88,7 @@ export function HomeTwoPaths() {
           </p>
           <Link
             href="/business"
-            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[5px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[349px] md:w-[210.7px] md:p-0 md:pl-[20px]`}
+            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-[24px] md:h-[54px] md:absolute md:left-[30px] md:top-[349px] md:w-[210.7px] md:p-0 md:pl-[20px]`}
           >
             For Businesses
             <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />

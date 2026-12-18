@@ -186,6 +186,10 @@ function EcosystemBadge({ className, sizes, imgClassName }: { className: string;
 }
 
 export function HomeThreeTools() {
+  const [mobileProduct, setMobileProduct] = useState(0);
+  const mobileTouchStart = useRef<number | null>(null);
+  const moveMobileProduct = (step: number) => setMobileProduct((current) => (current + step + PRODUCTS.length) % PRODUCTS.length);
+
   return (
     <section className="relative w-full bg-[#111111] text-white overflow-hidden flex flex-col items-center gap-4 px-4 py-12 md:block md:p-0 md:h-[1000px]">
       <style>{`
@@ -239,17 +243,13 @@ export function HomeThreeTools() {
         Safety, designed to go with you.
       </h2>
       <p
-        className={`${INTER} m-0 self-stretch text-center text-[16px] leading-[24px] text-[#BDBDBD] md:text-left md:text-white md:absolute md:left-[391px] md:top-[229px] md:w-[634px] md:text-[16px] md:leading-[19.4px]`}
+        className={`${INTER} m-0 line-clamp-2 self-stretch text-center text-[16px] leading-[24px] text-[#BDBDBD] md:line-clamp-none md:text-left md:text-white md:absolute md:left-[391px] md:top-[229px] md:w-[634px] md:text-[16px] md:leading-[19.4px]`}
       >
         A growing range of smart safety products designed to work alongside the NAZR application, providing additional ways
         to stay prepared, connected, and supported.
       </p>
 
-      {/* Stickers: a row under the copy on mobile, around the heading on desktop */}
-      <div aria-hidden="true" className="flex w-full items-center justify-between md:hidden">
-        <Image src="/images/home/sticker-stare-back.png" alt="" width={84} height={82} className="object-contain" />
-        <EcosystemBadge className="relative w-[118px] h-[70px]" sizes="118px" imgClassName="object-contain" />
-      </div>
+      {/* Desktop stickers around the heading */}
       <div className="hidden md:block absolute left-[162.4px] top-[59px] w-[194px] h-[188px]">
         <Image
           src="/images/home/sticker-stare-back.png"
@@ -266,7 +266,34 @@ export function HomeThreeTools() {
       />
 
       {/* Cards */}
-      <div className="relative w-full pt-2 flex flex-col gap-4 md:pt-0 md:absolute md:left-[80px] md:top-[290px] md:flex-row md:gap-[40px]">
+      <div
+        className="relative w-full pt-2 overflow-hidden md:hidden"
+        onPointerDown={(event) => { mobileTouchStart.current = event.clientX; }}
+        onPointerUp={(event) => {
+          if (mobileTouchStart.current === null) return;
+          const delta = event.clientX - mobileTouchStart.current;
+          if (Math.abs(delta) > 40) moveMobileProduct(delta < 0 ? 1 : -1);
+          mobileTouchStart.current = null;
+        }}
+        onPointerCancel={() => { mobileTouchStart.current = null; }}
+      >
+        <div className="flex touch-pan-y transition-transform duration-500 motion-reduce:transition-none" style={{ transform: `translateX(-${mobileProduct * 100}%)` }}>
+          {PRODUCTS.map((product) => (
+            <div key={product.id} className="w-full shrink-0 px-px">
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 grid w-full grid-cols-[1fr_auto_1fr] items-center">
+          <button type="button" onClick={() => moveMobileProduct(-1)} aria-label="Previous product" className="mr-4 flex h-9 w-9 justify-self-end items-center justify-center rounded-full border border-white/25 text-xl text-white">‹</button>
+          <div className="flex items-center gap-2" aria-label={`Product ${mobileProduct + 1} of ${PRODUCTS.length}`}>
+            {PRODUCTS.map((product, index) => <button key={product.id} type="button" onClick={() => setMobileProduct(index)} aria-label={`Show ${product.title}`} aria-current={mobileProduct === index ? "true" : undefined} className={`h-2 rounded-full transition-all ${mobileProduct === index ? "w-7 bg-[#E6007E]" : "w-2 bg-white/35"}`} />)}
+          </div>
+          <button type="button" onClick={() => moveMobileProduct(1)} aria-label="Next product" className="ml-4 flex h-9 w-9 justify-self-start items-center justify-center rounded-full border border-white/25 text-xl text-white">›</button>
+        </div>
+      </div>
+
+      <div className="hidden md:flex md:absolute md:left-[80px] md:top-[290px] md:flex-row md:gap-[40px]">
         {PRODUCTS.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

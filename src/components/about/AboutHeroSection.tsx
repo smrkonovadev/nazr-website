@@ -30,7 +30,7 @@ export function AboutHeroSection() {
         {/* ---------- Right Contents Container ---------- */}
         <div className="flex flex-col items-start justify-center gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:gap-[24px] md:w-[576px] md:min-h-[569px] opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+            className={`${INTER} m-0 md:-mb-2 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#EC008C]" />
             ABOUT NAZR
@@ -62,7 +62,7 @@ export function AboutHeroSection() {
 
           <Link
             href="/shop"
-            className={`${INTER} inline-flex items-center justify-center w-full max-w-[361px] h-[54px] py-[16px] px-[24px] rounded-[4px] bg-[#E6007E] text-[18px] md:w-[233px] md:max-w-none md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
+            className={`${INTER} inline-flex items-center justify-center w-full max-w-[361px] h-[54px] py-[16px] px-[24px] rounded-[4px] bg-[#E6007E] text-[18px] md:w-[233px] md:max-w-none md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
           >
             <span>Explore Our Products</span>
             <SmallArrow strokeWidth={2} className="w-[13px] h-[11px] shrink-0" />

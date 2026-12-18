@@ -301,7 +301,7 @@ export function BusinessSafetyPlanSection() {
               setCurrentStep(1);
               scrollToElement("quiz-card-panel");
             }}
-            className={`${INTER} hidden md:inline-flex mt-6 items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] tracking-[0] transition-colors cursor-pointer whitespace-nowrap`}
+            className={`${INTER} hidden md:inline-flex mt-6 items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] tracking-[0] transition-colors cursor-pointer whitespace-nowrap`}
           >
             <span>Build My Plan</span>
             <Image
@@ -494,7 +494,7 @@ export function BusinessSafetyPlanSection() {
               <button
                 type="button"
                 onClick={handleNext}
-                className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[46px] px-7 rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors cursor-pointer`}
+                className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[46px] px-7 rounded-[4px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors cursor-pointer`}
               >
                 <span>{currentStep === 3 ? "See My Plan" : "Next"}</span>
                 <Image
@@ -664,7 +664,7 @@ export function BusinessSafetyPlanSection() {
         <div className={`${INTER} flex flex-wrap items-center gap-4 pt-1`}>
           <Link
             href="#book-demo"
-            className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
           >
             <span>Book a Demo for This Plan</span>
             <Image
@@ -678,7 +678,7 @@ export function BusinessSafetyPlanSection() {
 
           <Link
             href="#book-demo"
-            className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[999px] border border-white/60 hover:bg-white/10 text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] border border-white/60 hover:bg-white/10 text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
           >
             <span>Email Me This Plan</span>
             <Image

@@ -19,8 +19,8 @@ export const SHARE_PILL = `${PILL_BASE} px-[10px] tracking-[0.72px] border borde
 /** Section titles: Anton 40 / 1 on mobile, 64 / 0.95 on desktop. */
 export const SECTION_TITLE = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:leading-[0.95]`;
 
-/** Full-width 50px buttons on mobile; pill buttons on desktop. */
-const BUTTON_BASE = `${INTER} inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] px-6 text-[18px] leading-none font-semibold whitespace-nowrap transition-colors md:h-auto md:w-auto md:rounded-full md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
+/** Full-width 50px buttons on mobile; auto-width on desktop. 4px radius throughout (CTA/Primary). */
+const BUTTON_BASE = `${INTER} inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] px-6 text-[18px] leading-none font-semibold whitespace-nowrap transition-colors md:h-auto md:w-auto md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
 export const BUTTON_PRIMARY = `${BUTTON_BASE} bg-[#E6007E] text-white hover:bg-[#C4006B]`;
 export const BUTTON_OUTLINE = `${BUTTON_BASE} border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white md:border-[1.5px]`;
 

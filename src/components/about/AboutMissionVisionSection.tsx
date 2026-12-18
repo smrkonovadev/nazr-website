@@ -4,12 +4,13 @@ export function AboutMissionVisionSection() {
   return (
     <section
       aria-label="Our Mission and Vision"
-      className="w-full bg-white py-[48px] px-[16px] flex flex-col items-center gap-[12px] md:bg-transparent md:p-0 md:gap-0 md:grid md:grid-cols-2 md:w-[1440px] md:min-h-[452px] opacity-100"
+      className="group relative isolate w-full overflow-hidden bg-[#111111] py-[36px] px-[16px] flex flex-col items-center gap-[12px] md:bg-transparent md:p-0 md:gap-0 md:grid md:grid-cols-2 md:min-h-[360px] md:has-[>div:nth-child(3):hover]:[&>span]:translate-x-full opacity-100"
     >
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-1/2 bg-[#E6007E] transition-transform duration-500 ease-out md:block" />
       {/* ---------- Left Container: OUR MISSION ---------- */}
-      <div className="w-full max-w-[361px] min-h-[218px] py-[32px] px-[24px] rounded-[16px] gap-[16px] bg-[#E6007E] text-white opacity-100 flex flex-col justify-center md:max-w-none md:rounded-none md:w-[720px] md:min-h-[452px] md:pt-[120px] md:pr-[80px] md:pb-[120px] md:pl-[120px] md:gap-[24px]">
+      <div className="relative z-10 w-full max-w-[361px] min-h-[218px] py-[28px] px-[24px] rounded-none gap-[16px] bg-[#E6007E] text-white opacity-100 flex flex-col justify-center transition-shadow duration-300 md:max-w-none md:min-h-[360px] md:bg-transparent md:px-[clamp(32px,8vw,120px)] md:py-[56px] md:gap-[20px] md:hover:shadow-[0_0_80px_rgba(236,0,140,0.28)]">
         <p
-          className={`${INTER} m-0 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
+          className={`${INTER} m-0 md:-mb-2 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
           WHAT DRIVES US
@@ -30,7 +31,7 @@ export function AboutMissionVisionSection() {
       </div>
 
       {/* ---------- Right Container: OUR VISION ---------- */}
-      <div className="w-full max-w-[361px] min-h-[218px] py-[32px] px-[24px] rounded-[16px] gap-[16px] bg-[#111111] text-white opacity-100 flex flex-col justify-center md:max-w-none md:rounded-none md:w-[720px] md:min-h-[452px] md:pt-[120px] md:pr-[80px] md:pb-[120px] md:pl-[120px] md:gap-[24px]">
+      <div className="relative z-10 w-full max-w-[361px] min-h-[218px] py-[28px] px-[24px] rounded-none gap-[16px] bg-transparent text-white opacity-100 flex flex-col justify-center transition-shadow duration-300 md:max-w-none md:min-h-[360px] md:px-[clamp(32px,8vw,120px)] md:py-[56px] md:gap-[20px] md:hover:shadow-[0_0_80px_rgba(236,0,140,0.28)]">
         <p
           className={`${INTER} m-0 font-normal text-[12px] leading-[1.5] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
         >

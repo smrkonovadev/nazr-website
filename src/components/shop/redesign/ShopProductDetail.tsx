@@ -15,14 +15,17 @@ import { NAZR_360, ON_ME, SIP_CHECK, addToCartUrl, buyNowUrl, formatPrice, type 
 
 type Colour = { id: string; label: string; dot: string; variantId: number };
 
-type View = {
+type ViewImage = {
+  src: string;
+  alt: string;
+  position?: string;
+};
+
+type View = ViewImage & {
   label: string;
   /** product: the cut-out in its Figma box, with the rings. cutout: a contained image. photo: fills the card. */
   kind: "product" | "cutout" | "photo";
-  /** One image, or one per colour id. */
-  src: string | Record<string, string>;
-  alt: string;
-  position?: string;
+  imagesByColour?: Record<string, ViewImage>;
 };
 
 interface ProductDetailConfig {
@@ -60,13 +63,13 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   chips: [
     { label: "45 ml", width: 105 },
     { label: "Clip-on access", width: 144 },
-    { label: "Pink / Silver", width: 136 },
+    { label: "Silver / Pink", width: 136 },
   ],
   colours: {
     label: "Colour",
     options: [
-      { id: "pink", label: "Pink", dot: "#E6007E", variantId: 50179967877357 },
       { id: "silver", label: "Silver", dot: "#BFC0C4", variantId: 50179967910125 },
+      { id: "pink", label: "Pink", dot: "#E6007E", variantId: 50179967877357 },
     ],
   },
   pair: { title: "Pair it with SIP CHECK.", text: "NAZR 360° bundle · ₹999", href: "#nazr-360" },
@@ -75,18 +78,54 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     {
       label: "Product",
       kind: "product",
-      src: { pink: ON_ME.image, silver: "/images/shop-new/on-me-silver.png" },
-      alt: "On Me safety spray",
+      src: "/images/shop-new/on-me-silver-with-platform.webp",
+      alt: "Silver On Me safety spray on a white pedestal",
+      imagesByColour: {
+        pink: {
+          src: "/images/shop-new/on-me-pink-with-platform.webp",
+          alt: "Pink On Me safety spray on a white pedestal",
+        },
+      },
     },
-    { label: "In hand", kind: "photo", src: "/shoppagehero/3.webp", alt: "Hand taking On Me sprays out of a jeans pocket", position: "50% 40%" },
+    {
+      label: "In hand",
+      kind: "photo",
+      src: "/images/shop-new/on-me-silver-in-hand.webp",
+      alt: "Hand holding the silver On Me safety spray",
+      position: "50% top",
+      imagesByColour: {
+        pink: {
+          src: "/images/shop-new/on-me-pink-in-hand.webp",
+          alt: "Hand picking up the pink On Me spray beside the silver spray in a jeans pocket",
+          position: "50% 40%",
+        },
+      },
+    },
     {
       label: "On a bag",
       kind: "photo",
-      src: "/images/shop-new/on-me-on-bag.jpg",
-      alt: "On Me safety spray clipped onto a black tote bag",
-      position: "50% 50%",
+      src: "/images/shop-new/on-me-silver-on-bag.webp",
+      alt: "Silver On Me safety spray clipped onto a black tote bag",
+      imagesByColour: {
+        pink: {
+          src: "/shoppagehero/5.webp",
+          alt: "Pink On Me safety spray clipped onto a handbag",
+          position: "50% 45%",
+        },
+      },
     },
-    { label: "Details", kind: "cutout", src: "/onme/pinkimageforp.png", alt: "On Me physical features: bag clip loop, owl head cap, side handle and nozzle" },
+    {
+      label: "Details",
+      kind: "cutout",
+      src: "/images/shop-new/on-me-on-bag.jpg",
+      alt: "Silver On Me clipped to a bag, with feature callouts for the clip and nozzle",
+      imagesByColour: {
+        pink: {
+          src: "/onme/pinkimageforp.png",
+          alt: "Pink On Me physical features: bag clip loop, owl head cap, side handle and nozzle",
+        },
+      },
+    },
   ],
   cardClass: "bg-[#F3CEDC]",
   ringClass: "md:border-white/[0.89]",
@@ -150,10 +189,24 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
     {
       label: "Kit",
       kind: "product",
-      src: { silver: NAZR_360.image, pink: "/product360/secondbundle.png" },
-      alt: "NAZR 360° bundle",
+      src: "/images/shop-new/nazr-360-transparent.png",
+      alt: "NAZR 360° kit with silver ON ME and SIP CHECK on a white pedestal",
+      imagesByColour: {
+        pink: { src: "/product360/secondbundle.png", alt: "NAZR 360° bundle" },
+      },
     },
-    { label: "Unboxed", kind: "cutout", src: "/product360/first.png", alt: "NAZR 360° bundle out of its box" },
+    {
+      label: "Unboxed",
+      kind: "cutout",
+      src: "/images/shop-new/nazr-360-unboxed-silver.webp",
+      alt: "Silver ON ME spray next to loose SIP CHECK covers",
+      imagesByColour: {
+        pink: {
+          src: "/images/shop-new/nazr-360-unboxed-pink.webp",
+          alt: "Pink ON ME spray next to loose SIP CHECK covers",
+        },
+      },
+    },
     { label: "In a bag", kind: "photo", src: "/shoppagehero/5.webp", alt: "On Me spray clipped to a handbag", position: "50% 45%" },
     { label: "Night out", kind: "photo", src: "/shoppagehero/4.webp", alt: "Drinks with Sip Check covers on a pink sofa", position: "50% 55%" },
   ],
@@ -172,7 +225,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
   const [colourId, setColourId] = useState(config.colours?.options[0].id ?? "");
 
   const view = config.views[viewIndex];
-  const src = typeof view.src === "string" ? view.src : view.src[colourId];
+  const { src, alt, position } = view.imagesByColour?.[colourId] ?? view;
   const colour = config.colours?.options.find((c) => c.id === colourId);
   const variantId = colour?.variantId ?? config.variantId!;
 
@@ -213,7 +266,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
         >
           {view.kind === "photo" && (
             <>
-              <Image src={src} alt={view.alt} fill sizes="(max-width: 767px) 360px, 654px" className="object-cover" style={{ objectPosition: view.position }} />
+              <Image src={src} alt={alt} fill sizes="(max-width: 767px) 360px, 654px" className="object-cover" style={{ objectPosition: position }} />
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/40 to-transparent" />
             </>
           )}
@@ -231,14 +284,14 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               <div
                 className={`absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-(--ix) md:top-(--iy) md:w-(--iw) md:h-(--ih) ${mobile.imageBox}`}
               >
-                <Image src={src} alt={view.alt} fill sizes="(max-width: 767px) 250px, 440px" className="object-contain scale-90" />
+                <Image src={src} alt={alt} fill sizes="(max-width: 767px) 250px, 440px" className="object-contain scale-90" />
               </div>
             </>
           )}
 
           {view.kind === "cutout" && (
             <div className="absolute left-4 right-4 top-10 bottom-[64px] md:inset-auto md:left-[calc(40px*var(--s))] md:top-[60px] md:w-[calc(570px*var(--s))] md:h-[560px]">
-              <Image src={src} alt={view.alt} fill sizes="(max-width: 767px) 330px, 574px" className="object-contain" />
+              <Image src={src} alt={alt} fill sizes="(max-width: 767px) 330px, 574px" className="object-contain" />
             </div>
           )}
 
@@ -377,7 +430,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:rounded-[9px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Add to cart
             </a>
@@ -386,7 +439,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:rounded-[9px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Buy now
             </a>

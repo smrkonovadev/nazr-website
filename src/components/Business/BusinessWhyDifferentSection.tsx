@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import type { KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
@@ -122,7 +126,28 @@ function PinkLockIcon() {
   );
 }
 
+const WHITE_CARD =
+  "min-h-[136px] md:min-h-0 bg-white rounded-[14px] md:rounded-[20px] p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3.5 cursor-pointer transition-[box-shadow,transform] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[#EC008C] focus-visible:ring-offset-2";
+const WHITE_CARD_IDLE = "hover:shadow-[0_8px_20px_rgba(17,17,17,0.08)]";
+const WHITE_CARD_SELECTED = "shadow-[0_18px_40px_rgba(17,17,17,0.16),0_4px_12px_rgba(236,0,140,0.12)] -translate-y-1";
+
 export function BusinessWhyDifferentSection() {
+  // The white cards lift with a shadow once clicked (or picked with Enter/Space); clicking again clears it.
+  const [selected, setSelected] = useState<number | null>(null);
+  const cardProps = (i: number) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-pressed": selected === i,
+    onClick: () => setSelected((s) => (s === i ? null : i)),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setSelected((s) => (s === i ? null : i));
+      }
+    },
+    className: `${WHITE_CARD} ${selected === i ? WHITE_CARD_SELECTED : WHITE_CARD_IDLE}`,
+  });
+
   return (
     <section
       aria-labelledby="why-different-heading"
@@ -132,7 +157,7 @@ export function BusinessWhyDifferentSection() {
       <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 md:mb-3 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 md:mb-4 flex items-center gap-3 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT MAKES NAZR DIFFERENT
@@ -203,7 +228,7 @@ export function BusinessWhyDifferentSection() {
 
         {/* Right 2x2 White Cards */}
         <div className="grid grid-cols-2 gap-[8px] md:gap-[24px]">
-          <article className="min-h-[136px] md:min-h-0 bg-white rounded-[14px] md:rounded-[20px] p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3.5">
+          <article {...cardProps(0)}>
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               01
             </span>
@@ -228,7 +253,7 @@ export function BusinessWhyDifferentSection() {
             </p>
           </article>
 
-          <article className="min-h-[136px] md:min-h-0 bg-white rounded-[14px] md:rounded-[20px] p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3.5">
+          <article {...cardProps(1)}>
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               02
             </span>
@@ -252,7 +277,7 @@ export function BusinessWhyDifferentSection() {
             </p>
           </article>
 
-          <article className="min-h-[136px] md:min-h-0 bg-white rounded-[14px] md:rounded-[20px] p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3.5">
+          <article {...cardProps(2)}>
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               03
             </span>
@@ -271,7 +296,7 @@ export function BusinessWhyDifferentSection() {
             </p>
           </article>
 
-          <article className="min-h-[136px] md:min-h-0 bg-white rounded-[14px] md:rounded-[20px] p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3.5">
+          <article {...cardProps(3)}>
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               04
             </span>
@@ -343,7 +368,7 @@ export function BusinessWhyDifferentSection() {
       <div className="w-full md:w-[1200px]">
         <Link
           href="#book-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:rounded-[999px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
         >
           <span>Book a Demo</span>
           <Image

@@ -20,7 +20,7 @@ export function HelpRaiseRequest() {
         <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
         Report a problem
       </p>
-      <h2 id="raise-request-heading" className={`${ANTON} m-0 mt-3 text-[40px] leading-[0.95] md:mt-[14px] md:text-[64px]`}>
+      <h2 id="raise-request-heading" className={`${ANTON} m-0 mt-3 text-[40px] leading-[0.95] md:mt-4 md:text-[64px]`}>
         RAISE A REQUEST.
       </h2>
       <p className="m-0 mt-3 text-[16px] leading-[1.2] text-[#5C5C5C] md:mt-[6px]">
@@ -44,7 +44,7 @@ export function HelpRaiseRequest() {
           </div>
           <Link
             href={RAISE_REQUEST_HREF}
-            className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-full bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
+            className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-[4px] bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
           >
             Raise a Request
             <SmallArrow className="w-[14px] h-[12px] transition-transform group-hover:translate-x-0.5" />

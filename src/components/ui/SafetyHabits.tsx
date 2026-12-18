@@ -7,6 +7,7 @@ import { DynamicDotLottie } from "@/components/lottie/DynamicDotLottie";
 
 export function SafetyHabits() {
   const sectionRef = useRef<HTMLElement>(null);
+  const mobileTouchStart = useRef<number | null>(null);
   const [isInView, setIsInView] = useState(false);
 
   const [activeCard, setActiveCard] = useState<number>(1);
@@ -115,8 +116,41 @@ export function SafetyHabits() {
         </p>
       </div>
 
-      {/* Cards */}
-      <div className="w-full flex flex-col items-center mt-[36.6px] md:mt-0">
+      {/* Mobile card carousel */}
+      <div
+        className="mt-[36.6px] w-full md:hidden"
+        onPointerDown={(event) => { mobileTouchStart.current = event.clientX; }}
+        onPointerUp={(event) => {
+          if (mobileTouchStart.current === null) return;
+          const delta = event.clientX - mobileTouchStart.current;
+          if (Math.abs(delta) > 40) setActiveCard((current) => delta < 0 ? (current % cards.length) + 1 : current === 1 ? cards.length : current - 1);
+          mobileTouchStart.current = null;
+        }}
+        onPointerCancel={() => { mobileTouchStart.current = null; }}
+      >
+        <div key={`mobile-habit-${activeCard}`} className="animate-[habit-in_.35s_ease-out] touch-pan-y">
+          <HabitCardItem
+            card={cards[activeCard - 1]}
+            isActive={currentActive === activeCard}
+            isInView={isInView}
+            exactDuration={durations[activeCard] || 8.0}
+            onDurationMeasured={(dur) => handleDurationMeasured(activeCard, dur)}
+            onMouseEnter={() => setHoveredCard(activeCard)}
+            onMouseLeave={() => setHoveredCard(null)}
+            onClick={() => {}}
+          />
+        </div>
+        <div className="mt-4 grid w-full grid-cols-[1fr_auto_1fr] items-center">
+          <button type="button" onClick={() => setActiveCard((current) => current === 1 ? cards.length : current - 1)} aria-label="Previous safety habit" className="mr-4 flex h-9 w-9 justify-self-end items-center justify-center rounded-full border border-white/25 text-xl text-white">‹</button>
+          <div className="flex items-center gap-2" aria-label={`Safety habit ${activeCard} of ${cards.length}`}>
+            {cards.map((card) => <button key={card.id} type="button" onClick={() => setActiveCard(card.id)} aria-label={`Show ${card.title}`} aria-current={activeCard === card.id ? "true" : undefined} className={`h-2 rounded-full transition-all ${activeCard === card.id ? "w-7 bg-[#E6007E]" : "w-2 bg-white/35"}`} />)}
+          </div>
+          <button type="button" onClick={() => setActiveCard((current) => current >= cards.length ? 1 : current + 1)} aria-label="Next safety habit" className="ml-4 flex h-9 w-9 justify-self-start items-center justify-center rounded-full border border-white/25 text-xl text-white">›</button>
+        </div>
+      </div>
+
+      {/* Desktop cards remain side by side */}
+      <div className="w-full flex-col items-center mt-[36.6px] hidden md:flex md:mt-0">
         <div className="w-full flex flex-col gap-6 md:flex-row md:items-stretch md:absolute md:left-[62px] md:top-[323px] md:w-auto md:gap-[59px]">
           {cards.map((card) => (
             <HabitCardItem
@@ -153,6 +187,7 @@ export function SafetyHabits() {
       </div>
 
       <style jsx global>{`
+        @keyframes habit-in { from { opacity: 0.5; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes progressFillKeyframes {
           0% {
             width: 0%;

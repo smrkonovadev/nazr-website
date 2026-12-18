@@ -45,7 +45,7 @@ export function HelpTrackOrder() {
         <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white md:p-4">
           <Icon icon={Package} size={32} className="md:size-7" />
         </span>
-        <div className="flex flex-col gap-3 md:gap-2">
+        <div className="flex flex-col gap-3 md:gap-4">
           <Eyebrow>Order Support</Eyebrow>
           <h2 id="track-heading" className={`${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             WHERE&apos;S YOUR NAZR ORDER?

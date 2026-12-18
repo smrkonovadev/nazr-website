@@ -259,12 +259,12 @@ export function AppFollowHerDay() {
   return (
     <section
       aria-labelledby="follow-her-day-heading"
-      className={`relative mx-4 mb-4 flex flex-col gap-3 rounded-[20px] px-4 py-4 transition-[color,background-color,box-shadow] duration-500 md:block md:mx-0 md:mb-0 md:w-full md:rounded-none md:p-0 md:h-[758px] ${
+      className={`relative mx-4 mb-4 flex flex-col gap-3 rounded-[20px] px-5 py-4 transition-[color,background-color,box-shadow] duration-500 md:block md:mx-0 md:mb-0 md:w-full md:rounded-none md:p-0 md:h-[758px] ${
         dark ? "bg-[#111111] text-white max-md:ring-1 max-md:ring-white/12" : "bg-[#F5F5F5] text-[#111111]"
       }`}
     >
       <p
-        className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.3] font-medium tracking-[1.44px] transition-colors duration-500 md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:tracking-normal md:text-[#E6007E] md:absolute md:left-[91px] md:top-[28px] md:text-[24px] md:leading-[normal] ${
+        className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.3] font-medium tracking-[1.44px] transition-colors duration-500 md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:tracking-normal md:text-[#E6007E] md:absolute md:left-[91px] md:top-[25px] md:text-[24px] md:leading-[normal] ${
           dark ? "text-white" : "text-[#111111]"
         }`}
       >
@@ -415,7 +415,7 @@ export function AppFollowHerDay() {
       <MobileStopCard stop={STOPS[shown]} dark={dark} visible={visible} />
 
       {/* ---------- Tabs: 2 x 2 on mobile ---------- */}
-      <div role="tablist" aria-label="Times of day" className="grid grid-cols-2 gap-2 md:block">
+      <div role="tablist" aria-label="Times of day" className="mt-4 grid grid-cols-2 gap-2 md:mt-0 md:block">
         {STOPS.map((s, i) => {
           const isActive = i === active;
           const look = isActive
