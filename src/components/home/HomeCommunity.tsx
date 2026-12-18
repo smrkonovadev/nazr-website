@@ -61,7 +61,7 @@ export function HomeCommunity() {
       id="community"
       className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[850px] scroll-mt-4"
     >
-      <p className={`${INTER} hidden md:block m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
+      <p className={`${INTER} hidden md:block m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
         THE NAZR ECOSYSTEM
       </p>
       <h2
@@ -91,7 +91,7 @@ export function HomeCommunity() {
         </div>
         <div className="relative mt-3 flex justify-center md:mt-0 md:block md:bg-[#252525] md:h-[116px]">
           <div className="hidden md:block md:absolute md:left-[25px] md:top-[16px]">
-            <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
+            <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
             <h3 className={`${ANTON} m-0 mt-[16px] text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[60px] md:whitespace-nowrap`}>
               SHOW UP. CONNECT.
             </h3>

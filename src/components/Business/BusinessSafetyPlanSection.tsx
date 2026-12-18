@@ -258,7 +258,7 @@ export function BusinessSafetyPlanSection() {
         {/* Left Column */}
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1 md:min-w-0">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] opacity-100 font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] opacity-100 font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C] shrink-0" />
             BUILD YOUR SAFETY PLAN
@@ -331,7 +331,7 @@ export function BusinessSafetyPlanSection() {
             {/* Step Progress */}
             <div className="flex flex-col gap-[8px]">
               <span
-                className={`${INTER} font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]`}
+                className={`${INTER} font-medium text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]`}
               >
                 STEP 1 OF 3
               </span>
@@ -422,7 +422,7 @@ export function BusinessSafetyPlanSection() {
             {/* Step Progress */}
             <div className="flex flex-col gap-2.5">
               <span
-                className={`${INTER} font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+                className={`${INTER} font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
               >
                 STEP {currentStep} OF 3
               </span>
@@ -519,7 +519,7 @@ export function BusinessSafetyPlanSection() {
               <span className="font-semibold text-[12px] leading-[1.2] text-[#E6007E]">
                 01
               </span>
-              <span className="font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+              <span className="font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
                 RECOMMENDED FOR YOU
               </span>
             </div>
@@ -535,7 +535,7 @@ export function BusinessSafetyPlanSection() {
               <span className="font-semibold text-[12px] leading-[1.2] text-[#E6007E]">
                 02
               </span>
-              <span className="font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+              <span className="font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
                 WHAT YOU GET
               </span>
             </div>
@@ -551,7 +551,7 @@ export function BusinessSafetyPlanSection() {
               <span className="font-semibold text-[12px] leading-[1.2] text-[#E6007E]">
                 03
               </span>
-              <span className="font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+              <span className="font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
                 BEST WAY TO START
               </span>
             </div>
@@ -597,7 +597,7 @@ export function BusinessSafetyPlanSection() {
           {/* Card 1 */}
           <div className="w-full rounded-[16px] bg-[#141414] p-[24px] flex flex-col gap-[12px] opacity-100 md:w-[351px] md:min-h-[250px]">
             <h4
-              className={`${INTER} m-0 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+              className={`${INTER} m-0 font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
             >
               RECOMMENDED FOR YOU
             </h4>
@@ -625,7 +625,7 @@ export function BusinessSafetyPlanSection() {
           {/* Card 2 */}
           <div className="w-full rounded-[16px] bg-[#141414] p-[24px] flex flex-col gap-[12px] opacity-100 md:w-[351px] md:min-h-[250px]">
             <h4
-              className={`${INTER} m-0 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+              className={`${INTER} m-0 font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
             >
               WHAT YOU GET
             </h4>
@@ -640,7 +640,7 @@ export function BusinessSafetyPlanSection() {
           {/* Card 3 */}
           <div className="w-full rounded-[16px] bg-[#141414] p-[24px] flex flex-col gap-[12px] opacity-100 md:w-[351px] md:min-h-[250px]">
             <h4
-              className={`${INTER} m-0 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+              className={`${INTER} m-0 font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
             >
               BEST WAY TO START
             </h4>

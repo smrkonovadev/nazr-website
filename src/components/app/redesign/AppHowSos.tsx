@@ -128,7 +128,7 @@ export function AppHowSos() {
         {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps, so the eyebrow box sits
             4px above the heading box (md:-mb-3) for a 16px visible gap. */}
         <p
-          className={`${INTER} m-0 md:-mb-3 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-anton)] md:font-normal md:text-[24px] md:leading-[36px] md:tracking-[0.96px]`}
+          className={`${INTER} m-0 md:-mb-3 flex items-center gap-[10px] text-[16px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-anton)] md:font-normal md:text-[16px] md:leading-[36px] md:tracking-[0.96px]`}
         >
           <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
           HOW SOS WORKS
@@ -184,7 +184,7 @@ export function AppHowSos() {
                     }`}
                   >
                     <span
-                      className={`${INTER} text-[12px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[15px] ${
+                      className={`${INTER} text-[16px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[20px] ${
                         pink ? "text-[#E6007E]" : "text-[#111111] md:text-[#252525]"
                       }`}
                     >

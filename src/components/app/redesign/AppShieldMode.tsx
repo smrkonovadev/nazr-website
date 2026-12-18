@@ -82,7 +82,7 @@ export function AppShieldMode() {
         {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps, so a 4px box gap reads as 16px. */}
         <div className="flex flex-col gap-4 md:gap-1">
           <p
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:text-[24px] md:leading-[normal] md:tracking-[0.96px]`}
+            className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] leading-[1.45] font-medium tracking-[1.44px] text-[#E6007E] md:block md:font-[family-name:var(--font-bebas)] md:font-normal md:text-[16px] md:leading-[normal] md:tracking-[0.96px]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
             SHIELD MODE

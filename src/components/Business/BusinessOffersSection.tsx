@@ -226,7 +226,7 @@ function OfferCard({
       {/* Card Content */}
       <div className="flex-1 flex flex-col p-[20px] gap-[8px] md:gap-0 md:px-[36px] md:pt-[28px] md:pb-[32px]">
         <span
-          className={`${INTER} font-semibold text-[13px] md:text-[15px] leading-[18px] md:leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} font-semibold text-[16px] md:text-[16px] leading-[18px] md:leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
         >
           {card.number}
         </span>
@@ -274,7 +274,7 @@ function OfferCard({
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 mt-5 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#111111]`}
+          className={`${INTER} hidden md:block m-0 mt-5 font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#111111]`}
         >
           INCLUDES
         </p>
@@ -314,7 +314,7 @@ export function BusinessOffersSection() {
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:h-[178px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start gap-[14px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT WE OFFER
@@ -369,7 +369,7 @@ export function BusinessOffersSection() {
         <div className="flex-1 flex flex-col justify-center p-[20px] gap-[8px] md:w-[636px] md:h-[425px] md:my-auto md:py-[44px] md:px-[48px] md:gap-[14px] opacity-100">
           <div className="flex items-center gap-[12px]">
             <span
-              className={`${INTER} font-semibold text-[13px] md:text-[15px] leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} font-semibold text-[16px] md:text-[16px] leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
             >
               {FEATURED_CARD.number}
             </span>

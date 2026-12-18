@@ -157,7 +157,7 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`${INTER} m-0 flex items-center gap-2 text-[11px] leading-[13px] font-bold text-[#E6007E]`}>
+      <p className={`${INTER} m-0 flex items-center gap-2 text-[16px] leading-[20px] font-bold text-[#E6007E]`}>
         <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
         COMPARE THE TOOLS
       </p>
@@ -178,7 +178,7 @@ function CompareMobile() {
             key={product.id}
             className={`flex flex-col items-center h-[225px] rounded-[14px] border ${best ? "bg-[#FDEAF4] border-[#E6007E]" : "bg-white border-[#E4E4E4]"}`}
           >
-            <p className={`${INTER} m-0 mt-[10px] text-[10px] leading-[12px] font-bold ${best ? "text-[#E6007E]" : "text-[#5C5C5C]"}`}>{tag}</p>
+            <p className={`${INTER} m-0 mt-[10px] text-[16px] leading-[16px] font-bold ${best ? "text-[#E6007E]" : "text-[#5C5C5C]"}`}>{tag}</p>
             <div className={`relative mt-[5px] self-stretch mx-[5px] h-[108px] rounded-[10px] ${best ? "bg-white" : "bg-[#F5F5F5]"}`}>
               <div className={`absolute left-1/2 -translate-x-1/2 ${image}`}>
                 <Image src={product.image} alt="" fill sizes="92px" className="object-contain" />

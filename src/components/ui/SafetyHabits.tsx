@@ -273,7 +273,7 @@ function HabitCardItem({
               loop={true}
               isActive={isCardPlaying}
               onDurationMeasured={onDurationMeasured}
-              className={`w-full h-full object-contain drop-shadow-2xl ${card.lottieScale} transform-gpu z-10`}
+              className={`w-full h-full object-contain ${card.lottieScale} transform-gpu z-10`}
             />
           )}
         </div>

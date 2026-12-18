@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import type { DotLottie } from "@lottiefiles/dotlottie-react";
@@ -40,6 +40,8 @@ export interface DeferredDotLottieProps {
   rootMargin?: string;
   onDurationMeasured?: (dur: number) => void;
   dotLottieRefCallback?: (instance: DotLottie | null) => void;
+  /** Cap on the canvas pixel ratio. The player draws in software on the main thread, so every extra pixel costs scroll smoothness. */
+  maxDpr?: number;
 }
 
 export function DeferredDotLottie({
@@ -55,6 +57,7 @@ export function DeferredDotLottie({
   rootMargin = "50px",
   onDurationMeasured,
   dotLottieRefCallback,
+  maxDpr = 1.5,
 }: DeferredDotLottieProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const dotLottieRef = useRef<DotLottie | null>(null);
@@ -86,6 +89,17 @@ export function DeferredDotLottie({
     };
   }, [src]);
   const data = loaded?.src === src ? loaded.data : null;
+
+  // The canvas is sized from its on-screen box times this ratio, so cap it (retina screens would otherwise
+  // render up to 4x the pixels). Frozen while off screen.
+  const renderConfig = useMemo(
+    () => ({
+      devicePixelRatio: Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, maxDpr),
+      freezeOnOffscreen: true,
+      autoResize: true,
+    }),
+    [maxDpr]
+  );
 
   // Stable across playback/callback changes; detach listeners before replacing a player.
   const handleDotLottieRef = useCallback(
@@ -201,6 +215,9 @@ export function DeferredDotLottie({
           data={data}
           loop={loop}
           autoplay={false}
+          // Draw only the animation's own frames, not one per display refresh (60-120 Hz).
+          useFrameInterpolation={false}
+          renderConfig={renderConfig}
           dotLottieRefCallback={handleDotLottieRef}
           className={className}
         />

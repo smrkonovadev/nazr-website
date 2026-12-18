@@ -421,7 +421,8 @@ export function SosPhoneMockup({
             isActive={!effectiveCard}
             fallbackImage="/images/new8.webp"
             fallbackAlt="NAZR SOS App Interface"
-            className="w-full h-full object-contain drop-shadow-2xl scale-[2.05] transform-gpu"
+            maxDpr={1}
+            className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         ) : (
           <Image
@@ -445,7 +446,8 @@ export function SosPhoneMockup({
           <DynamicDotLottie
             src="/lottie/homepage/sos2.lottie"
             isActive={effectiveCard === 1}
-            className="w-full h-full object-contain drop-shadow-2xl scale-[2.05] transform-gpu"
+            maxDpr={1}
+            className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}
       </div>
@@ -460,7 +462,8 @@ export function SosPhoneMockup({
           <DynamicDotLottie
             src="/lottie/homepage/sos_hand.lottie"
             isActive={effectiveCard === 2}
-            className="w-full h-full object-contain drop-shadow-2xl scale-[2.05] transform-gpu"
+            maxDpr={1}
+            className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}
       </div>
@@ -475,7 +478,8 @@ export function SosPhoneMockup({
           <DynamicDotLottie
             src="/lottie/homepage/sos3.lottie"
             isActive={effectiveCard === 3}
-            className="w-full h-full object-contain drop-shadow-2xl scale-[2.05] transform-gpu"
+            maxDpr={1}
+            className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}
       </div>

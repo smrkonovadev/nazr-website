@@ -218,7 +218,7 @@ function GuideRow({ guide }: { guide: Guide }) {
         >
           <div className="contents md:flex md:flex-col md:gap-[10px]">
             <span className="block h-[3px] w-5 bg-[#E6007E] md:h-1 md:w-8" />
-            <span className={`${DISPLAY} text-[11px] leading-none text-white uppercase md:text-[22px]`}>{guide.kind}</span>
+            <span className={`${DISPLAY} text-[16px] leading-none text-white uppercase md:text-[16px]`}>{guide.kind}</span>
           </div>
           <span className="flex items-baseline gap-[2px]">
             <span className={`${DISPLAY} text-[14px] leading-none text-white md:text-[32px]`}>NAZR</span>

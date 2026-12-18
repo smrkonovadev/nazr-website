@@ -38,7 +38,7 @@ export function HomeReviews() {
   return (
     <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[752px]">
       {/* Header */}
-      <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
         CUSTOMER REVIEWS
       </p>
       <h2

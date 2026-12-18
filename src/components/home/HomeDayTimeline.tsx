@@ -134,7 +134,7 @@ export function HomeDayTimeline() {
     >
       <div className="border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
         <div className="flex flex-col gap-[16px]">
-          <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C]`}>
             A DAY WITH NAZR
           </p>
           <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>

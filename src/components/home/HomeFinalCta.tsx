@@ -17,7 +17,7 @@ function CtaArrow({ className }: { className: string }) {
 export function HomeFinalCta() {
   return (
     <section className="relative w-full bg-[#E6007E] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[350px]">
-      <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold md:absolute md:left-[67.8px] md:top-[68px]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold md:absolute md:left-[67.8px] md:top-[68px]`}>
         NAZR / EVERYDAY SAFETY
       </p>
       <h2

@@ -89,7 +89,7 @@ export function AppHero() {
           so the visible gap is 16px. The block starts 21px lower so the heading and everything under it stay put. */}
       <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[106px] md:top-[92.5px] md:w-[664px]">
         <p
-          className={`${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[12px] leading-[1.45] font-medium tracking-[1.44px] text-white md:gap-3 md:text-[14px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#BDBDBD]`}
+          className={`${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[16px] leading-[1.45] font-medium tracking-[1.44px] text-white md:gap-3 md:text-[16px] md:leading-[20px] md:font-semibold md:tracking-[1.68px] md:text-[#BDBDBD]`}
         >
           <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
           THE FREE NAZR APP

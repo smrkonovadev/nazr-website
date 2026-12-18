@@ -10,9 +10,9 @@ import Image from "next/image";
 
 const FRAME_COUNT = 53;
 /** The turn starts once the photo's top has scrolled up to this fraction of the screen height. */
-const START_AT = 0.9;
-/** ...and plays over this many screen heights of scrolling, finishing right as Carry With Confidence reaches the top. */
-const TURN = 0.5;
+const START_AT = 0.3;
+/** ...and plays over this many screen heights of scrolling. */
+const TURN = 0.6;
 const frameSrc = (i: number) => `/images/footer/sequence/wide/${String(i + 1).padStart(3, "0")}.webp`;
 
 export function FooterSequence({ alt }: { alt: string }) {

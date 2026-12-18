@@ -107,7 +107,7 @@ export function AppPlanTonight() {
         aria-live={autoplay ? "off" : "polite"}
         className={`${INTER} rounded-[12px] bg-[#111111] p-4 md:rounded-[12.49px] md:absolute md:left-[114.45px] md:top-[376.65px] md:w-[657.57px] md:px-[27.05px] md:pt-[27.05px] md:pb-[25px]`}
       >
-        <p className="m-0 text-[12px] leading-[1.45] font-semibold tracking-[1px] text-white/72 md:text-[13.53px] md:leading-[16px] md:tracking-[1.08px] md:text-[#BDBDBD]">
+        <p className="m-0 text-[16px] leading-[1.45] font-semibold tracking-[1px] text-white/72 md:text-[16px] md:leading-[20px] md:tracking-[1.08px] md:text-[#BDBDBD]">
           NAZR HAS YOU COVERED WITH
         </p>
         {/* key restarts the fade for each plan */}

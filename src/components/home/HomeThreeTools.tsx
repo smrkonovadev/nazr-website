@@ -103,7 +103,7 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
-        <p className={`${INTER} m-0 text-[12px] leading-[15px] font-bold tracking-[0.24px] text-[#EC008C] md:tracking-normal`}>{product.eyebrow}</p>
+        <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold tracking-[0.24px] text-[#EC008C] md:tracking-normal`}>{product.eyebrow}</p>
         <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>{product.title}</h3>
         <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:text-[15px] md:leading-[22px]`}>
           {product.lines.map((line) => (

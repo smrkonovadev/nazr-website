@@ -26,7 +26,7 @@ export function HomeTwoPaths() {
       id="for-businesses"
       className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[690px] scroll-mt-4"
     >
-      <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[67px] md:top-[51px]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[67px] md:top-[51px]`}>
         THE NAZR ECOSYSTEM
       </p>
       <h2
@@ -43,7 +43,7 @@ export function HomeTwoPaths() {
       <div className="pt-2 flex flex-col gap-4 md:pt-0">
         {/* For you: 69, 236, 650 x 447 */}
         <div className="relative flex flex-col gap-[16px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#E6007E] px-5 py-6 md:block md:p-0 md:absolute md:left-[69px] md:top-[236px] md:w-[650px] md:h-[447px]">
-          <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-white md:absolute md:left-[31.3px] md:top-[31px]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-white md:absolute md:left-[31.3px] md:top-[31px]`}>
             01 / SHOP
           </p>
           <h3
@@ -69,7 +69,7 @@ export function HomeTwoPaths() {
 
         {/* For your organisation: 734, 236, 645 x 447 */}
         <div className="relative flex flex-col gap-[16px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#252525] px-5 py-6 md:block md:p-0 md:absolute md:left-[734px] md:top-[236px] md:w-[645px] md:h-[447px]">
-          <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C] md:absolute md:left-[31.6px] md:top-[31px]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C] md:absolute md:left-[31.6px] md:top-[31px]`}>
             02 / FOR BUSINESSES
           </p>
           <h3

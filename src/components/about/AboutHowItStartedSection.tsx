@@ -47,7 +47,7 @@ export function AboutHowItStartedSection() {
       {/* ---------- Header ---------- */}
       <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-start text-left md:items-center md:text-center gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           HOW IT STARTED
@@ -90,7 +90,7 @@ export function AboutHowItStartedSection() {
               }`}
             >
               <span
-                className={`${INTER} font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+                className={`${INTER} font-medium md:font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
               >
                 {item.chapter}
               </span>

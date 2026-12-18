@@ -195,19 +195,7 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
         pink: { src: "/product360/secondbundle.png", alt: "NAZR 360° bundle" },
       },
     },
-    {
-      label: "Unboxed",
-      kind: "cutout",
-      src: "/images/shop-new/nazr-360-unboxed-silver.webp",
-      alt: "Silver ON ME spray next to loose SIP CHECK covers",
-      imagesByColour: {
-        pink: {
-          src: "/images/shop-new/nazr-360-unboxed-pink.webp",
-          alt: "Pink ON ME spray next to loose SIP CHECK covers",
-        },
-      },
-    },
-    { label: "In a bag", kind: "photo", src: "/shoppagehero/5.webp", alt: "On Me spray clipped to a handbag", position: "50% 45%" },
+    { label: "On a bag", kind: "photo", src: "/product360/on-a-bag.webp", alt: "Silver ON ME spray clipped to a black handbag strap", position: "50% 50%" },
     { label: "Night out", kind: "photo", src: "/shoppagehero/4.webp", alt: "Drinks with Sip Check covers on a pink sofa", position: "50% 55%" },
   ],
   cardClass: "bg-[#111111]",
@@ -296,7 +284,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           )}
 
           <p
-            className={`${INTER} absolute left-4 top-4 m-0 text-[11px] leading-[13px] tracking-[0.44px] font-bold text-white md:left-[calc(30px*var(--s))] md:top-[29px] md:text-[14px] md:leading-[17px] md:tracking-normal`}
+            className={`${INTER} absolute left-4 top-4 m-0 text-[16px] leading-[20px] tracking-[0.44px] font-bold text-white md:left-[calc(30px*var(--s))] md:top-[29px] md:text-[16px] md:leading-[20px] md:tracking-normal`}
           >
             {config.index} / THE NAZR COLLECTION
           </p>
@@ -304,7 +292,8 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div
             role="tablist"
             aria-label={`${product.name} images`}
-            className="absolute left-3 right-3 bottom-3 h-[44px] grid grid-cols-4 gap-[2px] p-1 rounded-[10px] bg-white md:left-[calc(30px*var(--s))] md:right-auto md:bottom-auto md:top-[632px] md:w-[calc(590px*var(--s))] md:h-[62px] md:gap-[7px] md:p-[8px] md:rounded-[12px]"
+            style={{ gridTemplateColumns: `repeat(${config.views.length}, minmax(0, 1fr))` }}
+            className="absolute left-3 right-3 bottom-3 h-[44px] grid gap-[2px] p-1 rounded-[10px] bg-white md:left-[calc(30px*var(--s))] md:right-auto md:bottom-auto md:top-[632px] md:w-[calc(590px*var(--s))] md:h-[62px] md:gap-[7px] md:p-[8px] md:rounded-[12px]"
           >
             {config.views.map((v, i) => (
               <button
@@ -326,7 +315,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
         {/* ---------- Details ---------- */}
         <div className="mt-[18px] flex flex-col gap-3 md:mt-0 md:block md:absolute md:left-[calc(758px*var(--s))] md:top-0 md:w-[calc(634px*var(--s))] md:h-[820px]">
           <p
-            className={`${INTER} m-0 text-[12px] leading-[15px] tracking-[0.48px] font-bold text-[#E6007E] md:absolute md:left-0 md:top-[74px] md:text-[16px] md:leading-[19px] md:tracking-normal md:whitespace-nowrap`}
+            className={`${INTER} m-0 text-[16px] leading-[19px] tracking-[0.48px] font-bold text-[#E6007E] md:absolute md:left-0 md:top-[74px] md:text-[16px] md:leading-[19px] md:tracking-normal md:whitespace-nowrap`}
           >
             {config.eyebrow}
           </p>

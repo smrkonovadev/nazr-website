@@ -121,7 +121,7 @@ export default function GiveawayTermsPage() {
 
         {/* Hero Header */}
         <header className="flex flex-col gap-2.5 mb-8">
-          <div className="inline-flex items-center gap-2 self-start md:mb-1.5 px-3 py-1 rounded-full bg-[#E6007E]/15 border border-[#E6007E]/30 text-[#E6007E] font-sans font-bold text-[11px] tracking-[0.18em] uppercase">
+          <div className="inline-flex items-center gap-2 self-start md:mb-1.5 px-3 py-1 rounded-full bg-[#E6007E]/15 border border-[#E6007E]/30 text-[#E6007E] font-sans font-bold text-[16px] tracking-[0.18em] uppercase">
             <ShieldCheck className="w-3.5 h-3.5" />
             OFFICIAL RULES & TERMS
           </div>
@@ -161,7 +161,7 @@ export default function GiveawayTermsPage() {
               className="p-5 sm:p-6 rounded-[20px] bg-[#141318] border border-white/[0.08] hover:border-white/20 transition-all flex flex-col gap-2 group"
             >
               <div className="flex items-center justify-between">
-                <span className="font-sans font-bold text-[11px] leading-[15px] tracking-[0.16em] uppercase text-[#E6007E]">
+                <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.16em] uppercase text-[#E6007E]">
                   RULE {term.number}
                 </span>
               </div>
@@ -178,7 +178,7 @@ export default function GiveawayTermsPage() {
         {/* Bottom CTA & Support Card */}
         <section className="w-full p-6 sm:p-8 rounded-[24px] bg-gradient-to-br from-[#1C0F1E] to-[#0E0610] border border-[#E6007E]/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="flex flex-col gap-1 text-center sm:text-left">
-            <span className="md:mb-3 font-sans font-bold text-[11px] tracking-[0.18em] uppercase text-[#E6007E]">
+            <span className="md:mb-3 font-sans font-bold text-[16px] tracking-[0.18em] uppercase text-[#E6007E]">
               READY TO PARTICIPATE?
             </span>
             <h3 className="font-[family-name:var(--font-bebas)] text-[32px] sm:text-[36px] leading-[34px] uppercase text-white m-0">

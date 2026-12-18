@@ -28,7 +28,7 @@ export function AboutHeroSection() {
         {/* ---------- Left Contents Container ---------- */}
         <div className="order-2 md:order-1 flex flex-col items-start justify-center gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:flex-1 md:min-w-0 opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[12px] leading-[16px] tracking-[0.14em] uppercase text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[16px] font-medium md:font-semibold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
             ABOUT NAZR

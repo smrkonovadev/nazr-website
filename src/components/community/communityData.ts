@@ -110,37 +110,36 @@ export const EVENTS: CommunityEvent[] = [
   },
 ];
 
-export type Story = { quote: string; name: string; context: string; photo?: string };
+// "Voices of the Community – Alt 1: Featured Mosaic" (Figma WebReDesign 806:22744).
+export type Voice = { quote: string; initial: string; name: string; context: string };
 
-export const STORIES: Story[] = [
+export const FEATURED_VOICE: Voice = {
+  quote: "Need for today.",
+  initial: "S",
+  name: "Student",
+  context: "Jai Hind College safety session",
+};
+
+export const VOICE_QUOTES: Voice[] = [
+  { quote: "“Very useful app devised for women.”", initial: "S", name: "Student", context: "Jai Hind College safety session" },
+  { quote: "“Eye-opener.”", initial: "S", name: "Student", context: "Jai Hind College safety session" },
   {
-    quote: "Need for today.",
-    name: "Student",
+    quote: "“Amazing.” The word three different students chose to describe NAZR.",
+    initial: "3",
+    name: "3 students",
     context: "Jai Hind College safety session",
-  },
-  {
-    quote: "Very useful app for women.",
-    name: "Student",
-    context: "Jai Hind College safety session",
-  },
-  {
-    quote: "Eye-opener.",
-    name: "Student",
-    context: "Jai Hind College safety session",
-  },
-  {
-    quote: "96 people, primarily women, visited WCMMA and Combat Lab in one weekend, including women trying combat training for the first time.",
-    name: "Community milestone",
-    context: "WCMMA × Combat Lab weekend",
-  },
-  {
-    quote: '“Amazing.” The word three different students chose to describe NAZR.',
-    name: "Student feedback",
-    context: "Jai Hind College safety session",
-  },
-  {
-    quote: "Two women from Girls. Powered. By NAZR showed keen interest in Combat Lab’s free self-defence classes. When we followed up, one said she was looking to join Combat Lab to train.",
-    name: "Community follow-up",
-    context: "Girls. Powered. By NAZR × Combat Lab",
   },
 ];
+
+export const VOICE_MILESTONE = {
+  label: "Community milestone",
+  figure: "96",
+  text: "people, primarily women, visited WCMMA and Combat Lab in one weekend, including women trying combat training for the first time.",
+  context: "WCMMA x Combat Lab weekend",
+};
+
+export const VOICE_FOLLOW_UP = {
+  label: "Community follow-up",
+  text: "2 women from Girls. Powered. by NAZR showed keen interest in Combat Lab’s free self-defence classes. When we followed up, 1 said she’s looking to join Combat Lab to train.",
+  context: "Girls. Powered. by NAZR x Combat Lab",
+};

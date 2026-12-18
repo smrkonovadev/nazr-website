@@ -114,7 +114,7 @@ export function HomeHero() {
         {/* ---------- Copy (desktop: every child is placed at its Figma position) ---------- */}
         <div className="relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
           <p
-            className={`${INTER} m-0 text-[12px] leading-[15px] font-medium tracking-[0.04em] text-white md:absolute md:left-[78px] md:top-[212px]`}
+            className={`${INTER} m-0 text-[16px] leading-[20px] font-medium tracking-[0.04em] text-white md:absolute md:left-[78px] md:top-[212px]`}
           >
             SHOP • STYLE • STAY SAFE
           </p>
