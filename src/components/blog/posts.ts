@@ -1,5 +1,5 @@
 // Blog posts, shared by the listings (/blog, /resources) and the article pages (/blog/[slug]).
-// The article layout is Figma WebReDesign "BlogPage - Desktop" (node 494:6836), drawn for
+// The article layout is  "BlogPage - Desktop" (node 494:6836), drawn for
 // "Soft girl, sharp instincts"; the other posts still carry placeholder body copy.
 
 export type Block =
