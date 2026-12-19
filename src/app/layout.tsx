@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Bebas_Neue, Inter, Roboto, Anton } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -16,40 +15,46 @@ import { PostHogProvider } from "@/components/PostHogProvider";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { MobileImageZoomProvider } from "@/components/ui/MobileImageZoom";
 
-const geistSans = Geist({
+// Fonts are self-hosted (latin woff2 from Google Fonts in ./fonts) so the build never has to
+// download them: a failed fetch from fonts.gstatic.com used to fail the Vercel build with
+// "Module not found" in [next]/internal/font/google/*.module.css.
+const geistSans = localFont({
+  src: "./fonts/geist.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
-const bebas = Bebas_Neue({
+const bebas = localFont({
+  src: "./fonts/bebas-neue.woff2",
   weight: "400",
   variable: "--font-bebas",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const anton = Anton({
+const anton = localFont({
+  src: "./fonts/anton.woff2",
   weight: "400",
   variable: "--font-anton",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const roboto = Roboto({
-  weight: ["400", "500", "700"],
+const roboto = localFont({
+  src: "./fonts/roboto.woff2",
+  weight: "100 900",
   variable: "--font-roboto",
-  subsets: ["latin"],
   display: "swap",
 });
 

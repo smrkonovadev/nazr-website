@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { escapeHtml, originReceiver, sendZeptoMail, SUPPORT_SENDER } from "@/lib/zeptomail";
+import { escapeHtml, sendZeptoMail, SUPPORT_SENDER } from "@/lib/zeptomail";
 
 // "Get Business Resources" requests from the Resources pop-up. Sent through ZeptoMail like the other site forms
 // (it used Resend before, whose keys were never configured, so every request failed with a 503).
-// Goes to RESOURCES_REQUEST_TO if set, otherwise ORIGIN_RECEIVER_EMAIL / origin@nazrco.in.
+// Goes to RESOURCES_REQUEST_TO if set, otherwise admin@nazrco.in.
 
 type Payload = {
   name?: unknown;
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
   // Only valid requests count toward the rate limit, so a typo doesn't lock someone out.
   attempts.set(ip, current && current.until > now ? { count: current.count + 1, until: current.until } : { count: 1, until: now + WINDOW_MS });
 
-  const receiver = (process.env.RESOURCES_REQUEST_TO || "").trim() || originReceiver();
+  const receiver = (process.env.RESOURCES_REQUEST_TO || "").trim() || "admin@nazrco.in";
   const rows = [
     row("Full name", name),
     row("Work email", email),
