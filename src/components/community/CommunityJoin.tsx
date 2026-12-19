@@ -1,7 +1,7 @@
 import { ANTON, INTER, ButtonLink, Eyebrow } from "./ui";
 import { CONNECT_HREF, INSTAGRAM_URL, SECTION } from "./communityData";
 
-// Figma "07 Your Voice CTA" mobile (426:15213): black eyebrow, 40px heading, full-width buttons.
+// Figma "07 Your Voice CTA" mobile (426:15213):  40px heading, full-width buttons.
 // Desktop "06 Join (bold pink)" (426:15544), 1440 x 876, everything centred on pink.
 export function CommunityJoin() {
   return (
