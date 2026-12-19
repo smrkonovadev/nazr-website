@@ -82,6 +82,98 @@ const ORBIT_KEYFRAMES = `
 @keyframes nazr-orbit-flow { to { stroke-dashoffset: -20 } }
 `;
 
+/** Mobile hub diagram: the hub pops in with a pulsing halo, the connectors draw out from it and the
+ *  stakeholder cards fade up one after another, once the diagram scrolls into view. */
+function MobileStakeholderHub() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const on = shown || reduced;
+  const ease = "cubic-bezier(0.22,1,0.36,1)";
+  const t = (ms: number) => (reduced ? 0 : ms);
+
+  return (
+    <div ref={ref} className="flex flex-col items-center md:hidden w-full">
+      <style>{ORBIT_KEYFRAMES}</style>
+      {/* Hub: halo (168) with pulsing rings and the NAZR disc (136) */}
+      <div
+        className="relative w-[168px] h-[168px] rounded-[84px] bg-[#E6007E29] flex items-center justify-center"
+        style={{ opacity: on ? 1 : 0, transform: on ? "scale(1)" : "scale(0.7)", transition: `opacity 600ms ${ease}, transform 800ms ${ease}` }}
+      >
+        {!reduced &&
+          [0, 1.6].map((delay) => (
+            <span
+              key={delay}
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 w-[136px] h-[136px] -ml-[68px] -mt-[68px] rounded-full bg-[#E6007E]"
+              style={{ animation: `nazr-orbit-pulse 3.2s ease-out ${delay}s infinite`, opacity: 0 }}
+            />
+          ))}
+        <div
+          role="img"
+          aria-label="NAZR Safety Partner"
+          className="relative w-[136px] h-[136px] rounded-full bg-[#E6007E] flex flex-col items-center justify-center gap-[2px] shadow-[0_0_40px_rgba(230,0,126,0.35)]"
+        >
+          <span aria-hidden="true" className="font-[family-name:var(--font-bebas)] text-[52px] leading-none text-white pt-[4px]">
+            NAZR
+          </span>
+          <span aria-hidden="true" className={`${INTER} text-[10px] leading-none font-bold tracking-[0.08em] uppercase text-white`}>
+            Safety Partner
+          </span>
+        </div>
+      </div>
+
+      {/* Connectors draw out from the hub */}
+      <div
+        aria-hidden="true"
+        className="w-[2px] h-[24px] bg-[#E6007E] origin-top"
+        style={{ transform: on ? "scaleY(1)" : "scaleY(0)", transition: `transform 400ms ${ease} ${t(350)}ms` }}
+      />
+      <div
+        aria-hidden="true"
+        className="w-full h-[2px] bg-[#E6007E]"
+        style={{ transform: on ? "scaleX(1)" : "scaleX(0)", transition: `transform 600ms ${ease} ${t(650)}ms` }}
+      />
+
+      {/* 2x3 Stakeholder Nodes Grid, fading up one by one */}
+      <div className="w-full grid grid-cols-2 gap-[8px]">
+        {MOBILE_STAKEHOLDERS.map((node, i) => (
+          <div
+            key={node.title}
+            className="w-full min-h-[84px] rounded-[12px] p-[12px] bg-[#FFFFFF0F] border-t-2 border-[#E6007E] flex flex-col gap-[4px]"
+            style={{
+              opacity: on ? 1 : 0,
+              transform: on ? "translateY(0)" : "translateY(14px)",
+              transition: `opacity 500ms ${ease} ${t(900 + i * 120)}ms, transform 600ms ${ease} ${t(900 + i * 120)}ms`,
+            }}
+          >
+            <h3 className={`${INTER} m-0 font-semibold text-[14px] leading-[1.3] tracking-[0] text-white`}>{node.title}</h3>
+            <p className={`${INTER} m-0 font-normal text-[12px] leading-[1.5] tracking-[0] text-[#FFFFFFB8]`}>{node.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function StakeholderOrbit() {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -331,48 +423,8 @@ export function BusinessSafetyPartnerSection() {
         </p>
       </div>
 
-      {/* ---------- Row 2 Mobile: NAZR Hub Diagram & 6 Stakeholder Nodes ---------- */}
-      <div className="flex flex-col items-center md:hidden w-full">
-        {/* Hub Halo (168x168) + NAZR Hub Image (136x136) */}
-        <div className="w-[168px] h-[168px] rounded-[84px] bg-[#E6007E29] flex items-center justify-center">
-          <div className="relative w-[136px] h-[136px] rounded-[68px] overflow-hidden">
-            <Image
-              src="/images/Business/NAZR Hub.png"
-              alt="NAZR Safety Partner"
-              fill
-              sizes="136px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Vertical Connector (2x24) */}
-        <div aria-hidden="true" className="w-[2px] h-[24px] bg-[#E6007E]" />
-
-        {/* Horizontal Bridge Line */}
-        <div aria-hidden="true" className="w-full h-[2px] bg-[#E6007E]" />
-
-        {/* 2x3 Stakeholder Nodes Grid */}
-        <div className="w-full grid grid-cols-2 gap-[8px]">
-          {MOBILE_STAKEHOLDERS.map((node) => (
-            <div
-              key={node.title}
-              className="w-full min-h-[84px] rounded-[12px] p-[12px] bg-[#FFFFFF0F] border-t-2 border-[#E6007E] flex flex-col gap-[4px]"
-            >
-              <h3
-                className={`${INTER} m-0 font-semibold text-[14px] leading-[1.3] tracking-[0] text-white`}
-              >
-                {node.title}
-              </h3>
-              <p
-                className={`${INTER} m-0 font-normal text-[12px] leading-[1.5] tracking-[0] text-[#FFFFFFB8]`}
-              >
-                {node.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* ---------- Row 2 Mobile: NAZR Hub Diagram & 6 Stakeholder Nodes (animated) ---------- */}
+      <MobileStakeholderHub />
 
       {/* ---------- Row 2 Desktop: Stakeholder Orbit Diagram ---------- */}
       <div className="hidden md:flex flex-col gap-10 md:w-[1200px] md:flex-row md:items-center md:justify-between md:gap-[48px] py-2">
@@ -482,7 +534,7 @@ export function BusinessSafetyPartnerSection() {
         </p>
 
         <Link
-          href="#book-demo"
+          href="#book-a-demo"
           className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
         >
           <span>Book a Demo</span>

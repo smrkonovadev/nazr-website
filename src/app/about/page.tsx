@@ -10,12 +10,18 @@ import { AboutValuesSection } from "@/components/about/AboutValuesSection";
 import { AboutFoundersSection } from "@/components/about/AboutFoundersSection";
 import { AboutJourneySection } from "@/components/about/AboutJourneySection";
 import { AboutCtaSection } from "@/components/about/AboutCtaSection";
-import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_URL, breadcrumbList } from "@/lib/seo";
+
+const TITLE = "About NAZR: The Women's Safety Brand and Its Founders";
+const DESCRIPTION =
+  "NAZR, meaning the gaze, is a women's safety brand from Mumbai, founded by Atul Chopra and Aishani Mukherjee. Read our story, mission and journey so far.";
+const OG_TITLE = "Safety should never be an afterthought: about NAZR";
+const PAGE_URL = `${SITE_URL}/about`;
 
 export const metadata: Metadata = {
-  title: "About NAZR - Our Story, Mission & Founding Team in India",
-  description:
-    "Meet the team building NAZR, India's women's safety ecosystem, and our mission to shift the narrative from fear-reaction to everyday readiness.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "NAZR founders",
     "women's safety brand India",
@@ -28,26 +34,57 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
+  robots: { index: true, follow: true },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "About NAZR - Our Story, Mission & Founding Team in India",
-    description:
-      "Meet the team building NAZR, India's women's safety ecosystem, and our mission to shift the narrative from fear-reaction to everyday readiness.",
-    url: "https://www.nazrco.in/about",
+    title: OG_TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
     siteName: "NAZR",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About NAZR - Our Story, Mission & Founding Team in India",
-    description:
-      "Meet the team building NAZR, India's women's safety ecosystem, and our mission to shift the narrative from fear-reaction to everyday readiness.",
+    title: OG_TITLE,
+    description: DESCRIPTION,
   },
+};
+
+// AboutPage + Organization (same @id as Home, so Google merges them) + breadcrumbs.
+// Spec placeholders left out until confirmed: Organization description, founders' LinkedIn sameAs.
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      name: "About NAZR",
+      url: PAGE_URL,
+      about: { "@id": ORGANIZATION_ID },
+    },
+    {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: "NAZR",
+      url: `${SITE_URL}/`,
+      foundingLocation: { "@type": "Place", name: "Mumbai, India" },
+      parentOrganization: { "@type": "Organization", name: "Lumina Hospitality Private Limited" },
+      founder: [
+        { "@type": "Person", name: "Atul Chopra", jobTitle: "Co-Founder and CEO" },
+        { "@type": "Person", name: "Aishani Mukherjee", jobTitle: "Co-Founder and COO" },
+      ],
+    },
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" },
+    ]),
+  ],
 };
 
 export default function AboutPage() {
   return (
+    <>
+    <JsonLd data={SCHEMA} />
     <main className="flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler bgColor="#111111">
         <Header />
@@ -78,5 +115,6 @@ export default function AboutPage() {
         <AboutCtaSection />
       </DesktopScaler>
     </main>
+    </>
   );
 }

@@ -5,7 +5,7 @@ import { BusinessTrustStrip } from "@/components/Business/BusinessTrustStrip";
 
 const HERO_IMAGE = "/images/Business/Hero Media (1).png";
 const HERO_ALT =
-  "Three women holding pink NAZR safety kits in a gym studio with NAZR branding behind them, featuring a badge that says Now offering pilots for institutions";
+  "Women holding NAZR boxes after a NAZR self-defence workshop";
 
 const SECTORS = [
   "Colleges & Universities",
@@ -33,22 +33,26 @@ export function BusinessHero() {
         <div className="flex flex-col gap-[20px] max-w-[361px] mx-auto md:max-w-none md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-10 lg:gap-14">
         {/* ---------- Left Column: Copy, CTAs & Sector Tags ---------- */}
         <div className="order-2 md:order-1 flex flex-col items-start gap-[16px] md:gap-0 md:flex-1 md:min-w-0">
-          <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
-            <span>
-              <span className="hidden md:inline">NAZR </span>FOR ORGANISATIONS
-            </span>
-          </p>
-
+          {/* Eyebrow and headline share the page's only H1 (SEO spec); the wrapper keeps the old spacing. */}
           <h1
             id="business-hero-heading"
-            className={`${ANTON} m-0 uppercase text-white font-normal text-[48px] leading-[1.05] tracking-[0] md:text-[80px] md:leading-[1.14]`}
+            className="m-0 flex flex-col items-start gap-[16px] md:gap-0"
           >
-            ONE SAFETY PARTNER <br className="hidden md:block" />
-            FOR EVERYONE YOU <br className="hidden md:block" />
-            LOOK AFTER.
+            <span
+              className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            >
+              <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+              <span>
+                <span className="hidden md:inline">NAZR </span>FOR ORGANISATIONS
+              </span>
+            </span>{" "}
+            <span
+              className={`${ANTON} block m-0 uppercase text-white font-normal text-[48px] leading-[1.05] tracking-[0] md:text-[80px] md:leading-[1.14]`}
+            >
+              ONE SAFETY PARTNER <br className="hidden md:block" />
+              FOR EVERYONE YOU <br className="hidden md:block" />
+              LOOK AFTER.
+            </span>
           </h1>
 
           {/* Mobile Copy */}
@@ -77,7 +81,7 @@ export function BusinessHero() {
           {/* Primary & Secondary CTAs */}
           <div className={`${INTER} w-full md:w-auto md:mt-6 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4`}>
             <Link
-              href="#book-demo"
+              href="#book-a-demo"
               className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
             >
               <span>Book a Demo</span>

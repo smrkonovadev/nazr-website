@@ -24,7 +24,8 @@ type ViewImage = {
 type View = ViewImage & {
   label: string;
   /** product: the cut-out in its Figma box, with the rings. cutout: a contained image. photo: fills the card. */
-  kind: "product" | "cutout" | "photo";
+  /** fill: a square photo stretched edge to edge over the card (above the tabs on desktop), no shade. */
+  kind: "product" | "cutout" | "photo" | "fill";
   imagesByColour?: Record<string, ViewImage>;
 };
 
@@ -118,7 +119,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     },
     {
       label: "Details",
-      kind: "cutout",
+      kind: "fill",
       src: "/onme/on-me-silver-features.webp",
       alt: "Silver On Me safety spray key features: clip-on access, 11 ft range and a precision spray nozzle",
       imagesByColour: {
@@ -157,7 +158,7 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
     { label: "Pack", kind: "product", src: SIP_CHECK.image, alt: "NAZR Sip Check anti-spiking drink sticker, a drink cover for your glass" },
     // The spec's "On a glass" and "In hand" alts don't fit these photos (no straw in the first; the second
     // shows drinks being held, not a sticker), so these use the spec's words for what is actually shown.
-    { label: "On a glass", kind: "cutout", src: "/SIPCHECK/glasses-with-sip-check.png", alt: "Sip Check stickers sealing four glasses" },
+    { label: "On a glass", kind: "fill", src: "/SIPCHECK/glasses-with-sip-check.png", alt: "Sip Check stickers sealing four glasses" },
     {
       label: "In hand",
       kind: "photo",
@@ -330,6 +331,12 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                 {imageStack("(max-width: 767px) 250px, 440px", "object-contain scale-90")}
               </div>
             </>
+          )}
+
+          {view.kind === "fill" && (
+            <div className="absolute inset-0 md:bottom-[92px]">
+              {imageStack("(max-width: 767px) 360px, 654px", "object-cover")}
+            </div>
           )}
 
           {view.kind === "cutout" && (

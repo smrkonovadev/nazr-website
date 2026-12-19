@@ -30,20 +30,23 @@ export function Eyebrow({
   children,
   tone = "pink",
   className = "",
+  as: Tag = "p",
 }: {
   children: React.ReactNode;
   tone?: "pink" | "join";
   className?: string;
+  // The element to render, e.g. "h2" when the eyebrow is the section's heading. Defaults to <p>.
+  as?: "p" | "span" | "div" | "h2" | "h3";
 }) {
   const color = tone === "pink" ? "text-[#E6007E] md:text-[#EC008C]" : "text-[#111111] md:text-white";
   const rule = tone === "pink" ? "bg-[#E6007E] md:bg-[#EC008C]" : "bg-[#111111] md:bg-white";
   return (
-    <p
+    <Tag
       className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase ${color} ${className}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${rule}`} />
       {children}
-    </p>
+    </Tag>
   );
 }
 
@@ -63,11 +66,12 @@ type ButtonLinkProps = {
   href: string;
   variant: keyof typeof BUTTON_STYLES;
   className?: string;
+  ariaLabel?: string;
   children: React.ReactNode;
 };
 
 // External links open in a new tab; in-site links go through next/link.
-export function ButtonLink({ href, variant, className = "", children }: ButtonLinkProps) {
+export function ButtonLink({ href, variant, className = "", ariaLabel, children }: ButtonLinkProps) {
   const cls = `${BUTTON_STYLES[variant]} ${className}`;
   const content = (
     <>
@@ -78,13 +82,13 @@ export function ButtonLink({ href, variant, className = "", children }: ButtonLi
   );
   if (href.startsWith("http")) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel} className={cls}>
         {content}
       </a>
     );
   }
   return (
-    <Link href={href} className={cls}>
+    <Link href={href} aria-label={ariaLabel} className={cls}>
       {content}
     </Link>
   );

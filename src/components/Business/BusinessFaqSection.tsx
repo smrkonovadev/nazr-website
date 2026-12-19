@@ -143,7 +143,7 @@ export function BusinessFaqSection() {
       {/* ---------- Header ---------- */}
       <div className="w-full md:w-[880px] mx-auto flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3">
         <p
-          className={`${INTER} m-0 mb-4 flex items-center md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 mb-4 md:mb-1 flex items-center md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           FAQS
@@ -289,7 +289,7 @@ export function BusinessFaqSection() {
           </div>
 
           <Link
-            href="#book-demo"
+            href="#book-a-demo"
             className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
           >
             <span>Book a Demo</span>

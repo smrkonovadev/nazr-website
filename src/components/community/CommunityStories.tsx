@@ -46,6 +46,8 @@ export function CommunityStories() {
         </h2>
       </header>
 
+      {/* The boxes keep one small gap all round (12px mobile, 24px desktop), between rows as within them. */}
+      <div className="flex flex-col gap-3 md:gap-6">
       {/* Row 1: featured quote (flex 2) + milestone (flex 1), 368px tall */}
       <div className="flex flex-col gap-3 md:min-h-[368px] md:flex-row md:gap-6">
         <figure className="m-0 flex flex-col justify-between gap-8 rounded-[20px] bg-[#E6007E] p-6 md:flex-[2_1_0%] md:p-12">
@@ -96,6 +98,7 @@ export function CommunityStories() {
           <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-white md:text-[18px]`}>{VOICE_FOLLOW_UP.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_FOLLOW_UP.context}</p>
         </div>
+      </div>
       </div>
     </section>
   );

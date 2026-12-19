@@ -5,6 +5,7 @@ import { DesktopScaler } from "@/components/ui/DesktopScaler";
 import { BlogArticle } from "@/components/blog/article/BlogArticle";
 import { POSTS, SITE_URL, getPost } from "@/components/blog/posts";
 import { ArticleAccessGate } from "@/components/resources/ArticleAccessGate";
+import { isGated } from "@/components/resources/resourcesData";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -47,7 +48,11 @@ export default async function ResourceArticlePage({ params }: Params) {
     <main className="flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler bgColor="#111111">
         <Header />
-        <ArticleAccessGate slug={post.slug} topic={post.topic} title={post.title}><BlogArticle post={post} basePath="/resources" /></ArticleAccessGate>
+        {isGated(post.topic) ? (
+          <ArticleAccessGate slug={post.slug} topic={post.topic} title={post.title}><BlogArticle post={post} basePath="/resources" /></ArticleAccessGate>
+        ) : (
+          <BlogArticle post={post} basePath="/resources" />
+        )}
       </DesktopScaler>
     </main>
   );

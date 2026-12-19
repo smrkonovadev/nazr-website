@@ -11,7 +11,7 @@ import { AppShieldLottie } from "./AppShieldLottie";
 export function AppCtaBand() {
   return (
     <section className="relative w-full bg-[#111111] text-white flex flex-col items-start gap-4 px-4 pt-6 pb-10 md:block md:p-0 md:h-[112px]">
-      <h2 className={`${ANTON} m-0 text-[28px] leading-[1.08] md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
+      <h2 className={`${ANTON} m-0 text-[23px] leading-[1.08] whitespace-nowrap md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
         HELP THAT MOVES AS FAST AS YOU DO.
       </h2>
       <a
@@ -46,7 +46,7 @@ function ShieldVisual() {
       </div>
 
       <span
-        className={`${INTER} absolute left-0 top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[-40px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
+        className={`${INTER} absolute left-[14px] top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[26px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
       >
         GPS live
       </span>

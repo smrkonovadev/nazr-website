@@ -48,6 +48,8 @@ export const INITIATIVES: Initiative[] = [
     body: "Making it normal to talk about safety with friends, at work and on campus, so no one has to figure it out alone.",
     image: "/images/community/event-3.webp",
     alt: "A group of women in conversation around a table at a community session",
+    // Shift the photo up in its frame: less wall on top, more of the table.
+    position: { mobile: "50% 68%", desktop: "50% 68%" },
   },
 ];
 

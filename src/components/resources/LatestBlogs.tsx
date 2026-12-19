@@ -79,9 +79,10 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
     };
   }, [selectedPost]);
 
-  // An article already unlocked this session opens straight away; otherwise the access form pops up.
+  // Only Business articles need the access form (resourcesData GATED_CATEGORY); the rest open directly.
+  // A Business article already unlocked this session also opens straight away.
   const openPost = (post: CardPost) => {
-    let unlocked = false;
+    let unlocked = post.category !== "business";
     try {
       unlocked = sessionStorage.getItem(unlockKey(post.slug)) === "unlocked";
     } catch {
@@ -131,6 +132,11 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
           </li>
         ))}
       </ul>
+      {shown.length === 0 && (
+        <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#5C5C5C] md:text-[16px]`}>
+          New articles in this category are on their way. Check back soon.
+        </p>
+      )}
       {selectedPost && typeof document !== "undefined" && createPortal(
         <div
           className="fixed inset-0 z-[1000] overflow-y-auto overscroll-contain bg-black/60"

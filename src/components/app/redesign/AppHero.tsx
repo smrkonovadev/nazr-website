@@ -35,7 +35,7 @@ function PlayIcon() {
 
 function PinIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] md:w-6 md:h-6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-6 md:h-6" aria-hidden="true">
       <path
         {...ICON}
         d="M12 21C12 21 19 14.8 19 9C19 5.13 15.87 2 12 2C8.13 2 5 5.13 5 9C5 14.8 12 21 12 21Z"
@@ -47,7 +47,7 @@ function PinIcon() {
 
 function PeopleIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] md:w-6 md:h-6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-6 md:h-6" aria-hidden="true">
       <circle {...ICON} cx="9" cy="8" r="3" />
       <path
         {...ICON}
@@ -57,15 +57,17 @@ function PeopleIcon() {
   );
 }
 
-function Toast({ icon, title, text, className }: { icon: ReactNode; title: string; text: string; className: string }) {
+function Toast({ icon, title, text, className, delay }: { icon: ReactNode; title: string; text: string; className: string; delay: number }) {
+  // Pops in once when the page loads (after the phone), one toast after the other.
   return (
     <div
-      className={`${INTER} absolute z-10 flex items-center gap-[10px] rounded-[14px] bg-white py-[10px] pl-[10px] pr-[14px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
+      style={{ animationDelay: `${delay}ms` }}
+      className={`${INTER} absolute z-10 flex items-center gap-2 rounded-[12px] bg-white py-[7px] pl-[7px] pr-3 shadow-[0_12px_16px_rgba(0,0,0,0.35)] animate-toast-pop motion-reduce:animate-none md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
     >
-      <span className="flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
-      <span className="flex flex-col gap-[2px] whitespace-nowrap md:gap-0">
-        <span className="text-[14px] leading-[18px] font-semibold text-[#111111] md:text-[15px] md:leading-[20px] md:font-bold">{title}</span>
-        <span className="text-[12px] leading-[16px] text-[#111111]/72 md:text-[13px] md:leading-[18px] md:text-[#252525]">{text}</span>
+      <span className="flex shrink-0 items-center justify-center w-7 h-7 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
+      <span className="flex flex-col gap-[1px] whitespace-nowrap md:gap-0">
+        <span className="text-[12px] leading-[15px] font-semibold text-[#111111] md:text-[15px] md:leading-[20px] md:font-bold">{title}</span>
+        <span className="text-[10px] leading-[13px] text-[#111111]/72 md:text-[13px] md:leading-[18px] md:text-[#252525]">{text}</span>
       </span>
     </div>
   );
@@ -87,7 +89,7 @@ export function AppHero() {
       {/* ---------- Copy (Figma 32:123: x 106, y 189.5, 664 wide, 28px gaps) ---------- */}
       {/* Desktop: the eyebrow sits 7px above the heading box; the 108px line-height adds 9px above the 90px caps,
           so the visible gap is 16px. The block starts 21px lower so the heading and everything under it stay put. */}
-      <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[106px] md:top-[92.5px] md:w-[664px]">
+      <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[78px] md:top-[92.5px] md:w-[664px]">
         {/* One h1 holds the eyebrow and the headline; it repeats the column's flex and gaps so both
             keep their place. */}
         <h1 id="app-hero-heading" className="m-0 flex flex-col gap-4 md:gap-[28px]">
@@ -164,18 +166,20 @@ export function AppHero() {
           icon={<PinIcon />}
           title="Live location shared"
           text="Updating every few seconds"
+          delay={900}
           className="left-0 top-[110px] md:left-[661px] md:top-[147px]"
         />
         <Toast
           icon={<PeopleIcon />}
           title="Trusted Circle alerted"
           text="Sent on WhatsApp, SMS backup"
-          className="right-0 top-[372px] md:right-[134px] md:top-[540px]"
+          delay={1300}
+          className="right-0 top-[372px] md:right-[162px] md:top-[540px]"
         />
       </div>
 
       {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1200 x 64) ---------- */}
-      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-t-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[106px] md:top-[676.5px] md:w-[1200px] md:h-[64px]">
+      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-t-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[78px] md:top-[676.5px] md:w-[1200px] md:h-[64px]">
         <h2 className={`${ANTON} col-span-2 m-0 max-md:uppercase text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
           Verified helplines, built in
         </h2>

@@ -107,7 +107,7 @@ export function SafetyHabits() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-20 md:p-0 md:h-[1149px]"
+      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-12 md:p-0 md:h-[1149px]"
     >
       {/* Title Block (Figma frame 394, 80, 659 wide; texts are cap-trimmed, so tops are offset) */}
       <div className="w-full flex flex-col items-center gap-6 text-center text-[#FFFFFF] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
@@ -144,11 +144,11 @@ export function SafetyHabits() {
           />
         </div>
         <div className="mt-4 grid w-full grid-cols-[1fr_auto_1fr] items-center">
-          <button type="button" onClick={() => setActiveCard((current) => current === 1 ? cards.length : current - 1)} aria-label="Previous safety habit" className="mr-4 flex h-9 w-9 justify-self-end items-center justify-center rounded-full border border-white/25 text-xl text-white">‹</button>
+          <button type="button" onClick={() => setActiveCard((current) => current === 1 ? cards.length : current - 1)} aria-label="Previous safety habit" className="mr-4 flex h-9 w-9 justify-self-end items-center justify-center rounded-full border border-white/25 text-white"><svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           <div className="flex items-center gap-2" aria-label={`Safety habit ${activeCard} of ${cards.length}`}>
             {cards.map((card) => <button key={card.id} type="button" onClick={() => setActiveCard(card.id)} aria-label={`Show ${card.title}`} aria-current={activeCard === card.id ? "true" : undefined} className={`h-2 rounded-full transition-all ${activeCard === card.id ? "w-7 bg-[#E6007E]" : "w-2 bg-white/35"}`} />)}
           </div>
-          <button type="button" onClick={() => setActiveCard((current) => current >= cards.length ? 1 : current + 1)} aria-label="Next safety habit" className="ml-4 flex h-9 w-9 justify-self-start items-center justify-center rounded-full border border-white/25 text-xl text-white">›</button>
+          <button type="button" onClick={() => setActiveCard((current) => current >= cards.length ? 1 : current + 1)} aria-label="Next safety habit" className="ml-4 flex h-9 w-9 justify-self-start items-center justify-center rounded-full border border-white/25 text-white"><svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
         </div>
       </div>
 

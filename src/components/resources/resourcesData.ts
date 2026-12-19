@@ -47,7 +47,11 @@ export const categorySlug = (topic: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-export const postsIn = (slug: string, posts: Post[] = POSTS) => posts.filter((p) => categorySlug(p.topic) === slug);
+/** Only Business articles sit behind the "Get Business Resources" form; every other category opens directly. */
+export const GATED_CATEGORY = "business";
+export const isGated = (topic: string) => categorySlug(topic) === GATED_CATEGORY;
+
+export const postsIn =(slug: string, posts: Post[] = POSTS) => posts.filter((p) => categorySlug(p.topic) === slug);
 
 export const articleCount = (n: number) => `${n} ${n === 1 ? "article" : "articles"}`;
 

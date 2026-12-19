@@ -124,7 +124,8 @@ function toCard(post: Post): CardPost {
 
 function LatestSection({ category }: { category: string }) {
   // Filters only for categories that have articles ("show if enough articles").
-  const filters = CATEGORIES.filter((c) => postsIn(c.slug).length > 0).map(({ slug, label }) => ({ slug, label }));
+  // Business always shows (after Everyday Awareness), even before its first article is published.
+  const filters = CATEGORIES.filter((c) => c.slug === "business" || postsIn(c.slug).length > 0).map(({ slug, label }) => ({ slug, label }));
   const initial = filters.some((f) => f.slug === category) ? category : "all";
 
   return (

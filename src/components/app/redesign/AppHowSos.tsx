@@ -141,7 +141,7 @@ export function AppHowSos() {
         <p
           className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[20px] md:leading-[28px] md:font-bold md:text-[#3A3A3A]`}
         >
-          <span className="md:hidden">What you see, and what your people see, in seconds.</span>
+          <span className="md:hidden whitespace-nowrap text-[12px] tracking-[-0.1px]">What you see, and what your people see, in seconds.</span>
           <span className="hidden md:inline">What happens on your phone, and what your people see on theirs, the moment you need help.</span>
         </p>
       </div>

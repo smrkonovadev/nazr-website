@@ -16,7 +16,7 @@ export function CommunityCampaigns() {
           >
             TURNING CONVERSATIONS INTO ACTION.
           </h2>
-          <p className={`${INTER} m-0 max-w-[560px] text-sm leading-relaxed text-white/65 md:text-base`}>
+          <p className={`${INTER} m-0 max-w-[560px] text-sm leading-relaxed text-white/65 md:max-w-none md:whitespace-nowrap md:text-base`}>
             Real moments from the people learning, practising and building safer communities with NAZR.
           </p>
         </div>

@@ -152,7 +152,7 @@ export function BusinessDashboardSection() {
             id="partner-dashboard-heading"
             className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
           >
-            EVERY ALERT, REPORT AND
+            EVERY ALERT, REPORT AND{" "}
             <br className="hidden md:block" />
             RESPONSE. ONE DASHBOARD.
           </h2>
@@ -192,13 +192,14 @@ export function BusinessDashboardSection() {
             className="w-full h-full object-contain"
           />
         </div>
-        <div className="relative w-[72px] h-[144px] p-[4px] rounded-[14px] md:w-[210px] md:h-[440px] md:p-0 md:rounded-[24px] opacity-100 shrink-0 overflow-hidden flex items-center justify-center">
+        <div className="relative w-[108px] h-[144px] rounded-[14px] md:w-[330px] md:h-[440px] md:rounded-[24px] shrink-0 overflow-hidden">
+          {/* A real photo of the app in hand (no headline text baked in), cropped to the phone. */}
           <Image
-            src="/images/Business/Phone.png"
-            alt="Branded NAZR mobile app view"
-            width={210}
-            height={440}
-            className="w-full h-full object-contain rounded-[14px] md:rounded-[24px]"
+            src="/images/Business/phone-shield-mode.jpg"
+            alt="Hands holding a phone with the NAZR app open on Shield Mode"
+            fill
+            sizes="(max-width: 767px) 108px, 330px"
+            className="object-cover object-[82%_50%]"
           />
         </div>
       </div>
@@ -499,7 +500,7 @@ export function BusinessDashboardSection() {
         </p>
 
         <Link
-          href="#book-demo"
+          href="#book-a-demo"
           className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
         >
           <span>Book a Demo</span>

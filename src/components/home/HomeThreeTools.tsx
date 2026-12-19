@@ -69,9 +69,10 @@ const PRODUCTS: Product[] = [
     reviewCount: 18,
     price: 999,
     originalPrice: 1111,
-    image: "/images/home/product-nazr-360.png",
-    imageAlt: "NAZR 360° safety gift set with On Me safety spray and Sip Check drink stickers",
-    imageBox: "left-[calc(50%-174px)] top-[-45px] w-[314px] h-[301px] md:left-[-20.1px] md:top-[-59.5px] md:w-[373.8px] md:h-[358.1px]",
+    // The silver bundle on its pedestal, as on the shop page.
+    image: "/images/shop-new/nazr-360-silver.webp",
+    imageAlt: "NAZR 360° bundle: silver On Me spray, its box and Sip Check drink stickers on a pedestal",
+    imageBox: "left-[calc(50%-115px)] top-[8px] w-[230px] h-[226px] md:left-[54px] md:top-[4px] md:w-[260px] md:h-[252px]",
     href: SHOP_LINKS.bundle,
     name: "NAZR 360° Bundle Pack",
     featured: true,

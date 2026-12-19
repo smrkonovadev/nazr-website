@@ -136,7 +136,8 @@ export function ResourceAccessForm({
   return (
     <div className="flex w-full flex-col gap-[14px] rounded-[16px] bg-white p-5 md:gap-4 md:rounded-[24px] md:px-10 md:pt-10 md:pb-9">
       <Heading id={headingId} className={`${INTER} m-0 text-[20px] leading-normal font-semibold text-[#111111] md:text-[22px] md:leading-[1.3] md:font-bold`}>
-        Get Business Resources
+        {/* Follows the article's category pill: "Drink safety" -> "Get Drink Safety Resources". */}
+        Get {topic.replace(/(^|\s)(\S)/g, (_, space: string, ch: string) => space + ch.toUpperCase())} Resources
       </Heading>
       {status === "sent" ? (
         <p role="status" className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6]`}>
