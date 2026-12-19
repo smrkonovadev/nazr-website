@@ -289,11 +289,11 @@ export function HomeThreeTools() {
           ))}
         </div>
         <div className="mt-4 flex w-full items-center justify-center gap-4">
-          <button type="button" onClick={() => moveMobileProduct(-1)} aria-label="Previous product" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl leading-none text-white">‹</button>
+          <button type="button" onClick={() => moveMobileProduct(-1)} aria-label="Previous product" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-white"><svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           <div className="flex items-center gap-2" aria-label={`Product ${mobileProduct + 1} of ${PRODUCTS.length}`}>
             {PRODUCTS.map((product, index) => <button key={product.id} type="button" onClick={() => setMobileProduct(index)} aria-label={`Show ${product.title}`} aria-current={mobileProduct === index ? "true" : undefined} className={`h-2 rounded-full transition-all ${mobileProduct === index ? "w-7 bg-[#E6007E]" : "w-2 bg-white/35"}`} />)}
           </div>
-          <button type="button" onClick={() => moveMobileProduct(1)} aria-label="Next product" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl leading-none text-white">›</button>
+          <button type="button" onClick={() => moveMobileProduct(1)} aria-label="Next product" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-white"><svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
         </div>
       </div>
 

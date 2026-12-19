@@ -409,12 +409,18 @@ export function SosPhoneMockup({
   isInView,
   preloaded,
   containerClass,
+  priority = false,
 }: {
   effectiveCard: number | null;
   isInView: boolean;
   preloaded: boolean;
   containerClass: string;
+  /** Above the fold (App hero): load the still phone first, so the box is never empty. */
+  priority?: boolean;
 }) {
+  // The still phone is server-rendered and stays under the animation until the animation draws.
+  // Before this, the box stayed empty while the animation's code downloaded (App page first load).
+  const [defaultReady, setDefaultReady] = useState(false);
   return (
     <div
       role="img"
@@ -427,23 +433,24 @@ export function SosPhoneMockup({
           !effectiveCard ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
         }`}
       >
-        {isInView ? (
+        {!defaultReady && (
+          <Image
+            src="/images/new8.webp"
+            alt=""
+            fill
+            priority={priority}
+            sizes="(max-width: 767px) 70vw, 480px"
+            className={PHONE_FALLBACK_CLASS}
+          />
+        )}
+        {isInView && (
           <DynamicDotLottie
             src="/lottie/homepage/sos_default.lottie"
             isActive={!effectiveCard}
-            fallbackImage="/images/new8.webp"
-            fallbackAlt={SOS_PHONE_ALT}
-            fallbackClassName={PHONE_FALLBACK_CLASS}
+            fallbackImage=""
+            onReady={() => setDefaultReady(true)}
             maxDpr={1}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
-          />
-        ) : (
-          <Image
-            src="/images/new8.webp"
-            alt={SOS_PHONE_ALT}
-            fill
-            sizes="(max-width: 767px) 70vw, 480px"
-            className={PHONE_FALLBACK_CLASS}
           />
         )}
       </div>

@@ -125,7 +125,7 @@ export function HomeHero() {
             <span className="block text-[#E6007E] md:ml-[1px]">Stare back.</span>
           </h1>
           <p
-            className={`${INTER} m-0 text-[14px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[452px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`${INTER} m-0 text-[14px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap`}
           >
             India&apos;s first safety ecosystem for the modern woman.
             <br className="hidden md:block" /> Designed for your commute, your nights out, and every move in between.
@@ -135,7 +135,7 @@ export function HomeHero() {
             <a
               href={SHOP_LINKS.bundle}
               aria-label="Shop the NAZR 360° safety gift set"
-              className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[543px] md:w-[260px] md:h-[56px] md:px-0 md:pl-[56.3px] md:justify-start`}
+              className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-0 md:pl-[56.3px] md:justify-start`}
             >
               Shop NAZR 360°
               <SmallArrow strokeWidth={1.8} className="w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px] md:absolute md:left-[196.7px] md:top-[22.1px]" />
@@ -143,7 +143,7 @@ export function HomeHero() {
             <Link
               href="/nazrapp"
               aria-label="Get the NAZR safety app"
-              className={`${INTER} group inline-flex items-center h-[32px] gap-2 text-white text-[14px] leading-[17px] font-bold md:h-auto md:items-start md:gap-[8.5px] md:text-[15px] md:leading-[18px] md:absolute md:left-[364.6px] md:top-[563px]`}
+              className={`${INTER} group inline-flex items-center h-[32px] gap-2 text-white text-[14px] leading-[17px] font-bold md:h-auto md:items-start md:gap-[8.5px] md:text-[15px] md:leading-[18px] md:absolute md:left-[364.6px] md:top-[555px]`}
             >
               <span className="md:pb-[3px] md:border-b-[1.3px] md:border-white/60 md:group-hover:border-white transition-colors">
                 Get the app

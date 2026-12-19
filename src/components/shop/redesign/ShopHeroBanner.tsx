@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ANTON, INTER } from "@/components/home/shared";
 
@@ -21,6 +21,10 @@ const COLLAGE: CollagePhoto[] = [
     { src: "/shoppagehero/2.webp", alt: "Friends holding drinks sealed with purple Sip Check stickers", cx: 180, cy: 124, w: 104, h: 180, rotate: 0, position: "50% 20%" },
 ];
 
+// Left to right across the mobile collage (COLLAGE is ordered back to front).
+const MOBILE_CYCLE = [0, 2, 4, 3, 1];
+const MOBILE_CYCLE_MS = 2200;
+
 // The Figma crops are low-res slices of a collage; these are the full-res originals, framed to match.
 const PHOTOS: Photo[] = [
     { src: "/shoppagehero/6.webp", alt: "Hands passing a cocktail sealed with a Sip Check anti-spiking sticker", x: 463.62, y: 136.41, w: 204.33, h: 246.09, position: "50% 22%" },
@@ -33,6 +37,35 @@ const PHOTOS: Photo[] = [
 export function ShopHeroBanner() {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     const [activeMobileIndex, setActiveMobileIndex] = useState<number | null>(null);
+    // Phones cannot hover, so on mobile the desktop hover effect steps through the photos on its own
+    // (while the collage is on screen) until the visitor taps one; from then on taps choose.
+    const [userPicked, setUserPicked] = useState(false);
+    const collageRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const el = collageRef.current;
+        if (!el || userPicked) return;
+        if (!window.matchMedia("(max-width: 767px)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let step = 0;
+        let timer: ReturnType<typeof setInterval> | undefined;
+        const observer = new IntersectionObserver(([entry]) => {
+            clearInterval(timer);
+            if (!entry.isIntersecting) return setActiveMobileIndex(null);
+            timer = setInterval(() => {
+                setActiveMobileIndex(MOBILE_CYCLE[step % MOBILE_CYCLE.length]);
+                step += 1;
+            }, MOBILE_CYCLE_MS);
+        });
+        observer.observe(el);
+        return () => {
+            clearInterval(timer);
+            observer.disconnect();
+        };
+    }, [userPicked]);
+    const pickMobile = (i: number) => {
+        setUserPicked(true);
+        setActiveMobileIndex((prev) => (prev === i ? null : i));
+    };
 
     return (
         <section className="relative w-full overflow-hidden bg-[linear-gradient(136.69deg,#FCE4EC_14.286%,#F8BBD0_85.714%)] text-[#111111] px-4 pt-8 pb-5 md:bg-[linear-gradient(90deg,#F4E8EB_0%,#D8A0B6_100%)] md:p-0 md:h-[432px]">
@@ -97,11 +130,12 @@ export function ShopHeroBanner() {
             </p>
 
             {/* Mobile: the fanned "Lifestyle Collage", with "MADE IN INDIA." in its top right corner. */}
-            <div className="relative mt-4 w-full h-[236px] md:hidden">
+            <div ref={collageRef} className="relative mt-4 w-full h-[236px] md:hidden">
                 {COLLAGE.map((photo, i) => {
                     // Center-out cascade: center tall card (0deg) -> inner (±3deg) -> outer (±6deg).
                     const delayMs = (Math.abs(photo.rotate) / 3) * 110;
                     const isMobileActive = activeMobileIndex === i;
+                    const isMobileDimmed = activeMobileIndex !== null && !isMobileActive;
 
                     return (
                         <div
@@ -113,7 +147,9 @@ export function ShopHeroBanner() {
                                 height: photo.h,
                                 zIndex: isMobileActive ? 10 : undefined,
                             }}
-                            className="absolute"
+                            className={`absolute transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                                isMobileDimmed ? "opacity-95" : "opacity-100"
+                            }`}
                         >
                             <div
                                 style={{
@@ -125,12 +161,12 @@ export function ShopHeroBanner() {
                                     role="button"
                                     tabIndex={0}
                                     aria-pressed={isMobileActive}
-                                    onClick={() => setActiveMobileIndex((prev) => (prev === i ? null : i))}
+                                    onClick={() => pickMobile(i)}
                                     onBlur={() => setActiveMobileIndex((prev) => (prev === i ? null : prev))}
                                     onKeyDown={(e) => {
                                         if (e.key === "Enter" || e.key === " ") {
                                             e.preventDefault();
-                                            setActiveMobileIndex((prev) => (prev === i ? null : i));
+                                            pickMobile(i);
                                         }
                                     }}
                                     style={{
@@ -138,7 +174,7 @@ export function ShopHeroBanner() {
                                     }}
                                     className={`relative w-full h-full rounded-[10px] border-[2.5px] bg-transparent cursor-pointer focus-visible:outline-none transition-[translate,scale,border-color,box-shadow] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                                         isMobileActive
-                                            ? "motion-safe:-translate-y-1 motion-safe:scale-[1.025] border-white shadow-[0_0_14px_3px_rgba(230,0,126,0.48),0_0_32px_6px_rgba(230,0,126,0.20)]"
+                                            ? "motion-safe:-translate-y-2 motion-safe:scale-[1.025] border-white shadow-[0_0_14px_3px_rgba(230,0,126,0.48),0_0_32px_6px_rgba(230,0,126,0.22),0_16px_30px_-10px_rgba(17,17,17,0.24)]"
                                             : "border-transparent shadow-[0_6px_14px_0_#66003338]"
                                     }`}
                                 >
@@ -149,7 +185,9 @@ export function ShopHeroBanner() {
                                             fill
                                             priority={photo.rotate === 0}
                                             sizes="104px"
-                                            className="object-cover"
+                                            className={`object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                                                isMobileActive ? "motion-safe:scale-[1.035]" : "scale-100"
+                                            }`}
                                             style={{ objectPosition: photo.position }}
                                         />
                                         <span

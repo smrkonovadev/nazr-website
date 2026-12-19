@@ -223,11 +223,11 @@ export function HomeDayTimeline() {
                       : "border-transparent"
                   }`}
                 >
-                  <div className="flex items-baseline gap-[10px] md:block">
+                  <div className="flex items-baseline justify-between gap-[10px] md:block">
                     <span className={`${ANTON} md:hidden text-[28px] leading-[28px] text-white`}>
                       {moment.time}
                     </span>
-                    <h3 className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[17px] md:leading-[21px] font-bold text-white`}>
+                    <h3 className={`${INTER} m-0 text-right md:text-left text-[16px] leading-[20px] md:text-[17px] md:leading-[21px] font-bold text-white`}>
                       {moment.title}
                     </h3>
                   </div>

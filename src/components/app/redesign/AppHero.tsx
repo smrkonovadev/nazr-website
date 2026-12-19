@@ -158,7 +158,7 @@ export function AppHero() {
           aria-label="NAZR app home screen with the SOS button, Shield Mode and quick-dial helplines"
           className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[983.4px] md:top-[367.2px] md:scale-[1.16]"
         >
-          <SosPhoneMockup effectiveCard={null} isInView preloaded={false} containerClass="w-[372px] h-[625px]" />
+          <SosPhoneMockup effectiveCard={null} isInView priority preloaded={false} containerClass="w-[372px] h-[625px]" />
         </div>
         <Toast
           icon={<PinIcon />}

@@ -27,26 +27,26 @@ export const INITIATIVES: Initiative[] = [
   {
     title: "WOMEN'S SAFETY AWARENESS",
     body: "Helping women understand and prioritise their personal safety, every day.",
-    image: "/images/community/initiative-awareness.png",
+    image: "/images/community/initiative-awareness.webp",
     alt: "A NAZR trainer showing a participant a self-defence hold in front of NAZR banners",
     position: { mobile: "50% 17.7%", desktop: "50% 19.6%" },
   },
   {
     title: "PERSONAL SAFETY EDUCATION",
     body: "Practical workshops on self-defence basics, situational awareness and what to do when something feels wrong.",
-    image: "/images/community/event-2.png",
+    image: "/images/community/event-2.webp",
     alt: "Women stretching on blue mats during a NAZR safety workshop",
   },
   {
     title: "COMMUNITY ENGAGEMENT",
     body: "Campus activities, workshops and community events that bring people together around safety.",
-    image: "/images/community/event-1.png",
+    image: "/images/community/event-1.webp",
     alt: "People talking together at a NAZR community evening",
   },
   {
     title: "SAFETY CONVERSATIONS",
     body: "Making it normal to talk about safety with friends, at work and on campus, so no one has to figure it out alone.",
-    image: "/images/community/event-3.png",
+    image: "/images/community/event-3.webp",
     alt: "A group of women in conversation around a table at a community session",
   },
 ];
@@ -96,7 +96,7 @@ export const EVENTS: CommunityEvent[] = [
     kind: "COMMUNITY EVENT",
     name: "Fight Social",
     location: "WCMMA Gurgaon, Delhi",
-    image: "/images/community/event-1.png",
+    image: "/images/community/event-1.webp",
     alt: "People talking together in front of NAZR banners at Fight Social",
   },
   {

@@ -34,7 +34,7 @@ export function CommunityStories() {
   return (
     <section
       aria-labelledby="community-stories-heading"
-      className="flex w-full flex-col gap-6 bg-[#111111] px-4 py-10 text-white md:gap-[48px] md:p-[120px]"
+      className="flex w-full flex-col gap-6 bg-[#111111] px-4 py-10 text-white md:gap-[48px] md:px-[120px] md:pt-14 md:pb-[120px]"
     >
       <header className="flex flex-col gap-4 md:gap-5">
         <p className={`${LABEL} flex items-center gap-3`}>

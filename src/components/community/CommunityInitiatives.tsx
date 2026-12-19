@@ -104,6 +104,8 @@ export function CommunityInitiatives() {
                 alt={i === active ? item.alt : ""}
                 aria-hidden={i !== active}
                 fill
+                // Eager: the hidden tabs' photos must be ready before they are picked, or the alt text shows.
+                loading="eager"
                 sizes="(min-width: 768px) 696px, 100vw"
                 className={`object-cover [object-position:var(--pos-m)] md:[object-position:var(--pos-d)] transition-opacity duration-300 ${
                   i === active ? "opacity-100" : "opacity-0"

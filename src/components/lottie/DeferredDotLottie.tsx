@@ -39,6 +39,8 @@ export interface DeferredDotLottieProps {
   threshold?: number;
   rootMargin?: string;
   onDurationMeasured?: (dur: number) => void;
+  /** Called once the player has loaded and can draw frames (so a caller's own placeholder can go). */
+  onReady?: () => void;
   dotLottieRefCallback?: (instance: DotLottie | null) => void;
   /** Cap on the canvas pixel ratio. The player draws in software on the main thread, so every extra pixel costs scroll smoothness. */
   maxDpr?: number;
@@ -56,6 +58,7 @@ export function DeferredDotLottie({
   threshold = 0.15,
   rootMargin = "50px",
   onDurationMeasured,
+  onReady,
   dotLottieRefCallback,
   maxDpr = 1.5,
 }: DeferredDotLottieProps) {
@@ -66,11 +69,11 @@ export function DeferredDotLottie({
   const [loaded, setLoaded] = useState<{ src: string; data: LottieData } | null>(null);
   const isInViewRef = useRef(false);
   const listenersRef = useRef<(() => void) | null>(null);
-  const callbacksRef = useRef({ isActive, onDurationMeasured, dotLottieRefCallback });
+  const callbacksRef = useRef({ isActive, onDurationMeasured, onReady, dotLottieRefCallback });
 
   useEffect(() => {
-    callbacksRef.current = { isActive, onDurationMeasured, dotLottieRefCallback };
-  }, [isActive, onDurationMeasured, dotLottieRefCallback]);
+    callbacksRef.current = { isActive, onDurationMeasured, onReady, dotLottieRefCallback };
+  }, [isActive, onDurationMeasured, onReady, dotLottieRefCallback]);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,6 +117,7 @@ export function DeferredDotLottie({
         const handleLoad = () => {
           if (!instance.isLoaded) return;
           setReadySrc(src);
+          callbacksRef.current.onReady?.();
           if (instance.duration > 0) {
             callbacksRef.current.onDurationMeasured?.(instance.duration);
           }
