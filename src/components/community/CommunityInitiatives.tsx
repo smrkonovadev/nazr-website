@@ -41,7 +41,7 @@ export function CommunityInitiatives() {
       className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-10 text-white md:gap-8 md:px-[120px] md:py-14"
     >
       <div className="flex flex-col gap-[16px]">
-        <Eyebrow>What We Stand For</Eyebrow>
+        <Eyebrow className="translate-y-0 md:translate-y-[4.3px]">What We Stand For</Eyebrow>
         <h2 id="community-initiatives-heading" className={`${H2} md:w-[552px] md:leading-[1.1]`}>
           <span className="block">CREATING AWARENESS.</span>
           <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>

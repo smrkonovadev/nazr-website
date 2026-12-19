@@ -30,13 +30,6 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 });
 
-const bebas = localFont({
-  src: "./fonts/bebas-neue.woff2",
-  weight: "400",
-  variable: "--font-bebas",
-  display: "swap",
-});
-
 const inter = localFont({
   src: "./fonts/inter.woff2",
   weight: "100 900",
@@ -95,7 +88,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} ${anton.variable} ${inter.variable} ${roboto.variable} ${signPainter.variable} antialiased bg-white`}
+        className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${inter.variable} ${roboto.variable} ${signPainter.variable} antialiased bg-white`}
         suppressHydrationWarning
       >
         <PostHogProvider>

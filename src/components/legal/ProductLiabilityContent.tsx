@@ -43,7 +43,7 @@ export function ProductLiabilityContent() {
 
             {/* Left Column: Table of Contents (Desktop Only) */}
             <div className="hidden md:flex md:w-[260px] shrink-0 md:sticky md:top-[120px] md:self-start flex-col gap-4 select-none max-h-[calc(100vh-180px)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              <h2 className="font-[family-name:var(--font-bebas)] text-[32px] font-normal tracking-wide text-[#161616] uppercase leading-none">
+              <h2 className="font-[family-name:var(--font-anton)] text-[32px] font-normal tracking-wide text-[#161616] uppercase leading-none">
                 Table of Contents
               </h2>
 
@@ -71,13 +71,13 @@ export function ProductLiabilityContent() {
             <div className="flex-1 flex flex-col gap-8 md:gap-12 font-['Switzer',_sans-serif] text-[#161616] max-w-[800px]">
 
               {/* Page Title */}
-              <h1 className="font-[family-name:var(--font-bebas)] text-[56px] md:text-[80px] leading-[100%] tracking-tight text-[#161616] uppercase">
+              <h1 className="font-[family-name:var(--font-anton)] text-[56px] md:text-[80px] leading-[100%] tracking-tight text-[#161616] uppercase">
                 PRODUCT LIABILITY &amp; RISK FRAMEWORK
               </h1>
 
               {/* Mobile Table of Contents: Horizontal Scrollable Tabs */}
               <div className="flex md:hidden flex-col gap-3 py-2 select-none">
-                <h2 className="font-[family-name:var(--font-bebas)] text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none">
+                <h2 className="font-[family-name:var(--font-anton)] text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none">
                   Table of Contents
                 </h2>
                 <div className="flex items-center gap-3 overflow-x-auto w-full pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">

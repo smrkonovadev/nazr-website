@@ -162,8 +162,8 @@ function KeyTakeaways({ items }: { items: string[] }) {
               key={item}
               className="flex items-start gap-4 border-t border-[#ffffff1f] pt-[14px] pb-4 last:pb-0 md:items-center md:gap-6 md:border-[#252525] md:pt-4 md:pb-0"
             >
-              {/* Anton 24 on mobile, Bebas 32 on desktop */}
-              <span className={`${ANTON} shrink-0 text-[24px] leading-none text-[#E6007E] md:font-[family-name:var(--font-bebas)] md:text-[32px]`}>
+              {/* Anton 24 on mobile, Anton 32 on desktop */}
+              <span className={`${ANTON} shrink-0 text-[24px] leading-none text-[#E6007E] md:font-[family-name:var(--font-anton)] md:text-[32px]`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className={`${INTER} min-w-0 flex-1 text-[14px] leading-[1.6] text-white md:text-[18px]`}>{item}</span>
@@ -197,7 +197,7 @@ function RelatedCard({ post, basePath = "/blog" }: { post: Post; basePath?: stri
       <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.summary}</p>
       <span className={TEXT_LINK}>
         Read More
-        <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>
   );
@@ -208,14 +208,14 @@ function RelatedArticles({ posts, basePath = "/blog" }: { posts: Post[]; basePat
     <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3 md:gap-4">
-          <p className={`${EYEBROW} text-[#E6007E]`}>Related articles</p>
+          <p className={`-translate-y-[4.4px] md:translate-y-0 ${EYEBROW} text-[#E6007E]`}>Related articles</p>
           <h2 id="related-heading" className={`${SECTION_TITLE} text-[#111111]`}>
             Keep reading
           </h2>
         </div>
         <Link href="/resources" className={`${TEXT_LINK} group self-start md:self-auto`}>
           View all articles
-          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
       <ul className="m-0 flex list-none flex-col gap-[14px] p-0 md:flex-row md:items-start md:gap-8">
@@ -259,7 +259,7 @@ function ExploreNazr() {
   return (
     <section aria-labelledby="explore-heading" className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 py-12 md:gap-12 md:bg-white md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:gap-4">
-        <p className={`${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
+        <p className={`-translate-y-[4.4px] md:translate-y-0 ${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
         <h2 id="explore-heading" className={`${SECTION_TITLE} text-[#111111]`}>
           Prepared never looked so good
         </h2>
@@ -287,11 +287,11 @@ function ExploreNazr() {
       <div className="flex flex-col gap-3 md:flex-row md:gap-4">
         <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
           Explore Products
-          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE} group`}>
           Discover the NAZR App
-          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
     </section>
@@ -312,7 +312,7 @@ function FinalCta() {
       {/* mt-6: the mobile design's 8px spacer element, plus the extra 16px gap it brings */}
       <Link href="/resources" className={`${BUTTON_PRIMARY} group mt-6 md:mt-0`}>
         Explore More Resources
-        <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
       </Link>
     </section>
   );

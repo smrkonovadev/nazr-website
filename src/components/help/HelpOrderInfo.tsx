@@ -78,7 +78,7 @@ export function HelpOrderInfo() {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-4">
           <Eyebrow>Delivery Information</Eyebrow>
-          <h2 id="order-info-heading" className={`${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
+          <h2 id="order-info-heading" className={`md:-mb-[5.9px] ${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             EVERYTHING ABOUT YOUR ORDER.
           </h2>
         </div>
@@ -92,11 +92,11 @@ export function HelpOrderInfo() {
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px] leading-[1.2] font-semibold text-[#E6007E]">
           <Link href={SHIPPING_POLICY_HREF} className="flex items-center gap-2">
             Shipping Policy
-            <Icon icon={ArrowRight} size={16} />
+            <Icon className="btn-arrow" icon={ArrowRight} size={16} />
           </Link>
           <Link href={RETURNS_POLICY_HREF} className="flex items-center gap-2">
             Returns Policy
-            <Icon icon={ArrowRight} size={16} />
+            <Icon className="btn-arrow" icon={ArrowRight} size={16} />
           </Link>
         </div>
 
@@ -157,10 +157,10 @@ export function HelpOrderInfo() {
         </p>
         <div className="flex gap-6">
           <Link href={SHIPPING_POLICY_HREF} className="whitespace-nowrap underline-offset-4 hover:underline">
-            Shipping Policy →
+            Shipping Policy <span className="btn-arrow" aria-hidden="true">→</span>
           </Link>
           <Link href={RETURNS_POLICY_HREF} className="whitespace-nowrap underline-offset-4 hover:underline">
-            Returns Policy →
+            Returns Policy <span className="btn-arrow" aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

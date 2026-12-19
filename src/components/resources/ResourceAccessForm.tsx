@@ -203,7 +203,7 @@ export function ResourceAccessForm({
           )}
           <button type="submit" disabled={status === "sending"} className={SUBMIT}>
             {status === "sending" ? "Sending…" : "Get Resources"}
-            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
           </button>
         </form>
       )}

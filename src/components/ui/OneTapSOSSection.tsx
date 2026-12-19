@@ -5,7 +5,7 @@ export function OneTapSOSSection() {
     <div className="w-full flex flex-col items-center justify-center px-4 md:px-16 pb-2 md:pb-24 pt-6 md:pt-10">
 
       <h2
-        className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal text-[40px] md:text-[120px] max-[380px]:w-full max-md:w-[346px] max-md:mx-auto uppercase"
+        className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal text-[40px] md:text-[120px] max-[380px]:w-full max-md:w-[346px] max-md:mx-auto uppercase"
         style={{
           fontWeight: 400,
           fontStyle: "normal",

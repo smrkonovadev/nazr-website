@@ -231,7 +231,7 @@ export function SafetyDesigned() {
 
         {/* Title Block */}
         <div className="absolute flex flex-col items-center gap-[12px]" style={{ width: "740px", height: "236px", top: 0, left: "50%", transform: "translateX(-50%)" }}>
-          <h2 className="text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[80px] leading-[0.9] tracking-[-0.03em] text-center m-0 w-full">
+          <h2 className="text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[80px] leading-[0.9] tracking-[-0.03em] text-center m-0 w-full">
             SAFETY, DESIGNED TO<br /> GO WITH YOU.
           </h2>
           <p className="text-[#f4f4f4] font-[family-name:var(--font-inter)] font-normal text-[17px] leading-[1.5] tracking-[-0.02em] text-center m-0 w-full max-w-[660px]">
@@ -399,7 +399,7 @@ export function SafetyDesigned() {
       {/* Mobile Fallback Wrapper */}
       <div className="md:hidden w-full flex flex-col items-center gap-1 relative px-4 pb-10">
         <div className="flex flex-col items-center gap-2 w-full relative">
-          <h2 className="text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[46px] sm:text-[80px] text-center m-0 leading-[0.9] tracking-[-0.03em]">
+          <h2 className="text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[46px] sm:text-[80px] text-center m-0 leading-[0.9] tracking-[-0.03em]">
             SAFETY, DESIGNED TO<br /> GO WITH YOU.
           </h2>
           <p className="text-[#f4f4f4] font-[family-name:var(--font-inter)] font-normal text-[15px] sm:text-[17px] text-center m-0 mb-6 sm:mb-8 max-w-[360px] sm:max-w-[420px] leading-[1.4] tracking-[-0.02em]">
@@ -512,7 +512,7 @@ export function SafetyDesigned() {
               <h3
                 key={`m-title-${currentIndex}`}
                 ref={mobileTitleRef}
-                className="text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[36px] sm:text-[42px] leading-tight tracking-[-0.02em] uppercase m-0 text-center"
+                className="text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[36px] sm:text-[42px] leading-tight tracking-[-0.02em] uppercase m-0 text-center"
               >
                 {carouselData[currentIndex].title}
               </h3>

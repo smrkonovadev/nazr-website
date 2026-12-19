@@ -13,7 +13,7 @@ const textStyle = {
 const MarqueeItem = ({ label }: { label: string }) => (
   <div className="flex items-center max-md:gap-[16px] md:gap-8 max-md:px-[12px] md:px-6 shrink-0">
     <h2
-      className="font-[family-name:var(--font-bebas)] text-[#161616] m-0 whitespace-nowrap"
+      className="font-[family-name:var(--font-anton)] text-[#161616] m-0 whitespace-nowrap"
       style={textStyle}
     >
       {label}

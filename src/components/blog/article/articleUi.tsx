@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import { ANTON, INTER } from "@/components/home/shared";
 
 export { ANTON, INTER };
-export const BEBAS = "font-[family-name:var(--font-bebas)]";
 
 /** Eyebrow: Inter bold 16px caps, line-height 100%, no letter-spacing. */
 export const EYEBROW = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase`;

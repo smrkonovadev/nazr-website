@@ -22,9 +22,9 @@ export function ShieldModeSection() {
       <div className="w-full max-w-[1440px] mx-auto flex flex-col px-4 md:px-[40px]">
         {/* Main Title */}
         <h2
-          className="m-0 text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[44px] md:text-[120px] leading-[90%] tracking-[-0.03em] uppercase text-left"
+          className="m-0 text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[44px] md:text-[120px] leading-[90%] tracking-[-0.03em] uppercase text-left"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
             fontWeight: 400,
             fontStyle: "normal",
             lineHeight: "90%",

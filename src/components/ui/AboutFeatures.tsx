@@ -49,7 +49,7 @@ export function AboutFeatures() {
           {[...Array(6)].map((_, i) => (
             <div key={i} className="flex items-center gap-4 md:gap-8 px-2 md:px-4 shrink-0">
               <h2
-                className="font-[family-name:var(--font-bebas)] text-black m-0 whitespace-nowrap"
+                className="font-[family-name:var(--font-anton)] text-black m-0 whitespace-nowrap"
                 style={{
                   fontWeight: 400,
                   fontSize: "clamp(72px, 10vw, 160px)",
@@ -146,7 +146,7 @@ function CardItem({
 
       {/* Text Content */}
       <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 z-20 pointer-events-auto">
-        <h3 className="font-[family-name:var(--font-bebas)] text-white max-[380px]:text-[36px] text-[45px] md:text-[70px] lg:text-[90px] leading-[90%] mb-4">
+        <h3 className="font-[family-name:var(--font-anton)] text-white max-[380px]:text-[36px] text-[45px] md:text-[70px] lg:text-[90px] leading-[90%] mb-4">
           {card.title}
         </h3>
 

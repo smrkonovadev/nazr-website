@@ -161,7 +161,7 @@ export function TriggerSection() {
         {/* TRIGGER Text (Left) */}
         <motion.div className="absolute left-[-110px] top-[-50px] w-[260px] flex flex-col gap-1.5 z-10 text-right" style={{ opacity: section1Opacity }}>
           <h2
-            className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-right uppercase"
+            className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-right uppercase"
             style={{ fontWeight: 400, fontStyle: "normal" }}
           >
             One Tap. Immediate Response.
@@ -213,7 +213,7 @@ export function TriggerSection() {
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="relative w-[130px] h-[130px] rounded-full bg-[#FF0E97] flex flex-col items-center justify-center shadow-[0_0_40px_rgba(255,14,151,0.8)]"
           >
-            <span className="text-white font-[family-name:var(--font-bebas)] text-4xl leading-none tracking-wide">SOS</span>
+            <span className="text-white font-[family-name:var(--font-anton)] text-4xl leading-none tracking-wide">SOS</span>
             <span className="text-white font-[family-name:var(--font-inter)] font-medium text-xs tracking-widest mt-1">TAP</span>
           </motion.div>
         </div>
@@ -229,7 +229,7 @@ export function TriggerSection() {
             className="relative w-[120px] h-[120px] rounded-full flex flex-col items-center justify-center shadow-2xl"
             style={{ backgroundColor: blackButtonBg, scale: blackButtonScale }}
           >
-            <span className="text-white font-[family-name:var(--font-bebas)] text-3xl leading-none tracking-wide">SOS</span>
+            <span className="text-white font-[family-name:var(--font-anton)] text-3xl leading-none tracking-wide">SOS</span>
             <span className="text-white font-[family-name:var(--font-inter)] font-medium text-xs tracking-widest mt-1">TAP</span>
           </motion.div>
         </div>
@@ -278,7 +278,7 @@ export function TriggerSection() {
 
         {/* CANCEL WINDOW Text */}
         <motion.div className="absolute left-[895px] top-[403px] w-[250px] flex flex-col gap-1.5 z-10 text-left" style={{ opacity: section2Opacity }}>
-          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-left uppercase">
+          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-left uppercase">
             SOS JOURNEY
           </h2>
           <p className="m-0 text-[#161616] font-[family-name:var(--font-inter)] font-normal text-[16px] leading-[140%] tracking-[-0.03em] text-left">
@@ -288,7 +288,7 @@ export function TriggerSection() {
 
         {/* WORKING IN THE BACKGROUND Text (Left) */}
         <motion.div className="absolute left-[-180px] top-[900px] w-[240px] flex flex-col gap-1.5 z-10 text-right" style={{ opacity: section3Opacity }}>
-          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-right uppercase">
+          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-right uppercase">
             WORKING IN THE BACKGROUND
           </h2>
           <p className="m-0 text-[#161616] font-[family-name:var(--font-inter)] font-normal text-[16px] leading-[140%] tracking-[-0.03em] text-right">
@@ -339,7 +339,7 @@ export function TriggerSection() {
             className="relative w-[120px] h-[120px] rounded-full flex flex-col items-center justify-center shadow-2xl"
             style={{ backgroundColor: thirdButtonBg, scale: thirdButtonScale }}
           >
-            <span className="text-white font-[family-name:var(--font-bebas)] text-3xl leading-none tracking-wide">SOS</span>
+            <span className="text-white font-[family-name:var(--font-anton)] text-3xl leading-none tracking-wide">SOS</span>
             <span className="text-white font-[family-name:var(--font-inter)] font-medium text-xs tracking-widest mt-1">TAP</span>
           </motion.div>
         </div>
@@ -355,7 +355,7 @@ export function TriggerSection() {
             className="relative w-[120px] h-[120px] rounded-full flex flex-col items-center justify-center shadow-2xl"
             style={{ backgroundColor: fourthButtonBg, scale: fourthButtonScale }}
           >
-            <span className="text-white font-[family-name:var(--font-bebas)] text-3xl leading-none tracking-wide">SOS</span>
+            <span className="text-white font-[family-name:var(--font-anton)] text-3xl leading-none tracking-wide">SOS</span>
             <span className="text-white font-[family-name:var(--font-inter)] font-medium text-xs tracking-widest mt-1">TAP</span>
           </motion.div>
         </div>
@@ -404,7 +404,7 @@ export function TriggerSection() {
 
         {/* GUARDIANS ALERTED Text */}
         <motion.div className="absolute left-[775px] top-[1300px] w-[250px] flex flex-col gap-1.5 z-10 text-left" style={{ opacity: section4Opacity }}>
-          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-left uppercase">
+          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-left uppercase">
             GUARDIANS ALERTED
           </h2>
           <p className="m-0 text-[#161616] font-[family-name:var(--font-inter)] font-normal text-[16px] leading-[140%] tracking-[-0.03em] text-left">
@@ -414,7 +414,7 @@ export function TriggerSection() {
 
         {/* TAKE ACTION Text (Left) */}
         <motion.div className="absolute left-[-35px] top-[1740px] w-[250px] flex flex-col gap-1.5 z-10 text-right" style={{ opacity: section5Opacity }}>
-          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-right uppercase">
+          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal text-[40px] leading-[90%] tracking-[-0.03em] text-right uppercase">
             TAKE ACTION
           </h2>
           <p className="m-0 text-[#161616] font-[family-name:var(--font-inter)] font-normal text-[16px] leading-[140%] tracking-[-0.03em] text-right">
@@ -475,7 +475,7 @@ export function TriggerSection() {
             className="relative w-[120px] h-[120px] rounded-full flex flex-col items-center justify-center shadow-2xl"
             style={{ backgroundColor: fifthButtonBg, scale: fifthButtonScale }}
           >
-            <span className="text-white font-[family-name:var(--font-bebas)] text-3xl leading-none tracking-wide">SOS</span>
+            <span className="text-white font-[family-name:var(--font-anton)] text-3xl leading-none tracking-wide">SOS</span>
             <span className="text-white font-[family-name:var(--font-inter)] font-medium text-xs tracking-widest mt-1">TAP</span>
           </motion.div>
         </div>
@@ -617,7 +617,7 @@ function MobileTriggerStep({
             className="relative w-full h-full rounded-full flex flex-col items-center justify-center z-20 shadow-2xl"
             style={{ backgroundColor: isFirst ? "#FF0E97" : buttonBg }}
           >
-            <span className="text-white font-[family-name:var(--font-bebas)] text-[18px] leading-none tracking-wide">
+            <span className="text-white font-[family-name:var(--font-anton)] text-[18px] leading-none tracking-wide">
               SOS
             </span>
             <span className="text-white font-[family-name:var(--font-inter)] text-[8px] font-medium tracking-widest mt-[2px]">
@@ -633,7 +633,7 @@ function MobileTriggerStep({
         style={{ opacity: isFirst ? 1 : contentOpacity }}
       >
         <div className="flex flex-col gap-1 pr-4">
-          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] text-[32px] font-normal leading-[90%] tracking-[-0.03em]">
+          <h2 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] text-[32px] font-normal leading-[90%] tracking-[-0.03em]">
             {step.title}
           </h2>
           <p className="m-0 text-[#161616] font-[family-name:var(--font-inter)] text-[14px] font-normal leading-[140%] tracking-[-0.03em]">

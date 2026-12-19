@@ -21,7 +21,7 @@ import {
 
 const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:leading-[0.95]`;
 
-/** Anton on mobile, Bebas Neue on desktop (the desktop design's category and closing headings). */
+/** Anton on mobile, Anton on desktop (the desktop design's category and closing headings). */
 const DISPLAY = ANTON;
 
 /** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
@@ -46,7 +46,7 @@ function Hero() {
           </p>
           <Link href="#latest" className={`${BUTTON_PRIMARY_FIT} group`}>
             Explore Resources
-            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
         {/* The photo leads on mobile. */}
@@ -98,7 +98,7 @@ function FeaturedBlog({ post }: { post: Post }) {
           </p>
           <span className={BUTTON_PRIMARY}>
             Read Article
-            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </Link>
@@ -139,7 +139,7 @@ function LatestSection({ category }: { category: string }) {
         </div>
         <Link href="/blog" className={`${VIEW_ALL} group`}>
           View All
-          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
       {/* key: a category card link to another category starts the grid on that filter */}
@@ -189,7 +189,7 @@ function ExploreByCategory() {
                     aria-hidden="true"
                     className="absolute right-[10px] bottom-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-white transition-transform group-hover:translate-x-0.5 md:static md:size-10"
                   >
-                    <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth className="size-[14px] md:size-[18px]" />
+                    <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth className="btn-arrow size-[14px] md:size-[18px]" />
                   </span>
                 </div>
               </Link>
@@ -292,11 +292,11 @@ function FinalCta() {
       <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:gap-4 md:pt-0">
         <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
           Explore NAZR Products
-          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE_LIGHT} group`}>
           Discover the NAZR App
-          <Arrow className="transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
     </section>

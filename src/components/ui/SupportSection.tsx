@@ -54,7 +54,7 @@ export function SupportSection() {
         {/* HEADER SECTION          */}
         {/* ======================= */}
         <div className="flex flex-col items-start w-full max-w-[700px] mb-10 md:mb-14">
-          <h1 className="font-[family-name:var(--font-bebas)] text-[56px] sm:text-[80px] md:text-[110px] leading-[90%] tracking-[-0.03em] text-[#161616] uppercase font-normal m-0">
+          <h1 className="font-[family-name:var(--font-anton)] text-[56px] sm:text-[80px] md:text-[110px] leading-[90%] tracking-[-0.03em] text-[#161616] uppercase font-normal m-0">
             SUPPORT
           </h1>
           <p
@@ -243,7 +243,7 @@ export function SupportSection() {
                 </div>
               </a>
 
-              {/* Bottom "Open in Google Maps ↗" Pill */}
+              {/* Bottom "Open in Google Maps <span className="btn-arrow" aria-hidden="true">↗</span>" Pill */}
               <div className="relative z-10 m-4 self-end">
                 <a
                   href="https://maps.app.goo.gl/czYtE4hs12AEtVcB6"
@@ -253,7 +253,7 @@ export function SupportSection() {
                   style={{ fontFamily: "Switzer, var(--font-geist-sans), sans-serif" }}
                 >
                   Open in Maps
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="btn-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3.5 1.5H10.5V8.5M10.5 1.5L1.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
@@ -277,7 +277,7 @@ export function SupportSection() {
                 className="object-contain"
               />
             </div>
-            <h3 className="font-[family-name:var(--font-bebas)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
+            <h3 className="font-[family-name:var(--font-anton)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
               SUPPORT EMAIL
             </h3>
             <a
@@ -300,7 +300,7 @@ export function SupportSection() {
                 className="object-contain"
               />
             </div>
-            <h3 className="font-[family-name:var(--font-bebas)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
+            <h3 className="font-[family-name:var(--font-anton)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
               BUSINESS HOURS
             </h3>
             <span
@@ -322,7 +322,7 @@ export function SupportSection() {
                 className="object-contain"
               />
             </div>
-            <h3 className="font-[family-name:var(--font-bebas)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
+            <h3 className="font-[family-name:var(--font-anton)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
               PHONE
             </h3>
             <a
@@ -345,7 +345,7 @@ export function SupportSection() {
                 className="object-contain"
               />
             </div>
-            <h3 className="font-[family-name:var(--font-bebas)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
+            <h3 className="font-[family-name:var(--font-anton)] text-[24px] md:text-[28px] font-normal tracking-wide text-[#161616] uppercase leading-none m-0">
               RESPONSE TIME
             </h3>
             <span

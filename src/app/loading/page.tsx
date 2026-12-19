@@ -13,7 +13,7 @@ export default function LoadingPage() {
       {/* Floating replay button for testing/previewing */}
       <button
         onClick={() => setKey((k) => k + 1)}
-        className="fixed bottom-6 right-6 z-[100000] bg-[#FF0E97] text-white px-4 py-2 rounded-md font-[family-name:var(--font-bebas)] text-xl tracking-wider hover:opacity-90 transition-opacity shadow-lg"
+        className="fixed bottom-6 right-6 z-[100000] bg-[#FF0E97] text-white px-4 py-2 rounded-md font-[family-name:var(--font-anton)] text-xl tracking-wider hover:opacity-90 transition-opacity shadow-lg"
       >
         Replay Loading
       </button>

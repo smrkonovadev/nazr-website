@@ -42,7 +42,7 @@ export function StareBackBundleBanner() {
             </span>
 
             {/* Two-tone heading: STARE BACK in white, FULLY EQUIPPED in black */}
-            <h2 className="font-[family-name:var(--font-bebas)] text-[48px] sm:text-[64px] md:text-[76px] lg:text-[88px] font-normal leading-[0.9] tracking-[-0.02em] uppercase mb-5">
+            <h2 className="font-[family-name:var(--font-anton)] text-[48px] sm:text-[64px] md:text-[76px] lg:text-[88px] font-normal leading-[0.9] tracking-[-0.02em] uppercase mb-5">
               <span className="text-white">STARE BACK,</span>
               <br />
               <span className="text-[#161616]">FULLY EQUIPPED.</span>

@@ -135,9 +135,9 @@ export function SafetyCommunitySection() {
           {/* ================= SECTION HEADER (Centered on all screen sizes) ================= */}
           <div className="w-full flex flex-col items-center text-center mb-8 md:mb-12">
             <h2
-              className="font-[family-name:var(--font-bebas)] font-normal text-[48px] sm:text-[62px] md:text-[80px] lg:text-[88px] leading-[90%] tracking-[-0.03em] text-[#f4f4f4] uppercase m-0"
+              className="font-[family-name:var(--font-anton)] font-normal text-[48px] sm:text-[62px] md:text-[80px] lg:text-[88px] leading-[90%] tracking-[-0.03em] text-[#f4f4f4] uppercase m-0"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 lineHeight: "90%",
@@ -218,7 +218,7 @@ export function SafetyCommunitySection() {
                       {/* Top Badge & Topic Title */}
                       <div className="flex flex-col items-start gap-2">
                         <Image unoptimized src={card.badge} width={34} height={34} alt={`Step ${card.id}`} />
-                        <h3 className="font-[family-name:var(--font-bebas)] font-normal text-[#f4f4f4] text-[32px] leading-[130%] tracking-normal m-0">
+                        <h3 className="font-[family-name:var(--font-anton)] font-normal text-[#f4f4f4] text-[32px] leading-[130%] tracking-normal m-0">
                           {card.topic}
                         </h3>
                       </div>
@@ -344,7 +344,7 @@ export function SafetyCommunitySection() {
                         {/* Top Badge & Topic Title */}
                         <div className="flex flex-col items-start gap-2">
                           <Image unoptimized src={card.badge} width={34} height={34} alt={`Step ${card.id}`} />
-                          <h3 className="font-[family-name:var(--font-bebas)] font-normal text-[#f4f4f4] text-[34px] leading-[130%] tracking-normal m-0">
+                          <h3 className="font-[family-name:var(--font-anton)] font-normal text-[#f4f4f4] text-[34px] leading-[130%] tracking-normal m-0">
                             {card.topic}
                           </h3>
                         </div>
@@ -411,7 +411,7 @@ export function SafetyCommunitySection() {
                         {/* Top Badge & Topic Title */}
                         <div className="flex flex-col items-start gap-2">
                           <Image unoptimized src={card.badge} width={30} height={30} alt={`Step ${card.id}`} />
-                          <span className="font-[family-name:var(--font-bebas)] font-normal text-[#f4f4f4] text-[26px] lg:text-[32px] leading-[140%] tracking-normal">
+                          <span className="font-[family-name:var(--font-anton)] font-normal text-[#f4f4f4] text-[26px] lg:text-[32px] leading-[140%] tracking-normal">
                             {card.topic}
                           </span>
                         </div>

@@ -122,7 +122,7 @@ export function AboutTeamList() {
 
                   <div className="flex flex-col">
                     <h3
-                      className="font-[family-name:var(--font-bebas)] text-[#161616] m-0 transition-transform duration-300 group-hover:translate-x-2"
+                      className="font-[family-name:var(--font-anton)] text-[#161616] m-0 transition-transform duration-300 group-hover:translate-x-2"
                       style={{
                         fontWeight: 400,
                         fontSize: "clamp(40px, 6vw, 80px)",
@@ -148,7 +148,7 @@ export function AboutTeamList() {
                             justifyContent: "center",
                           }}
                         >
-                          <span className="font-[family-name:var(--font-bebas)] text-[#161616] text-[14px] md:text-[16px] tracking-wide leading-none mt-1">
+                          <span className="font-[family-name:var(--font-anton)] text-[#161616] text-[14px] md:text-[16px] tracking-wide leading-none mt-1">
                             {role}
                           </span>
                         </div>
@@ -213,7 +213,7 @@ export function AboutTeamList() {
               <Image src={member.image} alt={member.name} fill className="object-cover" />
             </div>
             {/* Card Info */}
-            <h3 className="font-[family-name:var(--font-bebas)] text-[#161616] text-[45px] leading-[90%] tracking-[-0.03em] m-0 mb-3">
+            <h3 className="font-[family-name:var(--font-anton)] text-[#161616] text-[45px] leading-[90%] tracking-[-0.03em] m-0 mb-3">
               {member.name}
             </h3>
             <div className="flex gap-0 flex-wrap">
@@ -222,7 +222,7 @@ export function AboutTeamList() {
                   key={i} 
                   className={`border-[1.5px] border-[#161616] rounded-full px-4 py-1.5 flex items-center justify-center relative z-10 ${i > 0 ? "-ml-[1.5px]" : ""}`}
                 >
-                  <span className="font-[family-name:var(--font-bebas)] text-[#161616] text-[16px] tracking-wide leading-none mt-0.5">
+                  <span className="font-[family-name:var(--font-anton)] text-[#161616] text-[16px] tracking-wide leading-none mt-0.5">
                     {role}
                   </span>
                 </div>

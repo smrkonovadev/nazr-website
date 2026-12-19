@@ -16,7 +16,7 @@ export function CommunityHero() {
       <div className="max-md:contents md:flex md:items-end md:gap-12">
         <div className="flex flex-col items-start gap-4 max-md:order-3 md:w-[645px] md:shrink-0 md:gap-7">
           <div className="flex flex-col items-start gap-[16px]">
-            <Eyebrow>The NAZR Community</Eyebrow>
+            <Eyebrow className="translate-y-0 md:translate-y-[2.6px]">The NAZR Community</Eyebrow>
             <h1
               id="community-hero-heading"
               className={`${ANTON} m-0 text-[48px] leading-none md:w-[666px] md:text-[90px] md:leading-[90px] md:tracking-[-1.8px]`}

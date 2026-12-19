@@ -34,9 +34,9 @@ export function NazrMilaoSection() {
         {/* Title Header */}
         <div className="flex flex-col mb-10 sm:mb-12 md:mb-14">
           <h2
-            className="font-[family-name:var(--font-bebas)] text-[46px] sm:text-[64px] md:text-[80px] font-normal leading-[90%] tracking-[-0.03em] uppercase m-0"
+            className="font-[family-name:var(--font-anton)] text-[46px] sm:text-[64px] md:text-[80px] font-normal leading-[90%] tracking-[-0.03em] uppercase m-0"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               lineHeight: "90%",
               letterSpacing: "-0.03em",

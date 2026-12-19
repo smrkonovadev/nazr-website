@@ -46,7 +46,7 @@ export function ShopFinalCta() {
         <span className={`${ANTON} text-[16px] leading-[24px] whitespace-nowrap md:absolute md:left-[11px] md:top-[10px] md:w-[134px] md:text-center md:text-[19px] md:leading-[29px]`}>
           Shop All Products
         </span>
-        <SmallArrow className="w-[13px] h-[11px] md:absolute md:left-[157.1px] md:top-[19.1px] md:w-[13.8px] md:h-[11.8px]" />
+        <SmallArrow className="btn-arrow w-[13px] h-[11px] md:absolute md:left-[157.1px] md:top-[19.1px] md:w-[13.8px] md:h-[11.8px]" />
       </a>
     </section>
   );

@@ -354,7 +354,7 @@ export function AskUsAnythingSection({
         <h2
           className="m-0 text-white uppercase text-left text-[54px] sm:text-[72px] md:text-[88px] lg:text-[104px] tracking-normal"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
             fontWeight: 400,
             lineHeight: "0.92",
           }}

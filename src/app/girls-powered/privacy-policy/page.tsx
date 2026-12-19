@@ -60,7 +60,7 @@ export default function GirlsPoweredPrivacyPolicyPage() {
               href="/girls-powered/terms&condition"
               className="px-3 py-1.5 bg-[#1C1C1C] border border-[#333333] text-[#f4f4f4]/80 hover:border-[#FF0E97] hover:text-white transition-colors"
             >
-              Terms &amp; Conditions →
+              Terms &amp; Conditions <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function GirlsPoweredPrivacyPolicyPage() {
           <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal text-[#FF0E97] uppercase block mb-2 md:mb-4">
             Legal Documentation
           </span>
-          <h1 className="font-[family-name:var(--font-bebas)] text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#f4f4f4] uppercase leading-none">
+          <h1 className="font-[family-name:var(--font-anton)] text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#f4f4f4] uppercase leading-none">
             Privacy Policy
           </h1>
           <p className="text-xs sm:text-sm font-mono text-[#888888] mt-3">

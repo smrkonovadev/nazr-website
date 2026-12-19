@@ -42,7 +42,7 @@ export function BusinessHero() {
               className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
-              <span>
+              <span className="translate-y-[17.2px] md:translate-y-[7.4px]">
                 <span className="hidden md:inline">NAZR </span>FOR ORGANISATIONS
               </span>
             </span>{" "}
@@ -85,7 +85,7 @@ export function BusinessHero() {
               className="inline-flex items-center justify-center gap-[10px] md:gap-3 w-full h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:px-7 md:text-[16px] md:font-bold text-white transition-colors whitespace-nowrap"
             >
               <span>Book a Demo</span>
-              <SmallArrow strokeWidth={2} className="w-[13px] h-[11px]" />
+              <SmallArrow strokeWidth={2} className="btn-arrow w-[13px] h-[11px]" />
             </Link>
 
             <Link
@@ -94,7 +94,7 @@ export function BusinessHero() {
             >
               <span className="md:hidden">Explore Solutions</span>
               <span className="hidden md:inline">Get in Touch</span>
-              <SmallArrow strokeWidth={2} className="w-[13px] h-[11px]" />
+              <SmallArrow strokeWidth={2} className="btn-arrow w-[13px] h-[11px]" />
             </Link>
           </div>
 

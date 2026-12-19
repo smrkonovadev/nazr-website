@@ -62,7 +62,7 @@ export function FaqSection() {
         {/* Header Block */}
         <div className="flex flex-col gap-1 mb-[48px]">
           <h1
-            className="font-[family-name:var(--font-bebas)] text-[#161616] max-md:text-[40px] max-md:leading-[120%] max-md:tracking-normal md:text-[115px] md:leading-[0.85] md:tracking-[-0.03em] uppercase m-0 font-normal"
+            className="font-[family-name:var(--font-anton)] text-[#161616] max-md:text-[40px] max-md:leading-[120%] max-md:tracking-normal md:text-[115px] md:leading-[0.85] md:tracking-[-0.03em] uppercase m-0 font-normal"
           >
             FAQS
           </h1>
@@ -90,7 +90,7 @@ export function FaqSection() {
                   className="w-full max-md:py-3.5 md:py-5 flex justify-between items-center text-left focus:outline-none group cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[#161616] max-md:text-[24px] max-md:leading-[90%] max-md:tracking-normal md:text-[32px] font-normal uppercase m-0 pr-4">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[#161616] max-md:text-[24px] max-md:leading-[90%] max-md:tracking-normal md:text-[32px] font-normal uppercase m-0 pr-4">
                     {item.question}
                   </h3>
                   <div className="shrink-0 ml-4">

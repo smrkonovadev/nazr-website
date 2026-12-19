@@ -35,7 +35,7 @@ export function WhyNazrExistsIntro() {
         </div>
 
         {/* Title */}
-        <h1 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] uppercase text-[56px] leading-[88%] tracking-[-0.02em] text-center font-normal relative z-10">
+        <h1 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] uppercase text-[56px] leading-[88%] tracking-[-0.02em] text-center font-normal relative z-10">
           WHY NAZR<br />EXISTS
         </h1>
 
@@ -61,7 +61,7 @@ export function WhyNazrExistsIntro() {
       <div className="hidden md:flex w-full flex-col items-center justify-center px-0 pt-[40px] pb-10 z-10 relative text-center">
         {/* Title */}
         <h1
-          className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] uppercase text-[120px] leading-[90%] tracking-[-0.03em] whitespace-nowrap px-4"
+          className="m-0 text-[#161616] font-[family-name:var(--font-anton)] uppercase text-[120px] leading-[90%] tracking-[-0.03em] whitespace-nowrap px-4"
           style={{
             fontWeight: 400,
             textAlign: "center",

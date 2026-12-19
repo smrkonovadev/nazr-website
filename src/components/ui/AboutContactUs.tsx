@@ -8,7 +8,7 @@ export function AboutContactUs() {
       {/* ======================= */}
       <div className="flex md:hidden flex-col items-center text-center w-full max-w-[400px] px-2 mx-auto">
         <h2
-          className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] font-normal uppercase text-[46px] leading-[90%] tracking-[-0.03em] text-center"
+          className="m-0 text-[#161616] font-[family-name:var(--font-anton)] font-normal uppercase text-[46px] leading-[90%] tracking-[-0.03em] text-center"
         >
           JOIN THE CONVERSATION.
         </h2>
@@ -62,7 +62,7 @@ export function AboutContactUs() {
         <h2
           className="m-0 text-[#161616] uppercase"
           style={{
-            fontFamily: "var(--font-bebas), sans-serif",
+            fontFamily: "var(--font-anton), sans-serif",
             fontWeight: 400,
             fontSize: "100px",
             lineHeight: "90%",

@@ -560,7 +560,7 @@ function MobileImageZoomModal({
         className="w-full flex items-center justify-between px-5 pt-safe pt-4 pb-2 z-30 bg-gradient-to-b from-[#FAF7F5] via-[#FAF7F5]/90 to-transparent shrink-0"
       >
         <div className="flex flex-col">
-          <span className="text-[#161616] font-[family-name:var(--font-bebas)] text-[22px] tracking-wide uppercase line-clamp-1 max-w-[240px]">
+          <span className="text-[#161616] font-[family-name:var(--font-anton)] text-[22px] tracking-wide uppercase line-clamp-1 max-w-[240px]">
             {alt || "Product View"}
           </span>
           <span className="text-[#161616]/60 text-[11px] font-sans font-medium">

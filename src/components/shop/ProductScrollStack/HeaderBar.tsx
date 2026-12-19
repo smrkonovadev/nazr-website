@@ -22,7 +22,7 @@ export function HeaderBar({ indexText, bg, textColor }: HeaderBarProps) {
       />
       {/* Clean text with NO noise overlay */}
       <h2 
-        className="font-[family-name:var(--font-bebas)] text-[24px] md:text-[28px] font-normal leading-[1.1] tracking-[-0.03em] uppercase m-0 relative z-10 select-none"
+        className="font-[family-name:var(--font-anton)] text-[24px] md:text-[28px] font-normal leading-[1.1] tracking-[-0.03em] uppercase m-0 relative z-10 select-none"
         style={{ color: textColor }}
       >
         {indexText}

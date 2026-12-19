@@ -94,7 +94,7 @@ export function AppHero() {
             keep their place. */}
         <h1 id="app-hero-heading" className="m-0 flex flex-col gap-4 md:gap-[28px]">
           <span
-            className={`${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-white md:gap-3 md:text-[#BDBDBD]`}
+            className={`translate-y-[2.2px] md:translate-y-[2.6px] ${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-white md:gap-3 md:text-[#BDBDBD]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             THE FREE NAZR APP

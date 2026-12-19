@@ -54,7 +54,7 @@ export function AboutTestimonial() {
         </div>
 
         <h2
-          className="font-[family-name:var(--font-bebas)] text-white text-center max-md:mb-8 md:mb-12 max-md:px-0.5 px-6 md:px-0 z-10 relative pointer-events-none uppercase w-full max-w-[733px] text-[24px] md:text-[40px] leading-[120%] tracking-[-0.05em] md:tracking-[-0.03em]"
+          className="font-[family-name:var(--font-anton)] text-white text-center max-md:mb-8 md:mb-12 max-md:px-0.5 px-6 md:px-0 z-10 relative pointer-events-none uppercase w-full max-w-[733px] text-[24px] md:text-[40px] leading-[120%] tracking-[-0.05em] md:tracking-[-0.03em]"
           style={{
             fontWeight: 400,
             textAlign: "center",

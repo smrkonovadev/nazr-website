@@ -46,7 +46,7 @@ export function FightClubEvent() {
               <div className="flex items-center">
                 {/* NAZR X WCMMA in transparent cutout notch */}
                 <div className="relative border-t border-[#3E4044] -translate-y-[2px]">
-                  <span className="text-black font-[family-name:var(--font-bebas)] text-[18px] sm:text-[20px] leading-none tracking-wider uppercase pl-2 sm:pl-3 pr-1 pt-0.5 pb-0 select-none block">
+                  <span className="text-black font-[family-name:var(--font-anton)] text-[18px] sm:text-[20px] leading-none tracking-wider uppercase pl-2 sm:pl-3 pr-1 pt-0.5 pb-0 select-none block">
                     NAZR X WCMMA
                   </span>
                 </div>
@@ -65,11 +65,11 @@ export function FightClubEvent() {
               </div>
             </div>
 
-            {/* Giant Display Title: "FIGHT SOCIAL" */}
+            {/* Giant Display Title: "FIGHT SOCIAL" (sized for Anton, which runs ~20% wider than the old Bebas Neue) */}
             <div className="@container relative z-10 w-full max-w-[1192px] md:h-[280px] mx-auto px-1 sm:px-2 pt-9 pb-3 md:py-0 border-b border-[#3E4044] overflow-hidden flex justify-center items-center">
               <h1
-                className="w-full font-[family-name:var(--font-bebas)] text-[#F1E4DE] md:text-[#696868] leading-[78%] tracking-[-0.01em] uppercase text-center select-none whitespace-nowrap block"
-                style={{ fontSize: "clamp(68px, 23.4cqw, 292px)" }}
+                className="w-full font-[family-name:var(--font-anton)] text-[#F1E4DE] md:text-[#696868] leading-[78%] tracking-[-0.01em] uppercase text-center select-none whitespace-nowrap block"
+                style={{ fontSize: "clamp(56px, 19.4cqw, 242px)" }}
               >
                 FIGHT SOCIAL
               </h1>
@@ -83,7 +83,7 @@ export function FightClubEvent() {
                 <div className="relative z-10 space-y-4">
                   {/* Tag 1 */}
                   <div className="relative pb-3 border-b border-[#3E4044]">
-                    <h3 className="text-center md:text-left font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[clamp(30px,8.5vw,46px)] md:text-[30px] lg:text-[36px] leading-none tracking-wide uppercase whitespace-nowrap">
+                    <h3 className="text-center md:text-left font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[clamp(30px,8.5vw,46px)] md:text-[30px] lg:text-[36px] leading-none tracking-wide uppercase whitespace-nowrap">
                       LIVE MMA ACTION
                     </h3>
                     <span className="absolute -bottom-[6px] right-4 text-[#55585E] text-[10px] select-none">+</span>
@@ -92,7 +92,7 @@ export function FightClubEvent() {
 
                   {/* Tag 2 */}
                   <div className="relative pb-3 border-b border-[#3E4044]">
-                    <h3 className="text-center md:text-left font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[clamp(30px,8.5vw,46px)] md:text-[30px] lg:text-[36px] leading-none tracking-wide uppercase whitespace-nowrap">
+                    <h3 className="text-center md:text-left font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[clamp(30px,8.5vw,46px)] md:text-[30px] lg:text-[36px] leading-none tracking-wide uppercase whitespace-nowrap">
                       REAL COMMUNITY
                     </h3>
                     <span className="absolute -bottom-[6px] right-4 text-[#55585E] text-[10px] select-none">+</span>
@@ -101,7 +101,7 @@ export function FightClubEvent() {
 
                   {/* Tag 3 */}
                   <div className="relative pb-3 border-b border-[#3E4044]">
-                    <h3 className="text-center md:text-left font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[clamp(30px,8.5vw,46px)] md:text-[30px] lg:text-[36px] leading-none tracking-wide uppercase whitespace-nowrap">
+                    <h3 className="text-center md:text-left font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[clamp(30px,8.5vw,46px)] md:text-[30px] lg:text-[36px] leading-none tracking-wide uppercase whitespace-nowrap">
                       NEW EXPERIENCES
                     </h3>
                     <span className="absolute -bottom-[6px] right-4 text-[#55585E] text-[10px] select-none">+</span>
@@ -261,37 +261,37 @@ export function FightClubEvent() {
                   </div>
 
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       WE
                     </span>
                   </div>
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       MAKE
                     </span>
                   </div>
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       SAFETY
                     </span>
                   </div>
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       SIMPLE,
                     </span>
                   </div>
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       ACCESSIBLE
                     </span>
                   </div>
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       AND
                     </span>
                   </div>
                   <div className="relative z-10 border-b border-[#FF0E97]/40 pb-2">
-                    <span className="font-[family-name:var(--font-bebas)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
+                    <span className="font-[family-name:var(--font-anton)] text-[#cdc0ba] text-[56px] sm:text-[84px] md:text-[96px] leading-[88%] tracking-tight uppercase block">
                       ACTIONABLE.
                     </span>
                   </div>
@@ -381,7 +381,7 @@ export function FightClubEvent() {
               {/* Right: Event Details & Registration (7 cols) */}
               <div className="md:col-span-7 flex flex-col justify-between space-y-6 text-left">
                 <div>
-                  <h2 className="font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[90px] md:text-[76px] text-center md:text-left leading-[90%] tracking-tight uppercase">
+                  <h2 className="font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[90px] md:text-[76px] text-center md:text-left leading-[90%] tracking-tight uppercase">
                     ABOUT EVENT
                   </h2>
                   <div className="w-full h-px bg-[#323438] my-4" />
@@ -477,7 +477,7 @@ export function FightClubEvent() {
               <div className="md:col-span-7 w-full border border-[#3E4044] rounded-[2px] bg-[#1E2022]/60 backdrop-blur-sm divide-y divide-[#3E4044]">
                 {/* Item 1 */}
                 <div className="p-4 sm:p-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     ARRIVE + CHECK IN
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[13.5px] text-[#F1E4DE]/90 mt-1.5 font-normal tracking-[-0.01em]">
@@ -487,7 +487,7 @@ export function FightClubEvent() {
 
                 {/* Item 2 */}
                 <div className="p-4 sm:p-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     WATCH THE FIGHT
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[13.5px] text-[#F1E4DE]/90 mt-1.5 font-normal tracking-[-0.01em]">
@@ -497,7 +497,7 @@ export function FightClubEvent() {
 
                 {/* Item 3 */}
                 <div className="p-4 sm:p-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     TRY THE EXPERIENCE
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[13.5px] text-[#F1E4DE]/90 mt-1.5 font-normal tracking-[-0.01em]">
@@ -507,7 +507,7 @@ export function FightClubEvent() {
 
                 {/* Item 4 */}
                 <div className="p-4 sm:p-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     EXPLORE THE SOCIAL
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[13.5px] text-[#F1E4DE]/90 mt-1.5 font-normal tracking-[-0.01em]">
@@ -567,7 +567,7 @@ export function FightClubEvent() {
             {/* Heading: OUR PARTNERS */}
             <h2
               className="text-[#F1E4DE] text-[50px] lg:text-[56px] tracking-wider uppercase font-bold leading-none mb-5 z-10 select-none text-center"
-              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
             >
               OUR PARTNERS
             </h2>
@@ -676,7 +676,7 @@ export function FightClubEvent() {
             {/* Heading: OUR PARTNERS */}
             <h2
               className="text-[#F1E4DE] text-[44px] sm:text-[48px] tracking-wider uppercase font-bold leading-none mb-3 z-10 select-none text-center"
-              style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
             >
               OUR PARTNERS
             </h2>
@@ -765,7 +765,7 @@ export function FightClubEvent() {
               <div className="flex items-center">
                 {/* NAZR X WCMMA in transparent cutout notch */}
                 <div className="relative border-t border-[#323438] -translate-y-[8px]">
-                  <span className="text-black font-[family-name:var(--font-bebas)] text-[18px] sm:text-[22px] leading-none tracking-wider uppercase px-4 sm:px-6 pt-1 pb-0 select-none block">
+                  <span className="text-black font-[family-name:var(--font-anton)] text-[18px] sm:text-[22px] leading-none tracking-wider uppercase px-4 sm:px-6 pt-1 pb-0 select-none block">
                     NAZR X WCMMA
                   </span>
                 </div>
@@ -818,8 +818,8 @@ export function FightClubEvent() {
             {/* Massive Full-Bleed "FIGHT SOCIAL" Footer Typography */}
             <div className="@container relative z-10 w-full flex items-center justify-center overflow-hidden px-1 sm:px-2 pt-6 sm:pt-8 md:py-10 pb-2 md:pb-10">
               <h2
-                className="w-full text-[#F1E4DE] font-[family-name:var(--font-bebas)] leading-[82%] tracking-[-0.01em] uppercase text-center select-none whitespace-nowrap block"
-                style={{ fontSize: "clamp(68px, 23.4cqw, 292px)" }}
+                className="w-full text-[#F1E4DE] font-[family-name:var(--font-anton)] leading-[82%] tracking-[-0.01em] uppercase text-center select-none whitespace-nowrap block"
+                style={{ fontSize: "clamp(56px, 19.4cqw, 242px)" }}
               >
                 FIGHT SOCIAL
               </h2>

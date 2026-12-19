@@ -33,7 +33,7 @@ export function MobileToolCarousel() {
     <section aria-label="Explore the three tools" className="relative overflow-hidden bg-[#111111] px-[clamp(16px,6vw,24px)] pt-8 pb-8 text-white md:hidden">
       <div className="mx-auto w-full max-w-[480px]">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className={`${ANTON} m-0 uppercase text-[clamp(30px,9vw,40px)] leading-none tracking-tight`}>Three tools<span className="text-[#E6007E]">.</span></h2>
+          <h2 className={`mb-[11.3px] md:mb-0 ${ANTON} m-0 uppercase text-[clamp(30px,9vw,40px)] leading-none tracking-tight`}>Three tools<span className="text-[#E6007E]">.</span></h2>
           <div className="flex shrink-0 gap-2">
             {[-1, 1].map((direction) => <button key={direction} type="button" onClick={() => select(active + direction)} aria-label={direction < 0 ? "Previous product" : "Next product"} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#E6007E] hover:text-[#E6007E] focus-visible:outline-2 focus-visible:outline-[#E6007E]"><SmallArrow className={`h-3 w-4 ${direction < 0 ? "rotate-180" : ""}`} /></button>)}
           </div>
@@ -62,7 +62,7 @@ export function MobileToolCarousel() {
           </div>
         </div>
 
-        <a href={current.product.url} aria-label={current.shopLabel} className={`${INTER} mt-5 flex h-[58px] w-full items-center justify-between rounded-[13px] bg-[#E6007E] px-5 text-[17px] font-bold text-white transition-colors hover:bg-[#c9006e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}><span>Shop Now</span><span className="text-[25px] leading-none" aria-hidden="true">↗</span></a>
+        <a href={current.product.url} aria-label={current.shopLabel} className={`${INTER} mt-5 flex h-[58px] w-full items-center justify-between rounded-[13px] bg-[#E6007E] px-5 text-[17px] font-bold text-white transition-colors hover:bg-[#c9006e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}><span>Shop Now</span><span className="text-[25px] leading-none" aria-hidden="true"><span className="btn-arrow" aria-hidden="true">↗</span></span></a>
 
         <div className="mt-5 grid grid-cols-3 gap-2" aria-label="Choose a product">
           {TOOLS.map(({ product, thumb, color }, index) => <button key={product.id} type="button" onClick={() => select(index)} aria-label={`Show ${product.name}`} aria-pressed={index === active} className={`relative aspect-[1.2] min-w-0 overflow-hidden rounded-[13px] border-2 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${index === active ? "border-[#E6007E] shadow-[0_0_14px_#e6007e55]" : "border-white/15 opacity-75 hover:opacity-100"}`} style={{ backgroundColor: color }}><span className={`absolute ${thumb}`}><Image src={product.id === "nazr-360" ? "/images/shop-new/nazr-360-transparent.png" : product.image} alt="" fill sizes="100px" className="object-contain" /></span><span className="sr-only">{product.name}</span></button>)}

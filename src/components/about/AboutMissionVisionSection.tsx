@@ -10,7 +10,7 @@ export function AboutMissionVisionSection() {
       {/* ---------- Left Container: OUR MISSION ---------- */}
       <div className="relative z-10 w-full max-w-[361px] min-h-[218px] py-[28px] px-[24px] rounded-none gap-[16px] bg-[#E6007E] text-white opacity-100 flex flex-col justify-center transition-shadow duration-300 md:max-w-none md:min-h-[360px] md:bg-transparent md:px-[120px] md:py-[56px] md:gap-[16px] md:hover:shadow-[0_0_80px_rgba(236,0,140,0.28)]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
+          className={`translate-y-0 md:-translate-y-[1.7px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-white" />
           WHAT DRIVES US

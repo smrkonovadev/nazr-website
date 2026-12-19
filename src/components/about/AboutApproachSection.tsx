@@ -67,7 +67,7 @@ export function AboutApproachSection() {
       {/* ---------- Label & Header Container ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-start gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`translate-y-0 md:translate-y-[4.3px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           THE NAZR APPROACH
@@ -75,7 +75,7 @@ export function AboutApproachSection() {
 
         <h2
           id="nazr-approach-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[70px]`}
+          className={`md:-mb-[18.1px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[70px]`}
         >
           MORE THAN JUST
           <br className="md:hidden" />{" "}
@@ -131,7 +131,7 @@ export function AboutApproachSection() {
                 className={`${INTER} mt-auto pt-3 md:pt-4 inline-flex items-center gap-2 font-semibold text-[15px] leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C] hover:opacity-80 transition-opacity w-fit`}
               >
                 <span>{card.linkLabel}</span>
-                <SmallArrow strokeWidth={2} className="w-[12px] h-[10px] shrink-0" />
+                <SmallArrow strokeWidth={2} className="btn-arrow w-[12px] h-[10px] shrink-0" />
               </Link>
             </div>
           </article>

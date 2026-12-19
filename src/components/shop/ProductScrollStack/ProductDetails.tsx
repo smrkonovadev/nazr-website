@@ -78,11 +78,11 @@ export function ProductDetails({
       {/* Price and Rating */}
       <div className="flex items-center gap-3.5 md:gap-4 mb-3 md:mb-6">
         <div className="flex items-baseline gap-2 md:gap-2.5">
-          <span className="font-[family-name:var(--font-bebas)] text-[#161616] text-[38px] md:text-[52px] leading-none">
+          <span className="font-[family-name:var(--font-anton)] text-[#161616] text-[38px] md:text-[52px] leading-none">
             {price}
           </span>
           {originalPrice && (
-            <span className="font-[family-name:var(--font-bebas)] text-[#161616] text-[26px] md:text-[36px] line-through leading-none decoration-1 md:decoration-2">
+            <span className="font-[family-name:var(--font-anton)] text-[#161616] text-[26px] md:text-[36px] line-through leading-none decoration-1 md:decoration-2">
               {originalPrice}
             </span>
           )}
@@ -117,7 +117,7 @@ export function ProductDetails({
       {/* Variant Selector */}
       {hasVariants && variants && (
         <div className="mb-4 md:mb-5">
-          <h4 className="font-[family-name:var(--font-bebas)] text-[#161616] text-[18px] md:text-[22px] mb-2 md:mb-3 leading-none">
+          <h4 className="font-[family-name:var(--font-anton)] text-[#161616] text-[18px] md:text-[22px] mb-2 md:mb-3 leading-none">
             VARIANT
           </h4>
 
@@ -171,7 +171,7 @@ export function ProductDetails({
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleProductClick}
-          className="w-full md:w-[211px] h-[48px] md:h-[54px] px-6 py-2.5 md:py-3 bg-[#2A2828] text-[#f4f4f4] rounded-[8px] font-[family-name:var(--font-bebas)] text-[20px] md:text-[18px] tracking-[0.05em] flex items-center justify-center hover:bg-black transition-colors uppercase"
+          className="w-full md:w-[211px] h-[48px] md:h-[54px] px-6 py-2.5 md:py-3 bg-[#2A2828] text-[#f4f4f4] rounded-[8px] font-[family-name:var(--font-anton)] text-[20px] md:text-[18px] tracking-[0.05em] flex items-center justify-center hover:bg-black transition-colors uppercase"
         >
           View More
         </Link>

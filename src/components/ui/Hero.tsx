@@ -140,28 +140,28 @@ export function Hero() {
           <div className="relative z-10 flex flex-col items-center mt-9 sm:mt-4 md:mt-0">
             {/* THE */}
             <span
-              className="font-[family-name:var(--font-bebas)] text-[#f4f4f4] text-[34px] sm:text-[42px] lg:text-[48px] font-normal leading-[1.0] tracking-wide uppercase"
+              className="font-[family-name:var(--font-anton)] text-[#f4f4f4] text-[34px] sm:text-[42px] lg:text-[48px] font-normal leading-[1.0] tracking-wide uppercase"
             >
               THE
             </span>
 
             {/* WORLD STARES */}
             <h1
-              className="font-[family-name:var(--font-bebas)] text-[#f4f4f4] text-[68px] sm:text-[88px] lg:text-[104px] xl:text-[112px] font-normal leading-[0.88] tracking-[-0.02em] uppercase m-0"
+              className="font-[family-name:var(--font-anton)] text-[#f4f4f4] text-[68px] sm:text-[88px] lg:text-[104px] xl:text-[112px] font-normal leading-[0.88] tracking-[-0.02em] uppercase m-0"
             >
               WORLD STARES
             </h1>
 
             {/* WE */}
             <span
-              className="font-[family-name:var(--font-bebas)] text-[#FF0E97] text-[34px] sm:text-[42px] lg:text-[48px] font-normal leading-[1.0] tracking-wide uppercase mt-1.5"
+              className="font-[family-name:var(--font-anton)] text-[#FF0E97] text-[34px] sm:text-[42px] lg:text-[48px] font-normal leading-[1.0] tracking-wide uppercase mt-1.5"
             >
               WE
             </span>
 
             {/* STARE BACK */}
             <h1
-              className="font-[family-name:var(--font-bebas)] text-[#FF0E97] text-[68px] sm:text-[88px] lg:text-[104px] xl:text-[112px] font-normal leading-[0.88] tracking-[-0.02em] uppercase m-0"
+              className="font-[family-name:var(--font-anton)] text-[#FF0E97] text-[68px] sm:text-[88px] lg:text-[104px] xl:text-[112px] font-normal leading-[0.88] tracking-[-0.02em] uppercase m-0"
             >
               STARE BACK
             </h1>

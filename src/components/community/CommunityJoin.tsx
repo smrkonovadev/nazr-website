@@ -11,7 +11,7 @@ export function CommunityJoin() {
       className="flex w-full scroll-mt-4 flex-col items-center justify-center gap-4 bg-[#E6007E] px-4 py-10 text-center text-white md:gap-5 md:px-[120px] md:py-16"
     >
       <div className="flex flex-col items-center gap-[16px]">
-        <Eyebrow tone="join">Be Part of the Movement</Eyebrow>
+        <Eyebrow className="translate-y-0 md:translate-y-[7.6px]" tone="join">Be Part of the Movement</Eyebrow>
         <h2
           id="community-join-heading"
           className={`${ANTON} m-0 text-[40px] leading-none uppercase md:w-[1000px] md:text-[90px] md:leading-[100px]`}

@@ -36,7 +36,7 @@ export function AboutOurPurposeSection() {
       {/* ---------- Header Block ---------- */}
       <div className="flex flex-col items-start gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
+          className={`translate-y-0 md:-translate-y-[2.6px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-white" />
           OUR PURPOSE
@@ -44,7 +44,7 @@ export function AboutOurPurposeSection() {
 
         <h2
           id="our-purpose-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase md:text-[80px] md:leading-[0.88]`}
+          className={`md:-mb-[11.8px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase md:text-[80px] md:leading-[0.88]`}
         >
           <span className="text-white">BECAUSE </span>
           <span className="text-[#111111]">EVERYDAY</span>

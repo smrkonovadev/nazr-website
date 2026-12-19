@@ -229,7 +229,7 @@ function ProductCard({ product }: { product: ProductData }) {
       <div id={product.id} className="w-full flex flex-col border-b border-black">
         {/* 1. Full-Width Top Bar */}
         <div className={`w-full ${product.headerBg} py-3 px-5 sm:px-8 md:px-12 flex items-center border-b border-black select-none`}>
-          <h2 className="font-[family-name:var(--font-bebas)] text-[#161616] text-[24px] sm:text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.02em] uppercase m-0">
+          <h2 className="font-[family-name:var(--font-anton)] text-[#161616] text-[24px] sm:text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.02em] uppercase m-0">
             {product.numberTag}
           </h2>
         </div>
@@ -242,7 +242,7 @@ function ProductCard({ product }: { product: ProductData }) {
 
             {/* Huge Faint Watermark Typography */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <span className="font-[family-name:var(--font-bebas)] text-black/[0.07] text-[100px] sm:text-[140px] md:text-[180px] xl:text-[210px] leading-[0.8] tracking-tight uppercase text-center select-none whitespace-pre-line px-4">
+            <span className="font-[family-name:var(--font-anton)] text-black/[0.07] text-[100px] sm:text-[140px] md:text-[180px] xl:text-[210px] leading-[0.8] tracking-tight uppercase text-center select-none whitespace-pre-line px-4">
               {product.watermark}
             </span>
             </div>
@@ -315,7 +315,7 @@ function ProductCard({ product }: { product: ProductData }) {
                 {product.categoryTag}
               </span>
                 <div className="flex justify-between items-start gap-4">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[44px] sm:text-[56px] md:text-[64px] font-normal leading-[0.92] tracking-[-0.02em] text-[#161616] m-0">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[44px] sm:text-[56px] md:text-[64px] font-normal leading-[0.92] tracking-[-0.02em] text-[#161616] m-0">
                     {product.title}
                   </h3>
                   {/* Price Display */}
@@ -496,7 +496,7 @@ function ProductCard({ product }: { product: ProductData }) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center bg-[#E6007E] hover:bg-[#d0006f] active:scale-95 text-white text-[11px] sm:text-[13px] font-bold px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full uppercase tracking-wider shrink-0 transition-all shadow-sm whitespace-nowrap"
                     >
-                      <span>GET THE BUNDLE →</span>
+                      <span>GET THE BUNDLE <span className="btn-arrow" aria-hidden="true">→</span></span>
                     </a>
                   </div>
               )}

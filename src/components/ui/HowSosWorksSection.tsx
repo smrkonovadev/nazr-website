@@ -177,7 +177,7 @@ export function HowSosWorksSection() {
           <span
             className="text-[#E6007E] uppercase text-center text-[12px] leading-[16px] tracking-[1.2px] md:text-[24px] md:leading-[24px] md:tracking-[0px]"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               fontStyle: "normal",
               textAlign: "center",
@@ -191,7 +191,7 @@ export function HowSosWorksSection() {
           <h2
             className="mt-[8px] m-0 text-white uppercase text-center max-w-[907px] text-[32px] leading-[36px] tracking-[0px] md:text-[100px] md:leading-[96px] md:tracking-[0px]"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               fontStyle: "normal",
               textAlign: "center",
@@ -201,7 +201,7 @@ export function HowSosWorksSection() {
             SOS, WITHOUT THE SCRAMBLE.
           </h2>
 
-          {/* Subtitle (Moved up to tighten gap with Bebas Neue title) */}
+          {/* Subtitle (Moved up to tighten gap with Anton title) */}
           <p
             className="mt-[6px] text-[#A3A3A3] text-center max-w-xl text-[14px] leading-[22.75px] tracking-[0px] md:text-[18px] md:leading-[28px]"
             style={{
@@ -266,11 +266,11 @@ export function HowSosWorksSection() {
                       {step.number}
                     </div>
 
-                    {/* Step Title in Bebas Neue */}
+                    {/* Step Title in Anton */}
                     <h3
                       className="m-0 text-white uppercase text-[19px] sm:text-[21px] leading-[25px] tracking-[0.4px] whitespace-nowrap"
                       style={{
-                        fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                        fontFamily: "var(--font-anton), 'Anton', sans-serif",
                         fontWeight: 400,
                         verticalAlign: "middle",
                       }}
@@ -340,7 +340,7 @@ export function HowSosWorksSection() {
           <h3
             className="m-0 text-white uppercase text-center text-[30px] leading-[37.5px] tracking-[0.75px]"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               verticalAlign: "middle",
             }}
@@ -526,7 +526,7 @@ export function HowSosWorksSection() {
                       : "text-white/40 group-hover:text-white/80"
                       }`}
                     style={{
-                      fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                      fontFamily: "var(--font-anton), 'Anton', sans-serif",
                       fontWeight: 400,
                       fontStyle: "normal",
                       fontSize: "20px",
@@ -570,7 +570,7 @@ export function HowSosWorksSection() {
           <h3
             className="m-0 text-white uppercase text-center md:text-left text-[32px] sm:text-[40px] md:text-[48px]"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               fontStyle: "normal",
               lineHeight: "48px",

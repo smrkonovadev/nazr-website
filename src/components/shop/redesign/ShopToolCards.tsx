@@ -103,16 +103,15 @@ function ToolCard({ card }: { card: Card }) {
           )}
         </p>
 
+        {/* Text only at rest, on the card text's left edge; the arrow pops in on hover (btn-arrow, globals.css). */}
         <a
-  href={`#${product.id}`}
-  aria-label={card.shopLabel}
-  className="relative flex items-center justify-center gap-[10px] mt-3 w-[158px] h-[46px] shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
->
-  <span className={`${ANTON} text-[17px] leading-none whitespace-nowrap`}>
-    Shop Now
-  </span>
-  <SmallArrow className="w-[13.8px] h-[11.8px] shrink-0" />
-</a>
+          href={`#${product.id}`}
+          aria-label={card.shopLabel}
+          className="relative flex w-fit items-center gap-[10px] mt-3 h-[46px] px-5 shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
+        >
+          <span className={`${ANTON} text-[17px] leading-none whitespace-nowrap`}>Shop Now</span>
+          <SmallArrow className="btn-arrow w-[13.8px] h-[11.8px] shrink-0" />
+        </a>
       </div>
     </article>
   );

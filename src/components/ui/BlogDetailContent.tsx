@@ -20,7 +20,7 @@ interface BlogDetailContentProps {
 }
 
 const interFont = { fontFamily: "'Inter', var(--font-inter), system-ui, -apple-system, sans-serif" } as const;
-const bebasFont = { fontFamily: "'Bebas Neue', var(--font-bebas), sans-serif" } as const;
+const antonFont = { fontFamily: "var(--font-anton), 'Anton', sans-serif" } as const;
 
 export function BlogDetailContent({ post }: BlogDetailContentProps) {
   const [email, setEmail] = useState("");
@@ -58,7 +58,7 @@ export function BlogDetailContent({ post }: BlogDetailContentProps) {
         {/* Blog Title */}
         <h1
           className="m-0 p-0 text-[#161616] uppercase max-md:text-[40px] md:text-[96px] max-md:leading-[100%] md:leading-[100%]"
-          style={{ ...bebasFont, fontWeight: 400, letterSpacing: "0em", marginBottom: "32px" }}
+          style={{ ...antonFont, fontWeight: 400, letterSpacing: "0em", marginBottom: "32px" }}
         >
           {post.title}
         </h1>
@@ -109,13 +109,13 @@ export function BlogDetailContent({ post }: BlogDetailContentProps) {
         </div>
       </div>
 
-      {/* ===== NARROW CONTAINER (160px padding → 960px content) ===== */}
+      {/* ===== NARROW CONTAINER (160px padding <span className="btn-arrow" aria-hidden="true">→</span> 960px content) ===== */}
       <div className="w-full max-md:px-[24px] md:px-[160px] max-md:mt-[24px] md:mt-[40px]">
 
         {/* ── INTRODUCTION ── */}
         <h2
           className="m-0 p-0 text-[#161616] uppercase max-md:text-[28px] md:text-[52px] max-md:leading-[120%] md:leading-[120%]"
-          style={{ ...bebasFont, fontWeight: 400, letterSpacing: "0em", marginBottom: "16px" }}
+          style={{ ...antonFont, fontWeight: 400, letterSpacing: "0em", marginBottom: "16px" }}
         >
           Introduction
         </h2>
@@ -183,7 +183,7 @@ export function BlogDetailContent({ post }: BlogDetailContentProps) {
           <div key={sectionIndex} className="max-md:mb-[28px] md:mb-[40px]">
             <h2
               className="m-0 p-0 text-[#161616] uppercase max-md:text-[28px] md:text-[52px] max-md:leading-[120%] md:leading-[120%]"
-              style={{ ...bebasFont, fontWeight: 400, letterSpacing: "0em", marginBottom: "16px" }}
+              style={{ ...antonFont, fontWeight: 400, letterSpacing: "0em", marginBottom: "16px" }}
             >
               {section.heading}
             </h2>
@@ -252,7 +252,7 @@ export function BlogDetailContent({ post }: BlogDetailContentProps) {
           <div className="flex-1 flex flex-col justify-center w-full">
             <h2
               className="m-0 text-[#f4f4f4] uppercase max-md:text-[32px] md:text-[48px] leading-[95%]"
-              style={{ ...bebasFont, fontWeight: 400 }}
+              style={{ ...antonFont, fontWeight: 400 }}
             >
               BE A PART OF WHAT WE&apos;RE BUILDING.
             </h2>

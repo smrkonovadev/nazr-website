@@ -200,7 +200,7 @@ export function ShopHero() {
         <div className="flex flex-col items-start max-w-4xl">
           <h1
             style={{
-              fontFamily: "var(--font-bebas), sans-serif",
+              fontFamily: "var(--font-anton), sans-serif",
               fontWeight: 400,
               lineHeight: "92%",
               letterSpacing: "-0.035em",

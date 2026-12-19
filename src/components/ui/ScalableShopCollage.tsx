@@ -169,9 +169,9 @@ export function ScalableShopCollage() {
 
           {/* Center Text Group: Title + Spacing + Subtitle */}
           <div className="absolute max-md:top-[6%] md:top-[4%] w-full flex flex-col items-center justify-center pointer-events-none z-[10] px-4">
-            {/* Title (Mobile Figma Specs: Bebas Neue, 400, 92px, leading 88%, tracking -3%) */}
+            {/* Title (Mobile Figma Specs: Anton, 400, 92px, leading 88%, tracking -3%) */}
             <h1
-              className="font-[family-name:var(--font-bebas)] text-[#161616] max-md:text-[92px] md:text-[220px] font-normal max-md:leading-[88%] md:leading-[90%] max-md:tracking-[-0.03em] md:tracking-[-0.03em] m-0 text-center uppercase"
+              className="font-[family-name:var(--font-anton)] text-[#161616] max-md:text-[92px] md:text-[220px] font-normal max-md:leading-[88%] md:leading-[90%] max-md:tracking-[-0.03em] md:tracking-[-0.03em] m-0 text-center uppercase"
               style={{
                 // @ts-ignore
                 leadingTrim: 'cap-height',

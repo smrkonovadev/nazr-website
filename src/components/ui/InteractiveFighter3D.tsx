@@ -176,7 +176,7 @@ export function InteractiveFighter3D({ className = "" }: { className?: string })
                 isActive ? "opacity-80" : "opacity-0"
               }`}
             >
-              <h2 className="font-[family-name:var(--font-bebas)] text-[#F1E4DE] text-[52px] sm:text-[60px] md:text-[64px] leading-[0.92] tracking-tight uppercase select-none">
+              <h2 className="font-[family-name:var(--font-anton)] text-[#F1E4DE] text-[52px] sm:text-[60px] md:text-[64px] leading-[0.92] tracking-tight uppercase select-none">
                 {fighter.firstName}<br />{fighter.lastName}
               </h2>
             </div>

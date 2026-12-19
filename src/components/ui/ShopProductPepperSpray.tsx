@@ -24,7 +24,7 @@ export function ShopProductPepperSpray() {
 
       {/* Top Blue Bar */}
       <div className="w-full bg-[#0E8DFF] py-3 px-6 md:px-12 flex items-center border-b border-black shrink-0">
-        <h2 className="font-[family-name:var(--font-bebas)] text-[#161616] text-[28px] font-normal leading-[1.1] tracking-[-0.03em] uppercase m-0">
+        <h2 className="font-[family-name:var(--font-anton)] text-[#161616] text-[28px] font-normal leading-[1.1] tracking-[-0.03em] uppercase m-0">
           1) PERSONAL SAFETY SPRAY
         </h2>
       </div>
@@ -37,7 +37,7 @@ export function ShopProductPepperSpray() {
 
           {/* Huge Typography Background */}
           <div className="relative md:absolute md:top-8 md:left-12 pointer-events-none z-10 w-full px-6 md:mb-0 text-center md:text-left">
-            <h3 className="font-[family-name:var(--font-bebas)] text-[#161616] text-[70px] leading-[0.9] md:text-[140px] md:leading-[0.85] tracking-[-0.03em] m-0">
+            <h3 className="font-[family-name:var(--font-anton)] text-[#161616] text-[70px] leading-[0.9] md:text-[140px] md:leading-[0.85] tracking-[-0.03em] m-0">
               ON ME <br className="hidden md:block" />
               SPRAY
             </h3>
@@ -72,10 +72,10 @@ export function ShopProductPepperSpray() {
           {/* Price and Rating */}
           <div className="flex items-center gap-4 mb-8">
             <div className="flex items-baseline gap-2 md:gap-2.5">
-              <span className="font-[family-name:var(--font-bebas)] text-[#161616] text-[48px] md:text-[60px] leading-none">
+              <span className="font-[family-name:var(--font-anton)] text-[#161616] text-[48px] md:text-[60px] leading-none">
                 ₹555
               </span>
-              <span className="font-[family-name:var(--font-bebas)] text-[#161616] text-[32px] md:text-[42px] line-through leading-none decoration-1 md:decoration-2">
+              <span className="font-[family-name:var(--font-anton)] text-[#161616] text-[32px] md:text-[42px] line-through leading-none decoration-1 md:decoration-2">
                 ₹777
               </span>
             </div>
@@ -98,7 +98,7 @@ export function ShopProductPepperSpray() {
 
           {/* Variant Selector */}
           <div className="mb-4">
-            <h4 className="font-[family-name:var(--font-bebas)] text-[#161616] text-[20px] md:text-[24px] mb-3 leading-none">
+            <h4 className="font-[family-name:var(--font-anton)] text-[#161616] text-[20px] md:text-[24px] mb-3 leading-none">
               VARIANT
             </h4>
 
@@ -155,7 +155,7 @@ export function ShopProductPepperSpray() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleProductClick}
-              className="w-[211px] h-[54px] px-6 py-3 gap-2 bg-[#312E2E] border border-[#f4f4f4] text-[#f4f4f4] rounded-[8px] font-[family-name:var(--font-bebas)] font-normal text-[18px] tracking-[0.05em] flex items-center justify-center hover:bg-black transition-colors uppercase"
+              className="w-[211px] h-[54px] px-6 py-3 gap-2 bg-[#312E2E] border border-[#f4f4f4] text-[#f4f4f4] rounded-[8px] font-[family-name:var(--font-anton)] font-normal text-[18px] tracking-[0.05em] flex items-center justify-center hover:bg-black transition-colors uppercase"
             >
               View More
             </a>

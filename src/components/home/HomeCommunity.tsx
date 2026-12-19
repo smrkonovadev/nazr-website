@@ -61,9 +61,9 @@ export function HomeCommunity() {
   return (
     <section
       id="community"
-      className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[850px] scroll-mt-4"
+      className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[835px] scroll-mt-4"
     >
-      <p className={`${INTER} hidden md:block m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
+      <p className={`translate-y-0 md:translate-y-[10.2px] ${INTER} hidden md:block m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
         THE NAZR ECOSYSTEM
       </p>
       <h2
@@ -80,7 +80,7 @@ export function HomeCommunity() {
       </p>
 
       {/* Featured: events (photo 72, 270, 720 x 390 + caption bar 720 x 116) */}
-      <article className="mt-4 flex flex-col md:mt-0 md:absolute md:left-[72px] md:top-[270px] md:w-[720px] md:h-[506px]">
+      <article className="mt-[24.2px] flex flex-col md:mt-0 md:absolute md:left-[72px] md:top-[255px] md:w-[720px] md:h-[506px]">
         <div className="relative w-full h-[196px] rounded-[14px] overflow-hidden md:rounded-none md:h-[390px] bg-[#252525]">
           <Image
             src="/images/home/community-events.png"
@@ -93,23 +93,23 @@ export function HomeCommunity() {
         </div>
         <div className="relative mt-3 flex justify-center md:mt-0 md:block md:bg-[#252525] md:h-[116px]">
           <div className="hidden md:block md:absolute md:left-[25px] md:top-[16px]">
-            <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
+            <p className={`translate-y-0 md:translate-y-[11.6px] ${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
             <h3 className={`${ANTON} m-0 mt-[16px] text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[60px] md:whitespace-nowrap`}>
               SHOW UP. CONNECT.
             </h3>
           </div>
           <Link
             href="/community"
-            className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-[466px] md:top-[35px]`}
+            className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-[466px] md:top-[51px]`}
           >
             Explore community
-            <LongArrow className="w-[24px] h-[18px] shrink-0" />
+            <LongArrow className="btn-arrow w-[24px] h-[18px] shrink-0" />
           </Link>
         </div>
       </article>
 
       {/* Rows: three equal rows filling the events card's height (270 to 776), so both columns end on one line. */}
-      <ul className="list-none p-0 m-0 mt-3 grid grid-cols-3 gap-3 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[270px] md:w-[552px] md:h-[506px] md:gap-[20px]">
+      <ul className="list-none p-0 m-0 mt-3 grid grid-cols-3 gap-3 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[255px] md:w-[552px] md:h-[506px] md:gap-[20px]">
         {ROWS.map((row) => (
           <li key={row.title} className="min-w-0 md:flex-1">
             <RowLink href={row.href} className="group flex h-[84px] md:h-full">

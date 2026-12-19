@@ -177,7 +177,7 @@ export function BusinessBookDemoSection() {
         <div className="w-full md:w-[460px] shrink-0 bg-[#E6007E] md:bg-[#EC008C] text-white py-[28px] px-[20px] md:p-[48px] flex flex-col justify-between gap-[16px] md:gap-10">
           <div className="flex flex-col items-start gap-[16px] md:gap-0">
             <p
-              className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
+              className={`translate-y-[16.6px] md:translate-y-[22px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
               BOOK A DEMO
@@ -544,7 +544,7 @@ export function BusinessBookDemoSection() {
                   alt=""
                   width={16}
                   height={16}
-                  className="w-[16px] h-[16px] shrink-0"
+                  className="btn-arrow w-[16px] h-[16px] shrink-0"
                 />
               </button>
             </form>

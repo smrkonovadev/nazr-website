@@ -107,14 +107,14 @@ export function SafetyHabits() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-12 md:p-0 md:h-[1149px]"
+      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-12 md:p-0 md:h-[1119px]"
     >
       {/* Title Block (Figma frame 394, 80, 659 wide; texts are cap-trimmed, so tops are offset) */}
       <div className="w-full flex flex-col items-center gap-6 text-center text-[#FFFFFF] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
-        <h2 className="font-[family-name:var(--font-anton)] font-normal uppercase m-0 text-[36px] leading-[36px] md:absolute md:left-0 md:top-[73.4px] md:w-[659px] md:text-[64px] md:leading-[70px]">
+        <h2 className="font-[family-name:var(--font-anton)] font-normal uppercase m-0 text-[36px] leading-[36px] md:absolute md:left-0 md:top-[76.4px] md:w-[659px] md:text-[64px] md:leading-[64px]">
           The Safety Habits You Already Have. <span className="text-[#E6007E]">Upgraded.</span>
         </h2>
-        <p className="font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[22.4px] tracking-[-0.03em] md:absolute md:left-[29px] md:top-[231px] md:w-[601px] md:text-[18px] md:leading-[25.2px]">
+        <p className="-mb-[12.4px] md:mb-0 font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[24px] md:absolute md:left-[29px] md:top-[220.4px] md:w-[601px]">
           Designed around the routines women already rely on, with smarter tools to keep every journey connected, informed, and secure.
         </p>
       </div>
@@ -154,7 +154,7 @@ export function SafetyHabits() {
 
       {/* Desktop cards remain side by side */}
       <div className="w-full flex-col items-center mt-[36.6px] hidden md:flex md:mt-0">
-        <div className="w-full flex flex-col gap-6 md:flex-row md:items-stretch md:absolute md:left-[62px] md:top-[323px] md:w-auto md:gap-[59px]">
+        <div className="w-full flex flex-col gap-6 md:flex-row md:items-stretch md:absolute md:left-[62px] md:top-[293px] md:w-auto md:gap-[59px]">
           {cards.map((card) => (
             <HabitCardItem
               key={card.id}
@@ -170,8 +170,8 @@ export function SafetyHabits() {
           ))}
         </div>
 
-        {/* CTA Button: Get the app (Figma 638, 1028, 171 x 42) */}
-        <div className="flex justify-center items-center mt-[42px] z-30 md:mt-0 md:absolute md:left-[638px] md:top-[1028px]">
+        {/* CTA Button: Get the app (Figma 638, 1028, 171 x 42; 13px higher with the tighter heading) */}
+        <div className="flex justify-center items-center mt-[42px] z-30 md:mt-0 md:absolute md:left-[638px] md:top-[998px]">
           <Link
             href="/nazrapp"
             aria-label="Get the NAZR safety app"
@@ -183,7 +183,7 @@ export function SafetyHabits() {
               alt=""
               width={35}
               height={24}
-              className="w-[35px] h-[24px] brightness-0 invert object-contain"
+              className="btn-arrow w-[35px] h-[24px] brightness-0 invert object-contain"
             />
             <span>Get the app</span>
           </Link>
@@ -307,19 +307,21 @@ function HabitCardItem({
           {card.title}
         </h3>
 
-        <div className="w-full h-px bg-[#555555] mt-[15.4px]" />
+        {/* One rhythm for every card: 12px under the title, 16px before each label, 4px label to text.
+            Both labels share a size; both texts use 1.35 line height. */}
+        <div className="w-full h-px bg-[#555555] mt-3" />
 
-        <span className="mt-[20.6px] font-[family-name:var(--font-inter)] text-[10px] leading-[14px] font-normal uppercase tracking-[-0.03em] text-[#B4B4B9]">
+        <span className="mt-4 font-[family-name:var(--font-inter)] text-[11px] leading-[14px] md:text-[12px] md:leading-[16px] font-semibold uppercase tracking-[0.02em] text-[#B4B4B9]">
           Before
         </span>
-        <p className="mt-[3.7px] font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19.6px] tracking-[-0.03em] text-[#B4B4B9]">
+        <p className="m-0 mt-1 font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19px] tracking-[-0.02em] text-[#B4B4B9]">
           <CardLines text={card.before} />
         </p>
 
-        <span className="mt-[15.9px] md:mt-[15.1px] font-[family-name:var(--font-inter)] text-[10px] leading-[14px] md:text-[12px] md:leading-[16.8px] font-normal uppercase tracking-[-0.03em] text-[#F80090]">
+        <span className="mt-4 font-[family-name:var(--font-inter)] text-[11px] leading-[14px] md:text-[12px] md:leading-[16px] font-semibold uppercase tracking-[0.02em] text-[#F80090]">
           With NAZR
         </span>
-        <p className="mt-[3.9px] md:mt-[2.8px] font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19.6px] md:text-[16px] md:leading-[22.4px] md:tracking-[-0.03em] text-white">
+        <p className="m-0 mt-1 font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19px] md:text-[16px] md:leading-[21.6px] tracking-[-0.02em] text-white">
           <CardLines text={card.withNazr} />
         </p>
       </div>

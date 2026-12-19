@@ -59,7 +59,7 @@ export function GirlsPoweredEvent() {
 
               {/* Big Hero Title: Aligned from 27.09.2026 on the left to Delhi, India on the right */}
               <div className="w-full text-left mt-0">
-                <h1 className="w-full font-[family-name:var(--font-bebas)] font-normal text-white text-[160px] leading-[116px] tracking-[-2.32px] uppercase whitespace-nowrap text-left drop-shadow-sm">
+                <h1 className="w-full font-[family-name:var(--font-anton)] font-normal text-white text-[133px] leading-[100px] tracking-[-1.93px] uppercase whitespace-nowrap text-left drop-shadow-sm">
                   GIRLS.POWERED.BY NAZR.
                 </h1>
               </div>
@@ -124,7 +124,7 @@ export function GirlsPoweredEvent() {
 
             {/* Hero Title & Subtitle Stack at Top */}
             <div className="w-full flex flex-col items-center text-center mt-3">
-              <h1 className="font-[family-name:var(--font-bebas)] text-white leading-[88%] tracking-[-0.03em] uppercase text-[50px]">
+              <h1 className="font-[family-name:var(--font-anton)] text-white leading-[88%] tracking-[-0.03em] uppercase text-[50px]">
                 <span className="block">GIRLS.POWERED.</span>
                 <span className="block">BY NAZR.</span>
               </h1>
@@ -155,7 +155,7 @@ export function GirlsPoweredEvent() {
         <div className="w-full mx-auto flex flex-col items-center">
           {/* Desktop Header */}
           <div className="hidden md:flex flex-col items-center">
-            <h2 className="font-[family-name:var(--font-bebas)] text-white text-[54px] md:text-[68px] leading-none tracking-[-0.01em] uppercase text-center">
+            <h2 className="font-[family-name:var(--font-anton)] text-white text-[54px] md:text-[68px] leading-none tracking-[-0.01em] uppercase text-center">
               EVENT DETAILS
             </h2>
             <p className="mt-4 max-w-[680px] text-center font-[family-name:var(--font-inter)] text-[#f4f4f4]/80 text-[16px] leading-[160%]">
@@ -240,7 +240,7 @@ export function GirlsPoweredEvent() {
 
             {/* Mobile EVENT DETAILS Header & Text */}
             <div className="flex flex-col items-center text-center mt-5">
-              <h2 className="font-[family-name:var(--font-bebas)] text-white text-[38px] leading-none tracking-[-0.01em] uppercase">
+              <h2 className="font-[family-name:var(--font-anton)] text-white text-[38px] leading-none tracking-[-0.01em] uppercase">
                 EVENT DETAILS
               </h2>
               <p className="mt-3 text-center font-[family-name:var(--font-inter)] text-[#f4f4f4]/80 text-[13px] leading-[150%]">
@@ -291,7 +291,7 @@ export function GirlsPoweredEvent() {
             <span className="font-[family-name:var(--font-inter)] text-sm md:text-[15px] text-white/70 font-normal">
               Date:
             </span>
-            <h3 className="font-[family-name:var(--font-bebas)] text-white text-[48px] sm:text-[60px] md:text-[76px] leading-none tracking-normal mt-2 mb-1.5">
+            <h3 className="font-[family-name:var(--font-anton)] text-white text-[48px] sm:text-[60px] md:text-[76px] leading-none tracking-normal mt-2 mb-1.5">
               SEP 27TH 2026
             </h3>
             <p className="font-[family-name:var(--font-inter)] text-sm md:text-[15px] text-white/90 font-normal">
@@ -304,7 +304,7 @@ export function GirlsPoweredEvent() {
             <span className="font-[family-name:var(--font-inter)] text-sm md:text-[15px] text-white/70 font-normal">
               Time:
             </span>
-            <h3 className="font-[family-name:var(--font-bebas)] text-white text-[48px] sm:text-[60px] md:text-[76px] leading-none tracking-normal mt-2 mb-1.5">
+            <h3 className="font-[family-name:var(--font-anton)] text-white text-[48px] sm:text-[60px] md:text-[76px] leading-none tracking-normal mt-2 mb-1.5">
               11:00 AM ONWARDS
             </h3>
             <p className="font-[family-name:var(--font-inter)] text-sm md:text-[15px] text-white/90 font-normal">
@@ -317,7 +317,7 @@ export function GirlsPoweredEvent() {
             <span className="font-[family-name:var(--font-inter)] text-sm md:text-[15px] text-white/70 font-normal">
               Location:
             </span>
-            <h3 className="font-[family-name:var(--font-bebas)] text-white text-[48px] sm:text-[60px] md:text-[76px] leading-none tracking-normal mt-2 mb-2">
+            <h3 className="font-[family-name:var(--font-anton)] text-white text-[48px] sm:text-[60px] md:text-[76px] leading-none tracking-normal mt-2 mb-2">
               DELHI
             </h3>
             <p className="font-[family-name:var(--font-inter)] text-xs sm:text-sm md:text-[15px] text-white/80 max-w-[340px] md:max-w-[540px] leading-[160%] font-normal text-center">
@@ -351,7 +351,7 @@ export function GirlsPoweredEvent() {
                 <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal text-white uppercase block">
                   DRESS CODE
                 </span>
-                <h2 className="font-[family-name:var(--font-bebas)] text-white text-[40px] md:text-[86px] leading-[100%] md:leading-[90%] tracking-normal md:tracking-[-0.02em] uppercase mt-2 md:mt-4 mb-6 md:mb-8">
+                <h2 className="font-[family-name:var(--font-anton)] text-white text-[40px] md:text-[86px] leading-[100%] md:leading-[90%] tracking-normal md:tracking-[-0.02em] uppercase mt-2 md:mt-4 mb-6 md:mb-8">
                   READY TO MOVE
                 </h2>
 
@@ -371,7 +371,7 @@ export function GirlsPoweredEvent() {
                   href="https://www.district.in/events/girls-powered-by-nazr-sep27-2026-buy-tickets"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full h-[48px] bg-[#FF0E97] hover:bg-[#E00D86] active:scale-[0.99] text-white font-[family-name:var(--font-bebas)] text-[22px] md:text-[24px] tracking-wide flex items-center justify-center uppercase transition-all duration-200 shadow-xl cursor-pointer"
+                  className="w-full h-[48px] bg-[#FF0E97] hover:bg-[#E00D86] active:scale-[0.99] text-white font-[family-name:var(--font-anton)] text-[22px] md:text-[24px] tracking-wide flex items-center justify-center uppercase transition-all duration-200 shadow-xl cursor-pointer"
                 >
                   BOOK YOUR SLOT NOW
                 </a>
@@ -417,7 +417,7 @@ export function GirlsPoweredEvent() {
               <div className="w-full divide-y divide-white/20">
                 {/* Item 1 */}
                 <div className="pb-4 sm:pb-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     ARRIVE + CHECK IN
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[14px] text-[#f4f4f4]/80 mt-1.5 font-normal tracking-[-0.01em]">
@@ -427,7 +427,7 @@ export function GirlsPoweredEvent() {
 
                 {/* Item 2 */}
                 <div className="py-4 sm:py-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     GET ON THE MATS
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[14px] text-[#f4f4f4]/80 mt-1.5 font-normal tracking-[-0.01em]">
@@ -437,7 +437,7 @@ export function GirlsPoweredEvent() {
 
                 {/* Item 3 */}
                 <div className="py-4 sm:py-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     TRY THE EXPERIENCE
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[14px] text-[#f4f4f4]/80 mt-1.5 font-normal tracking-[-0.01em]">
@@ -447,7 +447,7 @@ export function GirlsPoweredEvent() {
 
                 {/* Item 4 */}
                 <div className="py-4 sm:py-5">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
+                  <h3 className="font-[family-name:var(--font-anton)] text-white text-[28px] sm:text-[34px] md:text-[38px] leading-none tracking-wide uppercase">
                     EXPLORE THE SOCIAL
                   </h3>
                   <p className="font-[family-name:var(--font-inter)] text-xs sm:text-[14px] text-[#f4f4f4]/80 mt-1.5 font-normal tracking-[-0.01em]">
@@ -462,7 +462,7 @@ export function GirlsPoweredEvent() {
                   href="https://www.district.in/events/girls-powered-by-nazr-sep27-2026-buy-tickets"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full h-[48px] bg-[#FF0E97] hover:bg-[#E00D86] active:scale-[0.99] text-white font-[family-name:var(--font-bebas)] text-[22px] md:text-[24px] tracking-wide flex items-center justify-center uppercase transition-all duration-200 shadow-xl cursor-pointer"
+                  className="w-full h-[48px] bg-[#FF0E97] hover:bg-[#E00D86] active:scale-[0.99] text-white font-[family-name:var(--font-anton)] text-[22px] md:text-[24px] tracking-wide flex items-center justify-center uppercase transition-all duration-200 shadow-xl cursor-pointer"
                 >
                   BOOK NOW
                 </a>
@@ -477,7 +477,7 @@ export function GirlsPoweredEvent() {
           ========================================================================= */}
       <section className="relative w-full bg-[#161616] px-4 md:px-[40px] py-10 md:py-16 overflow-hidden">
         <div className="w-full mx-auto flex flex-col items-center">
-          <h2 className="font-[family-name:var(--font-bebas)] text-white text-[40px] md:text-[72px] leading-[90%] tracking-[-0.02em] uppercase text-center mb-8 md:mb-12">
+          <h2 className="font-[family-name:var(--font-anton)] text-white text-[40px] md:text-[72px] leading-[90%] tracking-[-0.02em] uppercase text-center mb-8 md:mb-12">
             OUR PARTNERS
           </h2>
 
@@ -592,10 +592,10 @@ export function GirlsPoweredEvent() {
 
           {/* Branding Headline: 2-line on mobile, 1-line on desktop */}
           <div className="w-full text-center my-4 md:my-10 overflow-hidden">
-            <h2 className="block md:hidden font-[family-name:var(--font-bebas)] text-white text-[56px] leading-[88%] tracking-[-0.02em] uppercase text-center">
+            <h2 className="block md:hidden font-[family-name:var(--font-anton)] text-white text-[46px] leading-[88%] tracking-[-0.02em] uppercase text-center">
               GIRLS.POWERED.<br />BY NAZR.
             </h2>
-            <h2 className="hidden md:block font-[family-name:var(--font-bebas)] text-white text-[132px] lg:text-[154px] xl:text-[166px] leading-[88%] tracking-[-0.025em] uppercase whitespace-nowrap text-center">
+            <h2 className="hidden md:block font-[family-name:var(--font-anton)] text-white text-[110px] lg:text-[128px] xl:text-[138px] leading-[88%] tracking-[-0.025em] uppercase whitespace-nowrap text-center">
               GIRLS.POWERED.BY NAZR.
             </h2>
           </div>
@@ -641,7 +641,7 @@ export function GirlsPoweredEvent() {
             <div className="w-auto">
               <Link
                 href="/"
-                className="inline-block text-center bg-[#FF0E97] hover:bg-[#E00D86] text-black font-[family-name:var(--font-bebas)] text-[20px] md:text-[22px] px-8 py-2.5 tracking-wider uppercase transition-colors shadow-md"
+                className="inline-block text-center bg-[#FF0E97] hover:bg-[#E00D86] text-black font-[family-name:var(--font-anton)] text-[20px] md:text-[22px] px-8 py-2.5 tracking-wider uppercase transition-colors shadow-md"
               >
                 VISIT WEBSITE
               </Link>

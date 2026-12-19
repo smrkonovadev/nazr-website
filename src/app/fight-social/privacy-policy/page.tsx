@@ -60,7 +60,7 @@ export default function FightSocialPrivacyPolicyPage() {
               href="/fight-social/terms"
               className="px-3 py-1.5 rounded bg-[#1C1C1C] border border-[#333333] text-[#F1E4DE]/80 hover:border-[#FF007A] hover:text-white transition-colors"
             >
-              Terms &amp; Conditions →
+              Terms &amp; Conditions <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function FightSocialPrivacyPolicyPage() {
           <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal text-[#FF007A] uppercase block mb-2 md:mb-4">
             Legal Documentation
           </span>
-          <h1 className="font-[family-name:var(--font-bebas)] text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#F1E4DE] uppercase leading-none">
+          <h1 className="font-[family-name:var(--font-anton)] text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#F1E4DE] uppercase leading-none">
             Privacy Policy
           </h1>
           <p className="text-xs sm:text-sm font-mono text-[#888888] mt-3">

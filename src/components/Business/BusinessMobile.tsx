@@ -75,16 +75,16 @@ export function MobileButton({
       }`}
     >
       {children}
-      <MobileArrow size={size} />
+      <MobileArrow className="btn-arrow" size={size} />
     </Link>
   );
 }
 
-export function MobileArrow({ size = "lg" }: { size?: "lg" | "md" }) {
+export function MobileArrow({ size = "lg", className = "" }: { size?: "lg" | "md"; className?: string }) {
   return (
     <SmallArrow
       strokeWidth={1.8}
-      className={size === "lg" ? "w-[13px] h-[11px] shrink-0" : "w-[11px] h-[9px] shrink-0"}
+      className={`${size === "lg" ? "w-[13px] h-[11px] shrink-0" : "w-[11px] h-[9px] shrink-0"} ${className}`}
     />
   );
 }

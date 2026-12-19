@@ -65,7 +65,7 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
                 <span className="text-[12px] leading-[1.55] text-[#BDBDBD]">{c.mobileText}</span>
               </span>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-white text-white transition-colors group-hover:bg-white group-hover:text-[#111111]">
-                <Icon icon={ArrowRight} size={18} />
+                <Icon className="btn-arrow" icon={ArrowRight} size={18} />
               </span>
             </button>
           </li>
@@ -85,7 +85,7 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
                 <span className="flex rounded-[12px] bg-[#E6007E] p-[11px] text-white">
                   <Icon icon={c.icon} size={22} />
                 </span>
-                <Icon icon={ArrowRight} size={18} className="text-white transition-transform group-hover:translate-x-0.5" />
+                <Icon icon={ArrowRight} size={18} className="btn-arrow text-white transition-transform group-hover:translate-x-0.5" />
               </span>
               <span className={`${ANTON} text-[30px] leading-none text-white`}>{c.title}</span>
               <span className="text-[14px] leading-[1.55] text-[#BDBDBD]">{c.text}</span>

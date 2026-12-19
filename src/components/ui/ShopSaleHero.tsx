@@ -72,7 +72,7 @@ export function ShopSaleHero() {
           }}
         >
           <div className="flex whitespace-nowrap animate-marquee-reverse">
-            <span className="font-[family-name:var(--font-bebas)] text-white max-md:text-[15px] md:text-[23px] tracking-[0.06em] uppercase px-4 flex items-center">
+            <span className="font-[family-name:var(--font-anton)] text-white max-md:text-[15px] md:text-[23px] tracking-[0.06em] uppercase px-4 flex items-center">
               {repeatedMarquee} &nbsp; • &nbsp; {repeatedMarquee}
             </span>
           </div>
@@ -88,7 +88,7 @@ export function ShopSaleHero() {
           }}
         >
           <div className="flex whitespace-nowrap animate-marquee">
-            <span className="font-[family-name:var(--font-bebas)] text-white max-md:text-[15px] md:text-[23px] tracking-[0.06em] uppercase px-4 flex items-center">
+            <span className="font-[family-name:var(--font-anton)] text-white max-md:text-[15px] md:text-[23px] tracking-[0.06em] uppercase px-4 flex items-center">
               {repeatedMarquee} &nbsp; • &nbsp; {repeatedMarquee}
             </span>
           </div>
@@ -166,7 +166,7 @@ export function ShopSaleHero() {
           </div>
 
           {/* HEADLINE */}
-          <h1 className="font-[family-name:var(--font-bebas)] text-[#161616] font-normal text-[48px] leading-[88%] tracking-[-0.03em] uppercase my-2 select-none text-center">
+          <h1 className="font-[family-name:var(--font-anton)] text-[#161616] font-normal text-[48px] leading-[88%] tracking-[-0.03em] uppercase my-2 select-none text-center">
             GIFT HER <br />
             CONFIDENCE
           </h1>
@@ -339,7 +339,7 @@ export function ShopSaleHero() {
 
         {/* HEADLINE: GIFT HER CONFIDENCE */}
         <h1
-          className="font-[family-name:var(--font-bebas)] text-[#161616] font-normal max-md:text-[46px] md:text-[88px] lg:text-[94px] leading-[90%] tracking-[-0.03em] uppercase my-2 md:my-3 select-none"
+          className="font-[family-name:var(--font-anton)] text-[#161616] font-normal max-md:text-[46px] md:text-[88px] lg:text-[94px] leading-[90%] tracking-[-0.03em] uppercase my-2 md:my-3 select-none"
           style={{
             // @ts-ignore
             leadingTrim: 'cap-height',

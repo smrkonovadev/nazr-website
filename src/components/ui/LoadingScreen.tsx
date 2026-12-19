@@ -186,7 +186,7 @@ export function LoadingScreen({ onComplete, duration = 1200, autoHide = true }: 
             <div
               className="font-normal text-center text-[#f4f4f4] select-none uppercase tracking-tight m-0"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "clamp(90px, 22vw, 300px)",
@@ -264,7 +264,7 @@ export function LoadingScreen({ onComplete, duration = 1200, autoHide = true }: 
             <span
               className="font-normal text-[#f4f4f4]"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontSize: "clamp(36px, 9vw, 64px)",
                 lineHeight: "90%",
                 letterSpacing: "-0.01em",

@@ -52,9 +52,9 @@ export function ProductCardsCarousel() {
         {/* Header */}
         <div className="w-full flex flex-col items-center text-center px-4 mb-8 md:mb-10">
           <h2
-            className="m-0 text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[48px] md:text-[90px] lg:text-[110px] xl:text-[120px] leading-[88%] tracking-[-0.03em] uppercase text-center w-full"
+            className="m-0 text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[48px] md:text-[90px] lg:text-[110px] xl:text-[120px] leading-[88%] tracking-[-0.03em] uppercase text-center w-full"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               fontStyle: "normal",
               lineHeight: "88%",
@@ -106,7 +106,7 @@ export function ProductCardsCarousel() {
                 <h3
                   className="m-0 text-[#f4f4f4] uppercase drop-shadow-sm max-w-[65%] mt-1"
                   style={{
-                    fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                    fontFamily: "var(--font-anton), 'Anton', sans-serif",
                     fontWeight: 400,
                     fontStyle: "normal",
                     fontSize: "30px",
@@ -157,9 +157,9 @@ export function ProductCardsCarousel() {
         {/* Mobile Header */}
         <div className="w-full flex flex-col items-center text-center px-4 mb-5">
           <h2
-            className="m-0 text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[44px] leading-[90%] tracking-[-0.03em] uppercase text-center w-full"
+            className="m-0 text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[44px] leading-[90%] tracking-[-0.03em] uppercase text-center w-full"
             style={{
-              fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-anton), 'Anton', sans-serif",
               fontWeight: 400,
               fontStyle: "normal",
               lineHeight: "90%",
@@ -206,7 +206,7 @@ export function ProductCardsCarousel() {
                   <h3
                     className="m-0 text-[#f4f4f4] uppercase drop-shadow-sm max-w-[65%] mt-1"
                     style={{
-                      fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                      fontFamily: "var(--font-anton), 'Anton', sans-serif",
                       fontWeight: 400,
                       fontStyle: "normal",
                       fontSize: "26px",

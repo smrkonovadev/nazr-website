@@ -52,7 +52,7 @@ export function HorizontalScrollStory() {
       <section className="w-full bg-[#F1E4DE] px-4 py-8 flex flex-col gap-y-6 md:hidden relative z-30 min-h-screen">
         {/* Title */}
         <div className="w-full text-left py-2 mb-2">
-          <h2 className="font-[family-name:var(--font-bebas)] text-[42px] sm:text-[50px] leading-[92%] tracking-[-0.03em] text-[#161616] m-0 uppercase">
+          <h2 className="font-[family-name:var(--font-anton)] text-[42px] sm:text-[50px] leading-[92%] tracking-[-0.03em] text-[#161616] m-0 uppercase">
             They Tell you to<br />lower your gaze, we<br />tell you to sharpen it.
           </h2>
         </div>
@@ -170,7 +170,7 @@ export function HorizontalScrollStory() {
             <div className="w-[100vw] flex flex-row items-center justify-between flex-shrink-0 pl-[5vw]">
               {/* Block 1: Title */}
               <div className="flex flex-col justify-center translate-y-0">
-                <h2 className="font-[family-name:var(--font-bebas)] md:text-[85px] lg:text-[105px] xl:text-[115px] leading-[90%] tracking-[-0.03em] text-[#161616] m-0 uppercase">
+                <h2 className="font-[family-name:var(--font-anton)] md:text-[85px] lg:text-[105px] xl:text-[115px] leading-[90%] tracking-[-0.03em] text-[#161616] m-0 uppercase">
                   They Tell you to<br />lower your gaze, we<br />tell you to sharpen it.
                 </h2>
               </div>

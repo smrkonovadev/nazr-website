@@ -101,7 +101,7 @@ function ProductCard({ product }: { product: Product }) {
     });
   return (
     <article
-      className={`relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[590px] ${
+      className={`relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[606px] ${
         product.featured ? "outline outline-[1.5px] outline-[#EC008C] -outline-offset-[0.75px]" : ""
       }`}
     >
@@ -112,7 +112,7 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
-        <p className={`${INTER} m-0 text-[16px] leading-[20px] font-bold tracking-normal text-[#EC008C]`}>{product.eyebrow}</p>
+        <p className={`translate-y-[1.8px] md:translate-y-[5.4px] ${INTER} m-0 text-[16px] leading-[20px] font-bold tracking-normal text-[#EC008C]`}>{product.eyebrow}</p>
         <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>
           <a href={product.href} onClick={trackView}>
             {product.title}
@@ -126,7 +126,7 @@ function ProductCard({ product }: { product: Product }) {
           ))}
         </p>
 
-        <div className="mt-auto flex flex-col gap-[6px] pt-[6px] md:block md:pt-0">
+        <div className="mt-auto flex flex-col gap-[6px] pt-[6px] md:block md:pt-[14px]">
           <div className="flex items-center h-[18px]">
             <span className="ml-[1.9px]" aria-hidden="true">
               <Stars size={13.2} gap={2} color="#EC008C" />
@@ -136,7 +136,7 @@ function ProductCard({ product }: { product: Product }) {
               {product.rating} · {product.reviewCount} reviews
             </span>
           </div>
-          <p className={`${INTER} m-0 flex items-baseline gap-2 md:mt-[13px] md:items-start md:gap-[10px]`}>
+          <p className={`${INTER} m-0 flex items-baseline gap-2 md:mt-[8px] md:items-start md:gap-[10px]`}>
             <span className="text-[24px] leading-[29px] font-bold text-white">₹{product.price}</span>
             <span className="relative md:mt-[8px] text-[15px] leading-[18px] text-[#BDBDBD] after:absolute after:inset-x-0 after:top-[9px] after:h-[1.2px] after:bg-[#BDBDBD]">
               <span className="sr-only">Was </span>₹{product.originalPrice}
@@ -148,9 +148,10 @@ function ProductCard({ product }: { product: Product }) {
       <a
         href={product.href}
         onClick={trackView}
-        className={`${INTER} flex items-center justify-center gap-2 h-[46px] md:mt-[3px] md:justify-start md:pl-[134px] md:gap-[9px] w-full rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[15px] leading-[18px] font-bold transition-colors`}
+        className={`${INTER} flex items-center justify-center gap-2 h-[46px] mt-4 md:mt-[18px] md:gap-[9px] w-full rounded-[4px] border-[1.5px] border-[#E6007E] bg-transparent hover:bg-[#E6007E] focus-visible:bg-[#E6007E] text-white text-[15px] leading-[18px] font-bold transition-colors`}
       >
-        <span className="md:mt-[2.8px]">
+        {/* Outlined at rest; on hover/focus the button fills pink and the cart pops in (global .btn-arrow rule). */}
+        <span className="btn-arrow md:mt-[2.8px]">
           <CartIcon />
         </span>
         Add to cart
@@ -196,7 +197,7 @@ export function HomeThreeTools() {
   const moveMobileProduct = (step: number) => setMobileProduct((current) => (current + step + PRODUCTS.length) % PRODUCTS.length);
 
   return (
-    <section className="relative w-full bg-[#111111] text-white overflow-hidden flex flex-col items-center gap-4 px-4 py-12 md:block md:p-0 md:h-[1000px]">
+    <section className="relative w-full bg-[#111111] text-white overflow-hidden flex flex-col items-center gap-4 px-4 py-12 md:block md:p-0 md:h-[1016px]">
       <style>{`
         .ecosystem-perspective {
           perspective: 800px;
@@ -243,12 +244,12 @@ export function HomeThreeTools() {
       `}</style>
       {/* Heading block */}
       <h2
-        className={`${ANTON} m-0 self-stretch uppercase text-center text-[36px] leading-[1.05] text-white md:absolute md:left-[457px] md:top-[71px] md:w-[528px] md:text-[64px] md:leading-[70px]`}
+        className={`${ANTON} m-0 self-stretch uppercase text-center text-[36px] leading-[1.05] text-white md:absolute md:left-[457px] md:top-[74px] md:w-[528px] md:text-[64px] md:leading-[64px]`}
       >
         Safety, designed to go with you.
       </h2>
       <p
-        className={`${INTER} m-0 line-clamp-2 self-stretch text-center text-[16px] leading-[24px] text-[#BDBDBD] md:line-clamp-none md:text-left md:text-white md:absolute md:left-[391px] md:top-[229px] md:w-[634px] md:text-[16px] md:leading-[19.4px]`}
+        className={`${INTER} m-0 line-clamp-2 self-stretch text-center text-[16px] leading-[24px] text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[391px] md:top-[218px] md:w-[634px] md:text-center md:text-[16px] md:leading-[24px]`}
       >
         A growing range of smart safety products designed to work alongside the NAZR application, providing additional ways
         to stay prepared, connected, and supported.
@@ -304,14 +305,14 @@ export function HomeThreeTools() {
         ))}
       </div>
 
-      <div className="relative flex justify-center md:absolute md:left-[599.35px] md:top-[907.35px]">
+      <div className="relative flex justify-center md:absolute md:left-[599.35px] md:top-[923.35px]">
         <Link
           href="/shop"
           aria-label="View all women's safety products"
           className={`${INTER} inline-flex items-center justify-center gap-2 h-[50px] px-5 rounded-[4px] md:gap-[6.4px] md:h-[51.3px] md:w-[241.3px] md:px-0 md:rounded-[4.65px] border-[1.3px] border-white text-white text-[16px] leading-[19px] font-bold hover:bg-white hover:text-[#111111] transition-colors`}
         >
           View all products
-          <SmallArrow strokeWidth={1.8} className="w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px]" />
+          <SmallArrow strokeWidth={1.8} className="btn-arrow w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px]" />
         </Link>
       </div>
     </section>

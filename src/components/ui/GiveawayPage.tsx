@@ -359,7 +359,7 @@ export function GiveawayPage() {
           <div className="w-full flex justify-between items-center mb-6 z-10">
             <Link
               href="/"
-              className="font-[family-name:var(--font-bebas)] text-[#E6007E] text-[36px] leading-[36px] tracking-[-0.025em] hover:opacity-90 transition-opacity"
+              className="font-[family-name:var(--font-anton)] text-[#E6007E] text-[36px] leading-[36px] tracking-[-0.025em] hover:opacity-90 transition-opacity"
             >
               NAZR
             </Link>
@@ -398,16 +398,16 @@ export function GiveawayPage() {
 
             {/* Display Headline */}
             <h1 className="flex flex-col items-center justify-center m-0 select-none">
-              <span className="font-[family-name:var(--font-bebas)] font-normal text-[42px] leading-[37px] tracking-[0.025em] text-white">
+              <span className="font-[family-name:var(--font-anton)] font-normal text-[42px] leading-[37px] tracking-[0.025em] text-white">
                 THE NAZR
               </span>
-              <span className="font-[family-name:var(--font-bebas)] font-normal text-[74px] leading-[65px] text-[#E6007E] tracking-tight">
+              <span className="font-[family-name:var(--font-anton)] font-normal text-[74px] leading-[65px] text-[#E6007E] tracking-tight">
                 MYSTERY BOX
               </span>
             </h1>
 
             {/* Scarcity Sub-headline */}
-            <p className="font-[family-name:var(--font-bebas)] font-normal text-[19px] leading-[28.5px] tracking-[0.05em] mt-3 mb-5">
+            <p className="font-[family-name:var(--font-anton)] font-normal text-[19px] leading-[28.5px] tracking-[0.05em] mt-3 mb-5">
               <span className="text-white">ONLY 3 EXIST. </span>
               <span className="text-[#E6007E]">ONE COULD BE YOURS.</span>
             </p>
@@ -416,7 +416,7 @@ export function GiveawayPage() {
             <div className="w-full flex justify-center gap-2.5 mb-3.5">
               {/* Days */}
               <div className="flex-1 bg-[#111116] border border-white/5 rounded-[12px] py-2 px-1 flex flex-col items-center justify-center shadow-inner">
-                <span className="font-[family-name:var(--font-bebas)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
+                <span className="font-[family-name:var(--font-anton)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
                   {timeLeft.days}
                 </span>
                 <span className="font-sans font-bold text-[10px] leading-[15px] tracking-[0.05em] uppercase text-[#A3A3A3] mt-0.5">
@@ -426,7 +426,7 @@ export function GiveawayPage() {
 
               {/* Hours */}
               <div className="flex-1 bg-[#111116] border border-white/5 rounded-[12px] py-2 px-1 flex flex-col items-center justify-center shadow-inner">
-                <span className="font-[family-name:var(--font-bebas)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
+                <span className="font-[family-name:var(--font-anton)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
                   {timeLeft.hours}
                 </span>
                 <span className="font-sans font-bold text-[10px] leading-[15px] tracking-[0.05em] uppercase text-[#A3A3A3] mt-0.5">
@@ -436,7 +436,7 @@ export function GiveawayPage() {
 
               {/* Minutes */}
               <div className="flex-1 bg-[#111116] border border-white/5 rounded-[12px] py-2 px-1 flex flex-col items-center justify-center shadow-inner">
-                <span className="font-[family-name:var(--font-bebas)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
+                <span className="font-[family-name:var(--font-anton)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
                   {timeLeft.minutes}
                 </span>
                 <span className="font-sans font-bold text-[10px] leading-[15px] tracking-[0.05em] uppercase text-[#A3A3A3] mt-0.5">
@@ -446,7 +446,7 @@ export function GiveawayPage() {
 
               {/* Seconds */}
               <div className="flex-1 bg-[#111116] border border-white/5 rounded-[12px] py-2 px-1 flex flex-col items-center justify-center shadow-inner">
-                <span className="font-[family-name:var(--font-bebas)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
+                <span className="font-[family-name:var(--font-anton)] text-white text-[38px] leading-[38px] tracking-[-0.025em]">
                   {timeLeft.seconds}
                 </span>
                 <span className="font-sans font-bold text-[10px] leading-[15px] tracking-[0.05em] uppercase text-[#A3A3A3] mt-0.5">
@@ -482,7 +482,7 @@ export function GiveawayPage() {
             <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#262626]">
               HOW TO ENTER
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-[46px] leading-[44px] tracking-[-0.025em] uppercase text-[#0A0A0A]">
+            <h2 className="font-[family-name:var(--font-anton)] text-[46px] leading-[44px] tracking-[-0.025em] uppercase text-[#0A0A0A]">
               FOLLOW. DOWNLOAD. <br />
               <span className="text-[#E6007E]">DONE.</span>
             </h2>
@@ -510,7 +510,7 @@ export function GiveawayPage() {
             {/* --- STEP 1 CARD --- */}
             <article className="w-full bg-white rounded-[16px] p-5 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] border border-black/5 flex flex-col">
               <div className="flex justify-between items-center mb-1">
-                <span className="font-[family-name:var(--font-bebas)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
+                <span className="font-[family-name:var(--font-anton)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
                   STEP 1
                 </span>
                 <div className="w-[32px] h-[32px] bg-black rounded-[8px] flex items-center justify-center">
@@ -520,7 +520,7 @@ export function GiveawayPage() {
                 </div>
               </div>
 
-              <h3 className="font-[family-name:var(--font-bebas)] text-[27px] leading-[27px] tracking-[0.0185em] uppercase text-[#0A0A0A] mb-1">
+              <h3 className="font-[family-name:var(--font-anton)] text-[27px] leading-[27px] tracking-[0.0185em] uppercase text-[#0A0A0A] mb-1">
                 FOLLOW NAZR ON INSTAGRAM
               </h3>
               <p className="font-sans text-[12.5px] leading-[18.75px] text-[#525252] mb-3.5">
@@ -567,7 +567,7 @@ export function GiveawayPage() {
               }`}
             >
               <div className="flex justify-between items-center mb-1">
-                <span className="font-[family-name:var(--font-bebas)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
+                <span className="font-[family-name:var(--font-anton)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
                   STEP 2
                 </span>
                 <div className="w-[32px] h-[32px] bg-black rounded-[8px] flex items-center justify-center">
@@ -577,7 +577,7 @@ export function GiveawayPage() {
                 </div>
               </div>
 
-              <h3 className="font-[family-name:var(--font-bebas)] text-[27px] leading-[27px] tracking-[0.0185em] uppercase text-[#0A0A0A] mb-1">
+              <h3 className="font-[family-name:var(--font-anton)] text-[27px] leading-[27px] tracking-[0.0185em] uppercase text-[#0A0A0A] mb-1">
                 FOLLOW NAZR ON LINKEDIN
               </h3>
               <p className="font-sans text-[12.5px] leading-[18.75px] text-[#525252] mb-3.5">
@@ -620,7 +620,7 @@ export function GiveawayPage() {
             {/* --- STEP 3 CARD --- */}
             <article className="w-full bg-white rounded-[16px] p-5 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] border border-black/5 flex flex-col">
               <div className="flex justify-between items-center mb-1">
-                <span className="font-[family-name:var(--font-bebas)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
+                <span className="font-[family-name:var(--font-anton)] font-black text-[18px] leading-[28px] tracking-[0.025em] text-[#171717]">
                   STEP 3
                 </span>
                 <div className="w-[32px] h-[32px] bg-black rounded-[8px] flex items-center justify-center">
@@ -628,7 +628,7 @@ export function GiveawayPage() {
                 </div>
               </div>
 
-              <h3 className="font-[family-name:var(--font-bebas)] text-[27px] leading-[27px] tracking-[0.0185em] uppercase text-[#0A0A0A] mb-1">
+              <h3 className="font-[family-name:var(--font-anton)] text-[27px] leading-[27px] tracking-[0.0185em] uppercase text-[#0A0A0A] mb-1">
                 DOWNLOAD THE NAZR APP
               </h3>
               <p className="font-sans text-[12.5px] leading-[18.75px] text-[#525252] mb-3.5">
@@ -708,7 +708,7 @@ export function GiveawayPage() {
             <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
               LAST STEP
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-[36px] leading-[45px] text-white">
+            <h2 className="font-[family-name:var(--font-anton)] text-[36px] leading-[45px] text-white">
               YOU&apos;RE <span className="text-[#E6007E]">ONE STEP AWAY.</span>
             </h2>
           </div>
@@ -724,7 +724,7 @@ export function GiveawayPage() {
                 <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.16em] uppercase text-[#737373]">
                   ENTRY TICKET
                 </span>
-                <span className="font-[family-name:var(--font-bebas)] text-[28px] leading-[28px] tracking-[0.025em] text-[#171717]">
+                <span className="font-[family-name:var(--font-anton)] text-[28px] leading-[28px] tracking-[0.025em] text-[#171717]">
                   {ticketResult ? ticketResult.ticketId : "NAZR-•••••"}
                 </span>
               </div>
@@ -950,7 +950,7 @@ export function GiveawayPage() {
               ============================================================== */
               <div className="px-6 pt-5 pb-6 flex flex-col text-left">
                 {/* Heading 2 - Large Confirmation Headline */}
-                <h3 className="font-[family-name:var(--font-bebas)] text-[54px] leading-[49px] tracking-[0.02em] text-[#E6007E] mb-3.5">
+                <h3 className="font-[family-name:var(--font-anton)] text-[54px] leading-[49px] tracking-[0.02em] text-[#E6007E] mb-3.5">
                   YOU&apos;RE IN!
                 </h3>
 
@@ -976,7 +976,7 @@ export function GiveawayPage() {
                     <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.14em] uppercase text-[#737373]">
                       ENTRY REFERENCE
                     </span>
-                    <span className="font-[family-name:var(--font-bebas)] text-[26px] leading-[26px] tracking-[0.05em] text-[#171717] mt-0.5">
+                    <span className="font-[family-name:var(--font-anton)] text-[26px] leading-[26px] tracking-[0.05em] text-[#171717] mt-0.5">
                       {ticketResult.ticketId}
                     </span>
                   </div>
@@ -1007,7 +1007,7 @@ export function GiveawayPage() {
                       window.location.hash = "#meet-nazr";
                     }
                   }}
-                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-bebas)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center uppercase cursor-pointer"
+                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-anton)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center uppercase cursor-pointer"
                 >
                   EXPLORE NAZR
                 </button>
@@ -1034,7 +1034,7 @@ export function GiveawayPage() {
                 VISIT SHOP <ExternalLink className="w-3 h-3" />
               </Link>
             </div>
-            <h2 className="font-[family-name:var(--font-bebas)] text-[48px] leading-[45.6px] tracking-[0.02em] uppercase text-black m-0">
+            <h2 className="font-[family-name:var(--font-anton)] text-[48px] leading-[45.6px] tracking-[0.02em] uppercase text-black m-0">
               MEET NAZR
             </h2>
             <p className="font-sans text-[13.5px] leading-[18.6px] text-[#1C1C1C] pr-2">
@@ -1077,7 +1077,7 @@ export function GiveawayPage() {
               {/* Product Info & CTA */}
               <div className="flex flex-col gap-1.5 z-10">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
                     ON ME SPRAY
                   </h3>
                   <span className="font-sans text-[11px] line-through text-white/60">₹999</span>
@@ -1129,7 +1129,7 @@ export function GiveawayPage() {
               {/* Product Info & CTA */}
               <div className="flex flex-col gap-1.5 z-10">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
                     SIP CHECK
                   </h3>
                   <span className="font-sans text-[11px] line-through text-white/50">₹555</span>
@@ -1181,7 +1181,7 @@ export function GiveawayPage() {
               {/* Product Info & CTA */}
               <div className="flex flex-col gap-1.5 z-10">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-[family-name:var(--font-bebas)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
+                  <h3 className="font-[family-name:var(--font-anton)] text-[32px] leading-[32px] tracking-[0.02em] uppercase text-white m-0">
                     THE NAZR APP
                   </h3>
                   <span className="font-sans text-[11px] font-bold text-[#E6007E]">iOS & Android</span>
@@ -1223,7 +1223,7 @@ export function GiveawayPage() {
             <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#111111]">
               WHAT HAPPENS WHEN
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-[44px] leading-[41.8px] tracking-[0.025em] uppercase text-[#111111] m-0">
+            <h2 className="font-[family-name:var(--font-anton)] text-[44px] leading-[41.8px] tracking-[0.025em] uppercase text-[#111111] m-0">
               GIVEAWAY TIMELINE
             </h2>
           </div>
@@ -1240,7 +1240,7 @@ export function GiveawayPage() {
                 <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.05em] uppercase text-[#E6007E]">
                   30 OCT
                 </span>
-                <h3 className="font-[family-name:var(--font-bebas)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
+                <h3 className="font-[family-name:var(--font-anton)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
                   GIVEAWAY OPENS
                 </h3>
                 <p className="font-sans text-[13px] leading-[21px] text-[#525252]">
@@ -1256,7 +1256,7 @@ export function GiveawayPage() {
                 <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.05em] uppercase text-[#E6007E]">
                   31 OCT, 6 PM
                 </span>
-                <h3 className="font-[family-name:var(--font-bebas)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
+                <h3 className="font-[family-name:var(--font-anton)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
                   ENTRIES CLOSE
                 </h3>
                 <p className="font-sans text-[13px] leading-[21px] text-[#525252]">
@@ -1272,7 +1272,7 @@ export function GiveawayPage() {
                 <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.05em] uppercase text-[#E6007E]">
                   31 OCT, EVENING
                 </span>
-                <h3 className="font-[family-name:var(--font-bebas)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
+                <h3 className="font-[family-name:var(--font-anton)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
                   WINNERS CONTACTED
                 </h3>
                 <p className="font-sans text-[13px] leading-[21px] text-[#525252]">
@@ -1288,7 +1288,7 @@ export function GiveawayPage() {
                 <span className="font-sans font-bold text-[16px] leading-[20px] tracking-[0.05em] uppercase text-[#E6007E]">
                   31 OCT, EVENING
                 </span>
-                <h3 className="font-[family-name:var(--font-bebas)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
+                <h3 className="font-[family-name:var(--font-anton)] text-[28px] leading-[28px] tracking-[0.03em] uppercase text-[#111111] m-0">
                   HAMPER COLLECTION
                 </h3>
                 <p className="font-sans text-[13px] leading-[21px] text-[#525252]">
@@ -1306,7 +1306,7 @@ export function GiveawayPage() {
         <section className="w-full bg-[#F4F4F4] text-[#121212] px-5 py-9 flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-[family-name:var(--font-bebas)] text-[40px] leading-[38px] tracking-[-0.025em] uppercase text-[#121212] m-0">
+            <h2 className="font-[family-name:var(--font-anton)] text-[40px] leading-[38px] tracking-[-0.025em] uppercase text-[#121212] m-0">
               IMPORTANT INFORMATION
             </h2>
             <Link
@@ -1413,7 +1413,7 @@ export function GiveawayPage() {
             {!isAdminAuthenticated ? (
               <div className="flex flex-col items-center py-6">
                 <Lock className="w-10 h-10 text-[#E6007E] mb-3" />
-                <h3 className="font-[family-name:var(--font-bebas)] text-2xl mb-1">
+                <h3 className="font-[family-name:var(--font-anton)] text-2xl mb-1">
                   NAZR ADMIN VERIFICATION
                 </h3>
                 <p className="text-neutral-400 text-xs text-center mb-4">
@@ -1441,7 +1441,7 @@ export function GiveawayPage() {
               <div className="flex flex-col flex-1 overflow-hidden">
                 <div className="flex justify-between items-center pb-3 border-b border-neutral-800">
                   <div>
-                    <h3 className="font-[family-name:var(--font-bebas)] text-2xl">
+                    <h3 className="font-[family-name:var(--font-anton)] text-2xl">
                       MYSTERY BOX ENTRIES ({adminEntries.length})
                     </h3>
                     <p className="text-xs text-neutral-400">
@@ -1479,7 +1479,7 @@ export function GiveawayPage() {
                         {winner.phone} • @{winner.instagramUsername || "N/A"}
                       </p>
                     </div>
-                    <span className="font-[family-name:var(--font-bebas)] text-2xl text-[#E6007E]">
+                    <span className="font-[family-name:var(--font-anton)] text-2xl text-[#E6007E]">
                       {winner.id}
                     </span>
                   </div>

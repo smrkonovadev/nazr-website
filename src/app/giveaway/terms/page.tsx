@@ -107,7 +107,7 @@ export default function GiveawayTermsPage() {
         <div className="w-full flex justify-between items-center pb-6 border-b border-white/10 mb-8">
           <Link
             href="/"
-            className="font-[family-name:var(--font-bebas)] text-[#E6007E] text-[34px] leading-none tracking-[-0.025em] hover:opacity-90 transition-opacity"
+            className="font-[family-name:var(--font-anton)] text-[#E6007E] text-[34px] leading-none tracking-[-0.025em] hover:opacity-90 transition-opacity"
           >
             NAZR
           </Link>
@@ -125,7 +125,7 @@ export default function GiveawayTermsPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             OFFICIAL RULES & TERMS
           </div>
-          <h1 className="font-[family-name:var(--font-bebas)] text-[46px] sm:text-[56px] leading-[0.95] tracking-[0.02em] uppercase text-white m-0">
+          <h1 className="font-[family-name:var(--font-anton)] text-[46px] sm:text-[56px] leading-[0.95] tracking-[0.02em] uppercase text-white m-0">
             IMPORTANT INFORMATION
           </h1>
           <p className="font-sans text-[14px] sm:text-[15px] leading-[22px] text-[#A3A3A3] max-w-[640px]">
@@ -136,19 +136,19 @@ export default function GiveawayTermsPage() {
           <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-4 rounded-[18px] bg-white/[0.04] border border-white/10 text-center">
             <div className="flex flex-col items-center">
               <span className="font-sans text-[10px] uppercase tracking-wider text-white/50">Winners</span>
-              <span className="font-[family-name:var(--font-bebas)] text-[22px] text-[#E6007E] leading-tight">3 Boxes</span>
+              <span className="font-[family-name:var(--font-anton)] text-[22px] text-[#E6007E] leading-tight">3 Boxes</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="font-sans text-[10px] uppercase tracking-wider text-white/50">Value</span>
-              <span className="font-[family-name:var(--font-bebas)] text-[22px] text-white leading-tight">₹2,000 MRP</span>
+              <span className="font-[family-name:var(--font-anton)] text-[22px] text-white leading-tight">₹2,000 MRP</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="font-sans text-[10px] uppercase tracking-wider text-white/50">Deadline</span>
-              <span className="font-[family-name:var(--font-bebas)] text-[22px] text-white leading-tight">31 OCT · 6 PM</span>
+              <span className="font-[family-name:var(--font-anton)] text-[22px] text-white leading-tight">31 OCT · 6 PM</span>
             </div>
             <div className="flex flex-col items-center">
               <span className="font-sans text-[10px] uppercase tracking-wider text-white/50">Verification</span>
-              <span className="font-[family-name:var(--font-bebas)] text-[22px] text-[#E6007E] leading-tight">Manual Check</span>
+              <span className="font-[family-name:var(--font-anton)] text-[22px] text-[#E6007E] leading-tight">Manual Check</span>
             </div>
           </div>
         </header>
@@ -165,7 +165,7 @@ export default function GiveawayTermsPage() {
                   RULE {term.number}
                 </span>
               </div>
-              <h2 className="font-[family-name:var(--font-bebas)] text-[26px] sm:text-[30px] leading-[30px] tracking-[0.02em] uppercase text-white m-0 group-hover:text-[#E6007E] transition-colors">
+              <h2 className="font-[family-name:var(--font-anton)] text-[26px] sm:text-[30px] leading-[30px] tracking-[0.02em] uppercase text-white m-0 group-hover:text-[#E6007E] transition-colors">
                 {term.title}
               </h2>
               <p className="font-sans text-[13.5px] sm:text-[14.5px] leading-[22px] text-[#D1D5DB] m-0">
@@ -181,7 +181,7 @@ export default function GiveawayTermsPage() {
             <span className="md:mb-3 font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
               READY TO PARTICIPATE?
             </span>
-            <h3 className="font-[family-name:var(--font-bebas)] text-[32px] sm:text-[36px] leading-[34px] uppercase text-white m-0">
+            <h3 className="font-[family-name:var(--font-anton)] text-[32px] sm:text-[36px] leading-[34px] uppercase text-white m-0">
               SUBMIT YOUR ENTRY
             </h3>
             <p className="font-sans text-[12.5px] text-white/70 max-w-[380px]">

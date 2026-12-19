@@ -82,7 +82,7 @@ function QuickAction({ action }: { action: Action }) {
           )}
         </span>
       </span>
-      <Icon icon={ArrowRight} size={18} className="text-white transition-transform group-hover:translate-x-0.5" />
+      <Icon icon={ArrowRight} size={18} className="btn-arrow text-white transition-transform group-hover:translate-x-0.5" />
     </>
   );
 
@@ -130,7 +130,7 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
     <section aria-labelledby="help-heading" className={`${INTER} w-full bg-white text-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-start gap-4 md:flex-1">
-          <Eyebrow>NAZR Support</Eyebrow>
+          <Eyebrow className="translate-y-0 md:translate-y-[7.4px]">NAZR Support</Eyebrow>
           <h1 id="help-heading" className={`${ANTON} m-0 text-[48px] leading-none md:w-[497px] md:text-[80px] md:leading-[90px]`}>
             HOW CAN WE <span className="text-[#E6007E]">HELP</span> YOU?
           </h1>

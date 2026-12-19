@@ -47,7 +47,7 @@ export function HelpRaiseRequest() {
             className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-[4px] bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
           >
             Raise a Request
-            <SmallArrow className="w-[14px] h-[12px] transition-transform group-hover:translate-x-0.5" />
+            <SmallArrow className="btn-arrow w-[14px] h-[12px] transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -63,7 +63,7 @@ export function HelpRaiseRequest() {
               className="group mt-3 inline-flex items-center gap-4 self-start text-[14px] leading-[17px] font-bold text-white hover:text-[#E6007E] transition-colors"
             >
               Check Request Status
-              <SmallArrow className="w-[16px] h-[12px] text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
+              <SmallArrow className="btn-arrow w-[16px] h-[12px] text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

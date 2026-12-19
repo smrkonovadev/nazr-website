@@ -28,7 +28,7 @@ export function AboutHeroSection() {
         {/* ---------- Left Contents Container ---------- */}
         <div className="order-2 md:order-1 flex flex-col items-start justify-center gap-[16px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:flex-1 md:min-w-0 opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+            className={`translate-y-0 md:translate-y-[7.4px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
             ABOUT NAZR
@@ -63,7 +63,7 @@ export function AboutHeroSection() {
             className={`${INTER} inline-flex items-center justify-center w-full max-w-[361px] h-[54px] py-[16px] px-[24px] rounded-[4px] bg-[#E6007E] text-[18px] md:w-[233px] md:max-w-none md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
           >
             <span>Explore Our Products</span>
-            <SmallArrow strokeWidth={2} className="w-[13px] h-[11px] shrink-0" />
+            <SmallArrow strokeWidth={2} className="btn-arrow w-[13px] h-[11px] shrink-0" />
           </Link>
         </div>
       </div>

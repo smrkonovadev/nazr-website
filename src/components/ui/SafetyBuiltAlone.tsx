@@ -20,7 +20,7 @@ export function SafetyBuiltAlone() {
         <div ref={textContainerRef} className="w-full max-w-[338px] md:max-w-none md:w-[50%] h-auto min-h-[258px] md:min-h-0 flex flex-col z-10 text-center md:text-left mx-auto md:mx-0 justify-center md:justify-start opacity-100">
           <ScrollRevealText
             text={"SAFETY HAS NEVER BEEN BUILT ALONE. WOMEN HAVE ALWAYS RELIED ON TRUSTED NETWORKS, SHARED ROUTINES, AND LOOKING OUT FOR ONE ANOTHER. NAZR BUILDS ON THAT FOUNDATION, COMBINING TECHNOLOGY, PRODUCTS, AND COMMUNITY TO CREATE A MORE CONNECTED APPROACH TO SAFETY."}
-            className="m-0 font-[family-name:var(--font-bebas)] max-[380px]:text-[24px] text-[28px] md:text-[50px] text-center md:text-left"
+            className="m-0 font-[family-name:var(--font-anton)] max-[380px]:text-[24px] text-[28px] md:text-[50px] text-center md:text-left"
             style={{
               lineHeight: '120%',
               letterSpacing: '-1%',

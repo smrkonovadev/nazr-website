@@ -22,9 +22,9 @@ export function ProblemStatement() {
           <div className="md:hidden flex flex-col gap-6 w-full text-center px-2">
             <ScrollRevealText
               text={"FOR MANY WOMEN IN INDIA, SAFETY\nHAS BECOME A ROUTINE OF\nWORKAROUNDS. SHARED LOCATIONS.\nCHECK-INS. CALLS ON THE WAY HOME."}
-              className="m-0 font-[family-name:var(--font-bebas)] text-center text-[#f4f4f4] whitespace-pre-line"
+              className="m-0 font-[family-name:var(--font-anton)] text-center text-[#f4f4f4] whitespace-pre-line"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontWeight: 400,
                 fontSize: "32px",
                 lineHeight: "90%",
@@ -38,9 +38,9 @@ export function ProblemStatement() {
             />
             <ScrollRevealText
               text={"WHEN SOMETHING FEELS WRONG,\nHELP SHOULD BE IMMEDIATE. NOT\nDEPENDENT ON FINDING A PHONE,\nUNLOCKING IT, AND ASKING FOR IT."}
-              className="m-0 font-[family-name:var(--font-bebas)] text-center text-[#f4f4f4] whitespace-pre-line"
+              className="m-0 font-[family-name:var(--font-anton)] text-center text-[#f4f4f4] whitespace-pre-line"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontWeight: 400,
                 fontSize: "28px",
                 lineHeight: "90%",
@@ -58,9 +58,9 @@ export function ProblemStatement() {
           <div className="hidden md:flex flex-col items-center gap-7 w-full text-center">
             <ScrollRevealText
               text={"FOR MANY WOMEN IN INDIA, SAFETY HAS BECOME A ROUTINE\nOF WORKAROUNDS. SHARED LOCATIONS. CHECK-INS. CALLS\nON THE WAY HOME."}
-              className="m-0 font-[family-name:var(--font-bebas)] text-center text-[#f4f4f4] whitespace-pre-line"
+              className="m-0 font-[family-name:var(--font-anton)] text-center text-[#f4f4f4] whitespace-pre-line"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "48px",
@@ -75,9 +75,9 @@ export function ProblemStatement() {
             />
             <ScrollRevealText
               text={"WHEN SOMETHING FEELS WRONG, HELP SHOULD BE\nIMMEDIATE. NOT DEPENDENT ON FINDING A PHONE,\nUNLOCKING IT, AND ASKING FOR IT."}
-              className="m-0 font-[family-name:var(--font-bebas)] text-center text-[#f4f4f4] whitespace-pre-line"
+              className="m-0 font-[family-name:var(--font-anton)] text-center text-[#f4f4f4] whitespace-pre-line"
               style={{
-                fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-anton), 'Anton', sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "48px",

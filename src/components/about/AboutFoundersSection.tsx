@@ -45,7 +45,7 @@ export function AboutFoundersSection() {
 
         <h2
           id="about-founders-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-left md:text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className={`md:-mb-[13.9px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-left md:text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
         >
           BUILT BY PEOPLE WHO BELIEVE IN THE PURPOSE.
         </h2>

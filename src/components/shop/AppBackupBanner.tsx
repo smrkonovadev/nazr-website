@@ -69,7 +69,7 @@ export function AppBackupBanner() {
             THE FREE NAZR APP
           </span>
 
-          <h2 className="font-[family-name:var(--font-bebas)] text-white text-[42px] sm:text-[56px] md:text-[68px] lg:text-[80px] font-normal leading-[0.9] tracking-[-0.02em] uppercase mb-3 sm:mb-4">
+          <h2 className="font-[family-name:var(--font-anton)] text-white text-[42px] sm:text-[56px] md:text-[68px] lg:text-[80px] font-normal leading-[0.9] tracking-[-0.02em] uppercase mb-3 sm:mb-4">
             YOUR TOOLS,<br />
             NOW WITH BACKUP.
           </h2>

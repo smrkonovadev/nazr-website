@@ -53,7 +53,7 @@ export function WhyNazrTimeline() {
               WHY NAZR
             </span>
 
-            <h2 className="font-[family-name:var(--font-bebas)] text-[44px] sm:text-[54px] md:text-[64px] lg:text-[72px] font-normal leading-[0.92] tracking-[-0.02em] uppercase text-[#f4f4f4] mb-5">
+            <h2 className="font-[family-name:var(--font-anton)] text-[44px] sm:text-[54px] md:text-[64px] lg:text-[72px] font-normal leading-[0.92] tracking-[-0.02em] uppercase text-[#f4f4f4] mb-5">
               MOST SAFETY PRODUCTS<br />
               COVER ONE MOMENT.<br />
               <span className="text-[#FF0E97]">NAZR COVERS YOUR WHOLE DAY.</span>
@@ -109,12 +109,12 @@ export function WhyNazrTimeline() {
                   {/* Content Block */}
                   <div className="flex flex-col">
                     {/* Time */}
-                    <span className="font-[family-name:var(--font-bebas)] font-normal text-[24px] leading-[24px] tracking-[0.75px] text-[#A3A3A3] uppercase">
+                    <span className="font-[family-name:var(--font-anton)] font-normal text-[24px] leading-[24px] tracking-[0.75px] text-[#A3A3A3] uppercase">
                       {event.time}
                     </span>
 
                     {/* Title */}
-                    <h3 className="font-[family-name:var(--font-bebas)] font-normal text-[32px] leading-[34px] tracking-[0.9px] text-white uppercase mt-1 mb-2">
+                    <h3 className="font-[family-name:var(--font-anton)] font-normal text-[32px] leading-[34px] tracking-[0.9px] text-white uppercase mt-1 mb-2">
                       {event.title}
                     </h3>
 

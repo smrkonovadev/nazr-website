@@ -19,7 +19,7 @@ export default function DeleteAccountPage() {
             <div className="w-full max-w-[840px] flex flex-col gap-8 md:gap-12 text-[#161616]">
               {/* Page Title */}
               <div className="flex flex-col gap-3">
-                <h1 className="font-[family-name:var(--font-bebas)] text-[44px] sm:text-[60px] md:text-[80px] leading-[100%] tracking-tight text-[#161616] uppercase">
+                <h1 className="font-[family-name:var(--font-anton)] text-[44px] sm:text-[60px] md:text-[80px] leading-[100%] tracking-tight text-[#161616] uppercase">
                   DELETE YOUR NAZR ACCOUNT
                 </h1>
                 <p className="font-sans text-[16px] md:text-[18px] leading-[150%] text-[#161616]/80 font-normal">
@@ -29,7 +29,7 @@ export default function DeleteAccountPage() {
 
               {/* How to Delete Your Account */}
               <div className="flex flex-col gap-4">
-                <h2 className="font-[family-name:var(--font-bebas)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
+                <h2 className="font-[family-name:var(--font-anton)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
                   How to Delete Your Account
                 </h2>
                 <p className="font-sans text-[16px] md:text-[18px] leading-[150%] text-[#161616]/80">
@@ -48,7 +48,7 @@ export default function DeleteAccountPage() {
 
               {/* What Happens When You Delete Your Account */}
               <div className="flex flex-col gap-4">
-                <h2 className="font-[family-name:var(--font-bebas)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
+                <h2 className="font-[family-name:var(--font-anton)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
                   What Happens When You Delete Your Account?
                 </h2>
                 <p className="font-sans text-[16px] md:text-[18px] leading-[150%] text-[#161616]/80">
@@ -63,7 +63,7 @@ export default function DeleteAccountPage() {
 
               {/* Data Retention */}
               <div className="flex flex-col gap-4">
-                <h2 className="font-[family-name:var(--font-bebas)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
+                <h2 className="font-[family-name:var(--font-anton)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
                   Data Retention
                 </h2>
                 <p className="font-sans text-[16px] md:text-[18px] leading-[150%] text-[#161616]/80">
@@ -73,7 +73,7 @@ export default function DeleteAccountPage() {
 
               {/* Need Help */}
               <div className="flex flex-col gap-4">
-                <h2 className="font-[family-name:var(--font-bebas)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
+                <h2 className="font-[family-name:var(--font-anton)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
                   Need Help?
                 </h2>
                 <p className="font-sans text-[16px] md:text-[18px] leading-[150%] text-[#161616]/80">
@@ -95,7 +95,7 @@ export default function DeleteAccountPage() {
 
               {/* Privacy Policy */}
               <div className="flex flex-col gap-4 pt-2 border-t border-[#161616]/10">
-                <h2 className="font-[family-name:var(--font-bebas)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
+                <h2 className="font-[family-name:var(--font-anton)] text-[28px] md:text-[36px] tracking-wide text-[#161616] uppercase leading-none">
                   Privacy Policy
                 </h2>
                 <p className="font-sans text-[16px] md:text-[18px] leading-[150%] text-[#161616]/80">

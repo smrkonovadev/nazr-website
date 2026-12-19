@@ -76,8 +76,8 @@ export function ButtonLink({ href, variant, className = "", ariaLabel, children 
   const content = (
     <>
       {children}
-      <SmallArrow className="h-[12px] w-[14px] md:hidden" />
-      <Icon icon={ArrowRight} size={16} className="hidden md:block" />
+      <SmallArrow className="btn-arrow h-[12px] w-[14px] md:hidden" />
+      <Icon icon={ArrowRight} size={16} className="btn-arrow hidden md:block" />
     </>
   );
   if (href.startsWith("http")) {

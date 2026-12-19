@@ -22,10 +22,10 @@ export function NazrAppIntro() {
           THE FREE NAZR APP
         </span>
 
-        {/* Main Title: Bebas Neue */}
+        {/* Main Title: Anton */}
         <h1
           className="m-0 text-[#141416] uppercase font-normal text-[52px] sm:text-[60px] tracking-tight leading-[88%]"
-          style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
         >
           YOU MOVE,<br />
           NAZR MOVES WITH<br />
@@ -160,13 +160,13 @@ export function NazrAppIntro() {
             THE FREE NAZR APP
           </motion.span>
 
-          {/* Main Title: Bebas Neue */}
+          {/* Main Title: Anton */}
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="m-0 text-[#141416] uppercase font-normal text-[52px] sm:text-[68px] md:text-[88px] lg:text-[106px] tracking-tight leading-[88%]"
-            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
           >
             YOU MOVE,<br />
             NAZR MOVES WITH YOU.

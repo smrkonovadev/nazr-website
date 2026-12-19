@@ -3,7 +3,7 @@
 @theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-bebas: var(--font-bebas);
+  --font-anton: var(--font-anton);
   --font-inter: var(--font-inter);
   --font-roboto: var(--font-roboto);
 
@@ -119,4 +119,58 @@ body {
   max-width: none !important;
   height: 324px !important;
   overflow: visible !important;
+}
+
+/* CTA arrows (class btn-arrow): hidden at rest; on hover or keyboard focus of their link or button the
+   arrow grows in smoothly and the button grows slightly. Nothing is switched on or off: the arrow keeps
+   its own display utilities (so mobile-only or desktop-only arrows still behave) and only its max-width,
+   margin, opacity and transform are animated, so the label glides aside instead of jumping.
+   At rest the negative start margin roughly cancels the flex gap, keeping the label centred.
+   These rules sit outside Tailwind's layers, so they beat its utilities; revert-layer on hover hands the
+   margin back to the arrow's own utilities. */
+.btn-arrow {
+  max-width: 0;
+  margin-inline-start: -0.55em;
+  opacity: 0;
+  transform: translateX(-4px) scale(0.7);
+  transition:
+    max-width 380ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin 380ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 260ms ease 60ms,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+span.btn-arrow {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+:is(a, button):is(:hover, :focus-visible) .btn-arrow {
+  max-width: 3em;
+  margin-inline-start: revert-layer;
+  opacity: 1;
+  transform: none;
+  transition:
+    max-width 380ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin 380ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 220ms ease,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+:is(a, button):has(> .btn-arrow) {
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:is(a, button):has(> .btn-arrow):is(:hover, :focus-visible) {
+  scale: 1.03;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-arrow,
+  :is(a, button):is(:hover, :focus-visible) .btn-arrow {
+    transition: opacity 150ms ease;
+    transform: none;
+  }
+  :is(a, button):has(> .btn-arrow):is(:hover, :focus-visible) {
+    scale: none;
+  }
 }

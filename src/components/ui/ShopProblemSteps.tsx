@@ -208,7 +208,7 @@ export function ShopProblemSteps() {
 
           {/* Title */}
           <h2
-            className="font-[family-name:var(--font-bebas)] font-normal text-left text-[#161616] text-[46px] md:text-[48px] leading-[95%] md:leading-[90%] tracking-[-0.03em] uppercase m-0 whitespace-nowrap md:whitespace-normal"
+            className="font-[family-name:var(--font-anton)] font-normal text-left text-[#161616] text-[46px] md:text-[48px] leading-[95%] md:leading-[90%] tracking-[-0.03em] uppercase m-0 whitespace-nowrap md:whitespace-normal"
             style={{
               // @ts-ignore
               leadingTrim: "cap-height",
@@ -283,7 +283,7 @@ export function ShopProblemSteps() {
                   <div className="flex items-center gap-2.5 mt-auto shrink-0">
                     <div className="w-8 h-8 rounded-full bg-[#f4f4f4] flex items-center justify-center shrink-0">
                       <span
-                        className="font-[family-name:var(--font-bebas)] text-[14px] leading-none tracking-wide"
+                        className="font-[family-name:var(--font-anton)] text-[14px] leading-none tracking-wide"
                         style={{ color: card.initialsColor || (card.id % 2 === 1 ? "#0A84FF" : "#FF0E97") }}
                       >
                         {card.name
@@ -296,7 +296,7 @@ export function ShopProblemSteps() {
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span
-                        className="font-[family-name:var(--font-bebas)] font-normal text-[16px] text-[#f4f4f4] uppercase tracking-[0] leading-[150%] truncate"
+                        className="font-[family-name:var(--font-anton)] font-normal text-[16px] text-[#f4f4f4] uppercase tracking-[0] leading-[150%] truncate"
                         style={{
                           // @ts-ignore
                           leadingTrim: "cap-height",

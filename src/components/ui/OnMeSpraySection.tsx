@@ -24,7 +24,7 @@ export function OnMeSpraySection({ title, subtitle, onNext, onPrev }: OnMeSprayS
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal uppercase text-center max-md:text-[36px] md:text-[45px] absolute bottom-0 w-full"
+              className="text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal uppercase text-center max-md:text-[36px] md:text-[45px] absolute bottom-0 w-full"
               style={{ lineHeight: "1.1", letterSpacing: "0%" }}
             >
               {title}

@@ -365,7 +365,7 @@ export function InteractiveCards({ theme = "dark" }: InteractiveCardsProps = {})
 
                   {/* Bottom Title Text */}
                   <div className="absolute bottom-[14px] left-[10px] right-[10px] md:bottom-[18px] md:left-[12px] md:right-[12px] z-20 pointer-events-none">
-                    <h3 className="font-[family-name:var(--font-bebas)] text-[#f4f4f4] text-[20px] sm:text-[23px] md:text-[25px] lg:text-[28px] leading-[90%] tracking-[-0.01em] uppercase whitespace-pre m-0">
+                    <h3 className="font-[family-name:var(--font-anton)] text-[#f4f4f4] text-[20px] sm:text-[23px] md:text-[25px] lg:text-[28px] leading-[90%] tracking-[-0.01em] uppercase whitespace-pre m-0">
                       {card.title}
                     </h3>
                   </div>
@@ -385,14 +385,14 @@ export function InteractiveCards({ theme = "dark" }: InteractiveCardsProps = {})
                 <span className="font-['Inter',_sans-serif] text-white text-[13px] sm:text-[14px] md:text-[16px] font-normal leading-tight">
                   With
                 </span>
-                <h3 className="font-[family-name:var(--font-bebas)] text-white text-[36px] sm:text-[42px] md:text-[48px] lg:text-[52px] font-normal leading-[0.88] tracking-wide uppercase m-0 mt-0.5">
+                <h3 className="font-[family-name:var(--font-anton)] text-white text-[36px] sm:text-[42px] md:text-[48px] lg:text-[52px] font-normal leading-[0.88] tracking-wide uppercase m-0 mt-0.5">
                   NAZR
                 </h3>
               </div>
 
               {/* Middle: YOUR PEOPLE KNOW BEFORE YOU HAVE TO ASK */}
               <div className="my-auto py-1 flex flex-col text-left w-full">
-                <p className="font-[family-name:var(--font-bebas)] text-white text-[19px] sm:text-[22px] md:text-[24px] lg:text-[27px] font-normal leading-[0.92] tracking-tight uppercase m-0">
+                <p className="font-[family-name:var(--font-anton)] text-white text-[19px] sm:text-[22px] md:text-[24px] lg:text-[27px] font-normal leading-[0.92] tracking-tight uppercase m-0">
                   YOUR PEOPLE<br />
                   KNOW BEFORE YOU<br />
                   HAVE TO ASK
@@ -563,7 +563,7 @@ function CreamTestimonialCards({
                   >
                     <div className="w-8 h-8 md:w-16 md:h-16 rounded-full bg-[#f4f4f4] flex items-center justify-center mb-2 md:mb-6 shrink-0">
                       <span
-                        className="font-[family-name:var(--font-bebas)] text-[11px] md:text-[20px] leading-none tracking-wide"
+                        className="font-[family-name:var(--font-anton)] text-[11px] md:text-[20px] leading-none tracking-wide"
                         style={{ color: card.bgColor }}
                       >
                         {(card as any).name
@@ -576,7 +576,7 @@ function CreamTestimonialCards({
                     </div>
                     <div className="flex flex-col mt-2 md:mt-4">
                       {(card as any).name ? (
-                        <div className="font-[family-name:var(--font-bebas)] text-[13px] md:text-[18px] text-[#f4f4f4] leading-[1.3] tracking-normal uppercase">
+                        <div className="font-[family-name:var(--font-anton)] text-[13px] md:text-[18px] text-[#f4f4f4] leading-[1.3] tracking-normal uppercase">
                           {(card as any).name}
                         </div>
                       ) : null}

@@ -114,7 +114,7 @@ export function HomeHero() {
         {/* ---------- Copy (desktop: every child is placed at its Figma position) ---------- */}
         <div className="relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
           <p
-            className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
+            className={`translate-y-0 md:translate-y-[3.6px] ${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
           >
             SHOP • STYLE • STAY SAFE
           </p>
@@ -138,7 +138,7 @@ export function HomeHero() {
               className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-0 md:pl-[56.3px] md:justify-start`}
             >
               Shop NAZR 360°
-              <SmallArrow strokeWidth={1.8} className="w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px] md:absolute md:left-[196.7px] md:top-[22.1px]" />
+              <SmallArrow strokeWidth={1.8} className="btn-arrow w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px] md:absolute md:left-[196.7px] md:top-[22.1px]" />
             </a>
             <Link
               href="/nazrapp"
@@ -148,7 +148,7 @@ export function HomeHero() {
               <span className="md:pb-[3px] md:border-b-[1.3px] md:border-white/60 md:group-hover:border-white transition-colors">
                 Get the app
               </span>
-              <SmallArrow strokeWidth={1.6} className="w-[12px] h-[10px] md:w-[13.6px] md:h-[11.6px] md:mt-[3.3px]" />
+              <SmallArrow strokeWidth={1.6} className="btn-arrow w-[12px] h-[10px] md:w-[13.6px] md:h-[11.6px] md:mt-[3.3px]" />
             </Link>
           </div>
 

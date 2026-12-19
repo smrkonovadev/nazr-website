@@ -58,7 +58,7 @@ export function HelpTrackOrder() {
       </p>
 
       <form
-        className="mt-6 flex flex-col gap-3 md:mt-8 md:flex-row md:items-center md:rounded-full md:border md:border-[#E2E2E2] md:bg-white md:p-3"
+        className="mt-6 flex flex-col gap-3 md:mt-[26.1px] md:flex-row md:items-center md:rounded-full md:border md:border-[#E2E2E2] md:bg-white md:p-3"
         onSubmit={(e) => {
           e.preventDefault();
           const text = `Hi NAZR, please share the status of my order.\nOrder ID: ${orderId.trim()}\nPhone or email: ${contact.trim()}`;
@@ -90,7 +90,7 @@ export function HelpTrackOrder() {
         </label>
         <button type="submit" className={`${PRIMARY_BUTTON} shrink-0`}>
           Track My Order
-          <ButtonArrow />
+          <ButtonArrow className="btn-arrow" />
         </button>
       </form>
 

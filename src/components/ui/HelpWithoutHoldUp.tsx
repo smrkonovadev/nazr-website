@@ -137,18 +137,18 @@ export function HelpWithoutHoldUp() {
         {/* Left Column (Desktop) / Main Column (Mobile) */}
         <div className="w-full md:w-[58%] lg:w-[60%] flex flex-col items-center md:items-start min-w-0">
           
-          {/* Main Title - Mobile (42px Bebas Neue, 90% line-height, -3% letter-spacing, center) */}
+          {/* Main Title - Mobile (42px Anton, 90% line-height, -3% letter-spacing, center) */}
           <h2
-            className="md:hidden font-[family-name:var(--font-bebas)] font-normal text-[#161616] text-[42px] leading-[90%] tracking-[-0.03em] uppercase m-0 w-full text-center"
-            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            className="md:hidden font-[family-name:var(--font-anton)] font-normal text-[#161616] text-[42px] leading-[90%] tracking-[-0.03em] uppercase m-0 w-full text-center"
+            style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
           >
             HELP. WITHOUT THE HOLD UP.
           </h2>
 
           {/* Main Title - Desktop */}
           <h2
-            className="hidden md:block font-[family-name:var(--font-bebas)] font-normal text-[#161616] text-[52px] sm:text-[68px] md:text-[76px] lg:text-[88px] leading-[88%] tracking-[-0.03em] uppercase m-0 w-full text-left"
-            style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+            className="hidden md:block font-[family-name:var(--font-anton)] font-normal text-[#161616] text-[52px] sm:text-[68px] md:text-[76px] lg:text-[88px] leading-[88%] tracking-[-0.03em] uppercase m-0 w-full text-left"
+            style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
           >
             HELP. WITHOUT THE HOLD UP.
           </h2>
@@ -319,10 +319,10 @@ export function HelpWithoutHoldUp() {
               <Image
                 unoptimized
                 src="/images/logosvg.svg"
-                alt="NAZR Owl"
+                alt=""
                 width={20}
                 height={15}
-                className="brightness-0 invert object-contain"
+                className="btn-arrow brightness-0 invert object-contain"
               />
               <span>Get the app</span>
             </Link>
@@ -338,10 +338,10 @@ export function HelpWithoutHoldUp() {
               <Image
                 unoptimized
                 src="/images/logosvg.svg"
-                alt="NAZR Owl"
+                alt=""
                 width={20}
                 height={15}
-                className="brightness-0 invert object-contain"
+                className="btn-arrow brightness-0 invert object-contain"
               />
               <span>Get the app</span>
             </Link>

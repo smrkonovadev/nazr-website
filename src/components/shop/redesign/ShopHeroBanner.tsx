@@ -34,6 +34,17 @@ const PHOTOS: Photo[] = [
     { src: "/shoppagehero/4.webp", alt: "Two drinks sealed with Sip Check stickers on a pink table", x: 1163.98, y: 150.47, w: 183.19, h: 233.44, position: "50% 55%" },
 ];
 
+// "Made in India." in the flag's colours: saffron, the Ashoka Chakra's navy, green. White would vanish
+// on the pink banner, so the chakra navy stands in for the white band.
+function MadeInIndia() {
+    return (
+        <>
+            <span className="text-[#FF9933]">Made</span> <span className="text-[#000080]">in</span>{" "}
+            <span className="text-[#138808]">India.</span>
+        </>
+    );
+}
+
 export function ShopHeroBanner() {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     const [activeMobileIndex, setActiveMobileIndex] = useState<number | null>(null);
@@ -112,7 +123,7 @@ export function ShopHeroBanner() {
                     viewBox="0 0 18.45 15.42"
                     fill="none"
                     aria-hidden="true"
-                    className="shrink-0 w-[16px] h-[14px] md:w-[18.45px] md:h-[15.42px]"
+                    className="btn-arrow shrink-0 w-[16px] h-[14px] md:w-[18.45px] md:h-[15.42px]"
                 >
                     <path
                         d="M0 7.71H17.04M10.02 14.71L17.04 7.71L10.02 0.71"
@@ -123,10 +134,9 @@ export function ShopHeroBanner() {
             </a>
 
             <p
-                className={`${ANTON} hidden md:block absolute left-[1260px] top-[42px] m-0 text-[40px] uppercase whitespace-nowrap`}
+                className={`${ANTON} hidden md:block absolute right-[76px] top-[42px] m-0 text-[40px] leading-[40px] uppercase whitespace-nowrap`}
             >
-                <span className="block leading-[31px]">Made in</span>
-                <span className="block mt-[4.88px] leading-[40px]">India.</span>
+                <MadeInIndia />
             </p>
 
             {/* Mobile: the fanned "Lifestyle Collage", with "MADE IN INDIA." in its top right corner. */}
@@ -202,10 +212,8 @@ export function ShopHeroBanner() {
                         </div>
                     );
                 })}
-                <p className={`${ANTON} absolute right-[6px] top-[6px] m-0 text-right text-[28px] leading-[0.92] uppercase whitespace-nowrap`}>
-                    Made in
-                    <br />
-                    India.
+                <p className={`${ANTON} absolute right-[6px] top-[2px] m-0 text-right text-[24px] leading-none uppercase whitespace-nowrap`}>
+                    <MadeInIndia />
                 </p>
             </div>
 

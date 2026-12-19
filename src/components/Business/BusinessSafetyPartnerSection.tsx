@@ -132,7 +132,7 @@ function MobileStakeholderHub() {
           aria-label="NAZR Safety Partner"
           className="relative w-[136px] h-[136px] rounded-full bg-[#E6007E] flex flex-col items-center justify-center gap-[2px] shadow-[0_0_40px_rgba(230,0,126,0.35)]"
         >
-          <span aria-hidden="true" className="font-[family-name:var(--font-bebas)] text-[52px] leading-none text-white pt-[4px]">
+          <span aria-hidden="true" className="font-[family-name:var(--font-anton)] text-[52px] leading-none text-white pt-[4px]">
             NAZR
           </span>
           <span aria-hidden="true" className={`${INTER} text-[10px] leading-none font-bold tracking-[0.08em] uppercase text-white`}>
@@ -266,7 +266,7 @@ function StakeholderOrbit() {
           aria-label="NAZR central safety partner ecosystem connecting all stakeholders"
           className="absolute left-1/2 top-1/2 w-[180px] h-[180px] -ml-[90px] -mt-[90px] rounded-full bg-[#EC008C] flex items-center justify-center shadow-[0_0_60px_rgba(236,0,140,0.35)]"
         >
-          <span className="font-[family-name:var(--font-bebas)] text-[72px] leading-none text-white pt-[6px]">NAZR</span>
+          <span className="font-[family-name:var(--font-anton)] text-[72px] leading-none text-white pt-[6px]">NAZR</span>
         </div>
       </div>
 
@@ -366,7 +366,7 @@ export function BusinessSafetyPartnerSection() {
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[16.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ONE PARTNER, EVERY STAKEHOLDER
@@ -394,7 +394,7 @@ export function BusinessSafetyPartnerSection() {
             One team to plan it, run it and prove it works, instead of scattered vendors.
           </p>
 
-          <div className="hidden md:inline-flex mt-5 items-center md:w-[286px] h-[45px] pt-[10px] pr-[20px] pb-[10px] pl-[16px] gap-[10px] rounded-[999px] border-[1.5px] border-[#EC008C] opacity-100">
+          <div className="hidden md:inline-flex self-start w-fit mt-5 items-center h-[45px] pt-[10px] pr-[20px] pb-[10px] pl-[16px] gap-[10px] rounded-[999px] border-[1.5px] border-[#EC008C] opacity-100">
             <span
               aria-hidden="true"
               className="inline-block w-[18px] h-[18px] shrink-0 bg-[#EC008C]"
@@ -403,7 +403,7 @@ export function BusinessSafetyPartnerSection() {
                 mask: 'url("/images/Business/Shield.svg") no-repeat center / contain',
               }}
             />
-            <span className="font-[family-name:var(--font-bebas)] font-normal text-[22px] leading-[1] tracking-[0] text-white">
+            <span className="font-[family-name:var(--font-anton)] font-normal text-[22px] leading-[1] tracking-[0] text-white">
               NAZR
             </span>
             <span
@@ -543,7 +543,7 @@ export function BusinessSafetyPartnerSection() {
             alt=""
             width={16}
             height={16}
-            className="w-[16px] h-[16px] shrink-0"
+            className="btn-arrow w-[16px] h-[16px] shrink-0"
           />
         </Link>
       </div>

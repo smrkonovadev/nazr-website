@@ -367,7 +367,7 @@ export function ShieldModeFeatures() {
         <p
           className="m-0 text-[#E6007E] font-normal uppercase text-center text-[18px] md:text-[20px] tracking-[2px]"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
           }}
         >
           SHIELD MODE
@@ -377,7 +377,7 @@ export function ShieldModeFeatures() {
         <h2
           className="m-0 text-white font-normal uppercase text-center text-[42px] sm:text-[56px] md:text-[76px] lg:text-[84px] leading-[95%] tracking-normal mt-2"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
           }}
         >
           YOUR SAFETY NET FOR EVERY TRIP.
@@ -396,14 +396,14 @@ export function ShieldModeFeatures() {
               <div className="max-w-[270px]">
                 <span
                   className="block text-[#E6007E] text-[24px] leading-none mb-1.5"
-                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
                 >
                   {steps[0].number}
                 </span>
                 <h3
                   className="m-0 text-[32px] leading-tight transition-colors duration-300"
                   style={{
-                    fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                    fontFamily: "var(--font-anton), 'Anton', sans-serif",
                     color: activeStep === 0 ? "#E6007E" : "#FFFFFF",
                   }}
                 >
@@ -445,14 +445,14 @@ export function ShieldModeFeatures() {
               <div className="max-w-[270px]">
                 <span
                   className="block text-[#E6007E] text-[24px] leading-none mb-1.5"
-                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
                 >
                   {steps[1].number}
                 </span>
                 <h3
                   className="m-0 text-[32px] leading-tight transition-colors duration-300"
                   style={{
-                    fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                    fontFamily: "var(--font-anton), 'Anton', sans-serif",
                     color: activeStep === 1 ? "#E6007E" : "#FFFFFF",
                   }}
                 >
@@ -552,14 +552,14 @@ export function ShieldModeFeatures() {
               <div className="max-w-[270px]">
                 <span
                   className="block text-[#E6007E] text-[24px] leading-none mb-1.5"
-                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
                 >
                   {steps[2].number}
                 </span>
                 <h3
                   className="m-0 text-[32px] leading-tight transition-colors duration-300"
                   style={{
-                    fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                    fontFamily: "var(--font-anton), 'Anton', sans-serif",
                     color: activeStep === 2 ? "#E6007E" : "#FFFFFF",
                   }}
                 >
@@ -601,14 +601,14 @@ export function ShieldModeFeatures() {
               <div className="max-w-[270px]">
                 <span
                   className="block text-[#E6007E] text-[24px] leading-none mb-1.5"
-                  style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
                 >
                   {steps[3].number}
                 </span>
                 <h3
                   className="m-0 text-[32px] leading-tight transition-colors duration-300"
                   style={{
-                    fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                    fontFamily: "var(--font-anton), 'Anton', sans-serif",
                     color: activeStep === 3 ? "#E6007E" : "#FFFFFF",
                   }}
                 >
@@ -689,7 +689,7 @@ export function ShieldModeFeatures() {
                     <div className="flex items-center mb-1.5">
                       <span
                         className="text-[#E6007E] text-[24px] leading-none"
-                        style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                        style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
                       >
                         {step.number}
                       </span>
@@ -697,7 +697,7 @@ export function ShieldModeFeatures() {
                     <h3
                       className="m-0 text-[26px] leading-tight transition-colors duration-300"
                       style={{
-                        fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                        fontFamily: "var(--font-anton), 'Anton', sans-serif",
                         color: isActive ? "#E6007E" : "#FFFFFF",
                       }}
                     >

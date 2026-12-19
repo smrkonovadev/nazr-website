@@ -40,7 +40,7 @@ export function WhyNazrInTheirWordsSection() {
 
       {/* Right Column: Text content & Action button */}
       <div className="w-full md:w-[52%] flex flex-col items-start justify-center text-left pt-10 pb-6 md:py-0 px-6 sm:px-10 md:px-10 lg:px-14 z-10">
-        <h2 className="font-[family-name:var(--font-bebas)] font-normal text-[#161616] uppercase text-[46px] md:text-[80px] leading-[90%] tracking-[-0.03em] m-0">
+        <h2 className="font-[family-name:var(--font-anton)] font-normal text-[#161616] uppercase text-[46px] md:text-[80px] leading-[90%] tracking-[-0.03em] m-0">
           Join The<br />
           Conversation.
         </h2>

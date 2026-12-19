@@ -110,7 +110,7 @@ export function SocialMediaSection() {
               transition={{ duration: 1.5, delay: 0.4 }}
               className="flex flex-col justify-center"
             >
-              <h3 className="m-0 font-[family-name:var(--font-bebas)] text-black max-[380px]:text-[32px] text-[38px] leading-[90%] tracking-tight">
+              <h3 className="m-0 font-[family-name:var(--font-anton)] text-black max-[380px]:text-[32px] text-[38px] leading-[90%] tracking-tight">
                 @NAZR.360
               </h3>
               <p className="m-0 text-[#161616] text-[17px] font-sans mt-0 tracking-tight">

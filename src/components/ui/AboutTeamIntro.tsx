@@ -3,7 +3,7 @@ export function AboutTeamIntro() {
     <section className="w-full bg-[#f4f4f4] pt-[36px] max-md:pb-6 md:pb-[60px] flex flex-col items-center justify-center text-center px-4 border-none outline-none">
       <div className="w-full max-w-[800px] flex flex-col items-center">
         <h2
-          className="font-[family-name:var(--font-bebas)] text-[#161616] text-center"
+          className="font-[family-name:var(--font-anton)] text-[#161616] text-center"
           style={{
             fontWeight: 400,
             fontSize: "clamp(40px, 8vw, 120px)",

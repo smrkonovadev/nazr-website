@@ -22,7 +22,7 @@ export function BlogNewsletter() {
       >
         {/* Left Column (Content & Form) */}
         <div className="flex-1 flex flex-col justify-center w-full">
-          <h2 className="m-0 text-[#f4f4f4] font-[family-name:var(--font-bebas)] font-normal text-[36px] md:text-[52px] leading-[95%] tracking-[-0.02em] uppercase">
+          <h2 className="m-0 text-[#f4f4f4] font-[family-name:var(--font-anton)] font-normal text-[36px] md:text-[52px] leading-[95%] tracking-[-0.02em] uppercase">
             BE A PART OF WHAT WE&apos;RE BUILDING.
           </h2>
           

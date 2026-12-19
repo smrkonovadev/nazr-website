@@ -96,7 +96,7 @@ export function AppShieldMode() {
             YOUR SAFETY NET FOR EVERY TRIP.
           </span>
         </h2>
-        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
+        <p className={`mb-[8.3px] md:-mb-[6.3px] ${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
             Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.

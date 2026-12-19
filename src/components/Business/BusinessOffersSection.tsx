@@ -191,7 +191,7 @@ function PinkCtaButton({
         alt=""
         width={16}
         height={16}
-        className="w-[16px] h-[16px] shrink-0"
+        className="btn-arrow w-[16px] h-[16px] shrink-0"
       />
     </Link>
   );
@@ -311,10 +311,10 @@ export function BusinessOffersSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
     >
       {/* ---------- Row 1: Section Header & Right Intro Copy ---------- */}
-      <div className="flex flex-col gap-[16px] md:w-[1200px] md:h-[178px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
+      <div className="flex flex-col gap-[16px] md:w-[1200px] md:h-[156.9px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-start gap-[14px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[14.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT WE OFFER

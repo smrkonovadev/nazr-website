@@ -72,21 +72,23 @@ const MOMENTS: Moment[] = [
   },
 ];
 
-function MomentLink({ moment }: { moment: Moment }) {
+// Underlined label; the arrow only appears on hover/focus (global .btn-arrow rule), and hovering the link
+// lights up its card (onActivate).
+function MomentLink({ moment, onActivate }: { moment: Moment; onActivate: () => void }) {
   const className = `${INTER} inline-flex items-center gap-[8px] text-[14px] leading-[17px] font-bold text-white hover:text-[#EC008C] transition-colors`;
   const content = (
     <>
-      {moment.cta}
-      <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px] text-[#E6007E]" />
-      <ArrowRight className="hidden md:block w-[12px] h-[12px] text-[#EC008C]" />
+      <span className="underline decoration-1 underline-offset-[4px]">{moment.cta}</span>
+      <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px] text-[#E6007E]" />
+      <ArrowRight className="btn-arrow hidden md:block w-[12px] h-[12px] text-[#EC008C]" />
     </>
   );
   return moment.href.startsWith("http") ? (
-    <a href={moment.href} aria-label={moment.ctaLabel} className={className}>
+    <a href={moment.href} aria-label={moment.ctaLabel} className={className} onMouseEnter={onActivate} onFocus={onActivate}>
       {content}
     </a>
   ) : (
-    <Link href={moment.href} aria-label={moment.ctaLabel} className={className}>
+    <Link href={moment.href} aria-label={moment.ctaLabel} className={className} onMouseEnter={onActivate} onFocus={onActivate}>
       {content}
     </Link>
   );
@@ -142,14 +144,14 @@ export function HomeDayTimeline() {
     >
       <div className="border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
         <div className="flex flex-col gap-[16px]">
-          <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C]`}>
+          <p className={`translate-y-0 md:translate-y-[17.3px] ${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C]`}>
             A DAY WITH NAZR
           </p>
           <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
-        <p className={`${INTER} m-0 mt-[15px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[24px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
+        <p className={`${INTER} m-0 mt-[15px] -mb-[24.8px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[24px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
           One tool for every moment of your day.
         </p>
       </div>
@@ -189,7 +191,6 @@ export function HomeDayTimeline() {
                 key={moment.time}
                 className="relative cursor-pointer md:w-[206px] md:shrink-0"
                 onClick={pick}
-                onMouseEnter={pick}
                 onFocus={pick}
                 onBlur={() => setPaused(false)}
               >
@@ -243,7 +244,7 @@ export function HomeDayTimeline() {
                       {moment.tag}
                     </span>
                     <div className="md:mt-[21px]">
-                      <MomentLink moment={moment} />
+                      <MomentLink moment={moment} onActivate={pick} />
                     </div>
                   </div>
                 </div>

@@ -54,7 +54,7 @@ function ReadMore({ href, title, size, className }: { href: string; title: strin
       <span>
         Read more<span className="sr-only">: {title}</span>
       </span>
-      <ArrowUpRight className="w-[14px] h-[14px] text-[#EC008C] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <ArrowUpRight className="btn-arrow w-[14px] h-[14px] text-[#EC008C] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
 }
@@ -87,7 +87,7 @@ function GlassArt() {
       aria-hidden="true"
       viewBox="0 0 80.28 90.84"
       fill="none"
-      className="absolute left-[56%] top-[15%] w-[56px] h-[64px] md:left-[126.4px] md:top-[24.9px] md:w-[80.28px] md:h-[90.84px]"
+      className="btn-arrow absolute left-[56%] top-[15%] w-[56px] h-[64px] md:left-[126.4px] md:top-[24.9px] md:w-[80.28px] md:h-[90.84px]"
     >
       <path
         d="M78.78 33.31C78.78 40.36 61.48 46.07 40.14 46.07C18.8 46.07 1.5 40.36 1.5 33.31C1.5 26.27 18.8 20.56 40.14 20.56C61.48 20.56 78.78 26.27 78.78 33.31Z"
@@ -125,12 +125,12 @@ function CircleArt() {
 
 export function HomeFeaturedReads() {
   return (
-    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[760px]">
+    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[735px]">
       <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
         THE NAZR BLOG
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[83px] md:text-[85px] md:leading-[80px] md:whitespace-nowrap`}
+        className={`mb-[9.3px] md:mb-0 ${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[83px] md:text-[85px] md:leading-[80px] md:whitespace-nowrap`}
       >
         FEATURED READS
       </h2>
@@ -139,14 +139,14 @@ export function HomeFeaturedReads() {
         className={`${INTER} order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-[1127px] md:top-[107px] md:text-[18px]`}
       >
         <span>View all articles</span>
-        <SmallArrow strokeWidth={1.8} className="md:hidden w-[12px] h-[10px]" />
-        <ArrowUpRight className="hidden md:block w-[16px] h-[16px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px]" />
+        <ArrowUpRight className="btn-arrow hidden md:block w-[16px] h-[16px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
 
-      <div aria-hidden="true" className="hidden md:block h-px bg-[#C8C8C8] md:absolute md:left-[80px] md:top-[182px] md:w-[1280px]" />
+      <div aria-hidden="true" className="hidden md:block h-px bg-[#C8C8C8] md:absolute md:left-[80px] md:top-[174px] md:w-[1280px]" />
 
       {/* Cards grid: 1280px wide on desktop (730px feature + 32px gap + 518px side stack) */}
-      <div className="flex flex-col gap-4 md:grid md:grid-cols-[730px_1fr] md:gap-[32px] md:items-stretch md:absolute md:left-[80px] md:top-[214px] md:w-[1280px]">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-[730px_1fr] md:gap-[32px] md:items-stretch md:absolute md:left-[80px] md:top-[189px] md:w-[1280px]">
         {/* Feature article card */}
         <article className="flex flex-col rounded-[12px] border border-[#C8C8C8] bg-white p-4 md:p-[24px] transition-colors hover:border-[#999999]">
           <Link
@@ -218,7 +218,10 @@ export function HomeFeaturedReads() {
                 </span>
                 <span className="sr-only">{read.lines.join(" ")}</span>
               </Link>
-              <div className="flex flex-1 min-w-0 flex-col justify-between py-[2px] md:py-[6px]">
+              {/* Desktop: the text column is the art's height plus the label's cap offset (4.2px) and Read more's
+                  descent (3.5px), centred like the art, so the label's capitals start at the art's top edge
+                  and Read more's baseline sits on its bottom edge. */}
+              <div className="flex flex-1 min-w-0 flex-col justify-between py-[2px] md:py-0 md:self-center md:h-[175.7px]">
                 <div className="flex flex-col gap-[16px]">
                   <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] md:leading-[20px] font-bold tracking-normal text-[#E6007E]`}>
                     {read.eyebrow}

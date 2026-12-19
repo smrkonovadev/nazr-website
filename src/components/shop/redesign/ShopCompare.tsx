@@ -159,7 +159,7 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`${INTER} m-0 flex items-center gap-2 text-[16px] font-bold tracking-normal leading-none text-[#E6007E]`}>
+      <p className={`-translate-y-[7.6px] md:translate-y-0 ${INTER} m-0 flex items-center gap-2 text-[16px] font-bold tracking-normal leading-none text-[#E6007E]`}>
         <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
         COMPARE THE TOOLS
       </p>
@@ -303,7 +303,7 @@ export function ShopCompare() {
                   <span className="border-b-[1.4px] border-[#EC008C] pb-[2px] text-[13px] md:text-[15px] whitespace-nowrap">
                     View<span className="hidden md:inline"> Product</span>
                   </span>
-                  <SmallArrow className="mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
+                  <SmallArrow className="btn-arrow mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
                 </a>
               </td>
             ))}

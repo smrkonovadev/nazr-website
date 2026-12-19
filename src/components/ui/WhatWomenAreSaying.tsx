@@ -94,8 +94,8 @@ export function WhatWomenAreSaying() {
       {/* Title */}
       <div className="w-full flex justify-center mb-8 md:mb-10 px-4">
         <h2
-          className="font-[family-name:var(--font-bebas)] font-normal text-[#f4f4f4] text-[48px] sm:text-[64px] md:text-[80px] leading-[90%] tracking-[-0.03em] uppercase text-center m-0"
-          style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+          className="font-[family-name:var(--font-anton)] font-normal text-[#f4f4f4] text-[48px] sm:text-[64px] md:text-[80px] leading-[90%] tracking-[-0.03em] uppercase text-center m-0"
+          style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
         >
           WHAT WOMEN ARE SAYING
         </h2>

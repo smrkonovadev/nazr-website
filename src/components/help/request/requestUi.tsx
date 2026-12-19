@@ -19,7 +19,7 @@ export const BUTTON_PRIMARY = `${INTER} inline-flex items-center justify-center 
 export const BUTTON_OUTLINE = `${INTER} inline-flex items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-7 font-semibold leading-[1.2] text-[#111111] whitespace-nowrap transition-colors hover:bg-[#111111] hover:text-white disabled:cursor-not-allowed disabled:opacity-60`;
 
 export function Arrow() {
-  return <Icon icon={ArrowRight} size={18} />;
+  return <Icon icon={ArrowRight} size={18} className="btn-arrow" />;
 }
 
 /** "STEP 1" + Anton heading (24 mobile, 30 desktop), with an optional line under it. */

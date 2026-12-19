@@ -54,7 +54,7 @@ function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: Car
       </p>
       <button type="button" onClick={() => onReadMore(post)} className={`${TEXT_LINK} self-start`}>
         Read More
-        <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
       </button>
     </article>
   );

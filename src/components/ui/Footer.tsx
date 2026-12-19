@@ -178,7 +178,7 @@ export function Footer() {
             className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[normal] font-bold transition-colors md:absolute md:left-[388px] md:top-[930px] md:w-[210px] md:h-[54px] md:p-0 md:block md:text-[16px]`}
           >
             <span className="md:absolute md:left-[38.5px] md:top-[15.8px]">Shop the tools</span>
-            <SmallArrow strokeWidth={1.7} className="w-[13.7px] h-[11.7px] md:absolute md:left-[157.65px] md:top-[21.15px]" />
+            <SmallArrow strokeWidth={1.7} className="btn-arrow w-[13.7px] h-[11.7px] md:absolute md:left-[157.65px] md:top-[21.15px]" />
           </Link>
           <Link
             href="/nazrapp"
@@ -186,7 +186,7 @@ export function Footer() {
             className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full border border-[#F7F1E8] md:border-[1.2px] md:border-[rgba(247,241,232,0.7)] md:bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(247,241,232,0.12)] text-[#F7F1E8] text-[16px] leading-[normal] font-bold transition-colors md:absolute md:left-[611.4px] md:top-[929.4px] md:w-[181.2px] md:h-[55.2px] md:p-0 md:block md:text-[16px]`}
           >
             <span className="md:absolute md:left-[32.4px] md:top-[15.2px]">Get the App</span>
-            <SmallArrow strokeWidth={1.7} className="w-[13.7px] h-[11.7px] md:absolute md:left-[132.45px] md:top-[20.55px]" />
+            <SmallArrow strokeWidth={1.7} className="btn-arrow w-[13.7px] h-[11.7px] md:absolute md:left-[132.45px] md:top-[20.55px]" />
           </Link>
           <Link
             href="/business"
@@ -202,7 +202,7 @@ export function Footer() {
             </span>
             <SmallArrow
               strokeWidth={1.7}
-              className="w-[13.7px] h-[11.7px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:absolute md:left-[220.95px] md:top-[6.15px]"
+              className="btn-arrow w-[13.7px] h-[11.7px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:absolute md:left-[220.95px] md:top-[6.15px]"
             />
           </Link>
         </div>
@@ -230,7 +230,7 @@ export function Footer() {
             The world stares. We give you the tools to stare back.
           </p>
 
-          <p className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-[#E6007E]`}>
+          <p className={`${INTER} m-0 mt-6 text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:mt-8`}>
             GET DROPS AND EVENTS
           </p>
         </div>

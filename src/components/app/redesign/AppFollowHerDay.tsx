@@ -16,7 +16,6 @@ import { ANTON, INTER } from "@/components/home/shared";
 // heading, the same map squeezed to 321 x 240 (426:14068), the stop card (426:14101) and a 2 x 2 grid of
 // times (426:14110). Map positions are percentages of the desktop map, so one map serves both sizes.
 
-const BEBAS = "font-[family-name:var(--font-bebas)] font-normal";
 
 type Stop = {
   time: string;
@@ -270,7 +269,7 @@ export function AppFollowHerDay() {
       }`}
     >
       <p
-        className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal transition-colors duration-500 md:block md:text-[#E6007E] md:absolute md:left-[91px] md:top-[25px] ${
+        className={`-translate-y-[4.9px] md:translate-y-[13.8px] ${INTER} m-0 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal transition-colors duration-500 md:block md:text-[#E6007E] md:absolute md:left-[91px] md:top-[25px] ${
           dark ? "text-white" : "text-[#111111]"
         }`}
       >
@@ -286,7 +285,7 @@ export function AppFollowHerDay() {
         FOLLOW HER DAY.
       </h2>
       <p
-        className={`${INTER} m-0 text-[13px] leading-[1.4] transition-colors duration-500 md:absolute md:left-[809px] md:top-[96px] md:w-[540px] md:text-[16px] md:leading-[26px] md:font-semibold ${
+        className={`mb-[13.7px] md:mb-0 ${INTER} m-0 text-[13px] leading-[1.4] transition-colors duration-500 md:absolute md:left-[809px] md:top-[96px] md:w-[540px] md:text-[16px] md:leading-[26px] md:font-semibold ${
           dark ? "text-[#F5F5F5]" : "text-[#111111]/80 md:text-[#252525]"
         }`}
       >
@@ -457,7 +456,7 @@ export function AppFollowHerDay() {
               style={{ "--x": `${TAB_X[i]}px` } as CSSProperties}
             >
               <span
-                className={`${ANTON} text-[20px] leading-[24px] md:font-[family-name:var(--font-bebas)] md:absolute md:left-[19.16px] md:top-[10px] md:text-[26px] md:leading-[normal]`}
+                className={`${ANTON} text-[20px] leading-[24px] md:font-[family-name:var(--font-anton)] md:absolute md:left-[19.16px] md:top-[10px] md:text-[26px] md:leading-[normal]`}
               >
                 {s.time}
               </span>{" "}

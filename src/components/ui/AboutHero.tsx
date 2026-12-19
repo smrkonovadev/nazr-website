@@ -48,7 +48,7 @@ export function AboutHero() {
           <div className="absolute bottom-0 left-0 right-0 z-20 w-full px-6 md:px-12 pb-6 md:pb-10 flex flex-col md:flex-row md:items-end justify-start max-md:gap-6 md:gap-40">
 
             {/* Left Huge Typography */}
-            <h1 className="font-[family-name:var(--font-bebas)] text-white max-md:text-[38px] md:text-[95px] max-md:leading-[100%] md:leading-[90%] max-w-[600px] tracking-[-0.01em] m-0">
+            <h1 className="font-[family-name:var(--font-anton)] text-white max-md:text-[38px] md:text-[95px] max-md:leading-[100%] md:leading-[90%] max-w-[600px] tracking-[-0.01em] m-0">
               THE WORLD STARES.<br />
               WE BUILT SOMETHING THAT STARES BACK.
             </h1>

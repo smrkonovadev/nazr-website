@@ -18,23 +18,21 @@ const WAYS = [
     num: "01",
     title: "In-App SOS Button",
     description: "Tap the SOS button in the NAZR app to alert your support network.",
-    descWidth: "md:w-[320px]",
   },
   {
     id: 2,
     num: "02",
     title: "Volume Button SOS",
+    note: "(Only for Android)",
     description: "Press your volume button three times to instantly trigger an SOS and alert your trusted contacts.",
-    descWidth: "md:w-[432px]",
   },
   {
     id: 3,
     num: "03",
     title: "Home Widget SOS",
     description: "Trigger SOS directly from your home screen without opening the application.",
-    descWidth: "md:w-[433px]",
   },
-] as const;
+] as { id: number; num: string; title: string; note?: string; description: string }[];
 
 // Concentric rings behind the phone (diameters from Figma), centred on the phone.
 const RINGS = [500, 410, 320, 230];
@@ -89,7 +87,7 @@ export function HomeSosThreeWays() {
     <section
       ref={sectionRef}
       aria-labelledby="sos-three-ways-heading"
-      className="relative w-full bg-[#F5F5F5] text-[#161616] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[920px]"
+      className="relative w-full bg-[#F5F5F5] text-[#161616] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[909px]"
     >
       {/* ---------- Heading (Figma text boxes: heading 366, 75; subtitle 412, 168.7) ---------- */}
       <div className="text-center md:text-left md:absolute md:left-[366px] md:top-[75px]">
@@ -101,7 +99,7 @@ export function HomeSosThreeWays() {
           without the hold up.
         </h2>
         <p
-          className={`${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[15px] leading-[22.5px] md:text-[16px] md:leading-[19.4px] md:whitespace-nowrap font-bold text-[#161616]`}
+          className={`mb-[7.9px] md:mb-0 ${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[15px] leading-[22.5px] md:text-[16px] md:leading-[19.4px] md:whitespace-nowrap font-normal text-[#161616]`}
         >
           Three ways to activate SOS. For whichever you can reach the fastest.
         </p>
@@ -109,7 +107,7 @@ export function HomeSosThreeWays() {
 
       {/* ---------- Dark card with rings + phone ---------- */}
       <div
-        className="relative h-[414px] overflow-hidden rounded-[14.5px] bg-[#171717] md:rounded-[22px] md:absolute md:left-[64px] md:top-[225px] md:w-[545px] md:h-[625px]"
+        className="relative h-[414px] overflow-hidden rounded-[14.5px] bg-[#171717] md:rounded-[22px] md:absolute md:left-[64px] md:top-[214px] md:w-[545px] md:h-[625px]"
       >
         {/* Ring centre: Figma (336, 530) in the section = (272, 305) inside the card */}
         <div aria-hidden="true" className="md:hidden absolute left-1/2 top-[202px]">
@@ -144,7 +142,7 @@ export function HomeSosThreeWays() {
       </div>
 
       {/* ---------- Three ways ---------- */}
-      <ul className="list-none m-0 p-0 pt-2 flex flex-col gap-3 md:pt-0 md:gap-[22px] md:absolute md:left-[640px] md:top-[225px] md:w-[736px]">
+      <ul className="list-none m-0 p-0 pt-2 flex flex-col gap-3 md:pt-0 md:gap-[22px] md:absolute md:left-[640px] md:top-[214px] md:w-[736px]">
         {WAYS.map((way) => {
           const isActive = effectiveCard === way.id;
           return (
@@ -159,21 +157,27 @@ export function HomeSosThreeWays() {
             >
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] rounded-l-[14px] md:rounded-[2px] bg-[#E6007E]" />
 
-              {/* Figma: number 38.8, 32.8 / title 92.5, 31 / copy 93, 80 inside the 736 x 153 card */}
+              {/* Figma: number 38.8, 32.8 / title 92.5, 31 / copy 93, 80 inside the 736 x 153 card.
+                  On desktop each description stays on one line: the longest is ~615px of the ~640px available. */}
               <span
                 aria-hidden="true"
-                className={`${ANTON} text-[26px] leading-[39px] md:absolute md:left-[38.8px] md:top-[32.8px] text-[#E6007E]`}
+                className={`${ANTON} text-[26px] leading-[39px] md:absolute md:left-[38.8px] md:top-[43.8px] text-[#E6007E]`}
               >
                 {way.num}
               </span>
 
-              <div className="contents md:block md:absolute md:left-[92.5px] md:top-[31px]">
+              <div className="contents md:block md:absolute md:left-[92.5px] md:top-[42px]">
                 <h3 className={`${ANTON} m-0 text-[24px] leading-[36px] md:text-[30px] md:leading-[45px] text-[#161616]`}>
                   <span className="sr-only">{way.num}. </span>
                   {way.title}
+                  {way.note && (
+                    <span className={`${INTER} block whitespace-nowrap text-[13px] leading-[18px] font-medium normal-case text-[#777777] md:inline md:ml-2 md:align-middle md:text-[14px] md:leading-none`}>
+                      {way.note}
+                    </span>
+                  )}
                 </h3>
                 <p
-                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] text-[14px] leading-[1.45] font-normal md:font-medium text-[#333333] ${way.descWidth}`}
+                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] text-[14px] leading-[1.45] font-normal md:font-medium md:whitespace-nowrap md:tracking-[-0.02em] text-[#333333]`}
                 >
                   {way.description}
                 </p>
@@ -184,7 +188,7 @@ export function HomeSosThreeWays() {
       </ul>
 
       {/* ---------- App buttons ---------- */}
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 md:gap-0 md:absolute md:left-[639.5px] md:top-[798.5px] md:w-[571px] md:h-[53px]">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 md:gap-0 md:absolute md:left-[639.5px] md:top-[787.5px] md:w-[571px] md:h-[53px]">
         <Link
           href="/nazrapp"
           aria-label="Get the NAZR safety app"
@@ -196,7 +200,7 @@ export function HomeSosThreeWays() {
             alt=""
             width={35}
             height={24}
-            className="w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
+            className="btn-arrow w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
           />
           Get the app
         </Link>

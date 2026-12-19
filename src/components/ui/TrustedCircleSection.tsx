@@ -195,7 +195,7 @@ export function TrustedCircleSection() {
         <p
           className="m-0 text-[#E6007E] font-normal uppercase text-center text-[18px] md:text-[20px] tracking-[2px]"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
           }}
         >
           TRUSTED CIRCLE
@@ -205,7 +205,7 @@ export function TrustedCircleSection() {
         <h2
           className="m-0 text-white font-normal uppercase text-center text-[42px] sm:text-[56px] md:text-[76px] lg:text-[84px] leading-[95%] tracking-normal mt-2"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
           }}
         >
           YOUR PEOPLE, ALWAYS IN
@@ -527,7 +527,7 @@ export function TrustedCircleSection() {
                   fontSize="24"
                   fontWeight="400"
                   letterSpacing="1"
-                  fontFamily="var(--font-bebas), 'Bebas Neue', sans-serif"
+                  fontFamily="var(--font-anton), 'Anton', sans-serif"
                 >
                   YOU
                 </text>
@@ -552,7 +552,7 @@ export function TrustedCircleSection() {
                   <h3
                     className="m-0 text-[26px] md:text-[28px] leading-tight transition-colors duration-200 flex items-center text-[#f4f4f4]"
                     style={{
-                      fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                      fontFamily: "var(--font-anton), 'Anton', sans-serif",
                     }}
                   >
                     <span className="text-[#FF0E97]">{card.number}</span>
@@ -602,7 +602,7 @@ export function TrustedCircleSection() {
                     <h3
                       className="m-0 text-[24px] sm:text-[26px] leading-tight transition-colors duration-200 flex items-center text-[#f4f4f4]"
                       style={{
-                        fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                        fontFamily: "var(--font-anton), 'Anton', sans-serif",
                       }}
                     >
                       <span className="text-[#FF0E97]">{card.number}</span>

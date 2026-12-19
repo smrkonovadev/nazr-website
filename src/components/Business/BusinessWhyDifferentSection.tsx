@@ -157,7 +157,7 @@ export function BusinessWhyDifferentSection() {
       <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[16.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT MAKES NAZR DIFFERENT
@@ -165,7 +165,7 @@ export function BusinessWhyDifferentSection() {
 
           <h2
             id="why-different-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+            className={`md:-mb-[19.1px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
           >
             <span className="md:hidden">
               DESIGNED BY EXPERTS.
@@ -376,7 +376,7 @@ export function BusinessWhyDifferentSection() {
             alt=""
             width={16}
             height={16}
-            className="w-[16px] h-[16px] shrink-0"
+            className="btn-arrow w-[16px] h-[16px] shrink-0"
           />
         </Link>
       </div>

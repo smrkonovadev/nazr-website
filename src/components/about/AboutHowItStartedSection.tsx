@@ -55,7 +55,7 @@ export function AboutHowItStartedSection() {
 
         <h2
           id="how-it-started-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-left md:text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className={`md:-mb-[13.9px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-left md:text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
         >
           A BRAND BUILT AROUND A BIGGER PURPOSE.
         </h2>

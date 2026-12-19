@@ -7,7 +7,6 @@ import { INTER } from "@/components/home/shared";
 export {
   ANTON,
   Arrow,
-  BEBAS,
   BUTTON_OUTLINE,
   BUTTON_PRIMARY,
   INTER,

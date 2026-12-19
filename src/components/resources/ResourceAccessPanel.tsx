@@ -88,7 +88,7 @@ export function ResourceAccessPanel({
           </ul>
           <button type="button" onClick={focusForm} className={`${BUTTON_PRIMARY_FIT} group`}>
             Request Access
-            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
 

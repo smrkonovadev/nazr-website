@@ -6,7 +6,7 @@ import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Vo
 // Row 1: pink featured quote (2 parts) + milestone (1 part); row 2: three quote cards; then the full-width story.
 // There is no mobile frame, so mobile stacks the same cards.
 
-const BEBAS = "font-[family-name:var(--font-bebas)] font-normal";
+const ANTON = "font-[family-name:var(--font-anton)] font-normal";
 /** 16px semibold caps, 0.14em tracking, pink (the eyebrow and card labels). */
 const LABEL = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]`;
 const CAPTION = `${INTER} m-0 text-[12px] leading-[1.5]`;
@@ -41,7 +41,7 @@ export function CommunityStories() {
           <span aria-hidden="true" className="block h-[2px] w-7 shrink-0 bg-[#E6007E]" />
           Voices of the Community
         </p>
-        <h2 id="community-stories-heading" className={`${BEBAS} m-0 text-[48px] leading-[0.92] text-white md:text-[64px]`}>
+        <h2 id="community-stories-heading" className={`mb-[4px] md:-mb-[21px] ${ANTON} m-0 text-[48px] leading-[0.92] text-white md:text-[64px]`}>
           EVERY VOICE HAS A STORY.
         </h2>
       </header>
@@ -52,17 +52,17 @@ export function CommunityStories() {
       <div className="flex flex-col gap-3 md:min-h-[368px] md:flex-row md:gap-6">
         <figure className="m-0 flex flex-col justify-between gap-8 rounded-[20px] bg-[#E6007E] p-6 md:flex-[2_1_0%] md:p-12">
           <blockquote className="m-0 flex flex-col gap-2">
-            <span aria-hidden="true" className={`${BEBAS} block text-[80px] leading-[0.92] text-white md:text-[112px]`}>
+            <span aria-hidden="true" className={`${ANTON} block text-[80px] leading-[0.92] text-white md:text-[112px]`}>
               &ldquo;
             </span>
-            <p className={`${BEBAS} m-0 text-[56px] leading-[0.92] uppercase text-white md:text-[96px]`}>{FEATURED_VOICE.quote}</p>
+            <p className={`${ANTON} m-0 text-[56px] leading-[0.92] uppercase text-white md:text-[96px]`}>{FEATURED_VOICE.quote}</p>
           </blockquote>
           <Person voice={FEATURED_VOICE} featured />
         </figure>
 
         <div className="flex flex-col justify-between gap-4 rounded-[20px] bg-[#252525] p-6 md:flex-[1_1_0%] md:p-10">
           <p className={LABEL}>{VOICE_MILESTONE.label}</p>
-          <p className={`${BEBAS} m-0 text-[112px] leading-[0.92] text-white md:text-[160px]`}>{VOICE_MILESTONE.figure}</p>
+          <p className={`${ANTON} m-0 text-[112px] leading-[0.92] text-white md:text-[160px]`}>{VOICE_MILESTONE.figure}</p>
           <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#BDBDBD]`}>{VOICE_MILESTONE.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_MILESTONE.context}</p>
         </div>
@@ -74,10 +74,10 @@ export function CommunityStories() {
           <li key={voice.quote} className="flex md:flex-1">
             <figure className="m-0 flex w-full flex-col justify-between gap-5 rounded-[20px] bg-[#252525] p-6 md:p-8">
               <blockquote className="m-0 flex flex-col gap-2">
-                <span aria-hidden="true" className={`${BEBAS} block text-[64px] leading-[0.95] text-[#E6007E]`}>
+                <span aria-hidden="true" className={`${ANTON} block text-[64px] leading-[0.95] text-[#E6007E]`}>
                   &ldquo;
                 </span>
-                <p className={`${BEBAS} m-0 text-[28px] leading-none uppercase text-white md:text-[32px]`}>{voice.quote}</p>
+                <p className={`${ANTON} m-0 text-[28px] leading-none uppercase text-white md:text-[32px]`}>{voice.quote}</p>
               </blockquote>
               <Person voice={voice} />
             </figure>
@@ -89,9 +89,9 @@ export function CommunityStories() {
       <div className="flex flex-col gap-4 rounded-[20px] bg-[#252525] p-6 md:min-h-[199px] md:flex-row md:items-center md:gap-12 md:px-12 md:py-10">
         <p className="m-0 flex shrink-0 items-center gap-3">
           <span className="sr-only">2 to 1</span>
-          <span aria-hidden="true" className={`${BEBAS} text-[80px] leading-[0.92] text-white md:text-[112px]`}>2</span>
-          <span aria-hidden="true" className={`${BEBAS} text-[48px] leading-[0.95] text-[#E6007E] md:text-[64px]`}>&rarr;</span>
-          <span aria-hidden="true" className={`${BEBAS} text-[80px] leading-[0.92] text-[#E6007E] md:text-[112px]`}>1</span>
+          <span aria-hidden="true" className={`${ANTON} text-[80px] leading-[0.92] text-white md:text-[112px]`}>2</span>
+          <span aria-hidden="true" className={`${ANTON} text-[48px] leading-[0.95] text-[#E6007E] md:text-[64px]`}>&rarr;</span>
+          <span aria-hidden="true" className={`${ANTON} text-[80px] leading-[0.92] text-[#E6007E] md:text-[112px]`}>1</span>
         </p>
         <div className="flex min-w-0 flex-col gap-3 md:flex-1">
           <p className={LABEL}>{VOICE_FOLLOW_UP.label}</p>

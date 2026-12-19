@@ -98,7 +98,7 @@ export function NavigationMenu() {
                           : "border-transparent text-[#161616] hover:border-[#FF0E97]"
                           }`}
                       >
-                        <span className="font-[family-name:var(--font-bebas)] max-md:text-[28px] md:text-[46px] leading-[0.95] tracking-[-0.01em] uppercase font-normal">
+                        <span className="font-[family-name:var(--font-anton)] max-md:text-[28px] md:text-[46px] leading-[0.95] tracking-[-0.01em] uppercase font-normal">
                           {link.name}
                         </span>
                       </div>
@@ -127,19 +127,19 @@ export function NavigationMenu() {
                   Quick Links
                 </span>
                 <Link href="/privacy-policy" className="text-[#161616] hover:text-[#FF0E97] font-['Switzer',_sans-serif] text-[14px] md:text-[16px] flex items-center gap-1">
-                  Privacy Policy <span className="text-[11px] md:text-[12px]">↗</span>
+                  Privacy Policy <span className="text-[11px] md:text-[12px]"><span className="btn-arrow" aria-hidden="true">↗</span></span>
                 </Link>
                 <Link href="/terms" className="text-[#161616] hover:text-[#FF0E97] font-['Switzer',_sans-serif] text-[14px] md:text-[16px] flex items-center gap-1">
-                  Terms & Conditions <span className="text-[11px] md:text-[12px]">↗</span>
+                  Terms & Conditions <span className="text-[11px] md:text-[12px]"><span className="btn-arrow" aria-hidden="true">↗</span></span>
                 </Link>
                 <Link href="/shipping" className="text-[#161616] hover:text-[#FF0E97] font-['Switzer',_sans-serif] text-[14px] md:text-[16px] flex items-center gap-1">
-                  Shipping Policy <span className="text-[11px] md:text-[12px]">↗</span>
+                  Shipping Policy <span className="text-[11px] md:text-[12px]"><span className="btn-arrow" aria-hidden="true">↗</span></span>
                 </Link>
                 <Link href="/product-liability" className="text-[#161616] hover:text-[#FF0E97] font-['Switzer',_sans-serif] text-[14px] md:text-[16px] flex items-center gap-1">
-                  Product Liability <span className="text-[11px] md:text-[12px]">↗</span>
+                  Product Liability <span className="text-[11px] md:text-[12px]"><span className="btn-arrow" aria-hidden="true">↗</span></span>
                 </Link>
                 <Link href="/delete-your-account" className="text-[#161616] hover:text-[#FF0E97] font-['Switzer',_sans-serif] text-[14px] md:text-[16px] flex items-center gap-1">
-                  Delete Account <span className="text-[11px] md:text-[12px]">↗</span>
+                  Delete Account <span className="text-[11px] md:text-[12px]"><span className="btn-arrow" aria-hidden="true">↗</span></span>
                 </Link>
                 <Link href="/faq" className="text-[#161616] hover:text-[#FF0E97] font-['Switzer',_sans-serif] text-[14px] md:text-[16px]">
                   FAQ

@@ -52,7 +52,7 @@ export function RevealMask({
           {/* Clean text with NO noise overlay */}
           <div className={`${styles.dividerText} relative z-10 select-none`}>
             <h2 
-              className="font-[family-name:var(--font-bebas)] text-[28px] font-normal leading-[1.1] tracking-[-0.03em] uppercase m-0"
+              className="font-[family-name:var(--font-anton)] text-[28px] font-normal leading-[1.1] tracking-[-0.03em] uppercase m-0"
               style={{ color: textColor }}
             >
               {text}

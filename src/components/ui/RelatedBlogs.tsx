@@ -40,7 +40,7 @@ const relatedPosts: RelatedPost[] = [
 ];
 
 const interFont = { fontFamily: "'Inter', var(--font-inter), system-ui, sans-serif" } as const;
-const bebasFont = { fontFamily: "'Bebas Neue', var(--font-bebas), sans-serif" } as const;
+const antonFont = { fontFamily: "var(--font-anton), 'Anton', sans-serif" } as const;
 
 export function RelatedBlogs() {
   return (
@@ -49,7 +49,7 @@ export function RelatedBlogs() {
       {/* Title */}
       <h2
         className="m-0 p-0 text-[#161616] uppercase text-center max-md:text-[44px] md:text-[80px] leading-[100%] tracking-[0%]"
-        style={{ ...bebasFont, fontWeight: 400, marginBottom: "12px" }}
+        style={{ ...antonFont, fontWeight: 400, marginBottom: "12px" }}
       >
         RELATED BLOGS
       </h2>
@@ -95,7 +95,7 @@ export function RelatedBlogs() {
             {/* Title */}
             <h3
               className="m-0 p-0 text-[#161616] uppercase max-md:text-[22px] md:text-[28px] leading-[100%] tracking-[-0.01em]"
-              style={{ ...bebasFont, fontWeight: 400 }}
+              style={{ ...antonFont, fontWeight: 400 }}
             >
               {card.title}
             </h3>

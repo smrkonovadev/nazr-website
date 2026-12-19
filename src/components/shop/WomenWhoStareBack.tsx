@@ -66,13 +66,13 @@ export function WomenWhoStareBack() {
             <Star key={i} className="w-[12px] sm:w-[13px] h-[12px] sm:h-[13px] fill-current" />
           ))}
         </div>
-        <span className="font-[family-name:var(--font-bebas)] text-[13px] sm:text-[15px] tracking-wider uppercase text-white/95">
+        <span className="font-[family-name:var(--font-anton)] text-[13px] sm:text-[15px] tracking-wider uppercase text-white/95">
           [4.7] / 5 FROM [60] VERIFIED REVIEWS
         </span>
       </div>
 
       {/* Main Bold Headline: WOMEN WHO (white) & STARE BACK. (black) */}
-      <h2 className="font-[family-name:var(--font-bebas)] text-[56px] sm:text-[78px] md:text-[98px] lg:text-[114px] font-normal leading-[0.88] tracking-[-0.03em] uppercase text-center max-w-[950px] mb-4 px-4 select-none">
+      <h2 className="font-[family-name:var(--font-anton)] text-[56px] sm:text-[78px] md:text-[98px] lg:text-[114px] font-normal leading-[0.88] tracking-[-0.03em] uppercase text-center max-w-[950px] mb-4 px-4 select-none">
         <span className="text-white block">WOMEN WHO</span>
         <span className="text-[#161616] block">STARE BACK.</span>
       </h2>
@@ -115,7 +115,7 @@ export function WomenWhoStareBack() {
           className="inline-flex items-center gap-2.5 bg-[#161616] hover:bg-black active:scale-95 text-white px-8 sm:px-9 py-3.5 rounded-full font-['Inter',_sans-serif] font-bold text-[13px] sm:text-[14px] uppercase tracking-wider shadow-md transition-all cursor-pointer"
         >
           <span>SHOP NAZR</span>
-          <ArrowRight className="w-4 h-4 text-white" />
+          <ArrowRight className="btn-arrow w-4 h-4 text-white" />
         </Link>
       </div>
 

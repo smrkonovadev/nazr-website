@@ -13,7 +13,7 @@ export function AboutCtaSection() {
     >
       <div className="flex flex-col items-center gap-[16px]">
         <p
-          className={`${INTER} m-0 flex items-center justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+          className={`translate-y-0 md:translate-y-[7.4px] ${INTER} m-0 flex items-center justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
           GET TO KNOW NAZR
@@ -42,7 +42,7 @@ export function AboutCtaSection() {
           className={`${INTER} inline-flex items-center justify-center w-full h-[54px] py-[16px] px-[24px] rounded-[4px] bg-[#E6007E] text-[18px] md:w-[233px] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors whitespace-nowrap`}
         >
           <span>Explore Our Products</span>
-          <SmallArrow strokeWidth={2} className="w-[12px] h-[10px] shrink-0" />
+          <SmallArrow strokeWidth={2} className="btn-arrow w-[12px] h-[10px] shrink-0" />
         </Link>
 
         <Link
@@ -52,7 +52,7 @@ export function AboutCtaSection() {
           <span>
             Discover the <span className="md:hidden">NAZR </span>App
           </span>
-          <SmallArrow strokeWidth={2} className="w-[12px] h-[10px] shrink-0" />
+          <SmallArrow strokeWidth={2} className="btn-arrow w-[12px] h-[10px] shrink-0" />
         </Link>
       </div>
     </section>

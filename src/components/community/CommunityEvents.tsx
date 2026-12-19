@@ -11,8 +11,8 @@ export function CommunityEvents() {
       className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-10 text-[#111111] md:gap-8 md:px-[120px] md:py-14"
     >
       <div className="flex flex-col gap-[16px]">
-        <Eyebrow>Where We Connect</Eyebrow>
-        <h2 id="community-events-heading" className={`${H2} md:w-[1000px] md:leading-[1.1]`}>
+        <Eyebrow className="translate-y-0 md:translate-y-[4.3px]">Where We Connect</Eyebrow>
+        <h2 id="community-events-heading" className={`mb-[10.8px] md:-mb-[10.5px] ${H2} md:w-[1000px] md:leading-[1.1]`}>
           REAL CONVERSATIONS. REAL CONNECTIONS.
         </h2>
       </div>

@@ -35,7 +35,7 @@ function Channel({
       </div>
       <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={OUTLINE_BUTTON}>
         {cta}
-        <ButtonArrow />
+        <ButtonArrow className="btn-arrow" />
       </a>
     </div>
   );
@@ -140,19 +140,19 @@ export function HelpContact() {
               }}
             >
               Fill the Form
-              <ButtonArrow />
+              <ButtonArrow className="btn-arrow" />
             </button>
           </MobileOption>
           <MobileOption n="02" icon={MessageCircle} title="WhatsApp Support" detail={WHATSAPP_DISPLAY}>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={OUTLINE_BUTTON}>
               Chat With Us
-              <ButtonArrow />
+              <ButtonArrow className="btn-arrow" />
             </a>
           </MobileOption>
           <MobileOption n="03" icon={Mail} title="Email Support" detail={SUPPORT_EMAIL}>
             <a href={`mailto:${SUPPORT_EMAIL}`} className={OUTLINE_BUTTON}>
               Email Us
-              <ButtonArrow />
+              <ButtonArrow className="btn-arrow" />
             </a>
           </MobileOption>
         </ul>
@@ -162,7 +162,7 @@ export function HelpContact() {
         {/* Desktop: heading and channels beside the form */}
         <div className="hidden flex-col items-stretch justify-between gap-5 md:flex md:w-[440px] md:shrink-0">
           <div className="flex flex-col items-start gap-4">
-            <Eyebrow>Contact Us</Eyebrow>
+            <Eyebrow className="translate-y-0 md:translate-y-[4.3px]">Contact Us</Eyebrow>
             <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
               WE&apos;RE HERE TO HELP.
             </h2>
@@ -228,7 +228,7 @@ export function HelpContact() {
           <div className="flex flex-col gap-3">
             <button type="submit" disabled={status === "sending"} className={`${PRIMARY_BUTTON} w-full`}>
               {status === "sending" ? "Sending..." : "Send Message"}
-              <ButtonArrow />
+              <ButtonArrow className="btn-arrow" />
             </button>
             <p
               role="status"

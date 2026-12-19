@@ -45,7 +45,7 @@ export function BlogContent() {
 
       <div className="w-full md:w-[260px] lg:w-[280px] shrink-0 flex flex-col max-md:gap-2 md:gap-6">
         <h2
-          className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] uppercase max-[380px]:text-[32px] max-md:text-[40px] md:text-[40px] max-md:leading-[150%] md:leading-[100%] max-md:tracking-normal md:tracking-[-0.01em]"
+          className="m-0 text-[#161616] font-[family-name:var(--font-anton)] uppercase max-[380px]:text-[32px] max-md:text-[40px] md:text-[40px] max-md:leading-[150%] md:leading-[100%] max-md:tracking-normal md:tracking-[-0.01em]"
         >
           BLOG CATEGORIES
         </h2>
@@ -100,7 +100,7 @@ export function BlogContent() {
                 </span>
               </div>
 
-              <h3 className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] uppercase max-[380px]:text-[28px] max-md:text-[34px] md:text-[56px] max-md:leading-[130%] md:leading-[100%] max-md:tracking-[-0.02em] md:tracking-[-0.01em]">
+              <h3 className="m-0 text-[#161616] font-[family-name:var(--font-anton)] uppercase max-[380px]:text-[28px] max-md:text-[34px] md:text-[56px] max-md:leading-[130%] md:leading-[100%] max-md:tracking-[-0.02em] md:tracking-[-0.01em]">
                 {featuredPost.title}
               </h3>
 
@@ -157,7 +157,7 @@ export function BlogContent() {
                   </div>
 
                   <h3
-                    className="m-0 text-[#161616] font-[family-name:var(--font-bebas)] uppercase leading-[100%] max-[380px]:text-[18px] max-md:text-[22px] md:text-[31px] tracking-[-0.01em] md:pr-4 break-words"
+                    className="m-0 text-[#161616] font-[family-name:var(--font-anton)] uppercase leading-[100%] max-[380px]:text-[18px] max-md:text-[22px] md:text-[31px] tracking-[-0.01em] md:pr-4 break-words"
                   >
                     {card.title}
                   </h3>

@@ -26,8 +26,8 @@ export function HelpFaqs({
   return (
     <section id={SECTION.faqs} aria-labelledby="faqs-heading" className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
       <div className="flex flex-col gap-4">
-        <Eyebrow>Got Questions?</Eyebrow>
-        <h2 id="faqs-heading" className={`${ANTON} m-0 text-[40px] leading-none md:w-[760px] md:text-[64px] md:leading-[72px]`}>
+        <Eyebrow className="translate-y-0 md:translate-y-[5.3px]">Got Questions?</Eyebrow>
+        <h2 id="faqs-heading" className={`md:-mb-[19.1px] ${ANTON} m-0 text-[40px] leading-none md:w-[760px] md:text-[64px] md:leading-[72px]`}>
           ANSWERS TO YOUR MOST COMMON QUESTIONS.
         </h2>
       </div>
@@ -100,11 +100,11 @@ export function HelpFaqs({
                         rel="noopener noreferrer"
                         className="ml-3 font-semibold text-[#E6007E] underline-offset-2 hover:underline"
                       >
-                        {l.label} →
+                        {l.label} <span className="btn-arrow" aria-hidden="true">→</span>
                       </a>
                     ) : (
                       <Link key={l.href} href={l.href} className="ml-3 font-semibold text-[#E6007E] underline-offset-2 hover:underline">
-                        {l.label} →
+                        {l.label} <span className="btn-arrow" aria-hidden="true">→</span>
                       </Link>
                     ),
                   )}

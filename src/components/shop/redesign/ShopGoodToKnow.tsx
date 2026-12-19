@@ -39,7 +39,7 @@ export function ShopGoodToKnow() {
           GOOD TO KNOW.
         </h2>
         {/* Figma's text box is 361px wide (393 frame); ours is 358, which would push "products," down a line. */}
-        <p className="m-0 self-stretch -mr-2 text-[14px] leading-[1.45] text-[#555555]">
+        <p className="-mb-[27.7px] md:mb-0 m-0 self-stretch -mr-2 text-[14px] leading-[1.45] text-[#555555]">
           Here are some common questions about our products, orders and more.
         </p>
         <Link
@@ -47,7 +47,7 @@ export function ShopGoodToKnow() {
           className="flex items-center gap-2 text-[16px] leading-[20px] font-bold text-[#E6007E] hover:text-[#cc0070] transition-colors"
         >
           Visit Help Centre
-          <SmallArrow className="w-[13px] h-[11px]" />
+          <SmallArrow className="btn-arrow w-[13px] h-[11px]" />
         </Link>
       </div>
 

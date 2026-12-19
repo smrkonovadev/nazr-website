@@ -43,7 +43,7 @@ export default function NotFound() {
               className="inline-flex items-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 py-4 text-[15px] font-semibold leading-[1.2] text-white transition-colors hover:bg-[#C4006B]"
             >
               Back to home
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="btn-arrow h-4 w-4" />
             </Link>
             {LINKS.map((l) => (
               <Link

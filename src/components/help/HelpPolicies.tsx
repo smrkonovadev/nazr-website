@@ -47,7 +47,7 @@ export function HelpPolicies() {
                 className="group flex items-center gap-[6px] rounded-full border border-[#E2E2E2] px-4 py-[10px] text-[14px] leading-[1.4] font-medium text-[#111111] transition-colors hover:border-[#111111]"
               >
                 {p.label}
-                <Icon icon={ArrowRight} size={14} className="text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
+                <Icon icon={ArrowRight} size={14} className="btn-arrow text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
               </Link>
             </li>
           ))}
@@ -67,7 +67,7 @@ export function HelpPolicies() {
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={`${PRIMARY_BUTTON} w-full`}>
           Contact NAZR Support
-          <ButtonArrow />
+          <ButtonArrow className="btn-arrow" />
         </button>
       </div>
 
@@ -79,7 +79,7 @@ export function HelpPolicies() {
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={PRIMARY_BUTTON}>
           Contact NAZR Support
-          <ButtonArrow />
+          <ButtonArrow className="btn-arrow" />
         </button>
       </div>
     </>

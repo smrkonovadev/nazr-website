@@ -76,7 +76,7 @@ export function PrivacySection() {
         <h2
           className="text-center uppercase leading-[92%] tracking-[-0.02em] mb-4"
           style={{
-            fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-anton), 'Anton', sans-serif",
             fontSize: "clamp(42px, 6vw, 84px)",
           }}
         >
@@ -109,7 +109,7 @@ export function PrivacySection() {
               <h3
                 className="text-[#141416] uppercase text-2xl md:text-[26px] leading-tight mb-3"
                 style={{
-                  fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                  fontFamily: "var(--font-anton), 'Anton', sans-serif",
                   letterSpacing: "0.5px",
                 }}
               >
@@ -200,7 +200,7 @@ export function PrivacySection() {
               <h3
                 className="uppercase leading-[92%] tracking-[-0.02em] m-0"
                 style={{
-                  fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif",
+                  fontFamily: "var(--font-anton), 'Anton', sans-serif",
                   fontSize: "clamp(38px, 4.5vw, 64px)",
                 }}
               >
@@ -250,8 +250,8 @@ export function PrivacySection() {
                   </span>
 
                   <span
-                    className="font-[family-name:var(--font-bebas)] text-[#FF0E97] text-[44px] sm:text-[52px] leading-none my-1 tracking-tight"
-                    style={{ fontFamily: "var(--font-bebas), 'Bebas Neue', sans-serif" }}
+                    className="font-[family-name:var(--font-anton)] text-[#FF0E97] text-[44px] sm:text-[52px] leading-none my-1 tracking-tight"
+                    style={{ fontFamily: "var(--font-anton), 'Anton', sans-serif" }}
                   >
                     {h.number}
                   </span>
