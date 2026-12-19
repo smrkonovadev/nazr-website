@@ -51,7 +51,7 @@ export function AboutFoundersSection() {
         </h2>
       </div>
 
-      {/* ---------- Cards Container ---------- */}
+      {/* Cards Container */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-[361px] md:max-w-none md:w-[1200px] md:min-h-[328px] md:gap-[24px] opacity-100">
         {FOUNDERS.map((founder) => (
           <article
