@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 // (node 426:14983). The footer comes from the root layout.
 export default function CommunityPage() {
   return (
-    <main className="flex flex-col min-h-screen w-full bg-[#111111]">
+    <main className="arrows-always flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler bgColor="#111111">
         <Header />
         <CommunityHero />

@@ -164,6 +164,16 @@ span.btn-arrow {
 :is(a, button):has(> .btn-arrow):is(:hover, :focus-visible) {
   scale: 1.03;
 }
+/* Pages whose mobile Figma shows the arrows at rest (the Community page, Nazr 2:4283) put "arrows-always"
+   on <main>: below 768px their CTA arrows, and the footer's, stay visible, since phones cannot hover. */
+@media (max-width: 767px) {
+  body:has(main.arrows-always) .btn-arrow {
+    max-width: 3em;
+    margin-inline-start: revert-layer;
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .btn-arrow,
   :is(a, button):is(:hover, :focus-visible) .btn-arrow {

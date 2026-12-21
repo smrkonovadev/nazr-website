@@ -146,7 +146,7 @@ export function Footer() {
   }
 
   return (
-    <footer ref={footerRef} className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-16 md:pb-12 md:h-[1412px] motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-none md:opacity-100 md:translate-y-0 md:blur-none md:transition-none transition-[opacity,transform,filter] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${footerVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-5 blur-[8px]"}`}>
+    <footer ref={footerRef} className={`relative z-20 w-full overflow-hidden bg-[#111111] md:bg-[#0B0B0B] ${CREAM} pb-[26px] md:pb-12 md:h-[1412px] motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-none md:opacity-100 md:translate-y-0 md:blur-none md:transition-none transition-[opacity,transform,filter] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${footerVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-5 blur-[8px]"}`}>
       {/* ---------- Cinematic photo + scrim (Figma 1440 x 930.3 at the top) ---------- */}
       <div className="absolute left-0 top-0 w-full h-[580px] md:w-[1440px] md:h-[930.3px]">
         <FooterSequence alt="Rows of women in saris and white sunglasses staring at the camera" />
@@ -230,7 +230,7 @@ export function Footer() {
             The world stares. We give you the tools to stare back.
           </p>
 
-          <p className={`${INTER} m-0 mt-6 text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:mt-8`}>
+          <p className={`${INTER} m-0 mt-[21px] text-[12px] font-bold leading-none tracking-[0.06em] text-[#E6007E] md:mt-8 md:text-[16px] md:tracking-normal`}>
             GET DROPS AND EVENTS
           </p>
         </div>
@@ -262,19 +262,19 @@ export function Footer() {
             aria-invalid={!!contactError}
             maxLength={100}
             required
-            className={`${INTER} absolute inset-y-0 left-[18px] right-[88px] md:left-[23.5px] md:right-[100px] bg-transparent text-[16px] md:text-[14px] text-[#F7F1E8] placeholder:text-[rgba(247,241,232,0.55)] focus:outline-none`}
+            className={`${INTER} absolute inset-y-0 left-[20px] right-[88px] md:left-[23.5px] md:right-[100px] bg-transparent text-[16px] md:text-[14px] text-[#F7F1E8] placeholder:text-[rgba(247,241,232,0.55)] focus:outline-none`}
           />
           <button
             type="submit"
             aria-label={isSubmitted ? "Joined NAZR drops and events" : "Join NAZR drops and events"}
-            className={`${INTER} absolute right-[4px] top-[4px] px-[22px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[85px] h-[40px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-[16px] md:text-[14px] leading-[normal] font-bold text-white cursor-pointer transition-colors`}
+            className={`${INTER} absolute right-[5px] top-[5px] px-[23px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[85px] h-[40px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-[16px] md:text-[14px] leading-[normal] font-bold text-white cursor-pointer transition-colors`}
           >
             {isSubmitted ? "Joined ✓" : "Join"}
           </button>
         </form>
 
         {/* Badges */}
-        <div className="flex w-full max-w-[421px] items-center gap-3">
+        <div className="flex w-full max-w-[421px] items-center gap-3 max-md:mt-3">
           <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[112px] md:h-[59px] md:bg-[#F5F5F5]">
             <Image
               src="/images/footer/make-in-india.png"
@@ -285,7 +285,7 @@ export function Footer() {
             />
           </div>
           <div
-            className={`${INTER} flex flex-1 items-center justify-center gap-2 h-[36px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-3 md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)]`}
+            className={`${INTER} flex md:flex-1 items-center justify-center gap-2 h-[35px] px-[14px] rounded-full border border-[rgba(247,241,232,0.3)] md:gap-3 md:h-[37px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(0,0,0,0.25)]`}
           >
             <span className="flex">
               <IndiaFlag />
@@ -299,7 +299,7 @@ export function Footer() {
 
       {/* ---------- Link columns ---------- */}
       <div aria-hidden="true" className="md:hidden mx-4 my-6 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <nav aria-label="Footer" className="px-4 mt-6 grid grid-cols-2 items-start gap-x-8 gap-y-7 md:m-0 md:p-0 md:grid md:grid-cols-4 md:gap-x-12 md:top-[1074px] md:left-[640px] md:absolute">
+      <nav aria-label="Footer" className="px-4 mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-7 md:m-0 md:p-0 md:grid md:grid-cols-4 md:gap-x-12 md:top-[1074px] md:left-[640px] md:absolute">
         {COLUMNS.map((col) => (
           <div key={col.title} className="min-w-0">
             <p className={`${INTER} m-0 text-[11px] leading-[13.3px] tracking-[0.66px] md:text-[12px] md:leading-[14.5px] md:tracking-normal font-bold text-[#E6007E] whitespace-nowrap`}>{col.title}</p>
@@ -325,7 +325,7 @@ export function Footer() {
         <p className={`${INTER} m-0 text-[12px] leading-[18px] text-[#BDBDBD] md:absolute md:left-[80px] md:top-[1379px] md:text-[13px] md:leading-[normal] md:whitespace-nowrap`}>
           © 2026 Lumina Hospitality Private Limited · Supreme Business Park, Hiranandani Gardens, Powai, Mumbai 400076
         </p>
-        <ul className="list-none m-0 p-0 flex w-full justify-evenly md:w-auto md:justify-start md:block">
+        <ul className="list-none m-0 p-0 flex w-full justify-start gap-5 md:w-auto md:justify-start md:block">
           {SOCIALS.map((s) => (
             <li key={s.label} className={`md:absolute md:top-[1379px] ${s.x}`}>
               <a
