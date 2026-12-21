@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { EVENTS } from "./communityData";
 
-// Figma "05 Where We Connect" mobile (426:15120): stacked black cards with a 282px photo.
+// Figma "05 Where We Connect" mobile  stacked black cards with a 282px photo.
 // Desktop "04 Events (posters)" (426:15502), 1440 x 1047: three poster cards with a 300px photo.
 export function CommunityEvents() {
   return (

@@ -69,7 +69,7 @@ export function AboutFoundersSection() {
               />
             </div>
 
-            {/* Quote, Name & Role */}
+            {/*  Name & Role */}
             <div className="w-full md:w-[284px] flex flex-col items-start gap-[12px] opacity-100">
               <Image
                 src="/images/About/%E2%80%9C.svg"
