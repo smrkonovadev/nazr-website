@@ -174,6 +174,16 @@ span.btn-arrow {
     transform: none;
   }
 }
+/* btn-arrow-desktop-on: the arrow is always visible on desktop (as the shop's Figma draws it); phones keep
+   the hover behaviour above. */
+@media (min-width: 768px) {
+  .btn-arrow.btn-arrow-desktop-on {
+    max-width: none;
+    margin-inline-start: revert-layer;
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .btn-arrow,
   :is(a, button):is(:hover, :focus-visible) .btn-arrow {

@@ -1,5 +1,5 @@
 // Shared pieces for the Community page sections. Mobile-first classes follow Figma WebReDesign
-// "Community Page - Mobile" (node 426:14983); md: is "CommunityPage - Desktop" (node 528:8179).
+// "Community Page - Mobile" (node 986:44125); md: is "CommunityPage - Desktop" (node 986:44509).
 
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
@@ -53,10 +53,10 @@ export function Eyebrow({
     voices: "bg-[#E6007E]",
     join: "bg-[#111111] md:bg-white",
   }[tone];
-  const desktop = size === "sm" ? "md:text-[12px] md:font-semibold" : "md:text-[16px] md:font-bold";
+  const desktop = size === "sm" ? "md:text-[12px] md:leading-[14px] md:font-semibold" : "md:text-[16px] md:leading-[19px] md:font-bold";
   return (
     <Tag
-      className={`${INTER} m-0 flex items-center gap-3 text-[12px] font-medium leading-[normal] tracking-[0.24em] uppercase whitespace-nowrap md:leading-[1.2] md:tracking-[0.14em] ${desktop} ${color} ${className}`}
+      className={`${INTER} m-0 flex items-center gap-3 text-[12px] font-medium leading-[15px] tracking-[0.24em] uppercase whitespace-nowrap md:tracking-[0.14em] ${desktop} ${color} ${className}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${rule}`} />
       {children}
@@ -75,7 +75,9 @@ const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 
 export const BUTTON_STYLES = {
   pink: `${BUTTON} bg-[#E6007E] hover:bg-[#C4006B]`,
   black: `${BUTTON} bg-[#111111] hover:bg-[#2E2E2E]`,
-  outlineLight: `${BUTTON} border-[1.5px] border-white hover:bg-white hover:text-[#111111]`,
+  // The 1.5px outline is an inset shadow (browsers round a 1.5px border down to 1px); the desktop
+  // padding makes up for the border.
+  outlineLight: `${BUTTON} shadow-[inset_0_0_0_1.5px_#ffffff] md:py-[17.5px]! md:pr-[25.5px]! md:pl-[29.5px]! hover:bg-white hover:text-[#111111]`,
 } as const;
 
 type ButtonLinkProps = {

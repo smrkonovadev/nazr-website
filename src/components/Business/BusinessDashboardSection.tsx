@@ -14,19 +14,19 @@ const PILLARS = [
     number: "01",
     title: "One system, not ten",
     description:
-      "Alerts, reports, broadcasts and logs in one place, instead of spreadsheets and group chats.",
+      "Alerts, reports, broadcasts and rules in one place, instead of phone calls and group chats.",
   },
   {
     number: "02",
     title: "Faster, with fewer errors",
     description:
-      "When a call comes in, the right people automatically see where they are and what went wrong.",
+      "Alerts reach the right people automatically, so no one has to work out who to call.",
   },
   {
     number: "03",
     title: "A clear record",
     description:
-      "An audit trail of every alert, action and call, saved automatically for reviews and reporting.",
+      "Every alert, report and action is logged with a time stamp, ready for reviews and reporting.",
   },
   {
     number: "04",
@@ -42,7 +42,7 @@ const CAPABILITIES_ROW_1 = [
     icon: "/images/Business/Icon Box6.svg",
     title: "Smart alert routing",
     description:
-      "SOS alerts go to your on-campus team and the person's own contacts, or both, at whatever hour you need them to.",
+      "SOS alerts go to your response team and the person's own contacts, based on where they are and the rules you set.",
     mobileDescription: "SOS reaches your team and their own contacts.",
   },
   {
@@ -50,7 +50,7 @@ const CAPABILITIES_ROW_1 = [
     icon: "/images/Business/Icon Box1.svg",
     title: "Instant broadcasts",
     description:
-      "Send announcements to specific teams, groups or locations in seconds.",
+      "Reach everyone, or specific teams, groups or locations, in seconds.",
     mobileDescription: "Reach everyone, or one group, in seconds.",
   },
   {
@@ -58,7 +58,7 @@ const CAPABILITIES_ROW_1 = [
     icon: "/images/Business/Icon Box2.svg",
     title: "Zones and presence rules",
     description:
-      "Mark areas as no-go and set check-in or presence rules for the spaces you manage.",
+      "Mark areas to avoid, and set check-in or presence rules for the spaces you manage.",
     mobileDescription: "Mark no-go areas, set check-ins.",
   },
 ] as const;
@@ -69,7 +69,7 @@ const CAPABILITIES_ROW_2 = [
     icon: "/images/Business/Icon Box3.svg",
     title: "Concern reports",
     description:
-      "People can raise a concern anonymously if they want to, or look for someone nearby.",
+      "People can raise a concern, anonymously if they choose, so issues come to light early.",
     mobileDescription: "Raised anonymously, surfaced early.",
   },
   {
@@ -77,7 +77,7 @@ const CAPABILITIES_ROW_2 = [
     icon: "/images/Business/Icon Box4.svg",
     title: "Hazard reports",
     description:
-      "Anyone can flag a broken light, a lift or a dark path for your team to verify and action.",
+      "Anyone can flag a hazard, like a fire or a broken light, for your team to verify and act on.",
     mobileDescription: "Flag a fire or broken light to verify.",
   },
   {
@@ -85,7 +85,7 @@ const CAPABILITIES_ROW_2 = [
     icon: "/images/Business/Icon Box5.svg",
     title: "Logs and reports",
     description:
-      "A time-stamped record of everything, with clear charts for management reviews.",
+      "A time-stamped history of everything, with summaries for management and reviews.",
     mobileDescription: "Time-stamped history for reviews.",
   },
 ] as const;
@@ -95,54 +95,57 @@ const MOBILE_CAPABILITIES = [...CAPABILITIES_ROW_1, ...CAPABILITIES_ROW_2] as co
 const PLUG_AND_PLAY_CARDS = [
   {
     icon: "/images/Business/Layers.svg",
+    mobileIcon: "/images/Business/mobile/icon-layers.svg",
     title: "Modular",
-    description: "Start with only what you need, and add more as you grow.",
+    description: "Switch on only what you need, and add more as you grow.",
     mobileDescription: "Switch on only what you need.",
   },
   {
     icon: "/images/Business/Users.svg",
+    mobileIcon: "/images/Business/mobile/icon-users.svg",
     title: "Profile-based",
     description:
-      "Pick the access to match the people: they get to see everything they need to, and nothing they don't.",
+      "From the person in charge to the people they look after, everyone sees what matters to them and nothing they don't.",
     mobileDescription: "Everyone sees only what matters to them.",
   },
   {
     icon: "/images/Business/Shield.svg",
+    mobileIcon: "/images/Business/mobile/icon-shield.svg",
     title: "Branded",
     description:
-      "Your logo in the NAZR app, your own app or inside your portals.",
+      "Your logo in the NAZR App, with verified logins for your people.",
     mobileDescription: "Your logo in the app, verified logins.",
   },
 ] as const;
 
 const EXTRA_CHIPS = [
-  "A CUSTOM APP BUILT FOR YOUR ORGANISATION, WHICH WE MAINTAIN",
-  "YOUR LOGO, COLOURS AND WORKFLOWS THROUGHOUT",
-  "DEDICATED SUPPORT BY EMAIL",
-  "INTEGRATIONS WITH YOUR EXISTING SYSTEMS",
-  "LIMITS ON ACCESS THAT RESTRICT DATA TO THE PEOPLE WHO NEED THEM",
+  "FLOOR-LEVEL INDOOR LOCATION WITH BLUETOOTH BEACONS",
+  "ATTENDANCE AND PRESENCE CHECKS",
+  "SITE MAPPING BY NAZR",
+  "INTEGRATION WITH YOUR EXISTING SYSTEMS",
+  "SIMPLER, ACCESSIBLE LAYOUTS FOR PEOPLE WHO NEED THEM",
 ] as const;
 
+// Figma: desktop 986:45958 (05 Inside the Partner Dashboard), mobile 986:45140 (04 Command Dashboard).
 export function BusinessDashboardSection() {
   return (
     <section
       aria-labelledby="partner-dashboard-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1434px] md:mx-auto md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:mx-auto md:px-[120px] md:py-[120px] md:gap-[56px]"
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
-      <div className="flex flex-col gap-[16px] md:w-[1194px] md:min-h-[192px] md:flex-row md:items-start md:justify-between md:gap-[64px] opacity-100">
-        <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
-          {/* The 28px "Pilots open" pill centres the eyebrow in this row, so 9px under the row puts the
-              eyebrow text 16px above the heading. */}
-          <div className="flex flex-wrap items-center gap-3 md:mb-[9px]">
+      <div className="flex flex-col gap-[16px] md:w-[1200px] md:min-h-[192px] md:flex-row md:items-end md:justify-between md:gap-[64px] opacity-100">
+        <div className="flex flex-col items-center gap-[16px] md:items-start md:gap-0 md:flex-1">
+          {/* The 28px "Pilots open" pill sets this row's height; the heading sits 20px under the row. */}
+          <div className="flex flex-wrap items-center gap-3 md:mb-[20px]">
             <p
-              className={`translate-y-0 md:translate-y-[4.3px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
               PARTNER DASHBOARD
             </p>
             <span
-              className={`${INTER} hidden md:inline-flex items-center justify-center h-[28px] px-[12px] py-[6px] rounded-[999px] border border-[#EC008C]/60 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C] whitespace-nowrap`}
+              className={`${INTER} hidden md:inline-flex items-center justify-center h-[28px] px-[12px] py-[6px] rounded-[999px] border border-[#EC008C] font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C] whitespace-nowrap`}
             >
               PILOTS OPEN
             </span>
@@ -150,7 +153,7 @@ export function BusinessDashboardSection() {
 
           <h2
             id="partner-dashboard-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] text-center md:text-left md:text-[64px] md:leading-[72px]`}
           >
             EVERY ALERT, REPORT AND{" "}
             <br className="hidden md:block" />
@@ -158,55 +161,65 @@ export function BusinessDashboardSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111A3] text-center`}
           >
             Swap scattered calls, WhatsApp groups and spreadsheets for one system built
             around your team.
           </p>
 
           <span
-            className={`${INTER} md:hidden inline-flex items-center justify-center w-[121px] h-[28px] px-[12px] py-[6px] rounded-[999px] border border-[#E6007E] font-medium text-[11px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] whitespace-nowrap`}
+            className={`${INTER} md:hidden inline-flex items-center justify-center w-[121px] h-[28px] px-[12px] py-[6px] rounded-[999px] border border-[#E6007E] font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] whitespace-nowrap`}
           >
             PILOTS OPEN
           </span>
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[440px] md:shrink-0 md:pt-[28px]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
-          Safety shouldn&apos;t sit across spreadsheet tabs, WhatsApp groups and missed
-          calls, and nothing should fall through the cracks. The NAZR Partner Dashboard
-          is built around the same system, customised to your organisation, so your team
-          responds faster, makes fewer mistakes and always has a record.
+          Safety is usually run through scattered calls, WhatsApp groups and spreadsheets,
+          and things slip through the gaps. The NAZR dashboard brings it all into one
+          system, customised to your organisation, so your team responds faster, makes
+          fewer mistakes and always has a record.
         </p>
       </div>
 
       {/* ---------- Row 2: Laptop & Phone Mockups ---------- */}
-      <div className="w-full h-[192px] bg-white md:bg-transparent rounded-[16px] md:rounded-[24px] p-[16px] flex flex-row items-center justify-center gap-[12px] opacity-100 md:w-[1194px] md:h-[564px] md:p-[48px] md:gap-[48px]">
-        <div className="relative flex-1 h-[156px] md:flex-none md:w-[720px] md:h-[450px] md:rounded-[18px] md:p-[15px] opacity-100 shrink-0 overflow-hidden flex items-center justify-center">
-          <Image
-            src="/images/Business/Laptop Group.png"
-            alt="NAZR Partner Dashboard displayed on a laptop"
-            width={720}
-            height={450}
-            className="w-full h-full object-contain"
+      <div className="w-full h-[192px] bg-white md:bg-transparent rounded-[16px] md:rounded-[24px] p-[16px] flex items-end md:items-center justify-center gap-[12px] opacity-100 md:w-[1200px] md:h-[564px] md:p-[48px] md:gap-[48px]">
+        <div className="flex-1 md:flex-none md:w-[820px] flex flex-col items-center">
+          <div className="w-[238px] h-[152px] p-[6px] rounded-[10px] bg-[#111111] md:w-[720px] md:h-[450px] md:p-[15px] md:rounded-[18px]">
+            <div className="relative w-full h-full rounded-[6px] md:rounded-[10px] overflow-hidden bg-[#FF0090]">
+              <Image
+                src="/images/Business/mobile/dashboard-screen.png"
+                alt="NAZR Partner Dashboard displayed on a laptop"
+                fill
+                sizes="(max-width: 767px) 226px, 690px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <span
+            aria-hidden="true"
+            className="block w-full h-[8px] rounded-[4px] bg-[#1111113D] md:h-[18px] md:rounded-[9px] md:bg-[#BDBDBD]"
           />
         </div>
-        <div className="relative w-[108px] h-[144px] rounded-[14px] md:w-[330px] md:h-[440px] md:rounded-[24px] shrink-0 overflow-hidden">
-          {/* A real photo of the app in hand (no headline text baked in), cropped to the phone. */}
-          <Image
-            src="/images/Business/phone-shield-mode.jpg"
-            alt="Hands holding a phone with the NAZR app open on Shield Mode"
-            fill
-            sizes="(max-width: 767px) 108px, 330px"
-            className="object-cover object-[82%_50%]"
-          />
+        <div className="w-[72px] h-[144px] p-[4px] rounded-[14px] bg-[#111111] shrink-0 md:w-[230px] md:h-[460px] md:p-[10px] md:rounded-[32px]">
+          <div className="relative w-full h-full rounded-[10px] md:rounded-[24px] overflow-hidden">
+            {/* Cropped to the phone so none of the poster's headline shows cut off. */}
+            <Image
+              src="/images/Business/phone-shield-mode-tall.webp"
+              alt="Hands holding a phone with the NAZR app open on Shield Mode"
+              fill
+              sizes="(max-width: 767px) 64px, 210px"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
 
       {/* ---------- Row 3: Admin View & Team View Preview Cards (Desktop only) ---------- */}
-      <div className="hidden md:grid md:grid-cols-2 gap-6 opacity-100 md:w-[1194px] md:h-[170px] md:gap-[24px]">
-        <div className="bg-white rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[585px] md:h-[170px]">
+      <div className="hidden md:grid md:grid-cols-2 gap-6 opacity-100 md:w-[1200px] md:items-start md:gap-[24px]">
+        <div className="bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
           <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#F5F5F5] border border-black/10">
             <Image
               src="/images/Business/Image Placeholder(2).png"
@@ -225,13 +238,13 @@ export function BusinessDashboardSection() {
             <p
               className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#5C5C5C]`}
             >
-              See everywhere in one view, live on your screen.
+              Sees everything: all alerts, reports, zones and logs.
             </p>
           </div>
         </div>
 
-        <div className="bg-white rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[585px] md:h-[170px]">
-          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
+        <div className="bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[150px]">
+          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[110px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
             <Image
               src="/images/Business/Image Placeholder (1).png"
               alt="Team view response coordination"
@@ -249,7 +262,7 @@ export function BusinessDashboardSection() {
             <p
               className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#5C5C5C]`}
             >
-              Live SOS alerts, routed to the right team.
+              Sees one department or location only.
             </p>
           </div>
         </div>
@@ -277,14 +290,14 @@ export function BusinessDashboardSection() {
       </div>
 
       {/* ---------- Desktop Row 4: 4 Numbered Pillars ---------- */}
-      <div className="hidden md:grid md:grid-cols-4 gap-6 opacity-100 md:w-[1194px] md:min-h-[151px] md:gap-[24px]">
+      <div className="hidden md:grid md:grid-cols-4 gap-6 opacity-100 md:w-[1200px] md:min-h-[151px] md:gap-[24px]">
         {PILLARS.map((pillar) => (
           <div
             key={pillar.number}
-            className="border-t-2 border-[#EC008C] pt-[20px] flex flex-col gap-[10px] opacity-100 md:w-[280.5px] md:min-h-[151px]"
+            className="border-t-2 border-[#EC008C] pt-[20px] flex flex-col gap-[10px] opacity-100 md:w-[282px] md:min-h-[151px]"
           >
             <span
-              className={`${INTER} font-bold text-[16px] leading-[1.2] text-[#EC008C]`}
+              className={`${INTER} font-semibold text-[15px] leading-[1.2] text-[#EC008C]`}
             >
               {pillar.number}
             </span>
@@ -303,9 +316,9 @@ export function BusinessDashboardSection() {
       </div>
 
       {/* ---------- Row 5 & Row 6: WHAT IT CAN DO ---------- */}
-      <div className="flex flex-col gap-[12px] md:gap-6 md:w-[1194px]">
+      <div className="flex flex-col gap-[24px] md:gap-4 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block md:hidden w-7 h-[2px] bg-[#E6007E]" />
           WHAT IT CAN DO
@@ -329,7 +342,7 @@ export function BusinessDashboardSection() {
               </div>
               <div className="flex flex-col gap-[2px] min-w-0">
                 <div className={`${INTER} flex items-center gap-[8px]`}>
-                  <span className="font-bold text-[16px] leading-[1.3] text-[#E6007E]">
+                  <span className="font-semibold text-[15px] leading-[1.3] text-[#E6007E]">
                     {cap.number}
                   </span>
                   <h3 className="m-0 font-semibold text-[15px] leading-[1.3] tracking-[0] text-[#111111]">
@@ -347,11 +360,11 @@ export function BusinessDashboardSection() {
         </div>
 
         {/* Desktop Row 5 */}
-        <div className="hidden md:grid md:grid-cols-3 gap-6 opacity-100 md:w-[1194px] md:min-h-[243px] md:gap-[24px]">
+        <div className="hidden md:grid md:grid-cols-3 gap-6 opacity-100 md:w-[1200px] md:gap-[24px]">
           {CAPABILITIES_ROW_1.map((cap) => (
             <div
               key={cap.title}
-              className="bg-white rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[382px] md:min-h-[243px]"
+              className="bg-[#F5F5F5] border border-[#BDBDBD] rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[384px]"
             >
               <Image
                 src={cap.icon}
@@ -375,11 +388,13 @@ export function BusinessDashboardSection() {
         </div>
 
         {/* Desktop Row 6 */}
-        <div className="hidden md:grid md:grid-cols-3 gap-6 opacity-100 md:w-[1194px] md:min-h-[243px] md:gap-[24px]">
+        <div className="hidden md:grid md:grid-cols-3 gap-6 opacity-100 md:mt-2 md:w-[1200px] md:gap-[24px]">
           {CAPABILITIES_ROW_2.map((cap) => (
             <div
               key={cap.title}
-              className="bg-white rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[382px] md:min-h-[243px]"
+              className={`bg-[#F5F5F5] border ${
+                cap.title === "Concern reports" ? "border-[#E6007E]" : "border-[#BDBDBD]"
+              } rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[384px]`}
             >
               <Image
                 src={cap.icon}
@@ -404,29 +419,29 @@ export function BusinessDashboardSection() {
       </div>
 
       {/* ---------- Row 7: Dark Card (YOU ARE NOT ALONE IN THIS / PLUG AND PLAY, MADE TO FIT.) ---------- */}
-      <div className="w-full rounded-[16px] md:rounded-[24px] bg-[#161616] text-white p-[20px] md:w-[1194px] md:p-[48px] flex flex-col gap-[12px] md:gap-6">
-        <div className="flex flex-col gap-2">
+      <div className="w-full rounded-[16px] md:rounded-[24px] bg-[#111111] text-white p-[20px] md:w-[1200px] md:px-[48px] md:py-[44px] flex flex-col gap-[12px] md:gap-6">
+        <div className="flex flex-col gap-[12px] md:gap-6">
           <h3
-            className={`${ANTON} m-0 font-normal text-[28px] md:text-[32px] leading-[1.1] md:leading-[1.05] tracking-[0] uppercase text-white`}
+            className={`${ANTON} m-0 font-normal text-[28px] md:text-[32px] leading-[1.1] md:leading-none tracking-[0] uppercase text-white text-center md:text-left`}
           >
             <span className="md:hidden">YOU ARE NOT ALONE IN THIS</span>
             <span className="hidden md:inline">PLUG AND PLAY, MADE TO FIT.</span>
           </h3>
-          <p className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] text-[#FFFFFFB8]`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] text-[#FFFFFFB8] text-center`}>
             Plug and play, made to fit. You choose the modules, the rules and who sees
             what.
           </p>
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[15px] leading-[1.6] text-[#BDBDBD]`}>
-            Every partner gets a view put together around their own setup. You choose the
-            modules, the roles and who sees what.
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] text-[#BDBDBD]`}>
+            Every partner gets a setup shaped around their own needs. You choose the modules,
+            the rules and who sees what.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[8px] md:gap-[24px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[24px]">
           {PLUG_AND_PLAY_CARDS.map((card) => (
             <div
               key={card.title}
-              className="min-h-[64px] md:min-h-0 rounded-[12px] md:rounded-[16px] bg-[#FFFFFF0F] md:bg-[#252525] p-[12px] md:p-[24px] flex flex-row md:flex-col items-center md:items-start gap-[12px] md:gap-3"
+              className="min-h-[64px] md:min-h-0 rounded-[12px] md:rounded-[16px] bg-[#FFFFFF0F] md:bg-[#252525] p-[12px] md:pt-[28px] md:px-[28px] md:pb-[32px] flex flex-row md:flex-col items-center md:items-start gap-[12px] md:gap-[34px]"
             >
               <span className="inline-flex items-center justify-center w-[40px] h-[40px] md:w-[44px] md:h-[44px] rounded-[12px] bg-[#E6007E] md:bg-[#EC008C] shrink-0">
                 <Image
@@ -434,10 +449,11 @@ export function BusinessDashboardSection() {
                   alt=""
                   width={22}
                   height={22}
-                  className="w-[20px] h-[20px] md:w-[22px] md:h-[22px]"
+                  className="hidden md:block w-[22px] h-[22px]"
                 />
+                <Image src={card.mobileIcon} alt="" width={20} height={20} className="md:hidden w-[20px] h-[20px] object-contain" />
               </span>
-              <div className="flex flex-col gap-[2px] md:gap-2 min-w-0">
+              <div className="flex flex-col gap-[2px] md:gap-[14px] min-w-0">
                 <h4
                   className={`${INTER} m-0 font-semibold text-[15px] md:text-[18px] leading-[1.3] md:leading-[1.4] tracking-[0] text-white`}
                 >
@@ -458,26 +474,26 @@ export function BusinessDashboardSection() {
           ))}
         </div>
 
-        <p className={`${INTER} hidden md:block m-0 font-normal text-[13px] leading-[1.55] text-[#BDBDBD]`}>
-          A live map with active zones, rules, and team contacts; a command centre for
-          active check-ins and offline alerts; a location-based view for shift handovers
-          and reports. Everything in one place for you.
+        <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-white`}>
+          A college might use hostel rules and parent contacts. A corporate might use travel
+          check-ins and office zones. A hotel or venue might use staff alerts and guest
+          reports. Same system, built around you.
         </p>
       </div>
 
       {/* ---------- AND WHEN YOU NEED Pill Chips (Desktop only) ---------- */}
-      <div className="hidden md:flex flex-col gap-4 md:w-[1194px]">
+      <div className="hidden md:flex flex-col gap-2 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#5C5C5C]`}
         >
-          AND WHEN YOU NEED
+          ADD WHAT YOU NEED
         </p>
 
         <ul role="list" className={`${INTER} list-none m-0 p-0 flex flex-wrap gap-2.5`}>
           {EXTRA_CHIPS.map((chip) => (
             <li
               key={chip}
-              className="inline-flex items-center justify-center rounded-[999px] border border-[#EC008C]/60 px-[14px] py-[8px] font-semibold text-[11px] md:text-[12px] leading-[1.2] tracking-[0.06em] uppercase text-[#EC008C]"
+              className="inline-flex items-center justify-center rounded-[999px] border border-[#EC008C] px-[12px] py-[6px] font-semibold text-[11px] md:text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]"
             >
               {chip}
             </li>
@@ -486,9 +502,9 @@ export function BusinessDashboardSection() {
       </div>
 
       {/* ---------- Bottom Demo Prompt + CTA ---------- */}
-      <div className="w-full rounded-[14px] bg-white p-[20px] flex flex-col items-stretch justify-between gap-[12px] md:w-[1194px] md:rounded-none md:bg-transparent md:p-0 md:pt-2 md:flex-row md:items-center md:gap-5">
+      <div className="w-full rounded-[14px] bg-white p-[20px] flex flex-col items-stretch justify-between gap-[12px] md:w-[1200px] md:rounded-none md:bg-transparent md:p-0 md:-mt-[36px] md:py-[28px] md:flex-row md:items-center md:gap-5">
         <p
-          className={`${INTER} md:hidden m-0 font-semibold text-[16px] leading-[1.4] tracking-[0] text-[#111111]`}
+          className={`${INTER} md:hidden m-0 font-semibold text-[16px] leading-[1.4] tracking-[0] text-[#111111] text-center`}
         >
           See it built around your organisation in a 20-minute demo.
         </p>
@@ -501,7 +517,7 @@ export function BusinessDashboardSection() {
 
         <Link
           href="#book-a-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[6px] md:gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
         >
           <span>Book a Demo</span>
           <Image
@@ -509,7 +525,7 @@ export function BusinessDashboardSection() {
             alt=""
             width={16}
             height={16}
-            className="btn-arrow w-[16px] h-[16px] shrink-0"
+            className="w-[16px] h-[16px] shrink-0"
           />
         </Link>
       </div>

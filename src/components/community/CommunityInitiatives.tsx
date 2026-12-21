@@ -42,7 +42,7 @@ export function CommunityInitiatives() {
     >
       <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
         <Eyebrow>What We Stand For</Eyebrow>
-        <h2 id="community-initiatives-heading" className={`${H2} max-md:text-center md:w-[552px] md:leading-[1.1]`}>
+        <h2 id="community-initiatives-heading" className={`${H2} max-md:text-center md:w-[552px] md:leading-[70px]`}>
           <span className="block">CREATING AWARENESS.</span>
           <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>
         </h2>
@@ -83,7 +83,7 @@ export function CommunityInitiatives() {
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className={`${ANTON} text-[18px] leading-[1.05] md:text-[32px] md:leading-none`}>{item.title}</span>
+                <span className={`${ANTON} text-[18px] leading-[19px] md:text-[32px] md:leading-none`}>{item.title}</span>
               </button>
             );
           })}

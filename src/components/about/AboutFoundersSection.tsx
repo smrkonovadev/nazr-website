@@ -32,27 +32,27 @@ export function AboutFoundersSection() {
   return (
     <section
       aria-labelledby="about-founders-heading"
-      className="w-full bg-white md:bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-white md:bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] md:max-w-none md:w-[1100px] flex flex-col items-start text-left md:items-center md:text-center gap-[16px] opacity-100">
+      <div className="w-full max-w-[361px] md:max-w-none md:w-[1100px] flex flex-col items-center text-center gap-[14px] md:gap-[16px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           THE PEOPLE BEHIND THE BRAND
         </p>
 
         <h2
           id="about-founders-heading"
-          className={`md:-mb-[13.9px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-left md:text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
         >
           BUILT BY PEOPLE WHO BELIEVE IN THE PURPOSE.
         </h2>
       </div>
 
       {/* Cards Container */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-[361px] md:max-w-none md:w-[1200px] md:min-h-[328px] md:gap-[24px] opacity-100">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px] w-full max-w-[361px] md:max-w-none md:w-[1200px] md:min-h-[328px] md:gap-[24px] opacity-100">
         {FOUNDERS.map((founder) => (
           <article
             key={founder.name}
@@ -70,18 +70,18 @@ export function AboutFoundersSection() {
             </div>
 
             {/*  Name & Role */}
-            <div className="w-full md:w-[284px] flex flex-col items-start gap-[12px] opacity-100">
+            <div className="relative w-full md:w-[284px] flex flex-col items-start gap-[12px] opacity-100">
               <Image
                 src="/images/About/%E2%80%9C.svg"
                 alt=""
                 width={30}
                 height={31}
-                className="w-[24px] h-[24px] md:w-[30px] md:h-[31px] object-contain opacity-100 shrink-0"
+                className="w-[18px] h-[24px] object-top max-md:-mt-[4px] max-md:mb-[4px] md:w-[30px] md:h-[31px] md:absolute md:left-0 md:-top-[46px] object-contain opacity-100 shrink-0"
               />
 
-              <div className="w-full md:w-[284px] md:min-h-[150px] flex flex-col gap-[12px] opacity-100">
+              <div className="w-full md:w-[284px] flex flex-col gap-[12px] opacity-100">
                 <p
-                  className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] tracking-[0] text-[#4A4A4A]`}
+                  className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111]`}
                 >
                   {founder.quote}
                 </p>
@@ -93,7 +93,7 @@ export function AboutFoundersSection() {
                 </h3>
 
                 <p
-                  className={`${INTER} m-0 font-semibold text-[15px] leading-[1.2] tracking-[0] text-[#EC008C]`}
+                  className={`${INTER} m-0 font-semibold text-[15px] leading-[1.2] tracking-[0] max-md:-mt-[8px] text-[#E6007E] md:text-[#EC008C]`}
                 >
                   {founder.role}
                 </p>

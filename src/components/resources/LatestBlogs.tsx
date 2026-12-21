@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { unlockKey } from "./ResourceAccessForm";
 import { ResourceAccessPanel } from "./ResourceAccessPanel";
-import { ANTON, Arrow, INTER, TEXT_LINK, TOPIC_TAG } from "./ui";
+import { ANTON, INTER, PageArrow, TEXT_LINK, TOPIC_TAG } from "./ui";
 
-// "03 Latest Blogs" (Figma 426:18764, mobile 426:19765): category filters and a three-column card grid
+// "03 Latest Blogs" (Figma 426:18764, mobile 1022:48371): category filters and a three-column card grid
 // (one column of white cards on mobile).
 // Article access requests open in a dialog so the listing and selected filter stay in place.
 
@@ -26,6 +26,8 @@ export type CardPost = {
 
 export type Filter = { slug: string; label: string };
 
+// max-md:-mr-0.5 (here and on the filters): browsers set Inter a hair wider than Figma, so without 2px of slack
+// lines that just fit in the design would wrap.
 function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: CardPost) => void }) {
   return (
     <article className="group flex h-full min-w-0 flex-col gap-3 overflow-hidden rounded-[14px] bg-white px-3 pt-3 pb-5 md:gap-4 md:rounded-none md:bg-transparent md:p-0">
@@ -41,20 +43,20 @@ function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: Car
       <div className="flex flex-wrap items-center gap-[10px] md:gap-3">
         <span className={TOPIC_TAG}>{post.topic}</span>
         <span
-          className={`${INTER} text-[12px] leading-normal text-[#111111]/[0.48] md:text-[14px] md:leading-[1.4] md:font-medium md:text-[#5C5C5C]`}
+          className={`${INTER} text-[12px] leading-[15px] text-[#111111]/[0.48] md:text-[14px] md:leading-[1.4] md:font-medium md:text-[#5C5C5C]`}
         >
           {post.readTime}
         </span>
       </div>
-      <h3 className={`${ANTON} m-0 min-h-[2.2em] text-[24px] leading-none uppercase text-[#111111] md:text-[28px] md:leading-[1.1] md:text-[#333333]`}>
+      <h3 className={`${ANTON} m-0 text-[24px] md:min-h-[2.2em] leading-none uppercase text-[#111111] md:text-[28px] md:leading-[1.1] md:text-[#333333]`}>
         {post.title}
       </h3>
-      <p className={`${INTER} m-0 flex-1 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
+      <p className={`${INTER} m-0 flex-1 text-[14px] max-md:-mr-0.5 md:flex-none leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
         {post.excerpt}
       </p>
       <button type="button" onClick={() => onReadMore(post)} className={`${TEXT_LINK} self-start`}>
         Read More
-        <Arrow className="transition-transform group-hover:translate-x-0.5" />
+        <PageArrow mobile="12" />
       </button>
     </article>
   );
@@ -104,7 +106,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
   return (
     <>
       {filters.length > 1 && (
-        <div role="group" aria-label="Filter articles by category" className="flex flex-wrap gap-1.5 md:gap-2">
+        <div role="group" aria-label="Filter articles by category" className="flex flex-wrap items-start gap-2 max-md:-mr-0.5">
           {[{ slug: "all", label: "All" }, ...filters].map((f) => {
             const on = f.slug === active;
             return (
@@ -113,7 +115,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
                 type="button"
                 aria-pressed={on}
                 onClick={() => choose(f.slug)}
-                className={`${INTER} rounded-full px-[10px] py-[10px] text-[12px] leading-normal font-medium whitespace-nowrap transition-colors md:px-[18px] md:text-[14px] md:leading-[1.4] ${
+                className={`${INTER} rounded-full py-[10px] ${f.slug === "business" ? "px-[9px]" : "px-[14px]"} text-[12px] leading-[15px] font-medium whitespace-nowrap transition-colors md:px-[18px] md:text-[14px] md:leading-[1.4] ${
                   on
                     ? "bg-[#111111] text-white"
                     : "border border-[#111111]/[0.12] bg-white text-[#111111] hover:text-[#111111] md:border-0 md:text-[#5C5C5C]"
@@ -125,7 +127,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
           })}
         </div>
       )}
-      <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-[14px] p-0 md:grid-cols-3 md:gap-y-8">
+      <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-[14px] p-0 md:grid-cols-3 md:gap-y-12">
         {shown.map((post) => (
           <li key={post.slug} className="min-w-0">
           <BlogCard post={post} onReadMore={openPost} />
@@ -145,7 +147,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
           }}
         >
           <div
-            className="flex min-h-full items-center justify-center p-4 md:p-8"
+            className="flex min-h-full items-center justify-center md:p-8"
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setSelectedPost(null);
             }}

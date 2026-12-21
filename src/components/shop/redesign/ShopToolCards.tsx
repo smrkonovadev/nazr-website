@@ -19,6 +19,8 @@ type Card = {
   panel: string;
   /** Desktop box of the product art inside the 226 x 282 image panel. */
   imageBox: string;
+  /** Card art when it differs from the shared product image. */
+  image?: string;
 };
 
 const CARDS: Card[] = [
@@ -29,7 +31,7 @@ const CARDS: Card[] = [
     lines: ["Your everyday", "safety spray."],
     left: "md:left-[71px]",
     panel: "bg-[#EBD2DB]",
-    imageBox: "md:left-[49.82px] md:top-[24px] md:w-[126.37px] md:h-[240px]",
+    imageBox: "md:left-[26px] md:top-[37px] md:w-[174px] md:h-[232px]",
   },
   {
     product: SIP_CHECK,
@@ -48,7 +50,8 @@ const CARDS: Card[] = [
     lines: ["Two safety tools.", "One bundle."],
     left: "md:left-[967px]",
     panel: "bg-[#111111]",
-    imageBox: "md:left-[18px] md:top-[79.43px] md:w-[190px] md:h-[184.57px]",
+    imageBox: "md:left-[15.8px] md:top-[64.6px] md:w-[196.6px] md:h-[184px]",
+    image: "/product360/bundle-kit-silver.webp",
   },
 ];
 
@@ -68,7 +71,7 @@ function ToolCard({ card }: { card: Card }) {
     >
       <div className={`relative shrink-0 w-[140px] h-full rounded-[16px] overflow-hidden md:absolute md:left-0 md:top-0 md:w-[226px] md:h-[282px] ${card.panel}`}>
         <div className={`absolute inset-3 md:inset-auto ${card.imageBox}`}>
-          <Image src={product.image} alt={card.alt} fill sizes="(max-width: 767px) 120px, 190px" className="object-contain" />
+          <Image src={card.image ?? product.image} alt={card.alt} fill sizes="200px" className="object-fill" />
         </div>
       </div>
 
@@ -103,14 +106,14 @@ function ToolCard({ card }: { card: Card }) {
           )}
         </p>
 
-        {/* Text only at rest, on the card text's left edge; the arrow pops in on hover (btn-arrow, globals.css). */}
+        {/* 158 x 46 with the arrow always showing, as in the Figma. */}
         <a
           href={`#${product.id}`}
           aria-label={card.shopLabel}
-          className="relative flex w-fit items-center gap-[10px] mt-3 h-[46px] px-5 shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
+          className="relative flex items-center mt-3 w-[158px] h-[46px] pl-[27px] shrink-0 rounded-[7px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
         >
           <span className={`${INTER} text-[17px] leading-none font-bold whitespace-nowrap`}>Shop Now</span>
-          <SmallArrow className="btn-arrow w-[13.8px] h-[11.8px] shrink-0" />
+          <SmallArrow className="absolute left-[118.8px] top-[17.1px] w-[13.8px] h-[11.8px]" />
         </a>
       </div>
     </article>

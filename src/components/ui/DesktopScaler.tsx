@@ -3,14 +3,16 @@
 import { useEffect, useState, useRef, ReactNode } from "react";
 
 // Canvas width and zoom, from --ds-w (window width, unitless) and --ds-base (desktop canvas width):
-// phones (< 768px) use a 390px canvas zoomed by min(1.1, width / 390); wider screens use the desktop
+// phones (< 768px) use a 390px canvas (--ds-mbase, the mobileWidth prop) zoomed by min(1.1, width / 390); wider screens use the desktop
 // canvas zoomed by width / base. Same rules as checkScale below, but applied before the first paint.
 const ZOOM_CLASSES =
-  "w-[390px] md:w-[calc(var(--ds-base)*1px)] max-md:[zoom:min(1.1,calc(var(--ds-w,390)/390))] md:[zoom:calc(var(--ds-w,1440)/var(--ds-base))] md:[--desktop-scale:calc(var(--ds-w,1440)/var(--ds-base))]";
+  "w-[calc(var(--ds-mbase)*1px)] md:w-[calc(var(--ds-base)*1px)] max-md:[zoom:min(1.1,calc(var(--ds-w,390)/var(--ds-mbase)))] md:[zoom:calc(var(--ds-w,1440)/var(--ds-base))] md:[--desktop-scale:calc(var(--ds-w,1440)/var(--ds-base))]";
 
 interface DesktopScalerProps {
   children: ReactNode;
   desktopWidth?: number;
+  /** Phone canvas width: the width of the page's Figma mobile frame. */
+  mobileWidth?: number;
   bgColor?: string;
   className?: string;
 }
@@ -18,6 +20,7 @@ interface DesktopScalerProps {
 export function DesktopScaler({
   children,
   desktopWidth = 1440,
+  mobileWidth = 390,
   bgColor = "#161616",
   className = "",
 }: DesktopScalerProps) {
@@ -57,7 +60,7 @@ export function DesktopScaler({
       setIsDesktopSiteMobile(desktopSiteMobile);
 
       if (mobile) {
-        setScale(Math.min(1.1, windowWidth / 390));
+        setScale(Math.min(1.1, windowWidth / mobileWidth));
         return;
       }
 
@@ -93,7 +96,7 @@ export function DesktopScaler({
       window.removeEventListener("resize", checkScale);
       resizeObserver.disconnect();
     };
-  }, [desktopWidth]);
+  }, [desktopWidth, mobileWidth]);
 
   // Toggle a class on <html> so global CSS can override section heights if needed
   useEffect(() => {
@@ -107,7 +110,7 @@ export function DesktopScaler({
     };
   }, [isDesktopSiteMobile]);
 
-  const targetWidth = isMobile ? 390 : desktopWidth;
+  const targetWidth = isMobile ? mobileWidth : desktopWidth;
 
   const parentStyle: React.CSSProperties = {
     backgroundColor: bgColor,
@@ -127,6 +130,7 @@ export function DesktopScaler({
     margin: "0 auto",
     transformOrigin: "top center",
     "--ds-base": desktopWidth,
+    "--ds-mbase": mobileWidth,
     // When desktop-site-on-mobile, decouple --desktop-scale from the actual zoom.
     // Set it to 9999 so calc(100vh/9999) ≈ 0, making max(750px, ~0) = 750px.
     // The CSS zoom still applies normally (content renders at 1440px, zoomed to fit).

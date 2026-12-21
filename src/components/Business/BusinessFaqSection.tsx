@@ -124,6 +124,7 @@ const FAQ_BY_CATEGORY: Record<FaqCategory, FaqItem[]> = {
   ],
 };
 
+// Figma: desktop "10 FAQs (tabbed)" 986:46168, mobile "09 FAQ" 986:45480.
 export function BusinessFaqSection() {
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("Getting Started");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -138,12 +139,12 @@ export function BusinessFaqSection() {
   return (
     <section
       aria-labelledby="business-faq-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
-      <div className="w-full md:w-[880px] mx-auto flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3">
+      <div className="w-full md:w-[880px] mx-auto flex flex-col items-center text-center gap-[16px] md:gap-[20px]">
         <p
-          className={`translate-y-[16.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 md:mb-1 flex items-center md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           FAQS
@@ -151,7 +152,7 @@ export function BusinessFaqSection() {
 
         <h2
           id="business-faq-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
         >
           QUESTIONS, ANSWERED.
         </h2>
@@ -163,19 +164,19 @@ export function BusinessFaqSection() {
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#666666]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C]`}
         >
           Can&apos;t find what you&apos;re looking for? Talk to our team.
         </p>
       </div>
 
       {/* ---------- Shared Container: Category Tabs, Accordion Cards & CTA Banner ---------- */}
-      <div className="w-full md:w-[880px] mx-auto flex flex-col gap-[24px] md:gap-[40px]">
+      <div className="w-full md:w-[880px] mx-auto flex flex-col gap-[24px] md:gap-[48px]">
         {/* Category Tabs */}
         <div
           role="tablist"
           aria-label="FAQ categories"
-          className={`${INTER} w-full grid grid-cols-2 gap-[8px] md:bg-white md:border md:border-black/10 md:rounded-full md:p-1.5 md:flex md:flex-nowrap md:items-center md:justify-between md:gap-1`}
+          className={`${INTER} w-full grid grid-cols-2 gap-[8px] md:w-fit md:self-center md:bg-white md:border md:border-[#E2E2E2] md:rounded-full md:p-[6px] md:flex md:flex-nowrap md:items-center md:gap-[6px]`}
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -186,10 +187,10 @@ export function BusinessFaqSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleCategoryChange(category)}
-                className={`w-full md:flex-1 h-[36px] md:h-[42px] py-[10px] px-[12px] md:px-4 rounded-[999px] md:rounded-full text-[12px] md:text-[13px] leading-[1.3] md:leading-[1.2] text-center flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap ${
+                className={`w-full md:w-auto md:flex-none h-[36px] md:h-[42px] py-[10px] px-[12px] md:py-[12px] md:px-[20px] rounded-[999px] md:rounded-full text-[12px] md:text-[15px] leading-[1.3] md:leading-[1.2] text-center flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? "bg-[#111111] text-white font-medium md:font-semibold"
-                    : "bg-white md:bg-transparent text-[#111111A3] md:text-[#4A4A4A] hover:text-[#111111] font-medium"
+                    : "bg-white md:bg-transparent text-[#111111A3] md:text-[#5C5C5C] hover:text-[#111111] font-medium md:font-semibold"
                 }`}
               >
                 <span className="md:hidden">{MOBILE_CATEGORY_LABELS[category]}</span>
@@ -200,7 +201,7 @@ export function BusinessFaqSection() {
         </div>
 
         {/* Accordion Items */}
-        <div className="w-full flex flex-col gap-[12px] md:gap-[14px]">
+        <div className="w-full flex flex-col gap-[8px] md:gap-[12px]">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -216,27 +217,29 @@ export function BusinessFaqSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full min-h-[60px] md:min-h-0 px-[20px] py-[16px] md:px-[32px] md:py-[20px] flex items-center justify-between gap-[12px] md:gap-4 text-left cursor-pointer"
+                  className={`w-full min-h-[60px] md:min-h-0 px-[16px] py-[16px] md:px-[28px] md:py-[23.5px] flex items-center justify-between gap-[12px] md:gap-[24px] text-left cursor-pointer ${
+                    isOpen ? "pb-[10px] md:pb-[14px]" : ""
+                  }`}
                 >
                   <span
-                    className={`${INTER} font-semibold text-[15px] md:text-[16px] leading-[1.4] text-[#111111]`}
+                    className={`${INTER} font-semibold text-[15px] md:text-[18px] leading-[1.4] text-[#111111]`}
                   >
                     {item.question}
                   </span>
 
                   <span
                     aria-hidden="true"
-                    className={`w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-full shrink-0 inline-flex items-center justify-center transition-colors ${
+                    className={`w-[28px] h-[28px] md:w-[32px] md:h-[32px] rounded-full shrink-0 inline-flex items-center justify-center transition-colors ${
                       isOpen
-                        ? "bg-[#E6007E] md:bg-[#EC008C] text-white"
-                        : "bg-[#F5F5F5] md:bg-transparent md:border md:border-[#111111]/60 text-[#111111]"
+                        ? "bg-[#E6007E] md:bg-[#EC008C] md:border-[1.5px] md:border-[#EC008C] text-white"
+                        : "bg-[#F5F5F5] md:bg-transparent md:border-[1.5px] md:border-[#111111] text-[#111111]"
                     }`}
                   >
                     <svg
                       viewBox="0 0 16 16"
                       fill="none"
                       aria-hidden="true"
-                      className="w-[14px] h-[14px] block"
+                      className="w-[16px] h-[16px] block"
                     >
                       <path
                         d="M3.5 8H12.5"
@@ -257,9 +260,9 @@ export function BusinessFaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-[20px] pb-[18px] md:px-[32px] md:pb-[22px] md:pr-[76px]">
+                  <div className="px-[16px] pb-[16px] md:px-[28px] md:pb-[24px]">
                     <p
-                      className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] md:leading-[1.6] text-[#111111A3] md:text-[#4A4A4A]`}
+                      className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] md:text-[16px] md:leading-[1.6] text-[#111111A3] md:text-[#5C5C5C]`}
                     >
                       {item.mobileAnswer ? (
                         <>
@@ -278,19 +281,19 @@ export function BusinessFaqSection() {
         </div>
 
         {/* Bottom Still Have Questions CTA Banner */}
-        <div className="w-full rounded-[14px] md:rounded-[20px] bg-[#111111] text-white px-[20px] py-[20px] md:px-[32px] md:py-[28px] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[12px] md:gap-4">
-          <div className="flex flex-col gap-[4px] md:gap-1">
-            <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[16px] leading-[1.4] md:leading-[1.3] text-white`}>
+        <div className="w-full rounded-[14px] md:rounded-[20px] bg-[#111111] text-white px-[20px] py-[20px] md:px-[32px] md:py-[24px] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[12px] md:gap-4">
+          <div className="flex flex-col gap-[12px] md:gap-1 text-center sm:text-left">
+            <h3 className={`${INTER} m-0 font-semibold text-[16px] md:text-[18px] leading-[1.4] text-white`}>
               Still have questions?
             </h3>
-            <p className={`${INTER} m-0 font-normal text-[12px] md:text-[13px] leading-[1.5] text-[#FFFFFFB8] md:text-[#8A8A8A]`}>
+            <p className={`${INTER} m-0 font-normal text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] text-[#FFFFFFB8] md:text-[#BDBDBD]`}>
               Our team will walk you through it on a short call.
             </p>
           </div>
 
           <Link
             href="#book-a-demo"
-            className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+            className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[6px] md:gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
           >
             <span>Book a Demo</span>
             <Image
@@ -298,7 +301,7 @@ export function BusinessFaqSection() {
               alt=""
               width={16}
               height={16}
-              className="btn-arrow w-[16px] h-[16px] shrink-0"
+              className="w-[16px] h-[16px] shrink-0"
             />
           </Link>
         </div>

@@ -11,79 +11,63 @@ interface StakeholderNode {
   desktopClass: string;
 }
 
-const MOBILE_STAKEHOLDERS = [
-  {
-    title: "Leadership",
-    description: "Visibility, reports and records.",
-  },
-  {
-    title: "Ambassadors",
-    description: "Keep safety in everyday talk.",
-  },
-  {
-    title: "Teams on the ground",
-    description: "Clear alerts, defined roles.",
-  },
-  {
-    title: "Families & Trusted Circles",
-    description: "In the loop when it matters.",
-  },
-  {
-    title: "The people you look after",
-    description: "Products, app and workshops.",
-  },
-  {
-    title: "Your organisation",
-    description: "Plan, run and review with NAZR.",
-  },
+/** Pills around the mobile hub, placed from the centre of the 168px-tall diagram (Figma 986:45264). */
+const MOBILE_HUB_PILLS = [
+  { title: "Leadership", box: "-ml-[63.5px] -top-[9px] w-[110px] h-[35px] text-[14px]" },
+  { title: "Teams on the ground", box: "ml-[45.5px] top-[49px] w-[135px] h-[46px] text-[12px]" },
+  { title: "The people you look after", box: "ml-[34.5px] top-[124px] w-[146px] h-[46px] text-[12px]" },
+  { title: "Families and Trusted Circles", box: "-ml-[180.5px] top-[124px] w-[146px] h-[46px] text-[12px]" },
+  { title: "Ambassadors and Champions", box: "-ml-[183.5px] top-[41px] w-[139px] h-[46px] text-[12px]" },
 ] as const;
 
 const STAKEHOLDERS: StakeholderNode[] = [
   {
     title: "Leadership",
     description: "Full visibility, reports and records for decisions and submissions.",
-    desktopClass: "md:left-1/2 md:-translate-x-1/2 md:top-0",
+    desktopClass: "md:left-[279px] md:top-0",
   },
   {
     title: "Ambassadors and champions",
     description: "Students or employees who keep safety part of everyday conversation.",
-    desktopClass: "md:left-0 md:top-[168px]",
+    desktopClass: "md:left-0 md:top-[239px]",
   },
   {
     title: "Teams on the ground",
     description: "Clear alerts, defined roles and the training to respond.",
-    desktopClass: "md:right-0 md:top-[178px]",
+    desktopClass: "md:left-[583px] md:top-[249.5px]",
   },
   {
     title: "Families and Trusted Circles",
     description: "Kept in the loop when it matters, with sessions for parents and families.",
-    desktopClass: "md:left-[68px] md:bottom-0",
+    desktopClass: "md:left-[60px] md:top-[478px]",
   },
   {
     title: "The people you look after",
     description: "Products, the app and workshops that build everyday confidence.",
-    desktopClass: "md:right-[48px] md:bottom-0",
+    desktopClass: "md:left-[498px] md:top-[478px]",
   },
 ];
 
-// Orbit geometry (desktop canvas 760 x 460): the hub sits in the centre and each card's centre is where
-// its connector ends. `from` is the offset (px) a card slides in from, pointing back toward the hub.
-const HUB = { x: 380, y: 230 };
+// Orbit geometry (Figma "360 Visual" 986:46045, desktop canvas 792 x 596): the hub sits at the ring's
+// centre and each card's centre is where its connector ends. `from` is the offset (px) a card slides in
+// from, pointing back toward the hub.
+const HUB = { x: 423, y: 298 };
 const NODE_GEOMETRY: { x: number; y: number; from: [number, number] }[] = [
-  { x: 380, y: 42, from: [0, 40] },
-  { x: 116, y: 218, from: [48, 0] },
-  { x: 644, y: 220, from: [-48, 0] },
-  { x: 184, y: 418, from: [32, -32] },
-  { x: 596, y: 418, from: [-32, -32] },
+  { x: 396, y: 59, from: [0, 40] },
+  { x: 131.5, y: 298, from: [48, 0] },
+  { x: 700, y: 298, from: [-48, 0] },
+  { x: 186.5, y: 537, from: [32, -32] },
+  { x: 615, y: 537, from: [-32, -32] },
 ];
 
 const ORBIT_KEYFRAMES = `
 @keyframes nazr-orbit-pulse { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(1.75); opacity: 0 } }
+@keyframes nazr-hub-pulse { 0% { transform: scale(1); opacity: .45 } 100% { transform: scale(1.235); opacity: 0 } }
 @keyframes nazr-orbit-flow { to { stroke-dashoffset: -20 } }
 `;
 
-/** Mobile hub diagram: the hub pops in with a pulsing halo, the connectors draw out from it and the
- *  stakeholder cards fade up one after another, once the diagram scrolls into view. */
+/** Mobile hub diagram (Figma "Hub Diagram" 986:45264): the hub pops in with a pulse that stays inside its
+ *  halo, then the stakeholder pills appear around it one after another. */
 function MobileStakeholderHub() {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -111,65 +95,48 @@ function MobileStakeholderHub() {
   const t = (ms: number) => (reduced ? 0 : ms);
 
   return (
-    <div ref={ref} className="flex flex-col items-center md:hidden w-full">
+    <div ref={ref} className="relative md:hidden w-full h-[168px]">
       <style>{ORBIT_KEYFRAMES}</style>
-      {/* Hub: halo (168) with pulsing rings and the NAZR disc (136) */}
       <div
-        className="relative w-[168px] h-[168px] rounded-[84px] bg-[#E6007E29] flex items-center justify-center"
+        className="absolute left-1/2 top-0 -ml-[84px] w-[168px] h-[168px] rounded-full bg-[#E6007E29] flex items-center justify-center"
         style={{ opacity: on ? 1 : 0, transform: on ? "scale(1)" : "scale(0.7)", transition: `opacity 600ms ${ease}, transform 800ms ${ease}` }}
       >
-        {!reduced &&
-          [0, 1.6].map((delay) => (
-            <span
-              key={delay}
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 w-[136px] h-[136px] -ml-[68px] -mt-[68px] rounded-full bg-[#E6007E]"
-              style={{ animation: `nazr-orbit-pulse 3.2s ease-out ${delay}s infinite`, opacity: 0 }}
-            />
-          ))}
+        {!reduced && (
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 w-[136px] h-[136px] -ml-[68px] -mt-[68px] rounded-full bg-[#E6007E]"
+            style={{ animation: "nazr-hub-pulse 2.8s ease-out infinite", opacity: 0 }}
+          />
+        )}
         <div
           role="img"
           aria-label="NAZR Safety Partner"
-          className="relative w-[136px] h-[136px] rounded-full bg-[#E6007E] flex flex-col items-center justify-center gap-[2px] shadow-[0_0_40px_rgba(230,0,126,0.35)]"
+          className="relative w-[136px] h-[136px] rounded-full bg-[#E6007E] flex flex-col items-center justify-center gap-[2px]"
         >
-          <span aria-hidden="true" className="font-[family-name:var(--font-anton)] text-[52px] leading-none text-white pt-[4px]">
+          <span aria-hidden="true" className="font-[family-name:var(--font-anton)] text-[40px] leading-none text-white">
             NAZR
           </span>
-          <span aria-hidden="true" className={`${INTER} text-[10px] leading-none font-bold tracking-[0.08em] uppercase text-white`}>
+          <span aria-hidden="true" className={`${INTER} text-[12px] leading-[1.2] font-medium tracking-[0.08em] uppercase text-white`}>
             Safety Partner
           </span>
         </div>
       </div>
 
-      {/* Connectors draw out from the hub */}
-      <div
-        aria-hidden="true"
-        className="w-[2px] h-[24px] bg-[#E6007E] origin-top"
-        style={{ transform: on ? "scaleY(1)" : "scaleY(0)", transition: `transform 400ms ${ease} ${t(350)}ms` }}
-      />
-      <div
-        aria-hidden="true"
-        className="w-full h-[2px] bg-[#E6007E]"
-        style={{ transform: on ? "scaleX(1)" : "scaleX(0)", transition: `transform 600ms ${ease} ${t(650)}ms` }}
-      />
-
-      {/* 2x3 Stakeholder Nodes Grid, fading up one by one */}
-      <div className="w-full grid grid-cols-2 gap-[8px]">
-        {MOBILE_STAKEHOLDERS.map((node, i) => (
-          <div
-            key={node.title}
-            className="w-full min-h-[84px] rounded-[12px] p-[12px] bg-[#FFFFFF0F] border-t-2 border-[#E6007E] flex flex-col gap-[4px]"
+      <ul role="list" className="list-none m-0 p-0">
+        {MOBILE_HUB_PILLS.map((pill, i) => (
+          <li
+            key={pill.title}
+            className={`${INTER} absolute left-1/2 ${pill.box} px-[15px] rounded-[999px] border border-[#EC008C] bg-[#2E2E2E] flex items-center text-left font-semibold leading-[1.2] text-white`}
             style={{
               opacity: on ? 1 : 0,
-              transform: on ? "translateY(0)" : "translateY(14px)",
-              transition: `opacity 500ms ${ease} ${t(900 + i * 120)}ms, transform 600ms ${ease} ${t(900 + i * 120)}ms`,
+              transform: on ? "scale(1)" : "scale(0.85)",
+              transition: `opacity 500ms ${ease} ${t(500 + i * 120)}ms, transform 600ms ${ease} ${t(500 + i * 120)}ms`,
             }}
           >
-            <h3 className={`${INTER} m-0 font-semibold text-[14px] leading-[1.3] tracking-[0] text-white`}>{node.title}</h3>
-            <p className={`${INTER} m-0 font-normal text-[12px] leading-[1.5] tracking-[0] text-[#FFFFFFB8]`}>{node.description}</p>
-          </div>
+            {pill.title}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -201,11 +168,11 @@ function StakeholderOrbit() {
   const ease = "cubic-bezier(0.22,1,0.36,1)";
 
   return (
-    <div ref={ref} className="relative block w-[760px] h-[460px] shrink-0">
+    <div ref={ref} className="relative block w-[792px] h-[596px] shrink-0">
       <style>{ORBIT_KEYFRAMES}</style>
 
       {/* Connectors, drawn under the hub and the cards; a dot travels from the hub to each card. */}
-      <svg aria-hidden="true" viewBox="0 0 760 460" className="absolute inset-0 w-full h-full overflow-visible">
+      <svg aria-hidden="true" viewBox="0 0 792 596" className="absolute inset-0 w-full h-full overflow-visible">
         {NODE_GEOMETRY.map((node, i) => {
           const d = `M${HUB.x} ${HUB.y} L${node.x} ${node.y}`;
           const active = hovered === i;
@@ -240,17 +207,17 @@ function StakeholderOrbit() {
         })}
       </svg>
 
-      {/* Hub: slowly turning dashed ring, pulsing halo and the NAZR disc. */}
+      {/* Hub (Figma "Ring" 986:46054, 320 at 263,138): slowly turning dashed ring, pulsing halo and the NAZR disc. */}
       <div
-        className="absolute left-1/2 top-1/2 w-[300px] h-[300px] -ml-[150px] -mt-[150px]"
+        className="absolute left-[263px] top-[138px] w-[320px] h-[320px]"
         style={{
           opacity: on ? 1 : 0,
           transform: on ? "scale(1)" : "scale(0.7)",
           transition: `opacity 700ms ${ease}, transform 900ms ${ease}`,
         }}
       >
-        <svg aria-hidden="true" viewBox="0 0 300 300" className="absolute inset-0 w-full h-full motion-safe:animate-[spin_40s_linear_infinite]">
-          <circle cx="150" cy="150" r="148" fill="none" stroke="#EC008C" strokeWidth="1.5" strokeDasharray="6 8" />
+        <svg aria-hidden="true" viewBox="0 0 320 320" className="absolute inset-0 w-full h-full motion-safe:animate-[spin_40s_linear_infinite]">
+          <circle cx="160" cy="160" r="159.25" fill="none" stroke="#EC008C" strokeWidth="1.5" strokeDasharray="6 8" />
         </svg>
         {!reduced &&
           [0, 1.6].map((delay) => (
@@ -266,7 +233,7 @@ function StakeholderOrbit() {
           aria-label="NAZR central safety partner ecosystem connecting all stakeholders"
           className="absolute left-1/2 top-1/2 w-[180px] h-[180px] -ml-[90px] -mt-[90px] rounded-full bg-[#EC008C] flex items-center justify-center shadow-[0_0_60px_rgba(236,0,140,0.35)]"
         >
-          <span className="font-[family-name:var(--font-anton)] text-[72px] leading-none text-white pt-[6px]">NAZR</span>
+          <span className="font-[family-name:var(--font-anton)] text-[56px] leading-[0.92] text-white">NAZR</span>
         </div>
       </div>
 
@@ -274,19 +241,19 @@ function StakeholderOrbit() {
       {STAKEHOLDERS.map((item, i) => {
         const [fx, fy] = NODE_GEOMETRY[i].from;
         return (
-          <div key={item.title} className={`absolute w-[232px] z-10 ${item.desktopClass}`}>
+          <div key={item.title} className={`absolute w-max z-10 ${item.desktopClass}`}>
             <div
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
-              className="rounded-[12px] border border-[#EC008C]/50 hover:border-[#EC008C] bg-[#1B1B1B]/95 px-[18px] py-[14px] flex flex-col gap-1 transition-colors duration-200"
+              className="rounded-[14px] border border-[#EC008C] hover:shadow-[0_0_0_1px_#EC008C] bg-[#252525] px-[16px] py-[14px] flex flex-col gap-[6px] transition-[box-shadow] duration-200"
               style={{
                 opacity: on ? 1 : 0,
                 transform: on ? "translate(0,0) scale(1)" : `translate(${fx}px,${fy}px) scale(0.92)`,
-                transition: `opacity 600ms ${ease} ${reduced ? 0 : 450 + i * 140}ms, transform 800ms ${ease} ${reduced ? 0 : 450 + i * 140}ms, border-color 200ms`,
+                transition: `opacity 600ms ${ease} ${reduced ? 0 : 450 + i * 140}ms, transform 800ms ${ease} ${reduced ? 0 : 450 + i * 140}ms, box-shadow 200ms`,
               }}
             >
-              <h4 className={`${INTER} m-0 font-semibold text-[13px] leading-[1.3] text-white`}>{item.title}</h4>
-              <p className={`${INTER} m-0 font-normal text-[12px] leading-[1.45] text-[#BDBDBD]`}>{item.description}</p>
+              <h4 className={`${INTER} m-0 font-semibold text-[16px] leading-[1.2] text-white whitespace-nowrap`}>{item.title}</h4>
+              <p className={`${INTER} m-0 w-[200px] font-normal text-[14px] leading-[1.5] text-[#BDBDBD]`}>{item.description}</p>
             </div>
           </div>
         );
@@ -358,15 +325,16 @@ export function BusinessSafetyPartnerSection() {
   const [activeGainIndex, setActiveGainIndex] = useState(0);
 
   return (
+    // Figma: desktop "06 Why Partner With NAZR" 986:46034; mobile "05 Ecosystem Hub" 986:45257.
     <section
       aria-labelledby="safety-partner-heading"
-      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-14"
     >
-      {/* ---------- Row 1: Header + NAZR Partner Pill + Right Copy ---------- */}
-      <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
-        <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
+      {/* ---------- Row 1: Header + NAZR Partner Pill + Right Copy (986:46035 / 986:45258) ---------- */}
+      <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px]">
+        <div className="flex flex-col items-center text-center md:text-left md:items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`translate-y-[16.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ONE PARTNER, EVERY STAKEHOLDER
@@ -394,7 +362,7 @@ export function BusinessSafetyPartnerSection() {
             One team to plan it, run it and prove it works, instead of scattered vendors.
           </p>
 
-          <div className="hidden md:inline-flex self-start w-fit mt-5 items-center h-[45px] pt-[10px] pr-[20px] pb-[10px] pl-[16px] gap-[10px] rounded-[999px] border-[1.5px] border-[#EC008C] opacity-100">
+          <div className="hidden md:inline-flex self-start w-fit mt-5 items-center h-[41px] pt-[10px] pr-[20px] pb-[10px] pl-[16px] gap-[10px] rounded-[999px] border-[1.5px] border-[#EC008C] bg-[#111111] opacity-100">
             <span
               aria-hidden="true"
               className="inline-block w-[18px] h-[18px] shrink-0 bg-[#EC008C]"
@@ -403,11 +371,8 @@ export function BusinessSafetyPartnerSection() {
                 mask: 'url("/images/Business/Shield.svg") no-repeat center / contain',
               }}
             />
-            <span className="font-[family-name:var(--font-anton)] font-normal text-[22px] leading-[1] tracking-[0] text-white">
-              NAZR
-            </span>
             <span
-              className={`${INTER} text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C] whitespace-nowrap`}
+              className={`${INTER} text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C] whitespace-nowrap`}
             >
               YOUR SAFETY PARTNER
             </span>
@@ -415,7 +380,7 @@ export function BusinessSafetyPartnerSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[440px] md:shrink-0 md:pt-[28px]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
         >
           Where other providers stop at the end user, NAZR goes further. One team to
           plan it, run it and prove it works, replacing scattered vendors with a single
@@ -423,15 +388,15 @@ export function BusinessSafetyPartnerSection() {
         </p>
       </div>
 
-      {/* ---------- Row 2 Mobile: NAZR Hub Diagram & 6 Stakeholder Nodes (animated) ---------- */}
+      {/* ---------- Row 2 Mobile: NAZR Hub Diagram with stakeholder pills (animated) ---------- */}
       <MobileStakeholderHub />
 
-      {/* ---------- Row 2 Desktop: Stakeholder Orbit Diagram ---------- */}
-      <div className="hidden md:flex flex-col gap-10 md:w-[1200px] md:flex-row md:items-center md:justify-between md:gap-[48px] py-2">
+      {/* ---------- Row 2 Desktop: Stakeholder Orbit Diagram (986:46041) ---------- */}
+      <div className="hidden md:flex flex-col gap-10 md:w-[1200px] md:flex-row md:items-center md:justify-between md:gap-[40px]">
         {/* Left Copy */}
-        <div className="flex flex-col gap-4 md:w-[360px] md:shrink-0">
+        <div className="flex flex-col gap-4 md:gap-5 md:w-[368px] md:shrink-0">
           <h3
-            className={`${ANTON} m-0 font-normal text-[28px] md:text-[34px] leading-[40px] tracking-[0] uppercase text-white`}
+            className={`${ANTON} m-0 font-normal text-[28px] md:text-[32px] leading-[40px] tracking-[0] uppercase text-white`}
           >
             WE WORK WITH EVERYONE
             <br />
@@ -439,7 +404,7 @@ export function BusinessSafetyPartnerSection() {
             <br />
             USER.
           </h3>
-          <p className={`${INTER} m-0 font-normal text-[14px] md:text-[15px] leading-[1.6] text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] text-[#BDBDBD]`}>
             Safety only holds when everyone who shapes it is part of it. NAZR brings
             in each stakeholder, so your approach works from every side.
           </p>
@@ -449,10 +414,10 @@ export function BusinessSafetyPartnerSection() {
         <StakeholderOrbit />
       </div>
 
-      {/* ---------- Row 3: WHAT YOU GAIN ---------- */}
-      <div className="flex flex-col gap-[16px] md:gap-6 md:w-[1200px]">
+      {/* ---------- Row 3: WHAT YOU GAIN (986:46870 / 986:45293) ---------- */}
+      <div className="flex flex-col gap-6 md:gap-4 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-center md:justify-start gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block md:hidden w-7 h-[2px] bg-[#E6007E]" />
           WHAT YOU GAIN
@@ -468,7 +433,7 @@ export function BusinessSafetyPartnerSection() {
                 type="button"
                 onClick={() => setActiveGainIndex(idx)}
                 aria-pressed={isSelected}
-                className={`w-full min-h-[112px] rounded-[14px] p-[20px] flex flex-col items-start gap-[6px] text-left transition-colors duration-200 cursor-pointer ${
+                className={`w-full min-h-[108px] rounded-[14px] p-[20px] flex flex-col items-start gap-[6px] text-left transition-colors duration-200 cursor-pointer ${
                   isSelected ? "bg-[#E6007E]" : "bg-[#FFFFFF0F]"
                 }`}
               >
@@ -498,12 +463,16 @@ export function BusinessSafetyPartnerSection() {
 
         {/* Desktop 6 Cards Grid */}
         <div className="hidden md:grid md:grid-cols-3 gap-6 md:gap-[24px]">
-          {GAIN_CARDS.map((card) => (
+          {GAIN_CARDS.map((card, idx) => {
+            // One card is always lit: the first to begin with, then whichever was hovered last.
+            const lit = activeGainIndex === idx;
+            return (
             <article
               key={card.title}
-              className="group w-full md:w-[384px] md:min-h-[312px] rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col gap-[14px] opacity-100 bg-[#252525] hover:bg-[#EC008C] text-white transition-colors duration-200"
+              onMouseEnter={() => setActiveGainIndex(idx)}
+              className={`w-full md:w-[384px] rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col gap-[14px] opacity-100 ${lit ? "bg-[#E6007E]" : "bg-[#252525]"} text-white transition-colors duration-200`}
             >
-              <span className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] shrink-0 bg-[#EC008C] group-hover:bg-[#111111] transition-colors duration-200">
+              <span className={`inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] shrink-0 ${lit ? "bg-[#111111]" : "bg-[#E6007E]"} transition-colors duration-200`}>
                 <Image
                   src={card.icon}
                   alt=""
@@ -513,20 +482,23 @@ export function BusinessSafetyPartnerSection() {
                 />
               </span>
 
-              <h3 className={`${INTER} m-0 font-bold text-[18px] leading-[1.3] text-white`}>
+              <span aria-hidden="true" className="block h-[6px] shrink-0" />
+
+              <h3 className={`${INTER} m-0 font-semibold text-[18px] leading-[1.4] text-white`}>
                 {card.title}
               </h3>
 
-              <p className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] text-[#BDBDBD] group-hover:text-white/95 transition-colors duration-200`}>
+              <p className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] ${lit ? "text-white" : "text-[#BDBDBD]"} transition-colors duration-200`}>
                 {card.description}
               </p>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* ---------- Row 4: Bottom CTA ---------- */}
-      <div className="flex flex-col items-stretch md:items-center justify-center gap-4 md:pt-2 md:w-[1200px] md:flex-row md:gap-6">
+      {/* ---------- Row 4: Bottom CTA (986:46076 / 986:45321) ---------- */}
+      <div className="flex flex-col items-stretch md:items-center justify-center gap-4 md:w-[1200px] md:flex-row md:gap-6">
         <p
           className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] text-white text-center`}
         >
@@ -535,7 +507,7 @@ export function BusinessSafetyPartnerSection() {
 
         <Link
           href="#book-a-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
         >
           <span>Book a Demo</span>
           <Image
@@ -543,7 +515,7 @@ export function BusinessSafetyPartnerSection() {
             alt=""
             width={16}
             height={16}
-            className="btn-arrow w-[16px] h-[16px] shrink-0"
+            className="w-[16px] h-[16px] shrink-0"
           />
         </Link>
       </div>

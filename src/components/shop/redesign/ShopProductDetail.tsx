@@ -27,6 +27,8 @@ type View = ViewImage & {
   /** fill: a square photo stretched edge to edge over the card (above the tabs on desktop), no shade. */
   kind: "product" | "cutout" | "photo" | "fill";
   imagesByColour?: Record<string, ViewImage>;
+  /** Not in the desktop Figma: the tab shows on phones only. */
+  mobileOnly?: boolean;
 };
 
 interface ProductDetailConfig {
@@ -66,13 +68,13 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   chips: [
     { label: "45 ml", width: 105 },
     { label: "Clip-on access", width: 144 },
-    { label: "Pink / Silver", width: 136 },
+    { label: "Silver / Pink", width: 136 },
   ],
   colours: {
     label: "Colour",
     options: [
-      { id: "pink", label: "Pink", dot: "#E6007E", variantId: 50179967877357 },
       { id: "silver", label: "Silver", dot: "#BFC0C4", variantId: 50179967910125 },
+      { id: "pink", label: "Pink", dot: "#E6007E", variantId: 50179967877357 },
     ],
   },
   pair: { title: "Pair it with SIP CHECK.", text: "NAZR 360° bundle · ₹999", href: "#nazr-360" },
@@ -81,12 +83,12 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     {
       label: "Product",
       kind: "product",
-      src: "/images/shop-new/on-me-silver-with-platform.webp",
+      src: "/images/shop-new/on-me-silver-pedestal.webp",
       // The view the section opens on, so it carries the spec's main-photo alt. Silver doesn't glow; Pink does.
       alt: "NAZR On Me silver safety spray, a pepper spray bag charm",
       imagesByColour: {
         pink: {
-          src: "/images/shop-new/on-me-pink-with-platform.webp",
+          src: "/images/shop-new/on-me-pink-pedestal.webp",
           alt: "NAZR On Me pink safety spray, a pepper spray bag charm that glows in the dark",
         },
       },
@@ -135,7 +137,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   frame: { dx: -8, s: 1448 / 1440 },
   titleX: 762.15,
   was: { x: 945, y: 307 },
-  imageBox: { x: 167, y: 87, w: 316, h: 524 },
+  imageBox: { x: 118, y: -4.4, w: 416, h: 633 },
   mobile: { padding: "pt-8 pb-7", title: "text-[42px]", body: "text-[12px]", imageBox: "top-[34px] w-[146px] h-[240px]" },
 };
 
@@ -161,12 +163,13 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
     { label: "On a glass", kind: "fill", src: "/SIPCHECK/glasses-with-sip-check.png", alt: "Sip Check stickers sealing four glasses" },
     {
       label: "In hand",
+      mobileOnly: true,
       kind: "photo",
       src: "/shoppagehero/2.webp",
       alt: "Hands holding drinks sealed with Sip Check stickers, with straws through the slot",
       position: "50% 30%",
     },
-    { label: "Pack of 11", kind: "cutout", src: "/SIPCHECK/dsf.png", alt: "Pack of 11 Sip Check anti-spiking drink stickers" },
+    { label: "Pack of 11", kind: "cutout", src: "/SIPCHECK/sip-check-pack.webp", alt: "Pack of 11 Sip Check anti-spiking drink stickers" },
   ],
   cardClass: "bg-[#EEDDFF]",
   ringClass: "md:border-white/[0.77]",
@@ -217,7 +220,7 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
       position: "50% 45%",
       imagesByColour: {
         pink: {
-          src: "/shoppagehero/5.webp",
+          src: "/onme/on-me-pink-on-handbag.webp",
           alt: "Pink On Me safety spray clipped to a handbag as a bag charm",
           position: "50% 45%",
         },
@@ -230,8 +233,8 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
   frame: { dx: -5, s: 1 },
   titleX: 764.27,
   was: { x: 933, y: 311 },
-  // Sized up so the kit fills the rings the way the On Me cut-out does.
-  imageBox: { x: 60, y: 90, w: 540, h: 540 },
+  // The Figma stretches its kit art slightly; this box puts our copy of it in the same place.
+  imageBox: { x: 84.6, y: 119.1, w: 488.9, h: 461.1 },
   mobile: { padding: "py-7", title: "text-[42px]", body: "text-[14px]", imageBox: "top-[8px] w-[300px] h-[300px]" },
 };
 
@@ -334,7 +337,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               <div
                 className={`absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-(--ix) md:top-(--iy) md:w-(--iw) md:h-(--ih) ${mobile.imageBox}`}
               >
-                {imageStack("(max-width: 767px) 250px, 440px", "object-contain scale-90")}
+                {imageStack("(max-width: 767px) 250px, 490px", "object-contain max-md:scale-90 md:object-fill")}
               </div>
             </>
           )}
@@ -354,8 +357,13 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div
             role="tablist"
             aria-label={`${product.name} images`}
-            style={{ gridTemplateColumns: `repeat(${config.views.length}, minmax(0, 1fr))` }}
-            className="absolute left-3 right-3 bottom-3 h-[44px] grid gap-[2px] p-1 rounded-[10px] bg-white md:left-[calc(30px*var(--s))] md:right-auto md:bottom-auto md:top-[632px] md:w-[calc(590px*var(--s))] md:h-[62px] md:gap-[7px] md:p-[8px] md:rounded-[12px]"
+            style={
+              {
+                "--tabs": config.views.length,
+                "--tabs-desktop": config.views.filter((v) => !v.mobileOnly).length,
+              } as CSSProperties
+            }
+            className="grid-cols-[repeat(var(--tabs),minmax(0,1fr))] md:grid-cols-[repeat(var(--tabs-desktop),minmax(0,1fr))] absolute left-3 right-3 bottom-3 h-[44px] grid gap-[2px] p-1 rounded-[10px] bg-white md:left-[calc(30px*var(--s))] md:right-auto md:bottom-auto md:top-[632px] md:w-[calc(590px*var(--s))] md:h-[62px] md:gap-[7px] md:p-[8px] md:rounded-[12px]"
           >
             {config.views.map((v, i) => (
               <button
@@ -364,7 +372,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                 role="tab"
                 aria-selected={i === viewIndex}
                 onClick={() => setViewIndex(i)}
-                className={`${INTER} rounded-[7px] text-[14px] leading-[17px] font-bold whitespace-nowrap transition-colors md:rounded-[8px] md:text-[15px] md:leading-[18px] ${
+                className={`${INTER} rounded-[7px] text-[14px] leading-[17px] font-bold whitespace-nowrap transition-colors md:rounded-[8px] md:text-[15px] md:leading-[18px] ${v.mobileOnly ? "md:hidden" : ""} ${
                   i === viewIndex ? "bg-[#111111] text-white" : "text-[#111111] hover:bg-black/[0.05]"
                 }`}
               >
@@ -384,12 +392,12 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div className="grid grid-cols-[auto_auto] items-end justify-between gap-3 md:contents">
             <h2 id={headingId} className="contents">
               <span
-                className={`md:translate-y-[3.3px] ${INTER} col-span-2 m-0 text-[12px] font-bold leading-none tracking-[0.04em] text-[#E6007E] md:text-[16px] md:tracking-normal md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
+                className={`${INTER} col-span-2 m-0 text-[12px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:text-[16px] md:leading-none md:tracking-normal md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
               >
                 {config.eyebrow}
               </span>{" "}
               <span
-                className={`${ANTON} m-0 leading-none whitespace-nowrap md:absolute md:left-(--tx) md:top-[108px] md:text-[64px] md:leading-[64px] ${mobile.title}`}
+                className={`${ANTON} m-0 leading-none whitespace-nowrap md:absolute md:left-(--tx) md:top-[118px] md:text-[64px] md:leading-[64px] ${mobile.title}`}
               >
                 {product.name}
               </span>
@@ -486,7 +494,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Add ${config.cartName} to cart`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] md:rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Add to cart
             </a>
@@ -496,7 +504,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Buy ${config.cartName} now`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] md:rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Buy now
             </a>

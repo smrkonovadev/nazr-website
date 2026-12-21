@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { ANTON, INTER } from "@/components/home/shared";
 
@@ -10,9 +11,13 @@ interface JourneyMilestone {
   title: string;
   description: string;
   image: string;
+  mobileImage: string;
   alt: string;
   imageBgClass?: string;
-  active?: boolean;
+  /** The copy fits the closed card, so it needs no "Read more" */
+  short?: boolean;
+  /** Closed copy is three lines on phones instead of four */
+  shortOnPhone?: boolean;
 }
 
 const MILESTONES: JourneyMilestone[] = [
@@ -22,6 +27,7 @@ const MILESTONES: JourneyMilestone[] = [
     description:
       "Everywhere else we'd lived had clear safety systems. Back in India, safety felt scattered and hard to trust. We started with one question: why don't people use safety products? And we set out to build ones they would.",
     image: "/images/About/Vector.png",
+    mobileImage: "/images/About/mobile/journey-1.webp",
     alt: "Early NAZR owl logo and product concept sketches in a notebook",
   },
   {
@@ -30,16 +36,19 @@ const MILESTONES: JourneyMilestone[] = [
     description:
       "Our first prototypes were ready. Over the next few months, we built our supply chain, refined On Me, developed Sip Check and built the NAZR App.",
     image: "/images/About/Vector (1).png",
+    mobileImage: "/images/About/mobile/journey-2.webp",
     alt: "Early 3D-printed On Me spray prototypes and Sip Check disc samples",
   },
   {
     date: "08/2026",
     title: "Products launch",
     description:
-      "On Me and Sip Check went live, made in India, with Sip Check as India's first anti-spiking drink seal.",
-    image: "/images/About/nazr-360.jpg",
+      "On Me and Sip Check went live, made in India, with Sip Check as India's first anti-\u2060spiking drink seal.",
+    image: "/images/About/journey-products.webp",
+    mobileImage: "/images/About/mobile/journey-3.webp",
     alt: "Official launch packaging for On Me pepper spray and Sip Check drink covers",
     imageBgClass: "bg-white",
+    short: true,
   },
   {
     date: "08/2026",
@@ -47,6 +56,7 @@ const MILESTONES: JourneyMilestone[] = [
     description:
       "The NAZR App went live on Google Play and the App Store, putting SOS, Shield Mode and Trusted Circle on every phone.",
     image: "/images/About/Vector (3).png",
+    mobileImage: "/images/About/mobile/journey-4.webp",
     alt: "Hand tapping SOS on the launched NAZR mobile application",
   },
   {
@@ -56,57 +66,33 @@ const MILESTONES: JourneyMilestone[] = [
     description:
       "We launched the full NAZR ecosystem with our first community events in Delhi, ran our first college workshop, became a DPIIT recognised startup and partnered with a state MMA championship. Now, we're opening pilots with colleges and organisations across India.",
     image: "/images/About/Vector (4).png",
+    mobileImage: "/images/About/mobile/journey-5.webp",
     alt: "NAZR branded octagon and community safety event setup in Delhi",
-    active: true,
+    shortOnPhone: true,
   },
 ];
 
 export function AboutJourneySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(MILESTONES.length - 1);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [opened, setOpened] = useState<number[]>([]);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.2 },
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => setActive((current) => (current + 1) % MILESTONES.length), 1700);
-    return () => window.clearTimeout(timer);
-  }, [active, inView, paused]);
-
-  const selectMilestone = (index: number) => {
-    setActive(index);
-    setPaused(true);
+  // Phones only: the copy is cut short until "Read more" is tapped. Desktop always shows it in full.
+  const readMore = (index: number) => {
+    flushSync(() => setOpened((current) => [...current, index]));
+    // The button is gone now, so hand keyboard focus to the copy it opened
+    document.getElementById(`journey-copy-${index}`)?.focus({ preventScroll: true });
   };
 
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="nazr-journey-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:py-20 md:gap-10"
-      onMouseLeave={(event) => {
-        if (!event.currentTarget.contains(document.activeElement)) setPaused(false);
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
-      }}
+      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:min-h-[874px] md:pt-[100px] md:pb-[60px] md:gap-0"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-start gap-[16px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-center text-center md:items-start md:text-left gap-[14px] md:gap-[13px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
-          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
+          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           THE NAZR JOURNEY
         </p>
 
@@ -122,67 +108,55 @@ export function AboutJourneySection() {
 
       {/* ---------- Horizontal Timeline Connector ---------- */}
       <div
-        aria-label="Journey milestones"
-        className="hidden md:grid md:grid-cols-5 gap-4 items-center relative w-full h-[22px]"
+        aria-hidden="true"
+        className="relative hidden w-full items-center justify-between md:mt-[40px] md:flex md:h-[14px]"
       >
-        <div aria-hidden="true" className="absolute left-[calc((100%-64px)/10)] right-[calc((100%-64px)/10)] top-1/2 -translate-y-1/2 h-[4px] rounded-full bg-[#EC008C]/20">
-          <span className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#FFFFFF_0%,#F7A8D4_35%,#EC008C_100%)] shadow-[0_0_14px_rgba(236,0,140,0.55)] transition-[width] duration-[900ms] ease-in-out motion-reduce:transition-none" style={{ width: `${active / (MILESTONES.length - 1) * 100}%` }} />
-          <span className="absolute top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 blur-[6px] transition-[left] duration-[900ms] ease-in-out motion-reduce:transition-none" style={{ left: `${active / (MILESTONES.length - 1) * 100}%` }} />
-        </div>
+        <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-[#252525]" />
         {MILESTONES.map((item, idx) => (
-          <button
-            type="button"
-            key={`${item.date}-${idx}`}
-            aria-label={`${item.date}: ${item.title}`}
-            aria-pressed={active === idx}
-            onMouseEnter={() => selectMilestone(idx)}
-            onFocus={() => selectMilestone(idx)}
-            onClick={() => selectMilestone(idx)}
-            className={`relative z-10 mx-auto flex w-[22px] h-[22px] items-center justify-center rounded-full border-2 border-[#EC008C] transition-[background-color,box-shadow,transform] duration-500 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white motion-reduce:transition-none ${
-              active === idx ? "bg-[#EC008C] scale-125 shadow-[0_0_0_6px_rgba(236,0,140,0.25),0_0_22px_rgba(236,0,140,0.9)]" : "bg-[#111111]"
-            }`}
-          >
-            <span aria-hidden="true" className={`w-[10px] h-[10px] rounded-full ${active === idx ? "bg-white" : "bg-[#EC008C]"}`} />
-          </button>
+          <span
+            key={item.title}
+            className={`relative h-[14px] w-[14px] rounded-full ${idx === MILESTONES.length - 1 ? "bg-[#EC008C]" : "bg-[#252525]"}`}
+          />
         ))}
       </div>
 
       {/* ---------- 5 Milestone Cards ---------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:justify-between md:gap-4 opacity-100">
-        {MILESTONES.map((item, index) => (
+      <div className="relative grid grid-cols-1 pl-[19px] md:pl-0 md:grid-cols-5 gap-[14px] md:mt-[28px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:justify-between md:gap-4 opacity-100">
+        {/* Phone timeline: the line runs beside the cards, with a dot at the top of each */}
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] rounded-full bg-[#E6007E] md:hidden" />
+        {MILESTONES.map((item, index) => {
+          const open = opened.includes(index);
+          return (
           <article
             key={item.title}
-            tabIndex={0}
-            onMouseEnter={() => selectMilestone(index)}
-            onFocus={() => selectMilestone(index)}
-            className={`w-full min-h-[423px] rounded-[14px] bg-[#FFFFFF0F] md:min-h-0 md:rounded-[16px] md:bg-[#252525] overflow-hidden flex flex-col transition-[box-shadow,transform] duration-500 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${active === index ? "ring-1 ring-[#EC008C]/60 shadow-[0_0_30px_rgba(236,0,140,0.22)] md:-translate-y-[6px]" : "ring-1 ring-transparent"}`}
+            className={`relative w-full rounded-[14px] bg-[#FFFFFF0F] md:rounded-[16px] md:bg-[#252525] flex flex-col`}
           >
+            <span
+              aria-hidden="true"
+              className={`absolute -left-[24px] top-0 h-[14px] w-[14px] rounded-full md:hidden ${index === MILESTONES.length - 1 ? "bg-[#E6007E]" : "bg-[#252525]"}`}
+            />
+
             {/* Card Image */}
             <div
-              className={`relative w-full h-[200px] md:h-[clamp(120px,16vh,200px)] shrink-0 overflow-hidden ${
+              className={`relative w-full h-[200px] md:h-[150px] shrink-0 overflow-hidden rounded-t-[14px] md:rounded-t-[16px] ${
                 item.imageBgClass ?? "bg-[#1A1A1A]"
               }`}
             >
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 767px) 361px, 227px"
-                className="object-cover"
-              />
+              <Image src={item.mobileImage} alt={item.alt} fill sizes="342px" className="object-cover md:hidden" />
+              <Image src={item.image} alt={item.alt} fill sizes="227px" className="object-cover max-md:hidden" />
             </div>
 
             {/* Card Copy */}
-            <div className="p-5 flex-1 flex flex-col gap-3 md:gap-2.5">
-              <div className="flex items-center md:items-baseline justify-start md:justify-between gap-3 md:gap-2">
+            <div className={`px-[16px] pt-[16px] pb-[20px] flex-1 flex flex-col gap-[10px] md:gap-0 md:px-5 md:pt-5 md:pb-[18px]`}>
+              <div className="flex items-center md:items-baseline justify-start md:justify-between gap-[10px] md:gap-2">
                 <span
-                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[1] tracking-[0] md:text-[#EC008C] transition-[text-shadow] duration-500 ${active === index ? "[text-shadow:0_0_18px_rgba(236,0,140,0.85)]" : ""}`}
+                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[45px] tracking-[0] md:text-[#EC008C]`}
                 >
                   {item.date}
                 </span>
                 {item.badge && (
                   <span
-                    className={`${INTER} md:font-[family-name:var(--font-anton)] font-medium md:font-normal text-[16px] leading-[1.2] md:leading-[1] tracking-[0.14em] md:tracking-[0.06em] uppercase text-[#FFFFFFB8] md:text-[#EC008C]`}
+                    className={`${INTER} md:font-[family-name:var(--font-anton)] font-medium md:font-normal text-[12px] leading-[14px] md:leading-[1] tracking-[0.14em] md:tracking-[0] uppercase text-white md:text-[13px] md:text-[#EC008C]`}
                   >
                     {item.badge}
                   </span>
@@ -190,19 +164,37 @@ export function AboutJourneySection() {
               </div>
 
               <h3
-                className={`${INTER} m-0 font-semibold md:font-bold text-[18px] leading-[1.3] md:leading-[1.15] tracking-[0] text-white`}
+                className={`${INTER} m-0 font-semibold md:font-bold text-[18px] leading-[1.3] md:leading-[22px] tracking-[0] text-white md:mt-[-2px]`}
               >
                 {item.title}
               </h3>
 
               <p
-                className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] md:leading-[1.35] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+                id={`journey-copy-${index}`}
+                tabIndex={-1}
+                className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#FFFFFFB8] md:text-[#BDBDBD] outline-none md:mt-[8px] md:leading-[20px] ${
+                  open ? "" : `max-md:overflow-hidden ${item.shortOnPhone ? "max-md:max-h-[66px]" : "max-md:max-h-[88px]"}`
+                }`}
               >
                 {item.description}
               </p>
+
+              {!open && !item.short && (
+                <button
+                  type="button"
+                  aria-label={`Read more: ${item.title}`}
+                  aria-expanded={false}
+                  aria-controls={`journey-copy-${index}`}
+                  onClick={() => readMore(index)}
+                  className={`${INTER} block w-fit md:hidden p-0 text-[14px] leading-[17px] text-[#E6007E] underline underline-offset-[3px] cursor-pointer hover:text-[#EC008C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
+                >
+                  Read more
+                </button>
+              )}
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

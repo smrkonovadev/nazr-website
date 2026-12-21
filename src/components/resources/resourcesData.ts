@@ -47,7 +47,7 @@ export const categorySlug = (topic: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** Only Business articles sit behind the "Get Business Resources" form; every other category opens directly. */
+/** Only Business articles sit behind the "Get your safety resources" form; every other category opens directly. */
 export const GATED_CATEGORY = "business";
 export const isGated = (topic: string) => categorySlug(topic) === GATED_CATEGORY;
 
@@ -96,7 +96,7 @@ export const GUIDES: Guide[] = [
   },
 ];
 
-// "Resource of interest" options in the "Get Business Resources" pop-up (ResourceAccessForm), which opens from
+// "Resource of interest" options in the "Get your safety resources" pop-up (ResourceAccessForm), which opens from
 // an article's "Read more". These are the Figma placeholders without their brackets: swap in the real material
 // names once they are approved. Requests go to origin@nazrco.in through /api/resources-request (QA-09).
 export const ORG_RESOURCES: string[] = ["Campus safety material", "Workplace awareness material", "Institution guide"];

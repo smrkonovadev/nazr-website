@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ANTON, INTER } from "@/components/home/shared";
+import { travelMs, useRouteTravel } from "./useRouteTravel";
 
 // Figma WebReDesign "AppPage - Desktop" (986:42822), Follow her day from y 2972, and its four timeline
 // states (nodes 295:3489 to 295:3492). The section runs from the end of Shield Mode (Figma y 2972.5) to the bottom of the tabs,
@@ -13,8 +14,7 @@ import { ANTON, INTER } from "@/components/home/shared";
 // section to the dark one, as in the Figma states.
 //
 // Mobile follows "Section / Follow Her Day" on "AppPage - Mobile" (986:43798): a rounded card with the
-// heading, the same map squeezed to 321 x 240, the stop card and a 2 x 2 grid of
-// times (426:14110). Map positions are percentages of the desktop map, so one map serves both sizes.
+// heading, its own simpler 321 x 240 map (MobileMap), the stop card and a 2 x 2 grid of times (426:14110).
 
 
 type Stop = {
@@ -48,7 +48,7 @@ const STOPS: Stop[] = [
     tag: "SOS",
     text: "Packed train, hands full? Press volume 3 times and your Trusted Circle gets an SOS with your live location.",
     short: "Hands full? Press volume 3× to send an SOS.",
-    photo: "/images/app-new/follow/follow1.png",
+    photo: "/images/app-new/follow/station.webp",
     alt: "Woman walking along a station platform beside a local train",
     avatar: "/images/app-new/follow/avatar-0845.jpg",
     x: 150.2,
@@ -63,9 +63,9 @@ const STOPS: Stop[] = [
     place: "Café",
     title: "MEETING SOMEONE NEW",
     tag: "TRUSTED CIRCLE",
-    text: "Share your live location with up to five people. They need the app to follow along.",
+    text: "Share your live location with up to five people. They don’t need the app to follow along.",
     short: "Share your live location with up to five people.",
-    photo: "/images/app-new/follow/follow2.png",
+    photo: "/images/app-new/follow/cafe.webp",
     alt: "Woman smiling at a café table beside her laptop and a cup of coffee",
     avatar: "/images/app-new/follow/avatar-1330.jpg",
     x: 477.2,
@@ -82,11 +82,11 @@ const STOPS: Stop[] = [
     tag: "HELPLINE DIRECTORY",
     text: "See the closest right numbers and call in one tap.",
     short: "See the closest right numbers and call in one tap.",
-    photo: "/images/app-new/follow/follow3.png",
+    photo: "/images/app-new/follow/new-town.webp",
     alt: "Woman with a backpack holding her phone on a hillside street by the sea",
     avatar: "/images/app-new/follow/avatar-1700.jpg",
-    x: 807.7,
-    y: 409.4,
+    x: 806.2,
+    y: 394.3,
     at: 0.6614,
     cardX: 510.8,
     cardY: 183.75,
@@ -99,7 +99,7 @@ const STOPS: Stop[] = [
     tag: "SHIELD MODE",
     text: "Set your destination and check in along the way. Miss one and your circle is alerted.",
     short: "Set a destination and check in. Miss one and your circle is alerted.",
-    photo: "/images/app-new/follow/follow4.png",
+    photo: "/images/app-new/follow/night-out.webp",
     alt: "Woman out with friends on a lit-up street at night",
     avatar: "/images/app-new/follow/avatar-2340.jpg",
     x: 1104.2,
@@ -141,8 +141,83 @@ const MAP_ROADS_H = [
 
 const FADE_MS = 200;
 
-/** Travel time between two points on the route, shared by the avatar and the card. */
-const travelMs = (from: number, to: number) => Math.round(Math.min(1400, 500 + Math.abs(to - from) * 1000));
+// ---------- Mobile map (321 x 240): plain blocks with 4px streets, 26px pins and 22px labels ----------
+const M_W = 321;
+const M_H = 240;
+/** Pins sit where Figma has them; the curve between them is drawn to fit. */
+const M_ROUTE = "M29 185C62 185 78 69.7 120 69.7S166 155.3 208 155.3S248 44.7 288 44.7";
+/** Per stop: pin centre, how far along the route it is, and the label's centre x and top. */
+const M_STOPS = [
+  { x: 29, y: 185, at: 0, labelX: 48.5, labelY: 209 },
+  { x: 120, y: 69.7, at: 0.3589, labelX: 118, labelY: 24.9 },
+  { x: 208, y: 155.3, at: 0.6613, labelX: 208.5, labelY: 177 },
+  { x: 288, y: 44.7, at: 1, labelX: 278.5, labelY: 8.9 },
+];
+const M_BLOCKS = [0, 1, 2, 3, 4, 5].flatMap((c) => [0, 1, 2, 3, 4].map((r) => [-12 + c * 66, -1 + r * 51.77]));
+
+function MobileMap({ active, dark, go }: { active: number; dark: boolean; go: (i: number) => void }) {
+  const { pathRef, avatarRef } = useRouteTravel(M_STOPS[active].at, M_W, M_H);
+  const px = (x: number) => `${(x / M_W) * 100}%`;
+  const py = (y: number) => `${(y / M_H) * 100}%`;
+  return (
+    <div
+      className={`relative w-full h-[240px] shrink-0 overflow-hidden rounded-[12px] transition-colors duration-500 md:hidden ${
+        dark ? "bg-[#333333]" : "bg-[#E8E8E8]"
+      }`}
+    >
+      <svg aria-hidden="true" viewBox={`0 0 ${M_W} ${M_H}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+        {M_BLOCKS.map(([x, y]) => (
+          <rect key={`${x} ${y}`} x={x} y={y} width="62" height="47.8" className={`transition-colors duration-500 ${dark ? "fill-[#1E1E1E]" : "fill-[#F5F5F5]"}`} />
+        ))}
+        <path ref={pathRef} d={M_ROUTE} fill="none" stroke="#E6007E" strokeWidth="3" strokeDasharray="7 6" />
+      </svg>
+
+      {STOPS.map((s, i) => {
+        const m = M_STOPS[i];
+        const isActive = i === active;
+        return (
+          <button
+            key={s.time}
+            type="button"
+            onClick={() => go(i)}
+            tabIndex={isActive ? -1 : 0}
+            aria-hidden={isActive || undefined}
+            aria-label={`Stop ${i + 1}: ${s.place}, ${s.time}`}
+            className="absolute w-[26px] h-[26px] -translate-x-1/2 -translate-y-1/2"
+            style={{ left: px(m.x), top: py(m.y) }}
+          >
+            <span
+              className={`${INTER} flex w-full h-full items-center justify-center rounded-full text-[12px] leading-[15px] font-bold transition-[color,background-color,opacity] duration-300 ${
+                i < active ? "bg-[#E6007E] text-white" : dark ? "bg-white text-[#111111]" : "bg-[#111111] text-white"
+              } ${isActive ? "opacity-0" : "opacity-100"}`}
+            >
+              {i + 1}
+            </span>
+            {/* The last label sits right on its pin, so it lifts clear of the larger avatar. */}
+            <span
+              className={`${INTER} absolute flex h-[22px] -translate-x-1/2 items-center rounded-full px-[10px] text-[12px] leading-[15px] whitespace-nowrap transition-colors duration-500 ${
+                dark ? "bg-[#111111] text-white" : "bg-white text-[#111111]"
+              }`}
+              style={{ left: 13 + m.labelX - m.x, top: 13 + m.labelY - m.y - (isActive && i === 3 ? 7 : 0) }}
+            >
+              {s.place}
+            </span>
+          </button>
+        );
+      })}
+
+      <span ref={avatarRef} aria-hidden="true" className="absolute pointer-events-none" style={{ left: px(M_STOPS[0].x), top: py(M_STOPS[0].y) }}>
+        <span
+          className={`absolute -left-[21px] -top-[21px] flex w-[42px] h-[42px] items-center justify-center rounded-full border-2 border-[#E6007E] ${
+            dark ? "bg-[#252525]" : "bg-white"
+          }`}
+        >
+          <Image src={STOPS[active].avatar} alt="" width={30} height={30} className="w-[30px] h-[30px] rounded-full object-cover" />
+        </span>
+      </span>
+    </div>
+  );
+}
 
 function StopCard({ stop, dark, visible, className, style }: { stop: Stop; dark: boolean; visible: boolean; className: string; style?: CSSProperties }) {
   return (
@@ -159,7 +234,7 @@ function StopCard({ stop, dark, visible, className, style }: { stop: Stop; dark:
           height={172}
           className="ml-[3.19px] w-[269.8px] h-[172.42px] max-w-none rounded-[9.58px] object-cover"
         />
-        <p className="m-0 mt-[9.58px] flex items-baseline gap-[6px] whitespace-nowrap">
+        <p className="m-0 mt-[9.58px] flex items-center gap-[6px] whitespace-nowrap">
           <span className={`${ANTON} text-[33.53px] leading-[40px] text-[#E6007E]`}>{stop.time}</span>
           <span className={`text-[12.77px] font-semibold transition-colors duration-500 ${dark ? "text-[#BDBDBD]" : "text-white"}`}>{stop.place}</span>
         </p>
@@ -203,9 +278,7 @@ export function AppFollowHerDay() {
   const [travel, setTravel] = useState(900);
   // The card content swaps while it is faded out, half-way into the slide.
   const [shown, setShown] = useState(0);
-  const pathRef = useRef<SVGPathElement>(null);
-  const avatarRef = useRef<HTMLSpanElement>(null);
-  const progress = useRef(0);
+  const { pathRef, avatarRef } = useRouteTravel(STOPS[active].at, MAP_W, MAP_H);
 
   const dark = active >= 2;
   const stop = STOPS[active];
@@ -222,44 +295,6 @@ export function AppFollowHerDay() {
     const timer = setTimeout(() => setShown(active), FADE_MS);
     return () => clearTimeout(timer);
   }, [active, shown]);
-
-  // Move the avatar along the route to the active stop.
-  useEffect(() => {
-    const path = pathRef.current;
-    const avatar = avatarRef.current;
-    if (!path || !avatar) return;
-    let total = 0;
-    try {
-      total = path.getTotalLength();
-    } catch {
-      return;
-    }
-    if (!total) return;
-    const place = (f: number) => {
-      const p = path.getPointAtLength(f * total);
-      avatar.style.left = pctX(p.x);
-      avatar.style.top = pctY(p.y);
-    };
-    const from = progress.current;
-    const to = STOPS[active].at;
-    if (from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      progress.current = to;
-      place(to);
-      return;
-    }
-    const duration = travelMs(from, to);
-    const start = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      progress.current = from + (to - from) * eased;
-      place(progress.current);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active]);
 
   return (
     <section
@@ -293,9 +328,11 @@ export function AppFollowHerDay() {
         <span className="md:hidden">Tap a time to see how Nazr fits in.</span>
       </p>
 
-      {/* ---------- Map: 321 x 240 on mobile, 1259.6 x 600.3 on desktop, as in the Figma. ---------- */}
+      <MobileMap active={active} dark={dark} go={go} />
+
+      {/* ---------- Desktop map: 1259.6 x 600.3, as in the Figma. ---------- */}
       <div
-        className={`relative w-full h-[240px] shrink-0 overflow-hidden rounded-[12px] transition-colors duration-500 md:absolute md:left-[90.6px] md:top-[209px] md:w-[1259.6px] md:h-[600.27px] md:rounded-[18px] ${
+        className={`max-md:hidden overflow-hidden transition-colors duration-500 md:absolute md:left-[90.6px] md:top-[209px] md:w-[1259.6px] md:h-[600.27px] md:rounded-[18px] ${
           dark ? "bg-[#1E1E1E]" : "bg-[#E8E8E8]"
         }`}
       >
@@ -304,15 +341,14 @@ export function AppFollowHerDay() {
           className={`absolute top-0 transition-colors duration-500 ${dark ? "bg-[#1A1A1A]" : "bg-[#DDE1E8]"}`}
           style={{ left: pctX(705.63), width: pctX(553.97), height: pctY(108.56) }}
         />
-        {/* Not on the mobile map in Figma. */}
         <span
           aria-hidden="true"
-          className={`max-md:hidden absolute rounded-[6.39px] transition-colors duration-500 ${dark ? "bg-[#2A2A2A]" : "bg-[#D7D7D7]"}`}
+          className={`absolute rounded-[6.39px] transition-colors duration-500 ${dark ? "bg-[#2A2A2A]" : "bg-[#D7D7D7]"}`}
           style={{ left: pctX(264), top: pctY(432.9), width: pctX(212), height: pctY(116.6) }}
         />
         <span
           aria-hidden="true"
-          className={`absolute rounded-[2px] transition-colors duration-500 md:rounded-[6.39px] ${dark ? "bg-[#2A2A2A]" : "bg-[#D7D7D7]"}`}
+          className={`absolute rounded-[6.39px] transition-colors duration-500 ${dark ? "bg-[#2A2A2A]" : "bg-[#D7D7D7]"}`}
           style={{ left: pctX(870.07), top: pctY(250.64), width: pctX(175.61), height: pctY(110.16) }}
         />
         {MAP_ROADS_V.map(([x, w]) => (
@@ -341,7 +377,6 @@ export function AppFollowHerDay() {
             strokeWidth="4.79"
             strokeDasharray="6.4 9.6"
             strokeLinecap="round"
-            className="max-md:[vector-effect:non-scaling-stroke] max-md:[stroke-width:1.8px] max-md:[stroke-dasharray:3_4]"
           />
         </svg>
 
@@ -356,20 +391,20 @@ export function AppFollowHerDay() {
               tabIndex={isActive ? -1 : 0}
               aria-hidden={isActive || undefined}
               aria-label={`Stop ${i + 1}: ${s.place}, ${s.time}`}
-              className={`group absolute flex flex-col items-center gap-[3px] -translate-x-1/2 -translate-y-2 transition-opacity duration-300 md:gap-[8px] md:-translate-y-[14.37px] ${
+              className={`group absolute flex flex-col items-center gap-[8px] -translate-x-1/2 -translate-y-[14.37px] transition-opacity duration-300 ${
                 isActive ? "opacity-0 pointer-events-none" : "opacity-100"
               }`}
               style={{ left: pctX(s.x), top: pctY(s.y) }}
             >
               <span
-                className={`${INTER} flex items-center justify-center w-4 h-4 rounded-full text-[9px] font-bold transition-colors duration-500 group-hover:bg-[#E6007E] group-hover:text-white md:w-[28.74px] md:h-[28.74px] md:text-[14.37px] ${
+                className={`${INTER} flex items-center justify-center w-[28.74px] h-[28.74px] rounded-full text-[14.37px] font-bold transition-colors duration-500 group-hover:bg-[#E6007E] group-hover:text-white ${
                   visited ? "bg-[#EC008C] text-white" : dark ? "bg-white text-[#111111]" : "bg-[#111111] text-white"
                 }`}
               >
                 {i + 1}
               </span>
               <span
-                className={`${INTER} flex items-center h-[14px] rounded-[7px] px-[6px] text-[8px] whitespace-nowrap transition-colors duration-500 md:h-[22.35px] md:rounded-[11.18px] md:px-[10px] md:text-[11.97px] ${
+                className={`${INTER} flex items-center h-[22.35px] rounded-[11.18px] px-[10px] text-[11.97px] whitespace-nowrap transition-colors duration-500 ${
                   dark ? "bg-[#111111] text-white font-semibold" : "bg-white text-[#111111] font-medium"
                 }`}
               >
@@ -383,7 +418,7 @@ export function AppFollowHerDay() {
           stop={STOPS[shown]}
           dark={dark}
           visible={visible}
-          className="max-md:hidden absolute transition-[left,top] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+          className="absolute transition-[left,top] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
           style={{ left: pctX(stop.cardX), top: pctY(stop.cardY), transitionDuration: `${travel}ms` }}
         />
 
@@ -398,20 +433,20 @@ export function AppFollowHerDay() {
           <img
             src={dark ? "/images/app-new/follow/halo-dark.svg" : "/images/app-new/follow/halo-light.svg"}
             alt=""
-            className="absolute -left-[19px] -top-[19px] w-[38px] h-[38px] max-w-none md:-left-[37px] md:-top-[37px] md:w-[74px] md:h-[74px]"
+            className="absolute -left-[43px] -top-[43px] w-[86px] h-[86px] max-w-none"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={dark ? "/images/app-new/follow/ring-dark.svg" : "/images/app-new/follow/ring-light.svg"}
             alt=""
-            className="absolute -left-[15px] -top-[15px] w-[30px] h-[30px] max-w-none md:-left-[29px] md:-top-[29px] md:w-[58px] md:h-[58px]"
+            className="absolute -left-[33.5px] -top-[33.5px] w-[67px] h-[67px] max-w-none"
           />
           <Image
             src={stop.avatar}
             alt=""
             width={54}
             height={54}
-            className="absolute -left-3 -top-3 w-6 h-6 max-w-none rounded-full object-cover md:-left-[23px] md:-top-[23px] md:w-[46px] md:h-[46px]"
+            className="absolute -left-[27px] -top-[27px] w-[54px] h-[54px] max-w-none rounded-full object-cover"
           />
         </span>
       </div>

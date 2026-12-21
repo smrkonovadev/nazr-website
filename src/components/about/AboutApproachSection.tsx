@@ -11,6 +11,7 @@ interface ApproachCard {
   image: string;
   alt: string;
   imageObjectClass?: string;
+  highlighted?: boolean;
 }
 
 const APPROACH_CARDS: ApproachCard[] = [
@@ -21,9 +22,9 @@ const APPROACH_CARDS: ApproachCard[] = [
       "Everyday safety tools designed with convenience and accessibility in mind.",
     linkLabel: "Go to Shop",
     href: "/shop",
-    image: "/images/About/nazr-360.jpg",
+    image: "/images/About/mobile/practical-products.webp",
     alt: "On Me safety spray and Sip Check drink cover kit",
-    imageObjectClass: "object-cover",
+    imageObjectClass: "object-cover max-md:object-[50%_55%]",
   },
   {
     number: "02",
@@ -31,7 +32,8 @@ const APPROACH_CARDS: ApproachCard[] = [
     description: "Digital safety support through the NAZR app.",
     linkLabel: "Go to The App",
     href: "/nazrapp",
-    image: "/images/About/Vector (3).png",
+    highlighted: true,
+    image: "/images/About/mobile/technology.webp",
     alt: "Hand holding smartphone running the NAZR SOS and Shield Mode app",
     imageObjectClass: "object-cover",
   },
@@ -42,9 +44,9 @@ const APPROACH_CARDS: ApproachCard[] = [
       "Encouraging conversations and education around personal safety.",
     linkLabel: "Go to Community",
     href: "/#community",
-    image: "/images/About/Media_ Workshop or campaign photo.png",
+    image: "/images/About/approach-awareness.webp",
     alt: "Women engaging with a NAZR community awareness wall",
-    imageObjectClass: "object-cover",
+    imageObjectClass: "object-cover max-md:object-[50%_64%]",
   },
   {
     number: "04",
@@ -52,9 +54,9 @@ const APPROACH_CARDS: ApproachCard[] = [
     description: "Making personal safety part of everyday routines.",
     linkLabel: "Go to Shop",
     href: "/shop",
-    image: "/images/About/on-me-on-bag.jpg",
+    image: "/images/About/approach-everyday.webp",
     alt: "On Me safety spray clipped onto a black everyday tote bag",
-    imageObjectClass: "object-cover",
+    imageObjectClass: "object-cover max-md:object-[50%_65%]",
   },
 ];
 
@@ -62,12 +64,12 @@ export function AboutApproachSection() {
   return (
     <section
       aria-labelledby="nazr-approach-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:pt-[120px] md:pb-[173px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-start gap-[16px] opacity-100">
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-center text-center md:items-start md:text-left gap-[14px] md:gap-[20px] opacity-100">
         <p
-          className={`translate-y-0 md:translate-y-[4.3px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           THE NAZR APPROACH
@@ -75,7 +77,7 @@ export function AboutApproachSection() {
 
         <h2
           id="nazr-approach-heading"
-          className={`md:-mb-[18.1px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[70px]`}
+          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[70px]`}
         >
           MORE THAN JUST
           <br className="md:hidden" />{" "}
@@ -87,14 +89,16 @@ export function AboutApproachSection() {
       </div>
 
       {/* ---------- 4 Approach Cards ---------- */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:gap-[24px] opacity-100">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-[14px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:gap-[24px] opacity-100">
         {APPROACH_CARDS.map((card) => (
           <article
             key={card.number}
-            className="w-full min-h-[480px] pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-none border-0 md:p-0 md:pb-4 md:rounded-none md:min-h-0 md:border md:border-[#111111] bg-white flex flex-col gap-[12px] opacity-100 overflow-hidden"
+            className={`w-full pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-[16px] border md:p-[16px] md:rounded-[20px] md:h-[530px] md:bg-transparent bg-white flex flex-col gap-[16px] opacity-100 overflow-hidden ${
+              card.highlighted ? "border-[#BDBDBD] md:border-[#E6007E]" : "border-[#BDBDBD]"
+            }`}
           >
             {/* Card Image */}
-            <div className="relative w-full h-[280px] rounded-none p-0 md:h-[clamp(220px,40vh,360px)] md:rounded-none md:p-0 gap-[10px] overflow-hidden shrink-0 bg-white opacity-100">
+            <div className="relative w-full h-[280px] rounded-[12px] p-0 md:h-[274px] md:rounded-[20px] md:p-0 gap-[10px] overflow-hidden shrink-0 bg-white opacity-100">
               <Image
                 src={card.image}
                 alt={card.alt}
@@ -105,8 +109,8 @@ export function AboutApproachSection() {
             </div>
 
             {/* Card Copy */}
-            <div className="flex-1 px-0 md:px-5 flex flex-col">
-              <div className="flex flex-col gap-[8px] md:gap-0">
+            <div className="flex-1 px-0 flex flex-col gap-[16px] md:gap-0">
+              <div className="flex flex-col gap-[8px] md:gap-[16px]">
                 <span
                   className={`${ANTON} font-normal text-[28px] leading-[1] md:text-[48px] md:leading-[0.92] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
                 >
@@ -114,13 +118,13 @@ export function AboutApproachSection() {
                 </span>
 
                 <h3
-                  className={`${ANTON} m-0 md:mt-2.5 font-normal text-[24px] leading-[1.1] md:text-[30px] md:leading-[1] tracking-[0] uppercase text-[#111111]`}
+                  className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] md:text-[30px] md:leading-[1] tracking-[0] uppercase text-[#111111]`}
                 >
                   {card.title}
                 </h3>
 
                 <p
-                  className={`${INTER} m-0 md:mt-2 font-normal text-[14px] leading-[1.6] md:leading-[1.55] tracking-[0] text-[#111111A3] md:text-[#5C5C5C]`}
+                  className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] md:leading-[1.55] tracking-[0] max-md:leading-[22px] text-[#111111A3] md:text-[#5C5C5C] ${card.number === "01" ? "max-md:tracking-[-0.01em]" : ""}`}
                 >
                   {card.description}
                 </p>
@@ -128,10 +132,10 @@ export function AboutApproachSection() {
 
               <Link
                 href={card.href}
-                className={`${INTER} mt-auto pt-3 md:pt-4 inline-flex items-center gap-2 font-semibold text-[15px] leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C] hover:opacity-80 transition-opacity w-fit`}
+                className={`${INTER} mt-auto inline-flex items-center gap-2 font-semibold text-[15px] leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C] hover:opacity-80 transition-opacity w-fit`}
               >
                 <span>{card.linkLabel}</span>
-                <SmallArrow strokeWidth={2} className="btn-arrow w-[12px] h-[10px] shrink-0" />
+                <SmallArrow strokeWidth={2} className="btn-arrow btn-arrow-desktop-on max-md:!max-w-none max-md:!mx-[2px] max-md:!opacity-100 max-md:![transform:none] md:mx-[3px] w-[12px] h-[10px] shrink-0" />
               </Link>
             </div>
           </article>

@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  experimental: {
+    // A corrupted on-disk dev cache made Turbopack spawn 150+ Node workers and exhaust RAM and disk.
+    turbopackFileSystemCacheForDev: false,
+  },
   async redirects() {
     return [
       {

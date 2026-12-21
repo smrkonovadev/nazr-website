@@ -90,14 +90,15 @@ export function BusinessHowItWorksSection() {
   }, []);
 
   return (
+    // Figma: desktop "07 How It Works" 986:46079; mobile "06 Process & Tiers" 986:45323.
     <section
       aria-labelledby="how-it-works-heading"
-      className="w-full bg-white text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-white text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:pt-[120px] md:pb-[152px] md:gap-14"
     >
-      {/* ---------- Header ---------- */}
-      <div className="flex flex-col items-start text-left md:items-center md:text-center gap-[16px] md:gap-3 md:w-[1200px]">
+      {/* ---------- Header (986:46080 / 986:45324) ---------- */}
+      <div className="flex flex-col items-center text-center gap-[16px] md:gap-5 md:w-[1200px]">
         <p
-          className={`translate-y-[16.6px] md:translate-y-[17.3px] ${INTER} m-0 mb-4 flex items-center md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           HOW IT WORKS
@@ -105,7 +106,7 @@ export function BusinessHowItWorksSection() {
 
         <h2
           id="how-it-works-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
         >
           YOUR PLAN, BUILT WITH YOU.
         </h2>
@@ -117,31 +118,31 @@ export function BusinessHowItWorksSection() {
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#4A4A4A]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] whitespace-nowrap`}
         >
           Every partnership starts with a conversation. We listen first, then build a
           plan around you.
         </p>
       </div>
 
-      {/* ---------- 5-Step Process Row ---------- */}
+      {/* ---------- 5-Step Process Row (986:46084 / 986:45330) ---------- */}
       <div className="relative w-full md:w-[1200px]">
         <ol
           role="list"
-          className="list-none m-0 p-0 flex flex-col gap-[16px] md:grid md:grid-cols-5 md:gap-6"
+          className="list-none m-0 p-0 flex flex-col gap-[16px] md:grid md:grid-cols-5 md:gap-[50px]"
         >
           {STEPS.map((step, index) => {
             const isActive = index === activeStep;
             return (
               <li
                 key={step.number}
-                className="relative flex flex-row items-center md:flex-col md:items-center text-left md:text-center gap-[14px] md:gap-0"
+                className="relative flex flex-row items-start md:flex-col md:items-center text-left md:text-center gap-[14px] md:gap-0"
               >
                 {/* Desktop horizontal connector line between step circles */}
                 {index < STEPS.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="hidden md:block absolute top-[22px] left-[calc(50%+44px)] w-[calc(100%-64px)] h-px bg-[#D9D9D9]"
+                    className="hidden md:block absolute top-[24px] left-full w-[50px] h-px bg-[#BDBDBD]"
                   />
                 )}
 
@@ -149,7 +150,7 @@ export function BusinessHowItWorksSection() {
                   type="button"
                   onClick={() => setActiveStep(index)}
                   aria-current={isActive ? "step" : undefined}
-                  className={`${INTER} md:font-[family-name:var(--font-anton)] relative z-10 inline-flex items-center justify-center w-[36px] h-[36px] rounded-[18px] bg-[#E6007E] font-semibold md:font-normal text-[14px] md:text-[18px] md:w-[44px] md:h-[44px] md:rounded-full leading-none transition-all duration-500 cursor-pointer shrink-0 ${
+                  className={`${INTER} md:font-[family-name:var(--font-anton)] relative z-10 inline-flex items-center justify-center w-[36px] h-[36px] rounded-[18px] bg-[#E6007E] font-semibold md:font-normal text-[14px] md:text-[22px] md:w-[48px] md:h-[48px] md:rounded-full leading-none transition-all duration-500 cursor-pointer shrink-0 ${
                     isActive
                       ? "md:bg-[#EC008C] text-white md:scale-110 md:shadow-[0_0_0_5px_rgba(236,0,140,0.18)]"
                       : "md:bg-[#111111] text-white md:hover:bg-[#2a2a2a]"
@@ -158,15 +159,15 @@ export function BusinessHowItWorksSection() {
                   {step.number}
                 </button>
 
-                <div className="flex flex-col md:items-center min-w-0">
+                <div className="flex flex-col gap-[2px] md:gap-0 md:items-center min-w-0">
                   <span
-                    className={`${INTER} hidden md:inline mt-4 text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+                    className={`${INTER} hidden md:inline mt-7 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
                   >
                     {step.label}
                   </span>
 
                   <h3
-                    className={`${INTER} m-0 md:mt-1.5 font-semibold md:font-bold text-[15px] md:text-[16px] leading-[1.35] md:leading-[1.3] text-[#111111]`}
+                    className={`${INTER} m-0 md:mt-2.5 font-semibold text-[15px] md:text-[16px] leading-[1.35] md:leading-[1.4] md:whitespace-nowrap text-[#111111]`}
                   >
                     {step.title}
                   </h3>
@@ -178,7 +179,7 @@ export function BusinessHowItWorksSection() {
                   </p>
 
                   <p
-                    className={`${INTER} hidden md:block m-0 mt-2 font-normal text-[13px] leading-[1.55] text-[#666666] max-w-[210px]`}
+                    className={`${INTER} hidden md:block m-0 mt-2.5 ${step.number === "04" ? "px-2" : ""} font-normal text-[14px] leading-[1.55] text-[#5C5C5C]`}
                   >
                     {step.description}
                   </p>
@@ -189,27 +190,27 @@ export function BusinessHowItWorksSection() {
         </ol>
       </div>
 
-      {/* ---------- 3 Engagement Tier Cards ---------- */}
+      {/* ---------- 3 Engagement Tier Cards (986:46098 / 986:45361) ---------- */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[24px] w-full md:w-[1200px]">
         {TIERS.map((tier) => (
           <article
             key={tier.title}
-            className={`rounded-[14px] md:rounded-[20px] p-[20px] md:p-[32px] flex flex-col gap-[8px] md:gap-3 md:min-h-[268px] ${
+            className={`rounded-[14px] md:rounded-[20px] p-[20px] md:pt-[32px] md:px-[32px] md:pb-[36px] flex flex-col items-center text-center md:items-start md:text-left gap-[8px] md:gap-[14px] ${
               tier.featured
-                ? "min-h-[160px] md:min-h-[268px] bg-[#111111] text-white border-2 border-[#E6007E] md:border-0"
-                : "min-h-[120px] md:min-h-[268px] bg-[#F5F5F5] text-[#111111]"
+                ? "min-h-[160px] md:min-h-0 bg-[#111111] text-white border-2 border-[#E6007E] md:border-0"
+                : "min-h-[120px] md:min-h-0 bg-[#F5F5F5] text-[#111111]"
             }`}
           >
             {"badge" in tier && tier.badge && (
               <span
-                className={`${INTER} inline-flex items-center justify-center w-[139px] md:w-fit h-[28px] md:h-auto px-[12px] py-[6px] md:py-[5px] rounded-[999px] border border-[#E6007E] md:border-[#EC008C]/70 font-medium md:font-semibold text-[12px] md:text-[11px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
+                className={`${INTER} inline-flex items-center justify-center w-[139px] md:w-fit h-[28px] md:h-auto px-[12px] py-[6px] md:py-[5px] rounded-[999px] border border-[#E6007E] md:border-[#EC008C] font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
               >
                 {tier.badge}
               </span>
             )}
 
             <h3
-              className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] tracking-[0] uppercase ${
+              className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] md:text-[32px] md:leading-none tracking-[0] uppercase ${
                 tier.featured ? "text-white" : "text-[#111111]"
               }`}
             >
@@ -218,7 +219,7 @@ export function BusinessHowItWorksSection() {
             </h3>
 
             <p
-              className={`${INTER} m-0 font-semibold text-[14px] md:text-[13px] leading-[1.4] md:leading-[1.45] text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} m-0 font-semibold md:font-medium text-[14px] md:text-[16px] leading-[1.4] text-[#E6007E] md:text-[#EC008C]`}
             >
               <span className="md:hidden">{tier.mobileBestFor}</span>
               <span className="hidden md:inline">{tier.bestFor}</span>
@@ -228,7 +229,7 @@ export function BusinessHowItWorksSection() {
               className={`${INTER} m-0 font-normal text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] ${
                 tier.featured
                   ? "text-[#FFFFFFB8] md:text-[#BDBDBD]"
-                  : "text-[#111111A3] md:text-[#4A4A4A]"
+                  : "text-[#111111A3] md:text-[#5C5C5C]"
               }`}
             >
               <span className="md:hidden">{tier.mobileDescription}</span>
@@ -238,10 +239,10 @@ export function BusinessHowItWorksSection() {
         ))}
       </div>
 
-      {/* ---------- Bottom CTA ---------- */}
+      {/* ---------- Bottom CTA (986:46102 / 986:45376): 20px below the tiers on desktop ---------- */}
       <Link
         href="#book-a-demo"
-        className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
+        className={`${INTER} md:-mt-9 w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
       >
         <span>Book a Demo</span>
         <Image
@@ -249,7 +250,7 @@ export function BusinessHowItWorksSection() {
           alt=""
           width={16}
           height={16}
-          className="btn-arrow w-[16px] h-[16px] shrink-0"
+          className="w-[16px] h-[16px] shrink-0"
         />
       </Link>
     </section>

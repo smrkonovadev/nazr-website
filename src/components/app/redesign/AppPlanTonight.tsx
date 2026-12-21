@@ -69,11 +69,11 @@ export function AppPlanTonight() {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
       }}
       aria-labelledby="plan-tonight-heading"
-      className="relative mx-4 mb-4 rounded-[20px] bg-black text-white flex flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:gap-0 md:mx-0 md:mb-0 md:w-full md:rounded-none md:bg-[#252525] md:p-0 md:h-[649.25px]"
+      className="relative mx-4 mb-4 rounded-[20px] bg-black text-white flex flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:gap-0 md:mx-0 md:mb-0 md:w-full md:rounded-none md:bg-[#252525] md:p-0 md:h-[627px]"
     >
       <h2
         id="plan-tonight-heading"
-        className={`${ANTON} m-0 text-[40px] leading-[1.08] md:absolute md:left-[114px] md:top-[92px] md:text-[80px] md:leading-[93.64px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 text-center text-[40px] leading-[1.08] md:text-left md:absolute md:left-[114px] md:top-[92px] md:text-[80px] md:leading-[93.64px] md:whitespace-nowrap`}
       >
         WHAT&apos;S THE PLAN <br className="hidden md:block" />
         <span className="md:text-[#E6007E]">TONIGHT?</span>
@@ -106,15 +106,15 @@ export function AppPlanTonight() {
       {/* Height follows the copy: 191.45 for two lines, 162.3 for one (Figma 426:20197 / 426:20271). */}
       <div
         aria-live={autoplay ? "off" : "polite"}
-        className={`${INTER} rounded-[12px] bg-[#111111] p-4 md:rounded-[12.49px] md:absolute md:left-[114.45px] md:top-[376.65px] md:w-[657.57px] md:px-[27.05px] md:pt-[27.05px] md:pb-[25px]`}
+        className={`${INTER} rounded-[12px] bg-[#111111] p-4 max-md:text-center md:rounded-[12.49px] md:absolute md:left-[114.45px] md:top-[376.65px] md:w-[657.57px] md:px-[27.05px] md:pt-[27.05px] md:pb-[25px]`}
       >
-        <p className="m-0 text-[16px] font-bold leading-none tracking-normal text-white/72 md:text-[#BDBDBD]">
+        <p className="m-0 text-[12px] font-semibold tracking-[1px] leading-[1.45] text-white/72 md:text-[13.53px] md:leading-[16px] md:tracking-[0.08em] md:text-[#BDBDBD]">
           NAZR HAS YOU COVERED WITH
         </p>
         {/* key restarts the fade for each plan */}
         <div key={active} className="motion-safe:animate-plan-in">
           <h3 className={`${ANTON} m-0 mt-1 text-[24px] leading-[1.08] text-[#E6007E] md:mt-[4.81px] md:text-[45.78px] md:leading-[69px]`}>{plan.feature}</h3>
-          <p className="m-0 mt-1 text-[14px] leading-[1.45] font-medium md:-mt-[8.66px] md:text-[17.69px] md:leading-[29.13px]">
+          <p className="m-0 mt-1 text-[14px] leading-[1.45] font-medium md:font-normal md:-mt-[8.66px] md:text-[18px] md:leading-[29.13px]">
             {plan.short ? (
               <>
                 <span className="md:hidden">{plan.short}</span>
@@ -163,7 +163,7 @@ export function AppPlanTonight() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={APP_STORE_LABEL}
-          className="flex items-center justify-center w-full h-12 rounded-[4px] bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:text-[18.73px]"
+          className="flex items-center justify-center w-full h-12 rounded-full bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:text-[18.73px]"
         >
           App Store
         </a>
@@ -172,7 +172,7 @@ export function AppPlanTonight() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={PLAY_STORE_LABEL}
-          className="flex items-center justify-center w-full h-12 rounded-[4px] bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:text-[18.73px]"
+          className="flex items-center justify-center w-full h-12 rounded-full bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:text-[18.73px]"
         >
           Google Play
         </a>

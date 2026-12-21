@@ -1,32 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_URL, relatedPosts, type Block, type Post } from "../posts";
-import { ShareRail } from "./ShareRail";
+import { CoverShareButton, ShareRail } from "./ShareRail";
 import {
   ANTON,
+  ARROW_ON,
   Arrow,
   BUTTON_OUTLINE,
   BUTTON_PRIMARY,
   EYEBROW,
   INTER,
+  PILL,
   SECTION_TITLE,
   TAG_PILL,
   TEXT_LINK,
   TOPIC_PILL,
 } from "./articleUi";
 
-// Figma WebReDesign "BlogPage - Desktop" (494:6836, the md: classes) and "BlogPage - Mobile"
-// (494:6994, the base classes), between the site header and footer: 01 header and cover,
+// Figma WebReDesign "BlogPage - Desktop" (1022:49229, the md: classes) and "BlogPage - Mobile"
+// (1022:49466, the base classes), between the site header and footer: 01 header and cover,
 // 02 body with the share rail, 03 key takeaways, 04 related articles, 05 Explore NAZR and
 // 06 the final call to action.
 
-const BODY = `${INTER} m-0 text-[14px] leading-[1.6] text-[#111111e0] md:text-[18px] md:text-[#252525]`;
+const BODY = `${INTER} m-0 text-[14px] leading-[1.6] text-[#111111e0] md:text-[16px] md:text-[#252525]`;
 /** Secondary text: #111 at 64% on mobile. */
 const MUTED = "text-[#111111a3] md:text-[#5C5C5C]";
 
 /* ---------- 01 Blog Header (494:6840 / mobile 494:6995) ---------- */
 
-function ArticleHeader({ post }: { post: Post }) {
+function ArticleHeader({ post, basePath = "/blog" }: { post: Post; basePath?: string }) {
   return (
     <header className="flex w-full flex-col gap-6 bg-white px-4 pt-6 pb-8 md:gap-10 md:px-[120px] md:pt-12 md:pb-16">
       <div className="flex flex-col gap-4 md:w-[1040px] md:gap-6">
@@ -37,13 +39,13 @@ function ArticleHeader({ post }: { post: Post }) {
           <span aria-hidden="true">{"‹  "}</span>
           Back to Resources
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-center gap-3 md:justify-start">
           <span className={TOPIC_PILL}>{post.topic}</span>
           <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
         </div>
-        <h1 className={`${ANTON} m-0 text-[48px] leading-none uppercase text-[#111111] md:text-[80px] md:leading-[1.16]`}>{post.title}</h1>
-        <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.excerpt}</p>
-        <div className={`${INTER} flex flex-wrap items-center gap-2 text-[12px] ${MUTED} md:gap-3 md:text-[14px]`}>
+        <h1 className={`${ANTON} m-0 text-center text-[48px] leading-none uppercase text-[#111111] md:text-left md:text-[80px] md:leading-[1.16]`}>{post.title}</h1>
+        <p className={`${INTER} m-0 text-center text-[14px] leading-[1.6] ${MUTED} md:text-left md:text-[18px]`}>{post.excerpt}</p>
+        <div className={`${INTER} flex flex-wrap items-center justify-center gap-2 text-[12px] ${MUTED} md:justify-start md:gap-3 md:text-[14px]`}>
           <Image src="/images/blog/nazr-avatar.webp" alt="" width={40} height={40} className="size-8 shrink-0 rounded-full md:size-10" />
           <span className="leading-[1.4] font-medium text-[#111111]">By {post.author ?? "NAZR"}</span>
           {post.date && (
@@ -60,9 +62,17 @@ function ArticleHeader({ post }: { post: Post }) {
           <span className="leading-[1.55]">{post.readTime}</span>
         </div>
       </div>
-      {/* "Use existing blog cover": the post's own cover, cropped as the Figma slot (1200 x 540). */}
+      {/* 1200 x 540 on desktop, 361 x 240 with a share button on mobile. */}
       <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[540px] md:rounded-[24px]">
-        <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 768px) 1200px, 100vw" className="object-cover" />
+        <Image
+          src={post.cover ?? post.image}
+          alt={post.coverAlt ?? post.imageAlt}
+          fill
+          priority
+          sizes="(min-width: 768px) 1200px, 100vw"
+          className={`object-cover ${post.coverPosition ?? ""}`}
+        />
+        <CoverShareButton url={`${SITE_URL}${basePath}/${post.slug}`} title={post.title} />
       </div>
     </header>
   );
@@ -102,7 +112,7 @@ function ArticleBlock({ block }: { block: Block }) {
           <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[440px] md:rounded-[16px]">
             <Image src={block.src} alt={block.alt} fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
           </div>
-          {block.caption && <figcaption className={`${INTER} text-[12px] leading-[1.5] text-[#8A8A8A]`}>{block.caption}</figcaption>}
+          {block.caption && <figcaption className={`${INTER} text-[12px] leading-[1.5] text-[#1111117a] md:text-[#8A8A8A]`}>{block.caption}</figcaption>}
         </figure>
       );
     case "quote":
@@ -125,7 +135,7 @@ function ArticleBody({ post, basePath = "/blog" }: { post: Post; basePath?: stri
           ))}
           {post.tags && post.tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#8A8A8A]`}>Tags:</span>
+              <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#1111117a] md:text-[#8A8A8A]`}>Tags:</span>
               {/* contents so the tags wrap under the label, as one row */}
               <ul className="m-0 contents list-none p-0">
                 {post.tags.map((tag) => (
@@ -150,7 +160,7 @@ function KeyTakeaways({ items }: { items: string[] }) {
   return (
     <section aria-labelledby="takeaways-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
       <div className="flex flex-col gap-4 rounded-[16px] bg-[#111111] px-5 py-8 md:w-[960px] md:gap-7 md:rounded-[24px] md:px-14 md:py-12">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:gap-7">
           <p className={`${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
           <h2 id="takeaways-heading" className={`${SECTION_TITLE} text-white`}>
             The short version
@@ -160,10 +170,10 @@ function KeyTakeaways({ items }: { items: string[] }) {
           {items.map((item, i) => (
             <li
               key={item}
-              className="flex items-start gap-4 border-t border-[#ffffff1f] pt-[14px] pb-4 last:pb-0 md:items-center md:gap-6 md:border-[#252525] md:pt-4 md:pb-0"
+              className="flex items-start gap-4 border-t border-[#ffffff1f] pt-[14px] pb-4 last:pb-0 md:items-center md:gap-[18px] md:border-[#252525] md:pt-4 md:pb-0"
             >
-              {/* Anton 24 on mobile, Anton 32 on desktop */}
-              <span className={`${ANTON} shrink-0 text-[24px] leading-none text-[#E6007E] md:font-[family-name:var(--font-anton)] md:text-[32px]`}>
+              {/* Fixed width on desktop so the four lines start together. */}
+              <span className={`${ANTON} shrink-0 text-[24px] leading-none text-[#E6007E] md:w-[32px] md:text-[32px]`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className={`${INTER} min-w-0 flex-1 text-[14px] leading-[1.6] text-white md:text-[18px]`}>{item}</span>
@@ -179,8 +189,8 @@ function KeyTakeaways({ items }: { items: string[] }) {
 
 function RelatedCard({ post, basePath = "/blog" }: { post: Post; basePath?: string }) {
   return (
-    <Link href={`${basePath}/${post.slug}`} className="group flex flex-col gap-3 md:gap-4">
-      <div className="relative h-[200px] w-full overflow-hidden rounded-[12px] bg-[#E2E2E2] md:h-[260px] md:rounded-[16px]">
+    <Link href={`${basePath}/${post.slug}`} className="group flex flex-col gap-3 md:h-full md:gap-4">
+      <div className="relative h-[200px] shrink-0 w-full overflow-hidden rounded-[12px] bg-[#E2E2E2] md:h-[260px] md:rounded-[16px]">
         <Image
           src={post.thumb ?? post.image}
           alt=""
@@ -195,9 +205,10 @@ function RelatedCard({ post, basePath = "/blog" }: { post: Post; basePath?: stri
       </div>
       <h3 className={`${ANTON} m-0 text-[24px] leading-[1.07] uppercase text-[#111111] md:text-[32px] md:leading-none`}>{post.shortTitle}</h3>
       <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.summary}</p>
-      <span className={TEXT_LINK}>
+      {/* md:mt-auto: the links share one line across the row, however long each title and summary is. */}
+      <span className={`${TEXT_LINK} max-md:!gap-1 md:mt-auto`}>
         Read More
-        <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+        <Arrow className={ARROW_ON} />
       </span>
     </Link>
   );
@@ -207,18 +218,18 @@ function RelatedArticles({ posts, basePath = "/blog" }: { posts: Post[]; basePat
   return (
     <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-3 md:gap-4">
-          <p className={`-translate-y-[4.4px] md:translate-y-0 ${EYEBROW} text-[#E6007E]`}>Related articles</p>
+        <div className="flex flex-col gap-3">
+          <p className={`${EYEBROW} text-[#E6007E]`}>Related articles</p>
           <h2 id="related-heading" className={`${SECTION_TITLE} text-[#111111]`}>
             Keep reading
           </h2>
         </div>
-        <Link href="/resources" className={`${TEXT_LINK} group self-start md:self-auto`}>
+        <Link href="/resources" className={`${TEXT_LINK} group self-start max-md:!gap-1 md:self-auto`}>
           View all articles
-          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+          <Arrow className={ARROW_ON} />
         </Link>
       </div>
-      <ul className="m-0 flex list-none flex-col gap-[14px] p-0 md:flex-row md:items-start md:gap-8">
+      <ul className="m-0 flex list-none flex-col gap-[14px] p-0 md:flex-row md:items-stretch md:gap-8">
         {posts.map((p) => (
           <li key={p.slug} className="min-w-0 border-b border-[#E2E2E2] pb-5 last:border-0 last:pb-0 md:flex-1 md:border-0 md:pb-0">
             <RelatedCard post={p} basePath={basePath} />
@@ -258,8 +269,8 @@ const PRODUCTS = [
 function ExploreNazr() {
   return (
     <section aria-labelledby="explore-heading" className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 py-12 md:gap-12 md:bg-white md:px-[120px] md:py-24">
-      <div className="flex flex-col gap-3 md:gap-4">
-        <p className={`-translate-y-[4.4px] md:translate-y-0 ${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
+      <div className="flex flex-col gap-3 text-center md:text-left">
+        <p className={`${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
         <h2 id="explore-heading" className={`${SECTION_TITLE} text-[#111111]`}>
           Prepared never looked so good
         </h2>
@@ -285,13 +296,13 @@ function ExploreNazr() {
         ))}
       </ul>
       <div className="flex flex-col gap-3 md:flex-row md:gap-4">
-        <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
+        <Link href="/shop" className={`${BUTTON_PRIMARY} ${PILL} group max-md:!gap-[5px]`}>
           Explore Products
-          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+          <Arrow className={ARROW_ON} />
         </Link>
-        <Link href="/nazrapp" className={`${BUTTON_OUTLINE} group`}>
+        <Link href="/nazrapp" className={`${BUTTON_OUTLINE} ${PILL} group max-md:!gap-[5px]`}>
           Discover the NAZR App
-          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+          <Arrow className={ARROW_ON} />
         </Link>
       </div>
     </section>
@@ -306,13 +317,13 @@ function FinalCta() {
       <h2 id="final-cta-heading" className={`${ANTON} m-0 text-[40px] leading-none uppercase text-white md:text-[80px] md:leading-[0.92]`}>
         Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
       </h2>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.6] text-[#BDBDBD] md:text-[18px]`}>
+      <p className={`${INTER} m-0 text-[14px] leading-[1.6] text-[#ffffffb8] md:text-[18px] md:text-[#BDBDBD]`}>
         Explore more guides, research and everyday safety insights from NAZR.
       </p>
       {/* mt-6: the mobile design's 8px spacer element, plus the extra 16px gap it brings */}
-      <Link href="/resources" className={`${BUTTON_PRIMARY} group mt-6 md:mt-0`}>
+      <Link href="/resources" className={`${BUTTON_PRIMARY} ${PILL} group mt-6 max-md:!gap-[5px] md:mt-0`}>
         Explore More Resources
-        <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+        <Arrow className={ARROW_ON} />
       </Link>
     </section>
   );
@@ -322,7 +333,7 @@ export function BlogArticle({ post, basePath = "/blog" }: { post: Post; basePath
   return (
     <div className="flex w-full flex-col">
       <article className="flex w-full flex-col">
-        <ArticleHeader post={post} />
+        <ArticleHeader post={post} basePath={basePath} />
         <ArticleBody post={post} basePath={basePath} />
         {post.takeaways && post.takeaways.length > 0 && <KeyTakeaways items={post.takeaways} />}
       </article>

@@ -1,7 +1,8 @@
 import { INTER, Eyebrow } from "./ui";
+import { arrowMark, quoteMark } from "./fonts";
 import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Voice } from "./communityData";
 
-// Figma WebReDesign "15D_Voices of the Community – Alt 1: Featured Mosaic (dark)" (node 806:22744), 1440 x 1318.
+// Figma WebReDesign "15D_Voices of the Community – Alt 1: Featured Mosaic (dark)" (node 986:44708), 1440 x 1317.
 // md: values are Figma px on the 1440 canvas (the section sits in a DesktopScaler): 120px padding, 48px between rows.
 // Row 1: pink featured quote (2 parts) + milestone (1 part); row 2: three quote cards; then the full-width story.
 // Mobile follows "06 Voices of the Community" (Figma Nazr 2:4428) instead: a centred header over a full-bleed wall
@@ -9,7 +10,7 @@ import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Vo
 
 const ANTON = "font-[family-name:var(--font-anton)] font-normal";
 /** Card labels: 16px caps, pink; on desktop 1.2 line height with 14% tracking (Figma). Bold unless semibold. */
-const LABEL = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:leading-[1.2] md:tracking-[0.14em]`;
+const LABEL = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:leading-[19px] md:tracking-[0.14em]`;
 const CAPTION = `${INTER} m-0 text-[12px] leading-[1.5]`;
 
 type Review = { quote: string; name: string; bg?: string };
@@ -32,7 +33,7 @@ const DARK_REVIEWS: Review[] = [
 // One row: the strip starts off the left edge (Figma -103.89px light, -97.1px dark) and loops through two copies.
 function ReviewRow({ reviews, dark = false, reverse = false }: { reviews: Review[]; dark?: boolean; reverse?: boolean }) {
   return (
-    <div className="h-[40.672px] w-full overflow-hidden">
+    <div className={`w-full overflow-hidden ${dark ? "h-[40.672px]" : "h-[41px]"}`}>
       <div
         className={`flex w-max ${dark ? "ml-[-97.1px]" : "ml-[-103.89px]"} ${
           reverse ? "animate-marquee-reverse" : "animate-marquee"
@@ -74,7 +75,7 @@ function Person({ voice, featured = false }: { voice: Voice; featured?: boolean 
         {voice.initial}
       </span>
       <span className="flex flex-col gap-[2px]">
-        <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-white`}>{voice.name}</span>
+        <span className={`${INTER} text-[14px] leading-[20px] font-medium text-white`}>{voice.name}</span>
         <span className={`${CAPTION} ${featured ? "text-white" : "text-[#BDBDBD]"}`}>{voice.context}</span>
       </span>
     </figcaption>
@@ -89,7 +90,7 @@ export function CommunityStories() {
     >
       <header className="flex flex-col gap-4 max-md:items-center md:gap-5">
         <Eyebrow tone="voices" size="lg">Voices of the Community</Eyebrow>
-        <h2 id="community-stories-heading" className={`${ANTON} m-0 text-center text-[40px] leading-none text-white md:text-left md:text-[64px] md:leading-[1.1]`}>
+        <h2 id="community-stories-heading" className={`${ANTON} m-0 text-center text-[40px] leading-none text-white md:text-left md:text-[64px] md:leading-[70px]`}>
           EVERY VOICE HAS A STORY.
         </h2>
       </header>
@@ -111,18 +112,18 @@ export function CommunityStories() {
       <div className="flex flex-col gap-3 md:flex-row md:gap-6">
         <figure className="m-0 flex flex-col justify-between gap-8 rounded-[20px] bg-[#E6007E] p-6 md:flex-[2_1_0%] md:p-12">
           <blockquote className="m-0 flex flex-col gap-2">
-            <span aria-hidden="true" className={`${INTER} block text-[72px] leading-[48px] font-semibold text-white md:text-[96px] md:leading-[64px]`}>
+            <span aria-hidden="true" className={`${quoteMark.className} block text-[72px] leading-[48px] font-semibold text-white md:text-[96px] md:leading-[64px]`}>
               &ldquo;
             </span>
-            <p className={`${ANTON} m-0 text-[40px] leading-[1.1] uppercase text-white md:text-[64px]`}>{FEATURED_VOICE.quote}</p>
+            <p className={`${ANTON} m-0 text-[40px] leading-[1.1] uppercase text-white md:text-[64px] md:leading-[70px]`}>{FEATURED_VOICE.quote}</p>
           </blockquote>
           <Person voice={FEATURED_VOICE} featured />
         </figure>
 
         <div className="flex flex-col justify-between gap-4 rounded-[20px] bg-[#252525] p-6 md:flex-[1_1_0%] md:gap-0 md:p-10">
           <p className={`${LABEL} md:font-semibold`}>{VOICE_MILESTONE.label}</p>
-          <p className={`${ANTON} m-0 text-[96px] leading-[1.1] text-white md:text-[128px]`}>{VOICE_MILESTONE.figure}</p>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#BDBDBD]`}>{VOICE_MILESTONE.text}</p>
+          <p className={`${ANTON} m-0 text-[96px] leading-[1.1] text-white md:text-[128px] md:leading-[141px]`}>{VOICE_MILESTONE.figure}</p>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#BDBDBD] md:leading-[26px]`}>{VOICE_MILESTONE.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_MILESTONE.context}</p>
         </div>
       </div>
@@ -133,10 +134,10 @@ export function CommunityStories() {
           <li key={voice.quote} className="flex md:flex-1">
             <figure className="m-0 flex w-full flex-col gap-5 rounded-[20px] bg-[#252525] p-6 md:gap-6 md:p-8">
               <blockquote className="m-0 flex flex-col gap-2 md:h-[135px]">
-                <span aria-hidden="true" className={`${INTER} block text-[56px] leading-[40px] font-semibold text-[#E6007E]`}>
+                <span aria-hidden="true" className={`${quoteMark.className} block text-[56px] leading-[40px] font-semibold text-[#E6007E]`}>
                   &ldquo;
                 </span>
-                <p className={`${ANTON} m-0 text-[26px] leading-[1.1] uppercase text-white`}>{voice.quote}</p>
+                <p className={`${ANTON} m-0 text-[26px] leading-[29px] uppercase text-white`}>{voice.quote}</p>
               </blockquote>
               <Person voice={voice} />
             </figure>
@@ -149,12 +150,12 @@ export function CommunityStories() {
         <p className="m-0 flex shrink-0 items-center gap-3">
           <span className="sr-only">2 to 1</span>
           <span aria-hidden="true" className={`${ANTON} text-[72px] leading-[1.1] text-white md:text-[90px]`}>2</span>
-          <span aria-hidden="true" className={`${ANTON} text-[40px] leading-[1.1] text-[#E6007E] md:text-[51px]`}>&rarr;</span>
+          <span aria-hidden="true" className={`${arrowMark.className} text-[40px] leading-[1.1] text-[#E6007E] md:text-[51px]`}>&rarr;</span>
           <span aria-hidden="true" className={`${ANTON} text-[72px] leading-[1.1] text-[#E6007E] md:text-[90px]`}>1</span>
         </p>
         <div className="flex min-w-0 flex-col gap-3 md:flex-1">
           <p className={LABEL}>{VOICE_FOLLOW_UP.label}</p>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-white md:text-[18px]`}>{VOICE_FOLLOW_UP.text}</p>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-white md:text-[18px] md:leading-[29px]`}>{VOICE_FOLLOW_UP.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_FOLLOW_UP.context}</p>
         </div>
       </div>

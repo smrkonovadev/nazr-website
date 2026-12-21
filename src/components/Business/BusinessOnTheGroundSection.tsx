@@ -10,13 +10,15 @@ const COMMUNITY_CARDS = [
     description:
       "Interactive, game-based safety workshops run with college women's development cells.",
     mobileDescription: "Game-based sessions with college women's cells.",
-    image: "/images/Business/Image Placeholder-6.png",
+    image: "/images/Business/Image Placeholder-5.png",
     alt: "Students participating in an interactive NAZR campus safety workshop",
   },
   {
     badge: "FITNESS",
     title: "WOMEN'S FITNESS AND SELF-DEFENCE",
     mobileTitle: "FITNESS AND SELF-DEFENCE",
+    // Two-line title; Figma gives it a 40px line height (986:46103).
+    desktopLeading: "md:leading-[40px]",
     description:
       "Women-only pad-work, wellness and community sessions, run with MMA partners.",
     mobileDescription: "Women-only pad-work and wellness with MMA partners.",
@@ -37,19 +39,22 @@ const COMMUNITY_CARDS = [
 
 const GALLERY_IMAGES = [
   {
-    src: "/images/Business/Image Placeholder-5.png",
+    src: "/images/Business/Image Placeholder-6.png",
     alt: "Community leaders and organisers conversing in front of NAZR branding",
   },
   {
     src: "/images/Business/Image Placeholder-1.png",
+    mobileSrc: "/images/Business/mobile/collage-2.png",
     alt: "Workshop participants holding pink NAZR safety kits",
   },
   {
     src: "/images/Business/Image Placeholder-2.png",
+    mobileSrc: "/images/Business/mobile/event-live.png",
     alt: "NAZR safety activation inside a live sporting venue",
   },
   {
     src: "/images/Business/Image Placeholder-3.png",
+    mobileSrc: "/images/Business/mobile/collage-4.png",
     alt: "Event attendees and partners ringside at a NAZR-supported event",
   },
   {
@@ -58,17 +63,18 @@ const GALLERY_IMAGES = [
   },
 ] as const;
 
+// Figma: desktop "09 Our Work in the Community" 986:46103, mobile "08 Community Proof" 986:45439.
 export function BusinessOnTheGroundSection() {
   return (
     <section
       aria-labelledby="on-the-ground-heading"
-      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#111111] text-white opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[56px]"
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
-      <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
-        <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
+      <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px]">
+        <div className="flex flex-col items-center md:items-start gap-[16px] md:gap-[20px] md:flex-1">
           <p
-            className={`translate-y-[16.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ON THE GROUND
@@ -76,7 +82,7 @@ export function BusinessOnTheGroundSection() {
 
           <h2
             id="on-the-ground-heading"
-            className={`md:-mb-[19.1px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[72px]`}
+            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-center md:text-left uppercase text-white md:text-[64px] md:leading-[72px]`}
           >
             BUILDING CONFIDENCE, ONE{" "}
             <br className="hidden md:block"/>
@@ -84,14 +90,14 @@ export function BusinessOnTheGroundSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-center text-[#FFFFFFB8]`}
           >
             We go where people are: campuses, gyms and live events.
           </p>
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[440px] md:shrink-0 md:pt-[28px]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
         >
           Products and tech are only part of the picture. Real change happens when
           people understand the risks around them and feel confident looking out for
@@ -101,31 +107,31 @@ export function BusinessOnTheGroundSection() {
       </div>
 
       {/* ---------- Row 2: 3 Community Cards ---------- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[24px] md:w-[1200px]">
+      <div className="flex overflow-x-auto snap-x scroll-px-[16px] -mx-[16px] px-[16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-3 gap-[12px] md:gap-[24px] md:w-[1200px]">
         {COMMUNITY_CARDS.map((card) => (
           <article
             key={card.title}
-            className="bg-[#FFFFFF0F] md:bg-[#252525] rounded-[16px] md:rounded-[20px] min-h-[262px] md:min-h-[452px] overflow-hidden flex flex-col"
+            className="bg-[#FFFFFF0F] md:bg-[#252525] w-[326px] shrink-0 snap-start md:w-auto rounded-[16px] md:rounded-[20px] md:min-h-[464px] overflow-hidden flex flex-col"
           >
-            <div className="relative w-full h-[160px] md:h-[224px] shrink-0 overflow-hidden bg-[#1B1B1B]">
+            <div className="relative w-full h-[160px] md:h-[220px] shrink-0 overflow-hidden bg-[#1B1B1B]">
               <Image
                 src={card.image}
                 alt={card.alt}
                 fill
-                sizes="(max-width: 767px) 100vw, 384px"
+                sizes="(max-width: 767px) 326px, 384px"
                 className="object-cover"
               />
             </div>
 
-            <div className="flex-1 p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3">
+            <div className="flex-1 p-[16px] md:px-[24px] md:pt-[24px] md:pb-[44px] flex flex-col gap-[6px] md:gap-3">
               <span
-                className={`${INTER} inline-flex items-center w-fit font-medium md:font-semibold text-[16px] md:text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] md:px-[12px] md:py-[5px] md:rounded-[999px] md:border md:border-[#EC008C]/60`}
+                className={`${INTER} inline-flex items-center w-fit font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] md:px-[12px] md:py-[6px] md:rounded-[999px] md:border md:border-[#EC008C]`}
               >
                 {card.badge}
               </span>
 
               <h3
-                className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] tracking-[0] uppercase text-white`}
+                className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] md:text-[28px] ${"desktopLeading" in card ? card.desktopLeading : "md:leading-[1]"} tracking-[0] uppercase text-white`}
               >
                 <span className="md:hidden">{card.mobileTitle}</span>
                 <span className="hidden md:inline">{card.title}</span>
@@ -147,46 +153,42 @@ export function BusinessOnTheGroundSection() {
         ))}
       </div>
 
-      {/* ---------- Row 3: Community Photo Gallery Strip / 2x3 Mobile Grid ---------- */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-[8px] md:gap-[16px] md:w-[1200px]">
+      {/* ---------- Row 3: Community Photo Gallery Strip (swipeable on mobile) ---------- */}
+      <div className="flex overflow-x-auto snap-x scroll-px-[16px] -mx-[16px] px-[16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-5 gap-[8px] md:gap-[16px] md:w-[1200px]">
         {GALLERY_IMAGES.map((img) => (
           <div
             key={img.src}
-            className="relative w-full h-[120px] md:h-[168px] rounded-[12px] md:rounded-[16px] overflow-hidden bg-[#1B1B1B]"
+            className="relative w-[86px] shrink-0 snap-start md:w-full h-[120px] md:h-[170px] rounded-[12px] md:rounded-[16px] overflow-hidden bg-[#1B1B1B]"
           >
             <Image
               src={img.src}
               alt={img.alt}
               fill
-              sizes="(max-width: 767px) 50vw, 228px"
-              className="object-cover"
+              sizes="(max-width: 767px) 160px, 228px"
+              className={`object-cover ${"mobileSrc" in img ? "max-md:hidden" : ""}`}
             />
+            {"mobileSrc" in img && (
+              <Image src={img.mobileSrc} alt={img.alt} fill sizes="86px" className="object-cover md:hidden" />
+            )}
           </div>
         ))}
-        {/* Mobile 6th tile to complete 2x3 grid */}
-        <div className="relative w-full h-[120px] rounded-[12px] overflow-hidden bg-[#1B1B1B] md:hidden">
+        {/* Mobile 6th tile (Figma 986:45474) */}
+        <div className="relative w-[86px] shrink-0 snap-start h-[120px] rounded-[12px] overflow-hidden bg-[#1B1B1B] md:hidden">
           <Image
             src={GALLERY_IMAGES[1].src}
             alt={GALLERY_IMAGES[1].alt}
             fill
-            sizes="50vw"
+            sizes="160px"
             className="object-cover"
           />
         </div>
       </div>
 
-      <p
-        className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.5] tracking-[0] text-[#EC008C] md:w-[1200px]`}
-      >
-        Stats row and testimonials are built and hidden. Switch them on once figures
-        and written permissions are confirmed. No partner names or logos for now.
-      </p>
-
       {/* ---------- Row 4: Action Buttons ---------- */}
-      <div className={`${INTER} flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4 md:w-[1200px]`}>
+      <div className={`${INTER} flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center md:justify-center gap-[12px] md:gap-4 md:w-[1200px]`}>
         <Link
           href="#book-a-demo"
-          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Book a Demo</span>
           <Image
@@ -194,13 +196,13 @@ export function BusinessOnTheGroundSection() {
             alt=""
             width={16}
             height={16}
-            className="btn-arrow w-[16px] h-[16px] shrink-0"
+            className="w-[16px] h-[16px] shrink-0"
           />
         </Link>
 
         <Link
           href="/blog"
-          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] border border-white md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:border-white/75 hover:bg-white/10 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[57px] py-[16px] px-[20px] rounded-[4px] md:rounded-full border-[1.5px] border-white md:h-[53px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] hover:bg-white/10 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Explore Our Resources</span>
           <Image
@@ -208,7 +210,7 @@ export function BusinessOnTheGroundSection() {
             alt=""
             width={16}
             height={16}
-            className="btn-arrow w-[16px] h-[16px] shrink-0"
+            className="w-[16px] h-[16px] shrink-0"
           />
         </Link>
       </div>

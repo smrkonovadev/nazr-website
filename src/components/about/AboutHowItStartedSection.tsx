@@ -6,8 +6,11 @@ interface ChapterItem {
   title: string;
   description: string;
   image: string;
+  /** Phone crop of the same photo */
+  mobileImage: string;
   alt: string;
   reverseDesktop?: boolean;
+  descriptionClass?: string;
 }
 
 const CHAPTERS: ChapterItem[] = [
@@ -16,7 +19,8 @@ const CHAPTERS: ChapterItem[] = [
     title: "WHY NAZR WAS CREATED",
     description:
       "In India, women grow up being watched. NAZR, the gaze, takes that word back. The founders started NAZR because the safety conversation in India still focused on restrictions instead of readiness. They wanted to give women the tools, knowledge and community to move through the world with confidence. The world stares. We stare back.",
-    image: "/images/About/Media_ Authentic brand photograph.png",
+    image: "/images/About/mobile/chapter-01.webp",
+    mobileImage: "/images/About/mobile/chapter-1.webp",
     alt: "Friends playing cards with the pink On Me safety spray on the table",
   },
   {
@@ -25,6 +29,7 @@ const CHAPTERS: ChapterItem[] = [
     description:
       "Women often have to think twice before enjoying simple things in life because of safety concerns. Whether it's going out late, partying, travelling alone or exploring new places, they are constantly told to be careful, stay home or avoid taking risks. Safety shouldn't come at the cost of freedom. Women deserve to enjoy life, make their own choices and feel confident doing so.",
     image: "/images/About/Media_ Founder-approved image.png",
+    mobileImage: "/images/About/mobile/chapter-2.webp",
     alt: "Hands reaching toward a glass sealed with a purple NAZR Sip Check cover",
     reverseDesktop: true,
   },
@@ -33,8 +38,10 @@ const CHAPTERS: ChapterItem[] = [
     title: "PRODUCTS AND TECHNOLOGY, TOGETHER",
     description:
       "There's a need for safety that fits naturally into their lifestyle combining easy-to-carry physical safety products with technology that helps them stay connected and access support when needed.",
-    image: "/images/About/Media_ Founder-approved image (1).png",
+    image: "/images/About/chapter-03.webp",
+    mobileImage: "/images/About/mobile/chapter-3.webp",
     alt: "On Me pepper spray, Sip Check drink cover, and NAZR App running together",
+    descriptionClass: "md:max-w-[515px]",
   },
 ];
 
@@ -42,12 +49,12 @@ export function AboutHowItStartedSection() {
   return (
     <section
       aria-labelledby="how-it-started-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
-      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-start text-left md:items-center md:text-center gap-[16px] opacity-100">
+      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-center text-center gap-[14px] md:gap-[20px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center justify-start md:justify-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 flex items-center justify-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           HOW IT STARTED
@@ -55,32 +62,27 @@ export function AboutHowItStartedSection() {
 
         <h2
           id="how-it-started-heading"
-          className={`md:-mb-[13.9px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-left md:text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
         >
           A BRAND BUILT AROUND A BIGGER PURPOSE.
         </h2>
       </div>
 
       {/* ---------- 3 Story Chapters ---------- */}
-      <div className="flex flex-col gap-6 md:gap-10 w-full max-w-[361px] md:max-w-none md:w-[1200px]">
+      <div className="flex flex-col gap-6 md:gap-[48px] w-full max-w-[361px] md:max-w-none md:w-[1200px]">
         {CHAPTERS.map((item) => (
           <article
             key={item.chapter}
-            className="w-full flex flex-col gap-[16px] md:w-[1200px] md:h-[360px] md:flex-row md:items-center md:gap-10 lg:gap-14 opacity-100"
+            className="w-full flex flex-col gap-[16px] md:w-[1200px] md:h-[380px] md:flex-row md:items-center md:gap-[80px] opacity-100"
           >
             {/* Image Card */}
             <div
-              className={`relative w-full h-[240px] md:w-[560px] md:h-[360px] rounded-[12px] md:rounded-[24px] border-0 md:border md:border-black p-0 md:p-[20px] gap-[10px] overflow-hidden shrink-0 opacity-100 ${
+              className={`relative w-full h-[240px] md:w-[560px] md:h-[380px] rounded-[12px] md:rounded-[24px] border-0 md:border md:border-black p-0 md:p-[20px] gap-[10px] overflow-hidden shrink-0 opacity-100 ${
                 item.reverseDesktop ? "md:order-2" : "md:order-1"
               }`}
             >
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 767px) 361px, 560px"
-                className="object-cover"
-              />
+              <Image src={item.mobileImage} alt={item.alt} fill sizes="361px" className="object-cover md:hidden" />
+              <Image src={item.image} alt={item.alt} fill sizes="560px" className="object-cover max-md:hidden" />
             </div>
 
             {/* Text Container */}
@@ -90,7 +92,7 @@ export function AboutHowItStartedSection() {
               }`}
             >
               <span
-                className={`${INTER} text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+                className={`${INTER} text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
               >
                 {item.chapter}
               </span>
@@ -102,7 +104,7 @@ export function AboutHowItStartedSection() {
               </h3>
 
               <p
-                className={`${INTER} m-0 font-normal text-[14px] md:text-[18px] leading-[1.6] tracking-[0] text-[#111111A3] md:text-[#5C5C5C]`}
+                className={`${INTER} m-0 font-normal text-[14px] md:text-[18px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111A3] md:text-[#5C5C5C] ${item.descriptionClass ?? ""}`}
               >
                 {item.description}
               </p>

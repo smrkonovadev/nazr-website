@@ -30,14 +30,17 @@ export const metadata: Metadata = {
   },
 };
 
-// Figma WebReDesign "ResourcesPage - Desktop" (node 426:18743). The footer comes from the root layout.
+// Figma WebReDesign "ResourcesPage - Desktop" (node 1022:48027) and "- Mobile" (1022:48315, 393 wide). The footer comes from the root layout.
 // ?category=<slug> opens the Latest Blogs grid on that category (the Explore by Category cards).
 export default async function Resources({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
   const { category } = await searchParams;
   return (
     <main className="flex min-h-screen w-full flex-col bg-[#111111]">
-      <DesktopScaler bgColor="#111111">
-        <Header />
+      <DesktopScaler bgColor="#111111" mobileWidth={393}>
+        {/* Figma sets this page's desktop menu 32px higher than the shared header does. */}
+        <div className="relative z-[60] md:absolute md:inset-x-0 md:-top-8">
+          <Header overlay />
+        </div>
         <ResourcesPage category={typeof category === "string" ? category : "all"} />
       </DesktopScaler>
     </main>

@@ -49,7 +49,7 @@ export function HomeReviews() {
       </h2>
       <Link
         href="/shop"
-        className={`${INTER} relative order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[#161616] hover:bg-[#161616] hover:text-white text-[15px] leading-[18px] font-bold transition-colors md:border-0 md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-white md:gap-3 md:px-6 md:text-[16px] md:leading-[19px] md:absolute md:right-[72px] md:top-[87px]`}
+        className={`${INTER} relative order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[#161616] hover:bg-[#161616] hover:text-white text-[15px] leading-[18px] font-medium transition-colors md:border-0 md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-white md:gap-3 md:px-6 md:text-[16px] md:leading-[19px] md:absolute md:right-[72px] md:top-[87px]`}
       >
         Read all reviews
         <svg viewBox="0 0 16.71 13.41" className="btn-arrow shrink-0 w-[12px] h-[10px] md:w-[16.71px] md:h-[13.41px]" aria-hidden="true">

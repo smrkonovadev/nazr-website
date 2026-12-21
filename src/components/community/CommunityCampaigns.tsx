@@ -19,7 +19,7 @@ export function CommunityCampaigns() {
     >
       <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
         <Eyebrow>Our Campaigns</Eyebrow>
-        <h2 id="community-campaigns-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[0.95]`}>
+        <h2 id="community-campaigns-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[61px]`}>
           TURNING CONVERSATIONS INTO ACTION.
         </h2>
       </div>
@@ -84,12 +84,12 @@ function CampaignTile({ campaign }: { campaign: Campaign }) {
       </div>
       <div className="flex items-center justify-center gap-3 md:justify-start md:gap-[14px]">
         <span
-          className={`${INTER} shrink-0 rounded-full border border-[#E6007E] px-3 py-1.5 text-[12px] leading-[normal] font-medium tracking-[0.2em] uppercase text-[#E6007E] md:border-[#EC008C] md:leading-[1.2] md:font-semibold md:tracking-[0.14em] md:text-[#EC008C]`}
+          className={`${INTER} shrink-0 rounded-full border border-[#E6007E] px-3 py-1.5 text-[12px] leading-[15px] font-medium tracking-[0.2em] uppercase text-[#E6007E] md:border-[#EC008C] md:leading-[1.2] md:font-semibold md:tracking-[0.14em] md:text-[#EC008C]`}
         >
           {campaign.tag}
         </span>
         <h3
-          className={`${INTER} m-0 min-w-0 text-[14px] leading-[normal] font-semibold uppercase text-white md:font-[family-name:var(--font-anton)] md:font-normal md:text-[32px] md:leading-none`}
+          className={`${INTER} m-0 min-w-0 text-[14px] leading-[14.5px] font-semibold uppercase text-white md:font-[family-name:var(--font-anton)] md:font-normal md:text-[32px] md:leading-none`}
         >
           {campaign.name}
         </h3>

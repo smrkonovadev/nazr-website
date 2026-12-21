@@ -11,6 +11,8 @@ interface OfferCardData {
   number: string;
   title: string;
   mobileTitle?: string;
+  /** Desktop title size: 24px on cards 01/02, 32px on cards 04/05 (Figma 986:45844 / 986:45884). */
+  desktopTitleClass?: string;
   subtitle: string;
   mobileSubtitle?: string;
   description: string;
@@ -22,6 +24,8 @@ interface OfferCardData {
   imageAlt: string;
   imageBgClass?: string;
   imageObjectClass?: string;
+  /** Taller source for the phone crop, where the desktop banner would show the product too small. */
+  mobileImage?: string;
 }
 
 const TOP_CARDS: OfferCardData[] = [
@@ -54,6 +58,7 @@ const TOP_CARDS: OfferCardData[] = [
     ctaLabel: "Enquire About Products",
     ctaHref: "#book-a-demo",
     image: "/images/Business/Image Placeholder1.png",
+    mobileImage: "/images/Business/mobile/offer-products.png",
     imageAlt: "On Me safety spray and Sip Check drink covers displayed on a white pedestal",
     imageBgClass: "bg-white",
     imageObjectClass: "object-contain",
@@ -120,6 +125,7 @@ const BOTTOM_CARDS: OfferCardData[] = [
   {
     number: "04",
     title: "SAFETY PROGRAMMES",
+    desktopTitleClass: "md:text-[32px]",
     subtitle: "One partner for every layer of safety.",
     description:
       "Products, technology and education working together, so safety becomes part of your culture instead of a one-off event. We set it up, run it with you and review it with you.",
@@ -143,7 +149,9 @@ const BOTTOM_CARDS: OfferCardData[] = [
     number: "05",
     title: "WORKSHOPS AND SESSIONS",
     mobileTitle: "WORKPLACE & VENUE WORKSHOPS",
+    desktopTitleClass: "md:text-[32px]",
     subtitle: "Confidence that lasts longer than the session.",
+    mobileSubtitle: "Confidence that outlasts the session.",
     description:
       "Interactive, game-based sessions, not lectures, that turn awareness into instinct. They're designed with psychologists and legal experts, and led by NAZR's own team.",
     includes: [
@@ -168,7 +176,7 @@ const BOTTOM_CARDS: OfferCardData[] = [
 function PinkCtaButton({
   href,
   label,
-  minWidth = true,
+  minWidth = false,
   fullWidthMobile = false,
 }: {
   href: string;
@@ -179,11 +187,11 @@ function PinkCtaButton({
   return (
     <Link
       href={href}
-      className={`${INTER} inline-flex items-center justify-center gap-[10px] ${
+      className={`${INTER} inline-flex items-center justify-center gap-[6px] md:gap-[10px] ${
         fullWidthMobile ? "w-full md:w-auto" : "w-fit"
       } ${
         minWidth ? "md:min-w-[251px]" : ""
-      } h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[14px] md:text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
+      } h-[46px] py-[14px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
     >
       <span>{label}</span>
       <Image
@@ -191,7 +199,7 @@ function PinkCtaButton({
         alt=""
         width={16}
         height={16}
-        className="btn-arrow w-[16px] h-[16px] shrink-0"
+        className="w-[16px] h-[16px] shrink-0"
       />
     </Link>
   );
@@ -206,7 +214,7 @@ function OfferCard({
 }) {
   return (
     <article
-      className={`bg-white rounded-[16px] md:rounded-[20px] opacity-100 overflow-hidden flex flex-col w-full min-h-[440px] md:min-h-0 md:w-[588px] ${desktopHeightClass}`}
+      className={`bg-white rounded-[16px] md:rounded-[20px] opacity-100 overflow-hidden flex flex-col w-full md:w-[588px] ${desktopHeightClass}`}
     >
       {/* Top Media */}
       <div
@@ -219,20 +227,23 @@ function OfferCard({
           alt={card.imageAlt}
           fill
           sizes="(max-width: 767px) 100vw, 588px"
-          className={card.imageObjectClass ?? "object-cover"}
+          className={`${card.imageObjectClass ?? "object-cover"} ${card.mobileImage ? "max-md:hidden" : ""}`}
         />
+        {card.mobileImage && (
+          <Image src={card.mobileImage} alt={card.imageAlt} fill sizes="100vw" className="object-cover md:hidden" />
+        )}
       </div>
 
       {/* Card Content */}
-      <div className="flex-1 flex flex-col p-[20px] gap-[8px] md:gap-0 md:px-[36px] md:pt-[28px] md:pb-[32px]">
+      <div className="flex-1 flex flex-col p-[20px] gap-[8px] md:gap-[12px] md:px-[32px] md:pt-[28px] md:pb-[32px]">
         <span
-          className={`${INTER} text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} text-[15px] font-semibold leading-[1.2] tracking-normal text-[#E6007E] md:text-[#EC008C]`}
         >
           {card.number}
         </span>
 
         <h3
-          className={`${ANTON} m-0 md:mt-2 font-normal text-[24px] leading-[1.1] md:leading-[1] tracking-[0] uppercase text-[#111111]`}
+          className={`${ANTON} m-0 font-normal text-[24px] ${card.desktopTitleClass ?? ""} leading-[1.1] md:leading-[1] tracking-[0] uppercase text-[#111111]`}
         >
           {card.mobileTitle ? (
             <>
@@ -245,7 +256,7 @@ function OfferCard({
         </h3>
 
         <p
-          className={`${INTER} m-0 md:mt-2 font-semibold text-[14px] md:text-[18px] leading-[1.4] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
+          className={`${INTER} m-0 font-semibold text-[14px] md:text-[18px] leading-[1.4] tracking-[0] text-[#E6007E] md:text-[#EC008C]`}
         >
           {card.mobileSubtitle ? (
             <>
@@ -259,7 +270,7 @@ function OfferCard({
 
         {/* Mobile Bullet List */}
         <ul
-          className={`${INTER} md:hidden list-disc pl-5 m-0 space-y-1 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111CC]`}
+          className={`${INTER} md:hidden list-disc pl-4 m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111CC]`}
         >
           {card.mobileBullets.map((item) => (
             <li key={item}>{item}</li>
@@ -268,25 +279,27 @@ function OfferCard({
 
         {/* Desktop Copy & Full Includes */}
         <p
-          className={`${INTER} hidden md:block m-0 mt-3 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#4A4A4A]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#5C5C5C]`}
         >
           {card.description}
         </p>
 
+        <span aria-hidden="true" className="hidden md:block w-full h-px bg-[#E2E2E2]" />
+
         <p
-          className={`${INTER} hidden md:block m-0 mt-5 font-semibold text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-[#111111]`}
+          className={`${INTER} hidden md:block m-0 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#111111]`}
         >
           INCLUDES
         </p>
 
         <ul
-          className={`${INTER} hidden md:block list-disc pl-5 m-0 mt-2.5 space-y-2 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#333333]`}
+          className={`${INTER} hidden md:block list-none p-0 m-0 md:-mr-[8px] space-y-[6px] font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111]`}
         >
           {card.includes.map((item, idx) => (
-            <li key={idx}>
+            <li key={idx} className="before:content-['•'] before:mr-[8px]">
               {item.lead ? (
                 <>
-                  <strong className="font-semibold text-[#111111]">{item.lead}</strong>{" "}
+                  <strong className="font-normal">{item.lead}</strong>{" "}
                   {item.text}
                 </>
               ) : (
@@ -296,7 +309,7 @@ function OfferCard({
           ))}
         </ul>
 
-        <div className="mt-auto pt-3 md:pt-6">
+        <div className="mt-auto pt-3 md:mt-0 md:pt-4">
           <PinkCtaButton href={card.ctaHref} label={card.ctaLabel} />
         </div>
       </div>
@@ -308,13 +321,13 @@ export function BusinessOffersSection() {
   return (
     <section
       aria-labelledby="what-we-offer-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:p-[120px] md:gap-[56px]"
     >
-      {/* ---------- Row 1: Section Header & Right Intro Copy ---------- */}
-      <div className="flex flex-col gap-[16px] md:w-[1200px] md:h-[156.9px] md:flex-row md:items-start md:justify-between md:gap-[64px]">
-        <div className="flex flex-col items-start gap-[14px] md:gap-0 md:flex-1">
+      {/* ---------- Row 1: Section Header & Right Intro Copy (Figma 986:45832 desktop / 986:45012 mobile) ---------- */}
+      <div className="flex flex-col items-center text-center gap-[16px] md:w-[1200px] md:h-[178px] md:text-left md:flex-row md:items-end md:justify-between md:gap-[64px]">
+        <div className="flex flex-col items-center gap-[16px] md:items-start md:gap-[20px] md:flex-1">
           <p
-            className={`translate-y-[14.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT WE OFFER
@@ -337,7 +350,7 @@ export function BusinessOffersSection() {
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#4A4A4A] md:w-[440px] md:shrink-0 md:pt-[28px]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           Every NAZR partnership is made to order. Pick the pieces that fit, combine a
           few, or plug in the whole ecosystem. We shape each plan around your people,
@@ -345,15 +358,15 @@ export function BusinessOffersSection() {
         </p>
       </div>
 
-      {/* ---------- Row 2: Cards 01 & 02 ---------- */}
-      <div className="grid grid-cols-1 gap-[24px] md:w-[1200px] md:h-[742px] md:grid-cols-2">
+      {/* ---------- Row 2: Cards 01 & 02 (Figma 986:45837) ---------- */}
+      <div className="grid grid-cols-1 gap-[12px] md:gap-[24px] md:w-[1200px] md:min-h-[751px] md:grid-cols-2">
         {TOP_CARDS.map((card) => (
-          <OfferCard key={card.number} card={card} desktopHeightClass="md:h-[742px]" />
+          <OfferCard key={card.number} card={card} desktopHeightClass="md:min-h-[751px]" />
         ))}
       </div>
 
-      {/* ---------- Row 3: Card 03 (Featured Institution Layer) ---------- */}
-      <article className="w-full min-h-[454px] md:min-h-0 rounded-[16px] md:rounded-[24px] border-2 border-[#E6007E] md:border-[#EC008C] bg-[#111111] md:bg-[#161616] text-white opacity-100 overflow-hidden flex flex-col md:w-[1200px] md:h-[464px] md:flex-row">
+      {/* ---------- Row 3: Card 03 (Featured Institution Layer, Figma 986:45866 / mobile 986:45041) ---------- */}
+      <article className="-mt-3 md:mt-0 w-full min-h-[454px] md:min-h-0 rounded-[16px] md:rounded-[24px] border-2 border-[#E6007E] md:border-[#EC008C] bg-[#111111] text-white opacity-100 overflow-hidden flex flex-col md:w-[1200px] md:h-[464px] md:flex-row">
         {/* Left Image (560 x 460 inside 2px border) */}
         <div className="relative w-full h-[180px] md:w-[560px] md:h-[460px] shrink-0 overflow-hidden bg-[#111111]">
           <Image
@@ -365,16 +378,16 @@ export function BusinessOffersSection() {
           />
         </div>
 
-        {/* Right Details (636 x 425) */}
-        <div className="flex-1 flex flex-col justify-center p-[20px] gap-[8px] md:w-[636px] md:h-[425px] md:my-auto md:py-[44px] md:px-[48px] md:gap-[14px] opacity-100">
+        {/* Right Details (636 x 431, top-aligned) */}
+        <div className="flex-1 flex flex-col justify-center p-[20px] gap-[8px] md:w-[636px] md:justify-start md:py-[44px] md:px-[48px] md:gap-[14px] opacity-100">
           <div className="flex items-center gap-[12px]">
             <span
-              className={`${INTER} text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} text-[15px] font-semibold leading-[1.2] tracking-normal text-[#E6007E] md:text-[#EC008C]`}
             >
               {FEATURED_CARD.number}
             </span>
             <span
-              className={`${INTER} inline-flex items-center justify-center w-[121px] md:w-[122px] h-[28px] py-[6px] px-[12px] rounded-[999px] border border-[#E6007E] md:border-[#EC008C]/70 md:bg-[#EC008C]/10 opacity-100 font-semibold text-[11px] md:text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
+              className={`${INTER} inline-flex items-center justify-center w-fit md:w-[122px] h-[28px] py-[6px] px-[12px] rounded-[999px] border border-[#E6007E] md:border-[#EC008C] opacity-100 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
             >
               {FEATURED_CARD.badge}
             </span>
@@ -394,7 +407,7 @@ export function BusinessOffersSection() {
           </p>
 
           <ul
-            className={`${INTER} md:hidden list-disc pl-5 m-0 space-y-1 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#FFFFFFE0]`}
+            className={`${INTER} md:hidden list-disc pl-4 m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#FFFFFFE0]`}
           >
             {FEATURED_CARD.mobileBullets.map((bullet) => (
               <li key={bullet}>{bullet}</li>
@@ -402,20 +415,20 @@ export function BusinessOffersSection() {
           </ul>
 
           <p
-            className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#D4D4D4]`}
+            className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#BDBDBD]`}
           >
             {FEATURED_CARD.description}
           </p>
 
           <ul
-            className={`${INTER} hidden md:block list-disc pl-5 m-0 space-y-1.5 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#E5E5E5]`}
+            className={`${INTER} hidden md:block list-none p-0 m-0 md:-mr-[16px] font-normal text-[14px] leading-[1.55] tracking-[0] text-white`}
           >
             {FEATURED_CARD.bullets.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
+              <li key={bullet} className="before:content-['•'] before:mr-[8px]">{bullet}</li>
             ))}
           </ul>
 
-          <div className="mt-auto pt-3 md:mt-0 md:pt-2">
+          <div className="mt-auto pt-3 md:mt-0 md:pt-0">
             <PinkCtaButton
               href={FEATURED_CARD.ctaHref}
               label={FEATURED_CARD.ctaLabel}
@@ -425,17 +438,17 @@ export function BusinessOffersSection() {
         </div>
       </article>
 
-      {/* ---------- Row 4: Cards 04 & 05 ---------- */}
-      <div className="grid grid-cols-1 gap-[24px] md:w-[1200px] md:grid-cols-2">
+      {/* ---------- Row 4: Cards 04 & 05 (Figma 986:45877) ---------- */}
+      <div className="-mt-3 md:mt-0 grid grid-cols-1 gap-[12px] md:gap-[24px] md:w-[1200px] md:grid-cols-2">
         {BOTTOM_CARDS.map((card) => (
-          <OfferCard key={card.number} card={card} desktopHeightClass="md:min-h-[670px]" />
+          <OfferCard key={card.number} card={card} desktopHeightClass="md:min-h-[715px]" />
         ))}
       </div>
 
-      {/* ---------- Bottom Prompt & CTA ---------- */}
-      <div className="w-full rounded-[16px] bg-white p-[20px] flex flex-col items-stretch gap-4 md:w-[1200px] md:rounded-none md:bg-transparent md:p-0 md:flex-row md:items-center md:justify-center md:gap-6 md:pt-2">
+      {/* ---------- Bottom Prompt & CTA (Figma 986:45906 / mobile 986:45076) ---------- */}
+      <div className="w-full rounded-[14px] bg-white p-[20px] flex flex-col items-stretch gap-3 md:w-[1200px] md:rounded-none md:bg-transparent md:p-0 md:flex-row md:items-center md:justify-center md:gap-6">
         <p
-          className={`${INTER} md:hidden m-0 font-semibold text-[15px] leading-[1.4] tracking-[0] text-[#111111] text-left`}
+          className={`${INTER} md:hidden m-0 font-semibold text-[16px] leading-[1.4] tracking-[0] text-[#111111] text-center`}
         >
           Not sure where to start? We&apos;ll <br className="block md:hidden"/>recommend the right mix.
         </p>

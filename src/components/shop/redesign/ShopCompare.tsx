@@ -10,9 +10,9 @@ import { NAZR_360, ON_ME, SIP_CHECK, formatPrice } from "./products";
 
 // viewLabel: accessible name of each "View Product" link (SEO spec).
 const COLUMNS = [
-  { product: ON_ME, thumb: "w-[26px] md:w-[37.91px]", viewLabel: "View On Me safety spray" },
-  { product: SIP_CHECK, thumb: "w-[44px] md:w-[63.46px]", viewLabel: "View Sip Check" },
-  { product: NAZR_360, thumb: "w-[51px] md:w-[74.12px]", viewLabel: "View NAZR 360° bundle" },
+  { product: ON_ME, image: "/images/shop-new/on-me-pink-cutout.webp", thumb: "w-[26px] md:w-[37.91px]", viewLabel: "View On Me safety spray" },
+  { product: SIP_CHECK, image: SIP_CHECK.image, thumb: "w-[44px] md:w-[63.46px]", viewLabel: "View Sip Check" },
+  { product: NAZR_360, image: "/images/shop-new/nazr-360-compare.webp", thumb: "w-[51px] md:w-[74.12px]", viewLabel: "View NAZR 360° bundle" },
 ];
 
 const ICON = { fill: "none", stroke: "#E6007E", strokeWidth: 1.6, strokeLinejoin: "round" as const };
@@ -256,17 +256,17 @@ export function ShopCompare() {
       <table className={`${INTER} mt-8 w-full max-md:hidden table-fixed border-collapse text-[12px] leading-[16px] md:mt-0 md:absolute md:left-[417px] md:top-[36px] md:w-[968px] md:text-[15px] md:leading-[18px]`}>
         <colgroup>
           <col className="w-[34%] md:w-[256px]" />
-          <col className="md:w-[226px]" />
+          <col className="md:w-[225px]" />
           <col className="md:w-[242px]" />
-          <col className="md:w-[244px]" />
+          <col className="md:w-[245px]" />
         </colgroup>
         <thead>
           <tr>
             <td className="p-0" />
-            {COLUMNS.map(({ product, thumb }) => (
+            {COLUMNS.map(({ product, image, thumb }) => (
               <th key={product.id} scope="col" className="p-0 pb-2 align-top text-center font-normal md:h-[116px] md:pb-0">
                 <span className={`relative block mx-auto h-[50px] md:h-[72px] ${thumb}`}>
-                  <Image src={product.image} alt="" fill sizes="75px" className="object-cover" />
+                  <Image src={image} alt="" fill sizes="75px" className="object-cover" />
                 </span>
                 <span className={`${ANTON} block mt-[6px] text-[15px] leading-[22px] whitespace-nowrap md:mt-[8px] md:text-[22px] md:leading-[33px]`}>
                   {product.name}
@@ -303,7 +303,7 @@ export function ShopCompare() {
                   <span className="border-b-[1.4px] border-[#EC008C] pb-[2px] text-[13px] md:text-[15px] whitespace-nowrap">
                     View<span className="hidden md:inline"> Product</span>
                   </span>
-                  <SmallArrow className="btn-arrow mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
+                  <SmallArrow className="btn-arrow btn-arrow-desktop-on mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
                 </a>
               </td>
             ))}

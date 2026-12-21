@@ -1,4 +1,4 @@
-// Content for the Community page (Figma WebReDesign "CommunityPage - Desktop", node 528:8179).
+// Content for the Community page (Figma WebReDesign "CommunityPage - Desktop", node 986:44509).
 // Bracketed strings are the design's own placeholders: swap them for approved content.
 
 export const INSTAGRAM_URL = "https://www.instagram.com/nazr.360/";

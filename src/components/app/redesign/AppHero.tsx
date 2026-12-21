@@ -35,7 +35,7 @@ function PlayIcon() {
 
 function PinIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-6 md:h-6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] md:w-6 md:h-6" aria-hidden="true">
       <path
         {...ICON}
         d="M12 21C12 21 19 14.8 19 9C19 5.13 15.87 2 12 2C8.13 2 5 5.13 5 9C5 14.8 12 21 12 21Z"
@@ -47,7 +47,7 @@ function PinIcon() {
 
 function PeopleIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-6 md:h-6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] md:w-6 md:h-6" aria-hidden="true">
       <circle {...ICON} cx="9" cy="8" r="3" />
       <path
         {...ICON}
@@ -62,12 +62,12 @@ function Toast({ icon, title, text, className, delay }: { icon: ReactNode; title
   return (
     <div
       style={{ animationDelay: `${delay}ms` }}
-      className={`${INTER} absolute z-10 flex items-center gap-2 rounded-[12px] bg-white py-[7px] pl-[7px] pr-3 shadow-[0_12px_16px_rgba(0,0,0,0.35)] animate-toast-pop motion-reduce:animate-none md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
+      className={`${INTER} absolute z-10 flex items-center gap-[10px] rounded-[14px] bg-white py-[10px] pl-[10px] pr-[14px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] animate-toast-pop motion-reduce:animate-none md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
     >
-      <span className="flex shrink-0 items-center justify-center w-7 h-7 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
-      <span className="flex flex-col gap-[1px] whitespace-nowrap md:gap-0">
-        <span className="text-[12px] leading-[15px] font-semibold text-[#111111] md:text-[15px] md:leading-[20px] md:font-bold">{title}</span>
-        <span className="text-[10px] leading-[13px] text-[#111111]/72 md:text-[13px] md:leading-[18px] md:text-[#252525]">{text}</span>
+      <span className="flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
+      <span className="flex flex-col gap-[2px] whitespace-nowrap md:gap-0">
+        <span className="text-[14px] leading-[18px] font-semibold text-[#111111] md:text-[15px] md:leading-[20px] md:font-bold">{title}</span>
+        <span className="text-[12px] leading-[16px] text-[#111111]/72 md:text-[13px] md:leading-[18px] md:text-[#252525]">{text}</span>
       </span>
     </div>
   );
@@ -84,22 +84,20 @@ export function AppHero() {
   return (
     <section
       aria-labelledby="app-hero-heading"
-      className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-8 md:block md:p-0 md:h-[772px]"
+      className="relative w-full bg-[#111111] md:bg-[#0D100E] text-white flex flex-col gap-4 px-4 pt-4 pb-8 md:block md:p-0 md:h-[772px]"
     >
-      {/* ---------- Copy (Figma 32:123: x 106, y 189.5, 664 wide, 28px gaps) ---------- */}
-      {/* Desktop: the eyebrow sits 7px above the heading box; the 108px line-height adds 9px above the 90px caps,
-          so the visible gap is 16px. The block starts 21px lower so the heading and everything under it stay put. */}
-      <div className="max-md:order-2 flex flex-col gap-4 pb-2 md:pb-0 md:gap-[28px] md:absolute md:left-[78px] md:top-[92.5px] md:w-[664px]">
+      {/* ---------- Copy (Figma 986:42973: x 106, y 200.5, 664 wide, 28px gaps; mobile 986:43599, centred) ---------- */}
+      <div className="max-md:order-2 flex flex-col items-center gap-4 pb-2 text-center md:items-stretch md:pb-0 md:text-left md:gap-[28px] md:absolute md:left-[106px] md:top-[100.5px] md:w-[664px]">
         {/* One h1 holds the eyebrow and the headline; it repeats the column's flex and gaps so both
             keep their place. */}
-        <h1 id="app-hero-heading" className="m-0 flex flex-col gap-4 md:gap-[28px]">
+        <h1 id="app-hero-heading" className="m-0 flex flex-col items-center gap-4 md:items-stretch md:gap-[28px]">
           <span
-            className={`md:translate-y-[0.6px] ${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[14px] md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-white md:gap-3 md:text-[#BDBDBD]`}
+            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[14px] md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-white md:gap-3 md:text-[#BDBDBD]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             THE FREE NAZR APP
           </span>{" "}
-          <span className={`${ANTON} m-0 uppercase text-[48px] leading-[52px] md:text-[90px] md:leading-[108px] md:whitespace-nowrap`}>
+          <span className={`${ANTON} m-0 uppercase text-[48px] leading-[52px] md:text-[90px] md:leading-[97px] md:whitespace-nowrap`}>
             Safety, just a <br className="hidden md:block" />
             <span className="text-[#E6007E]">Tap</span> away.
           </span>
@@ -114,13 +112,13 @@ export function AppHero() {
           </span>
         </p>
 
-        <div className={`${INTER} flex gap-2 md:flex-wrap md:gap-4`}>
+        <div className={`${INTER} flex w-full gap-2 text-left md:flex-wrap md:gap-4`}>
           <a
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={APP_STORE_LABEL}
-            className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-[4px] bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
+            className="flex flex-1 min-w-0 items-center justify-center gap-2 h-14 rounded-full md:justify-start bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <DownloadIcon />
             <span className="flex flex-col whitespace-nowrap">
@@ -133,7 +131,7 @@ export function AppHero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={PLAY_STORE_LABEL}
-            className="flex flex-1 min-w-0 items-center gap-2 h-14 rounded-[4px] border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
+            className="flex flex-1 min-w-0 items-center justify-center gap-2 h-14 rounded-full md:justify-start border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <PlayIcon />
             <span className="flex flex-col whitespace-nowrap">
@@ -149,8 +147,6 @@ export function AppHero() {
         </p>
       </div>
 
-      {/* Desktop alignment: the copy and the phone share a vertical centre, the phone sits midway between
-          the header and the helplines strip, and the right toast ends on the strip's right edge (x 1306). */}
       {/* ---------- Phone + toasts. Desktop: Figma phone 297 x 608 centred at (1059.5, 328); the
           lottie phone sits off-centre in its 372 x 625 canvas, so the wrapper is offset. Mobile:
           Figma phone 208 x 426 centred at (181, 233) of the 361 x 470 visual, so 0.7 of desktop. ---------- */}
@@ -158,7 +154,7 @@ export function AppHero() {
         <div
           role="img"
           aria-label="NAZR app home screen with the SOS button, Shield Mode and quick-dial helplines"
-          className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[983.4px] md:top-[367.2px] md:scale-[1.16]"
+          className="absolute left-[calc(50%-17.8px)] top-[253.6px] -translate-x-1/2 -translate-y-1/2 scale-[0.812] md:left-[1034.4px] md:top-[358.1px] md:scale-[1.134]"
         >
           <SosPhoneMockup effectiveCard={null} isInView priority preloaded={false} containerClass="w-[372px] h-[625px]" />
         </div>
@@ -167,27 +163,27 @@ export function AppHero() {
           title="Live location shared"
           text="Updating every few seconds"
           delay={900}
-          className="left-0 top-[110px] md:left-[661px] md:top-[147px]"
+          className="left-0 top-[110px] md:left-[711px] md:top-[137.5px]"
         />
         <Toast
           icon={<PeopleIcon />}
           title="Trusted Circle alerted"
           text="Sent on WhatsApp, SMS backup"
           delay={1300}
-          className="right-0 top-[372px] md:right-[162px] md:top-[540px]"
+          className="right-0 top-[372px] md:right-[35px] md:top-[530.5px]"
         />
       </div>
 
-      {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1200 x 64) ---------- */}
-      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-t-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[78px] md:top-[676.5px] md:w-[1200px] md:h-[64px]">
-        <h2 className={`${ANTON} col-span-2 m-0 max-md:uppercase text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
+      {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1191 x 64) ---------- */}
+      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-t-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px]">
+        <h2 className={`${ANTON} col-span-2 m-0 max-md:text-center max-md:uppercase md:w-[294px] md:shrink-0 text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
           Verified helplines, built in
         </h2>
         <ul role="list" className="contents list-none m-0 p-0">
           {HELPLINES.map((h) => (
             <li
               key={h.number}
-              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 md:flex-row md:items-baseline md:gap-[10px] md:flex-1 md:rounded-none md:bg-transparent md:p-0"
+              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:flex-row md:items-baseline md:gap-[10px] md:flex-1 md:rounded-none md:bg-transparent md:p-0"
             >
               <a href={`tel:${h.number}`} className={`${ANTON} text-[28px] leading-[1.08] md:leading-[32px] hover:text-[#EC008C] transition-colors`}>
                 {h.number}

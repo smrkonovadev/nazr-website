@@ -63,18 +63,18 @@ export function CommunityEvents() {
             </div>
             <div className="flex flex-col items-start gap-2 px-4 pt-4 pb-5 md:gap-2.5 md:px-7 md:pt-6 md:pb-7">
               <p className="m-0 flex items-center gap-3 md:items-end">
-                <span className={`${ANTON} text-[28px] leading-none text-[#E6007E] md:text-[30px] md:leading-[0.92] md:text-[#EC008C]`}>
+                <span className={`${ANTON} text-[28px] leading-none text-[#E6007E] md:text-[30px] md:leading-[28px] md:text-[#EC008C]`}>
                   {event.day}
                 </span>
-                <span className={`${INTER} text-[12px] leading-[1.2] font-semibold tracking-[0.14em] uppercase text-[#BDBDBD]`}>
+                <span className={`${INTER} text-[12px] leading-[14px] font-semibold tracking-[0.14em] uppercase text-[#BDBDBD]`}>
                   {event.monthYear}
                 </span>
               </p>
-              <p className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}>
+              <p className={`${INTER} m-0 text-[12px] font-semibold leading-[14px] tracking-[0.14em] uppercase text-[#EC008C]`}>
                 {event.kind}
               </p>
-              <h3 className={`${INTER} m-0 text-[22px] leading-[1.3] font-bold text-white`}>{event.name}</h3>
-              <p className={`${INTER} m-0 text-[14px] leading-[1.55] text-[#BDBDBD]`}>{event.location}</p>
+              <h3 className={`${INTER} m-0 text-[22px] leading-[29px] font-bold text-white`}>{event.name}</h3>
+              <p className={`${INTER} m-0 text-[14px] leading-[22px] text-[#BDBDBD]`}>{event.location}</p>
             </div>
           </li>
         ))}

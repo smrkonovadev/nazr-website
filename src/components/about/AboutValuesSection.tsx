@@ -45,14 +45,14 @@ const ROW_2: ValueItem[] = [
 
 function ValueCard({ item }: { item: ValueItem }) {
   return (
-    <article className="w-full min-h-[118px] p-[20px] rounded-[16px] bg-[#FFFFFF0F] flex items-start gap-[16px] md:min-h-[164px] md:rounded-[20px] md:p-[36px] md:bg-[#252525] md:items-center md:gap-[28px] opacity-100 shadow-[0_0_36px_rgba(236,0,140,0.08)]">
+    <article className="w-full min-h-[118px] p-[20px] rounded-[16px] bg-[#FFFFFF0F] flex items-start gap-[16px] md:min-h-[164px] md:rounded-[20px] md:p-[36px] md:bg-[#252525] md:gap-[28px] opacity-100">
       <span
-        className={`${ANTON} font-normal text-[40px] leading-[1] md:text-[72px] md:leading-[0.92] tracking-[0] text-[#EC008C] shrink-0`}
+        className={`${ANTON} font-normal text-[40px] leading-[1] md:text-[72px] md:leading-[0.92] tracking-[0] text-[#E6007E] md:text-[#EC008C] shrink-0 max-md:w-[44px]`}
       >
         {item.number}
       </span>
 
-      <div className="flex-1 md:w-[428px] md:min-h-[92px] flex flex-col justify-center gap-[8px] md:gap-[10px] opacity-100">
+      <div className="flex-1 md:w-[428px] md:min-h-[92px] flex flex-col justify-center md:justify-start gap-[8px] md:gap-[10px] opacity-100">
         <div className="flex items-center gap-2.5">
           {item.maskPink ? (
             <span
@@ -81,7 +81,7 @@ function ValueCard({ item }: { item: ValueItem }) {
         </div>
 
         <p
-          className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+          className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
         >
           {item.description}
         </p>
@@ -94,21 +94,21 @@ export function AboutValuesSection() {
   return (
     <section
       aria-labelledby="about-values-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:pt-[120px] md:pb-[101px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Row ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col gap-[14px] md:w-full md:flex-row md:items-end md:justify-between opacity-100">
-        <div className="w-full md:w-[640px] flex flex-col justify-center gap-[16px] opacity-100">
+        <div className="w-full md:w-[640px] flex flex-col items-center text-center md:items-start md:text-left justify-center gap-[14px] md:gap-[20px] opacity-100">
           <p
-            className={`translate-y-0 md:translate-y-[4.3px] ${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
-            <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#EC008C]" />
+            <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT WE BELIEVE IN
           </p>
 
           <h2
             id="about-values-heading"
-            className={`md:-mb-[18.1px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[70px]`}
+            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[70px]`}
           >
             THE VALUES BEHIND
             <br />
@@ -119,7 +119,7 @@ export function AboutValuesSection() {
       </div>
 
       {/* ---------- Cards Container ---------- */}
-      <div className="flex flex-col gap-[12px] md:gap-[32px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full">
+      <div className="flex flex-col gap-[12px] md:gap-[48px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full">
         {/* ---------- Row 1 ---------- */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full md:min-h-[164px] md:gap-[24px] opacity-100">
           {ROW_1.map((item) => (

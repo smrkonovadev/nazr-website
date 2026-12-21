@@ -3,16 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import Lottie from "lottie-react";
 import { ANTON, INTER } from "@/components/home/shared";
+import { GET_APP_HREF } from "./links";
 
-// Figma WebReDesign "Section / How SOS Works" (node 167:1299): 1440 x 1030, pt 34, 72px gap between
+// Figma WebReDesign "Section / How SOS Works" (node 986:43185): 1440 x 936, pt 34, 20px gap between
 // the heading and the content row (324 phone, 64 gap, 416 steps, 64 gap, 324 phone).
 //
 // The two phones play the app's SOS animations (previously used by HowSosWorksSection): "Your phone"
 // shows the SOS-active screen, "Riya's phone" follows the guardian side of the active step. The steps
 // advance on their own while the section is on screen, and each one can be picked by hand.
 //
-// Mobile follows "Section / How SOS Works" on "AppPage - Mobile" (426:13900): a light rounded card with
-// the heading centred, then your phone, the steps (426:13917) and Riya's phone, all 16px apart. The
+// Mobile follows "Section / How SOS Works" on "AppPage - Mobile" (986:43636): a light rounded card with
+// the heading centred, then your phone, the steps and the app button, all 16px apart (her phone is hidden). The
 // Figma phones there are mock screens; the same animations as desktop play in their place.
 
 const LOTTIES = {
@@ -69,10 +70,10 @@ const RENDERER = { preserveAspectRatio: "xMidYMid slice" };
 
 function PhoneLottie({ data, label, alt, className = "" }: { data: unknown; label: string; alt: string; className?: string }) {
   return (
-    <figure className={`m-0 flex min-w-0 flex-1 flex-col items-center gap-3 md:flex-none md:gap-5 md:w-[324px] md:shrink-0 ${className}`}>
-      <figcaption className={`${ANTON} text-[20px] leading-[1.08] md:text-[28px] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
-      {/* Mobile: the two phones share a row, each at the animation's 198 x 401 ratio. */}
-      <div role="img" aria-label={alt} className="w-full aspect-[198/401] md:aspect-auto md:w-[318px] md:h-[644px]">
+    <figure className={`m-0 flex min-w-0 flex-1 flex-col items-center gap-4 md:flex-none md:gap-5 md:w-[324px] md:shrink-0 ${className}`}>
+      <figcaption className={`${ANTON} text-[28px] leading-[1.08] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
+      {/* Mobile: 233 x 464 (Figma 986:43643). */}
+      <div role="img" aria-label={alt} className="w-full h-[464px] md:w-[318px] md:h-[644px]">
         {data ? (
           <div aria-hidden="true" className="w-full h-full">
             <Lottie animationData={data} loop autoplay rendererSettings={RENDERER} className="w-full h-full drop-shadow-2xl" />
@@ -124,32 +125,30 @@ export function AppHowSos() {
     <section
       ref={sectionRef}
       aria-labelledby="how-sos-heading"
-      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-[72px] md:px-0 md:pt-[34px] md:pb-[34px] md:h-[1030px]"
+      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-5 md:px-0 md:pt-[34px] md:pb-0 md:h-[936px]"
     >
-      <div className="flex flex-col items-center gap-4 text-center md:w-[982px]">
-        {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps. The eyebrow is a 16px line
-            (line-height 100%), so md:-mb-1 keeps the same visible gap as before. */}
+      <div className="flex flex-col items-center gap-4 text-center md:gap-0 md:w-[982px]">
         <p
-          className={`translate-y-0 md:translate-y-[9.3px] ${INTER} m-0 md:-mb-1 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[16px] md:font-bold md:leading-none md:tracking-normal text-[#E6007E] md:block`}
+          className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[20px] md:leading-[29px] md:tracking-[1.44px] text-[#E6007E]`}
         >
-          <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
+          <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E]" />
           HOW SOS WORKS
         </p>
         <h2 id="how-sos-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:text-[64px] md:leading-[88px]`}>
           ONE TAP. TWO SIDES.
         </h2>
         <p
-          className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[20px] md:leading-[28px] md:font-bold md:text-[#3A3A3A]`}
+          className={`${INTER} m-0 text-[16px] leading-[1.45] text-[#111111]/80 md:text-[18px] md:leading-[28px] md:text-[#3A3A3A]`}
         >
-          <span className="md:hidden whitespace-nowrap text-[12px] tracking-[-0.1px]">What you see, and what your people see, in seconds.</span>
+          <span className="md:hidden">What you see, and what your people see, in seconds.</span>
           <span className="hidden md:inline">What happens on your phone, and what your people see on theirs, the moment you need help.</span>
         </p>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-6 md:flex-row md:w-[1192px] md:gap-16">
-        {/* Mobile: both phones side by side on top, the steps below. Desktop: the wrapper dissolves
-            (md:contents) and order puts the steps between the phones. */}
-        <div className="flex w-full items-start gap-3 md:contents">
+      <div className="flex w-full flex-col items-center gap-4 md:flex-row md:w-[1192px] md:gap-16">
+        {/* Mobile: your phone only, the steps below. Desktop: the wrapper dissolves (md:contents) and order
+            puts the steps between the phones. */}
+        <div className="flex w-[233px] justify-center md:contents">
           <PhoneLottie
             label="YOUR PHONE"
             alt="NAZR app sending an SOS, with a 5-second countdown to cancel"
@@ -162,7 +161,7 @@ export function AppHowSos() {
             label="HER PHONE"
             alt="SOS alert on WhatsApp with live location, audio and directions to the nearest police station"
             data={data[riyaKey]}
-            className="md:order-3"
+            className="max-md:hidden md:order-3"
           />
         </div>
 
@@ -194,7 +193,7 @@ export function AppHowSos() {
                     }`}
                   >
                     <span
-                      className={`${INTER} text-[16px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[20px] ${
+                      className={`${INTER} text-[12px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[15px] ${
                         pink ? "text-[#E6007E]" : "text-[#111111] md:text-[#252525]"
                       }`}
                     >
@@ -219,6 +218,12 @@ export function AppHowSos() {
             );
           })}
         </ol>
+        <a
+          href={GET_APP_HREF}
+          className={`${INTER} md:hidden w-full rounded-full bg-[#E6007E] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold text-white transition-colors hover:bg-[#cc0070]`}
+        >
+          Get the Nazr App
+        </a>
       </div>
     </section>
   );

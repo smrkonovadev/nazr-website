@@ -37,34 +37,37 @@ export const metadata: Metadata = {
   },
 };
 
-// Figma WebReDesign "CommunityPage - Desktop" (node 528:8179) and "Community Page - Mobile"
-// (node 426:14983). The footer comes from the root layout.
+// Figma WebReDesign "CommunityPage - Desktop" (node 986:44509) and "Community Page - Mobile"
+// (node 986:44125, 393 wide). The footer comes from the root layout.
 export default function CommunityPage() {
   return (
     <main className="arrows-always flex flex-col min-h-screen w-full bg-[#111111]">
-      <DesktopScaler bgColor="#111111">
-        <Header />
+      <DesktopScaler mobileWidth={393} bgColor="#111111">
+        {/* Figma's desktop menu band is 80px tall here, 20px less than the shared header: tuck the top away. */}
+        <div className="relative z-[60] md:-mt-[19px] md:-mb-px">
+          <Header />
+        </div>
         <CommunityHero />
         <CommunityMarquee />
       </DesktopScaler>
-      <DesktopScaler bgColor="#111111">
+      <DesktopScaler mobileWidth={393} bgColor="#111111">
         <CommunityInitiatives />
       </DesktopScaler>
-      <DesktopScaler bgColor="#252525">
+      <DesktopScaler mobileWidth={393} bgColor="#252525">
         <CommunityCampaigns />
       </DesktopScaler>
-      <DesktopScaler bgColor="#F5F5F5">
+      <DesktopScaler mobileWidth={393} bgColor="#F5F5F5">
         <CommunityEvents />
       </DesktopScaler>
-      <DesktopScaler bgColor="#111111">
+      <DesktopScaler mobileWidth={393} bgColor="#111111">
         <CommunityStories />
       </DesktopScaler>
-      <DesktopScaler bgColor="#E6007E">
+      <DesktopScaler mobileWidth={393} bgColor="#E6007E">
         <CommunityJoin />
       </DesktopScaler>
       {/* "08 Keep The Conversation Going" is in the mobile design (Nazr 2:4505) only; desktop leaves it out. */}
       <div className="md:hidden">
-        <DesktopScaler bgColor="#111111">
+        <DesktopScaler mobileWidth={393} bgColor="#111111">
           <CommunityStayConnected />
         </DesktopScaler>
       </div>

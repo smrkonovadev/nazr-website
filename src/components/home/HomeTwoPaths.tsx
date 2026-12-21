@@ -60,7 +60,7 @@ export function HomeTwoPaths() {
           <Link
             href="/shop"
             aria-label="Shop safety products"
-            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-3 md:h-[54px] md:absolute md:left-[32px] md:top-[333px] md:px-6`}
+            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-medium transition-colors md:gap-3 md:h-[54px] md:absolute md:left-[32px] md:top-[333px] md:px-6`}
           >
             Shop
             <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px]" />
@@ -90,7 +90,7 @@ export function HomeTwoPaths() {
           <Link
             href="/business"
             aria-label="Safety solutions for businesses and campuses"
-            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:gap-3 md:h-[54px] md:absolute md:left-[32px] md:top-[333px] md:px-6`}
+            className={`${INTER} relative self-start inline-flex items-center gap-2 h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-medium transition-colors md:gap-3 md:h-[54px] md:absolute md:left-[32px] md:top-[333px] md:px-6`}
           >
             For Businesses
             <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px]" />

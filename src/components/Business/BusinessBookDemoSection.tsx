@@ -42,11 +42,14 @@ const INTEREST_OPTIONS = [
   { label: "Not sure yet", mobileLabel: "Not sure yet" },
 ] as const;
 
+const CHECKBOX =
+  "appearance-none border-[1.5px] border-[#1111113D] bg-white bg-center bg-no-repeat bg-contain checked:border-[#EC008C] checked:bg-[#EC008C] checked:bg-[url(/images/Business/check-white.svg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC008C] cursor-pointer shrink-0";
+
 function MailIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" className="w-[20px] h-[20px] shrink-0" aria-hidden="true">
-      <rect x="2" y="4" width="16" height="12" rx="2" stroke="white" strokeWidth="1.6" />
-      <path d="M2.5 5.5L10 11L17.5 5.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="1.67" y="3.33" width="16.66" height="13.34" rx="1.67" stroke="white" strokeWidth="1.6" />
+      <path d="M1.67 5.83L9.14 10.58C9.66 10.91 10.34 10.91 10.86 10.58L18.33 5.83" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -56,7 +59,7 @@ function ChevronDownIcon() {
     <svg
       viewBox="0 0 16 16"
       fill="none"
-      className="w-4 h-4 text-[#666666] pointer-events-none"
+      className="w-[18px] h-[18px] text-[#666666] pointer-events-none"
       aria-hidden="true"
     >
       <path
@@ -70,6 +73,7 @@ function ChevronDownIcon() {
   );
 }
 
+// Figma: desktop "11 Book a Demo (split card)" 986:46218, mobile "10 Contact Form" 986:45529.
 export function BusinessBookDemoSection() {
   const [fullName, setFullName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
@@ -170,14 +174,14 @@ export function BusinessBookDemoSection() {
     <section
       id="book-a-demo"
       aria-labelledby="book-demo-heading"
-      className="w-full bg-[#F5F5F5] md:bg-[#EFEFEF] text-[#111111] opacity-100 px-[16px] py-12 flex items-center justify-center md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex items-center justify-center md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-10"
     >
-      <div className="w-full md:w-[1200px] md:min-h-[971px] rounded-[16px] md:rounded-[24px] overflow-hidden bg-white shadow-[0_8px_40px_rgba(0,0,0,0.06)] flex flex-col md:flex-row">
+      <div className="w-full md:w-[1200px] md:min-h-[971px] rounded-[16px] md:rounded-[28px] overflow-hidden bg-white flex flex-col md:flex-row">
         {/* ---------- Left / Top Pink Column ---------- */}
-        <div className="w-full md:w-[460px] shrink-0 bg-[#E6007E] md:bg-[#EC008C] text-white py-[28px] px-[20px] md:p-[48px] flex flex-col justify-between gap-[16px] md:gap-10">
-          <div className="flex flex-col items-start gap-[16px] md:gap-0">
+        <div className="w-full md:w-[460px] shrink-0 bg-[#E6007E] md:bg-[#EC008C] text-white py-[28px] px-[20px] md:px-[48px] md:py-[56px] flex flex-col justify-between gap-[16px] md:gap-10">
+          <div className="flex flex-col items-center md:items-start gap-[16px] md:gap-0">
             <p
-              className={`translate-y-[16.6px] md:translate-y-[22px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-white`}
+              className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-white`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
               BOOK A DEMO
@@ -185,7 +189,7 @@ export function BusinessBookDemoSection() {
 
             <h2
               id="book-demo-heading"
-              className={`${ANTON} m-0 md:mt-4 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[68px]`}
+              className={`${ANTON} m-0 md:mt-[26px] font-normal text-[40px] leading-[1.05] tracking-[0] text-center md:text-left uppercase text-white md:text-[64px] md:leading-[72px]`}
             >
               <span className="md:hidden">
                 LET&apos;S BUILD YOUR
@@ -202,13 +206,13 @@ export function BusinessBookDemoSection() {
             </h2>
 
             <p
-              className={`${INTER} md:hidden m-0 font-[400] text-[14px] leading-[1.55] text-white`}
+              className={`${INTER} md:hidden m-0 font-[400] text-[14px] leading-[1.55] text-center text-white`}
             >
               Tell us about your organisation. We reply within 2 to 5 working days.
             </p>
 
             <p
-              className={`${INTER} hidden md:block m-0 mt-5 font-[400] text-[15px] leading-[1.6] text-white/90`}
+              className={`${INTER} hidden md:block m-0 md:mt-[31px] font-[400] text-[16px] leading-[1.6] text-white`}
             >
               Tell us a little about your organisation, and we&apos;ll get back to you
               within 2 to 5 working days to set up a call or demo.
@@ -216,19 +220,19 @@ export function BusinessBookDemoSection() {
 
             <div className="w-full flex flex-col gap-[10px] md:gap-0">
               <p
-                className={`${INTER} m-0 md:mt-9 md:mb-4 font-medium md:font-semibold text-[16px] md:text-[16px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
+                className={`${INTER} m-0 md:mt-[36px] md:mb-4 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
               >
                 WHAT HAPPENS NEXT
               </p>
 
-              <ol className={`${INTER} list-none m-0 p-0 flex flex-col gap-[10px] md:gap-3.5`}>
+              <ol className={`${INTER} list-none m-0 p-0 flex flex-col gap-[10px] md:gap-4`}>
                 {[
                   "We review your details",
                   "A short call or demo",
                   "Your tailored proposal",
                 ].map((step, index) => (
-                  <li key={step} className="flex items-center gap-[12px] md:gap-3.5 text-[14px] font-normal md:font-medium text-white">
-                    <span className="inline-flex items-center justify-center w-[28px] h-[28px] rounded-[14px] md:w-[26px] md:h-[26px] md:rounded-full bg-white text-[#E6007E] md:text-[#EC008C] font-semibold md:font-bold text-[14px] md:text-[12px] leading-none shrink-0">
+                  <li key={step} className="flex items-center gap-[12px] md:gap-3.5 text-[14px] md:text-[16px] leading-[1.5] md:leading-[1.6] font-normal text-white">
+                    <span className="inline-flex items-center justify-center w-[28px] h-[28px] rounded-[14px] md:w-[32px] md:h-[32px] md:rounded-full bg-white text-[#E6007E] md:text-[#EC008C] font-semibold text-[14px] md:text-[15px] leading-none shrink-0">
                       {index + 1}
                     </span>
                     <span>{step}</span>
@@ -238,13 +242,13 @@ export function BusinessBookDemoSection() {
             </div>
           </div>
 
-          <div className="rounded-[14px] md:rounded-[16px] md:border md:border-white/30 bg-white/15 md:bg-white/10 px-[16px] py-[14px] md:px-5 md:py-4 flex items-center gap-[12px] md:gap-3.5">
+          <div className="rounded-[14px] bg-[#FFFFFF2E] px-[16px] py-[12px] md:pl-[16px] md:pr-[20px] md:py-[14px] flex items-center gap-[12px]">
             <MailIcon />
-            <div className={`${INTER} flex flex-col`}>
-              <span className="text-[12px] leading-[1.4] text-white/85">Prefer email?</span>
+            <div className={`${INTER} flex flex-col gap-[2px]`}>
+              <span className="text-[12px] leading-[1.5] text-white">Prefer email?</span>
               <a
                 href="mailto:partners@nazrco.in"
-                className="text-[14px] leading-[1.4] font-bold text-white hover:underline"
+                className="text-[15px] leading-[1.2] font-semibold text-white hover:underline"
               >
                 partners@nazrco.in
               </a>
@@ -253,19 +257,19 @@ export function BusinessBookDemoSection() {
         </div>
 
         {/* ---------- Right / Bottom White Form Panel ---------- */}
-        <div className="flex-1 bg-white py-[28px] px-[20px] md:p-[48px] flex flex-col">
-          <div className="flex flex-col gap-[4px] mb-[16px] md:mb-6">
+        <div className="flex-1 bg-white py-[28px] px-[20px] md:px-[48px] md:pt-[48px] md:pb-[44px] flex flex-col">
+          <div className="flex flex-col gap-[4px] md:gap-[6px] mb-[16px] md:mb-[18px] text-center md:text-left">
             <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[18px] md:text-[22px] leading-[1.3] text-[#111111]`}>
               Your details
             </h3>
-            <p className={`${INTER} m-0 text-[12px] leading-[1.5] md:leading-[1.4] text-[#1111117A] md:text-[#8A8A8A]`}>
+            <p className={`${INTER} m-0 text-[12px] leading-[1.5] text-[#1111117A] md:text-[#8A8A8A]`}>
               Fields marked * are required.
             </p>
           </div>
 
           {status === "success" ? (
             <div className="my-auto rounded-[16px] border border-[#EC008C]/40 bg-[#FFEDF7] p-8 flex flex-col items-start gap-3">
-              <span className={`${INTER} text-[16px] font-bold leading-none tracking-normal uppercase text-[#EC008C]`}>
+              <span className={`${INTER} text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}>
                 REQUEST RECEIVED
               </span>
               <h4 className={`${ANTON} m-0 text-[32px] leading-[1.1] uppercase text-[#111111]`}>
@@ -287,11 +291,11 @@ export function BusinessBookDemoSection() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className={`${INTER} flex flex-col gap-[16px] md:gap-4`} noValidate>
+            <form onSubmit={handleSubmit} className={`${INTER} flex flex-col gap-[16px] md:gap-[18px]`} noValidate>
               {/* Row 1: Full name & Work email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] md:gap-4">
-                <label className="flex flex-col gap-[8px] md:gap-1.5">
-                  <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+                <label className="flex flex-col gap-[8px]">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     Full name *
                   </span>
                   <input
@@ -300,12 +304,12 @@ export function BusinessBookDemoSection() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your full name"
-                    className="h-[48px] md:h-[44px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] px-[14px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#9E9E9E] focus:outline-none focus:border-[#EC008C]"
+                    className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
                 </label>
 
-                <label className="flex flex-col gap-[8px] md:gap-1.5">
-                  <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+                <label className="flex flex-col gap-[8px]">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     Work email *
                   </span>
                   <input
@@ -314,15 +318,15 @@ export function BusinessBookDemoSection() {
                     value={workEmail}
                     onChange={(e) => setWorkEmail(e.target.value)}
                     placeholder="name@organisation.com"
-                    className="h-[48px] md:h-[44px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] px-[14px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#9E9E9E] focus:outline-none focus:border-[#EC008C]"
+                    className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
                 </label>
               </div>
 
               {/* Row 2: Phone & Organisation */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] md:gap-4">
-                <label className="flex flex-col gap-[8px] md:gap-1.5">
-                  <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+                <label className="flex flex-col gap-[8px]">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     Phone *
                   </span>
                   <input
@@ -331,12 +335,12 @@ export function BusinessBookDemoSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 00000 00000"
-                    className="h-[48px] md:h-[44px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] px-[14px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#9E9E9E] focus:outline-none focus:border-[#EC008C]"
+                    className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
                 </label>
 
-                <label className="flex flex-col gap-[8px] md:gap-1.5">
-                  <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+                <label className="flex flex-col gap-[8px]">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     <span className="md:hidden">Organisation *</span>
                     <span className="hidden md:inline">Organisation name *</span>
                   </span>
@@ -346,7 +350,7 @@ export function BusinessBookDemoSection() {
                     value={orgName}
                     onChange={(e) => setOrgName(e.target.value)}
                     placeholder="Your organisation"
-                    className="h-[48px] md:h-[44px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] px-[14px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#9E9E9E] focus:outline-none focus:border-[#EC008C]"
+                    className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
                 </label>
               </div>
@@ -357,15 +361,15 @@ export function BusinessBookDemoSection() {
                   type="checkbox"
                   checked={whatsappOptIn}
                   onChange={(e) => setWhatsappOptIn(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#D0D0D0] accent-[#EC008C] cursor-pointer"
+                  className={`${CHECKBOX} w-[18px] h-[18px] rounded-[4px]`}
                 />
-                <span className="text-[12px] text-[#333333]">Contact me on WhatsApp</span>
+                <span className="text-[14px] leading-[1.55] text-[#111111]">Contact me on WhatsApp</span>
               </label>
 
               {/* Row 3: Organisation type & City */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] md:gap-4">
-                <label className="flex flex-col gap-[8px] md:gap-1.5">
-                  <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+                <label className="flex flex-col gap-[8px]">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     Organisation type *
                   </span>
                   <div className="relative">
@@ -373,8 +377,8 @@ export function BusinessBookDemoSection() {
                       required
                       value={orgType}
                       onChange={(e) => setOrgType(e.target.value)}
-                      className={`w-full h-[48px] md:h-[44px] appearance-none rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] bg-white pl-[14px] pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
-                        orgType ? "text-[#111111]" : "text-[#1111117A] md:text-[#9E9E9E]"
+                      className={`w-full h-[48px] appearance-none rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] bg-white pl-[14px] md:pl-[16px] pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
+                        orgType ? "text-[#111111]" : "text-[#1111117A] md:text-[#8A8A8A]"
                       }`}
                     >
                       <option value="">Select organisation type</option>
@@ -390,23 +394,23 @@ export function BusinessBookDemoSection() {
                   </div>
                 </label>
 
-                <label className="hidden md:flex flex-col gap-1.5">
-                  <span className="text-[12px] font-semibold text-[#111111]">City *</span>
+                <label className="hidden md:flex flex-col gap-2">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">City *</span>
                   <input
                     type="text"
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Your city"
-                    className="h-[44px] rounded-[10px] border border-[#E0E0E0] px-3.5 text-[14px] text-[#111111] placeholder:text-[#9E9E9E] focus:outline-none focus:border-[#EC008C]"
+                    className="h-[48px] rounded-[10px] border border-[#E2E2E2] pl-4 pr-3.5 text-[14px] text-[#111111] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
                 </label>
               </div>
 
               {/* Row 4: Headcount / Number of people & Timeframe */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] md:gap-4">
-                <label className="flex flex-col gap-[8px] md:gap-1.5">
-                  <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+                <label className="flex flex-col gap-[8px]">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     <span className="md:hidden">Headcount</span>
                     <span className="hidden md:inline">Number of people</span>
                   </span>
@@ -414,8 +418,8 @@ export function BusinessBookDemoSection() {
                     <select
                       value={peopleCount}
                       onChange={(e) => setPeopleCount(e.target.value)}
-                      className={`w-full h-[48px] md:h-[44px] appearance-none rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] bg-white pl-[14px] pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
-                        peopleCount ? "text-[#111111]" : "text-[#1111117A] md:text-[#9E9E9E]"
+                      className={`w-full h-[48px] appearance-none rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] bg-white pl-[14px] md:pl-[16px] pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
+                        peopleCount ? "text-[#111111]" : "text-[#1111117A] md:text-[#8A8A8A]"
                       }`}
                     >
                       <option value="">Select a range</option>
@@ -431,16 +435,16 @@ export function BusinessBookDemoSection() {
                   </div>
                 </label>
 
-                <label className="hidden md:flex flex-col gap-1.5">
-                  <span className="text-[12px] font-semibold text-[#111111]">
+                <label className="hidden md:flex flex-col gap-2">
+                  <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     When are you looking to start?
                   </span>
                   <div className="relative">
                     <select
                       value={timeframe}
                       onChange={(e) => setTimeframe(e.target.value)}
-                      className={`w-full h-[44px] appearance-none rounded-[10px] border border-[#E0E0E0] bg-white pl-3.5 pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
-                        timeframe ? "text-[#111111]" : "text-[#9E9E9E]"
+                      className={`w-full h-[48px] appearance-none rounded-[10px] border border-[#E2E2E2] bg-white pl-4 pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
+                        timeframe ? "text-[#111111]" : "text-[#8A8A8A]"
                       }`}
                     >
                       <option value="">Select a timeframe</option>
@@ -458,8 +462,8 @@ export function BusinessBookDemoSection() {
               </div>
 
               {/* Interests / Interested in Checkbox Pills */}
-              <div className="flex flex-col gap-[10px] md:gap-2 md:pt-1">
-                <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+              <div className="flex flex-col gap-[10px] md:pt-[3px]">
+                <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                   <span className="md:hidden">Interests</span>
                   <span className="hidden md:inline">Interested in</span>
                 </span>
@@ -469,17 +473,17 @@ export function BusinessBookDemoSection() {
                     return (
                       <label
                         key={option.label}
-                        className={`inline-flex items-center gap-[8px] h-[36px] md:h-auto rounded-[999px] border py-[8px] px-[12px] md:px-3.5 text-[12px] leading-[1.5] cursor-pointer transition-colors ${
+                        className={`inline-flex items-center gap-[8px] h-[36px] md:h-auto rounded-[999px] border py-[8px] px-[12px] md:pr-3.5 text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] cursor-pointer transition-colors ${
                           checked
                             ? "border-[#EC008C] bg-[#FFEDF7] text-[#111111] font-medium"
-                            : "border-[#1111111F] md:border-[#E0E0E0] bg-white text-[#111111] md:text-[#333333] hover:border-[#EC008C]/50"
+                            : "border-[#1111111F] md:border-[#E2E2E2] bg-white text-[#111111] hover:border-[#EC008C]/50"
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleInterest(option.label)}
-                          className="w-[14px] h-[14px] rounded-[3px] border-[1.5px] border-[#1111113D] accent-[#EC008C] cursor-pointer"
+                          className={`${CHECKBOX} w-[14px] h-[14px] md:w-4 md:h-4 rounded-[3px] md:rounded-[4px]`}
                         />
                         <span className="md:hidden">{option.mobileLabel}</span>
                         <span className="hidden md:inline">{option.label}</span>
@@ -490,8 +494,8 @@ export function BusinessBookDemoSection() {
               </div>
 
               {/* Notes / Message Textarea */}
-              <label className="flex flex-col gap-[8px] md:gap-1.5 md:pt-1">
-                <span className="text-[14px] md:text-[12px] font-medium md:font-semibold leading-[1.4] text-[#111111]">
+              <label className="flex flex-col gap-[8px]">
+                <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                   <span className="md:hidden">Notes</span>
                   <span className="hidden md:inline">Message</span>
                 </span>
@@ -500,21 +504,27 @@ export function BusinessBookDemoSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us what you're looking for."
-                  className="h-[100px] md:h-auto rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E0E0E0] p-[14px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#9E9E9E] focus:outline-none focus:border-[#EC008C] resize-y"
+                  ref={(el) => {
+                    // The desktop design has room for the longer prompt.
+                    if (el && window.matchMedia("(min-width: 768px)").matches) {
+                      el.placeholder = "Tell us what you're looking for, or anything we should know.";
+                    }
+                  }}
+                  className="h-[100px] md:h-[120px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] p-[14px] md:px-4 text-[14px] leading-[1.55] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C] resize-y"
                 />
               </label>
 
               {/* Privacy Consent */}
-              <label className="inline-flex items-start md:items-center gap-[10px] md:gap-2.5 cursor-pointer pt-1">
+              <label className="inline-flex items-center gap-[10px] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={privacyAgreed}
                   onChange={(e) => setPrivacyAgreed(e.target.checked)}
-                  className="mt-0.5 md:mt-0 w-[18px] h-[18px] md:w-4 md:h-4 rounded-[4px] border-[1.5px] border-[#1111113D] accent-[#EC008C] cursor-pointer shrink-0"
+                  className={`${CHECKBOX} w-[18px] h-[18px] rounded-[4px]`}
                 />
-                <span className="text-[12px] leading-[1.5] text-[#111111] md:text-[#4A4A4A]">
+                <span className="text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] text-[#111111]">
                   I agree to NAZR contacting me about my enquiry.{" "}
-                  <Link href="/privacy-policy" className="text-[#111111] md:text-[#EC008C] underline underline-offset-2">
+                  <Link href="/privacy-policy" className="text-[#111111] md:text-[#EC008C] hover:underline underline-offset-2">
                     Privacy Policy
                   </Link>{" "}
                   *
@@ -531,7 +541,7 @@ export function BusinessBookDemoSection() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="mt-1 md:mt-2 w-full h-[54px] md:h-[52px] py-[16px] px-[20px] md:p-0 rounded-[4px] bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] disabled:opacity-60 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] inline-flex items-center justify-center gap-[10px] transition-colors cursor-pointer"
+                className="mt-1 md:mt-0 w-full h-[54px] md:h-[50px] py-[16px] px-[20px] md:p-0 rounded-[4px] md:rounded-full bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] disabled:opacity-60 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] inline-flex items-center justify-center gap-[10px] transition-colors cursor-pointer"
               >
                 <span className="md:hidden">
                   {status === "submitting" ? "Submitting..." : "Request a Custom Proposal"}
@@ -544,7 +554,7 @@ export function BusinessBookDemoSection() {
                   alt=""
                   width={16}
                   height={16}
-                  className="btn-arrow w-[16px] h-[16px] shrink-0"
+                  className="w-[16px] h-[16px] shrink-0"
                 />
               </button>
             </form>

@@ -5,7 +5,7 @@ import { unlockKey } from "./ResourceAccessForm";
 import { ResourceAccessPanel } from "./ResourceAccessPanel";
 
 // A resource article opens once access is requested (in this session). Until then the page shows the
-// same "Get Business Resources" pop-up that "Read more" opens on /resources.
+// same "Get your safety resources" pop-up that "Read more" opens on /resources.
 export function ArticleAccessGate({
   slug,
   topic,
@@ -33,7 +33,7 @@ export function ArticleAccessGate({
   if (state === "unlocked") return <>{children}</>;
 
   return (
-    <main className="flex min-h-[70vh] w-full items-center justify-center bg-black/60 px-4 py-10 md:px-8">
+    <main className="flex min-h-[70vh] w-full items-center justify-center bg-black/60 md:px-8 md:py-10">
       {state === "locked" && (
         <ResourceAccessPanel
           slug={slug}

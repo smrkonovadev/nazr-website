@@ -27,6 +27,11 @@ export type Post = {
   readTime: string;
   image: string;
   imageAlt: string;
+  /** Picture at the top of the article, when it differs from the listing picture. */
+  cover?: string;
+  coverAlt?: string;
+  /** object-position for cover, e.g. "object-[50%_7%]". */
+  coverPosition?: string;
   /** Picture for the "Keep reading" cards, when it differs from the cover. */
   thumb?: string;
   /** Picture for the Resources page cards, when it differs from thumb and the cover. */
@@ -102,12 +107,12 @@ export const POSTS: Post[] = [
       "Drink spiking prevention starts long before a drink is left unattended. Learn how psychology, everyday safety behaviours, and preparedness shape a smarter approach to protecting your drink.",
     category: "Safety",
     topic: "Drink safety",
-    readTime: "4 min read",
+    readTime: "5 min read",
     image: "/images/new53.webp",
     imageAlt: "A drink sealed with a Sip Check anti-spiking sticker on a bar table",
     thumb: "/images/blog/related-friends-drinks.webp",
     card: "/images/resources/card-drink-spiking.webp",
-    cardPosition: "object-[50%_7%]",
+    cardPosition: "md:object-[50%_7%]",
     featured: false,
     body: placeholderBody(),
   },
@@ -120,10 +125,13 @@ export const POSTS: Post[] = [
       "Looking soft and thinking strategically are no longer opposites. Discover how feminine aesthetics and personal preparedness are reshaping confidence, identity and everyday carry culture.",
     category: "Culture",
     topic: "Everyday awareness",
-    readTime: "6 min read",
+    readTime: "5 min read",
     image: "/images/new54.webp",
     card: "/images/resources/card-soft-girl.png",
     imageAlt: "Flat lay of makeup, keys, a scrunchie and the On Me safety spray",
+    cover: "/images/blog/cover-gift-box.webp",
+    coverAlt: "Open NAZR gift box with Sip Check stickers, socks, the On Me safety spray, a sticker sheet and a scrunchie",
+    coverPosition: "md:object-[50%_38%]",
     featured: false,
     body: [
       { type: "lead", text: "Pink nails. A cute bag charm. A lip tint in every pocket. And somewhere in there, a plan." },

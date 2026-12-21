@@ -5,15 +5,15 @@ import { ChevronDown } from "lucide-react";
 import { ORG_RESOURCES, ORG_TYPES } from "./resourcesData";
 import { Arrow, INTER } from "./ui";
 
-// The "Get Business Resources" card from "06 Resources for Organisations" (Figma desktop 426:18939, the md:
-// classes; mobile 426:19996, the base classes), shown inside ResourceAccessPanel. Sending it unlocks that
+// The "Get your safety resources" card from "06 Resources for Organisations" (Figma desktop 1022:48857, the md:
+// classes; mobile 1022:48884, the base classes), shown inside ResourceAccessPanel. Sending it unlocks that
 // article for the session.
 
-const LABEL = `${INTER} text-[14px] leading-normal font-medium text-[#111111] md:leading-[1.4]`;
+const LABEL = `${INTER} text-[14px] leading-[17px] font-medium text-[#111111] md:leading-[1.4]`;
 // Text colour and right padding are set per control (inputs, and selects with or without a choice).
 const CONTROL = `${INTER} h-[47px] w-full rounded-[8px] border border-[#111111]/[0.12] bg-white pl-4 text-[14px] leading-normal outline-none placeholder:text-[#111111]/[0.48] focus:border-[#E6007E] md:h-12 md:rounded-[10px] md:border-[#E2E2E2] md:leading-[1.55] md:placeholder:text-[#8A8A8A]`;
 const INPUT = `${CONTROL} pr-[14px] text-[#111111]`;
-const SUBMIT = `${INTER} group inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] md:rounded-full bg-[#E6007E] px-6 text-[18px] leading-none font-semibold text-white transition-colors hover:bg-[#C4006B] disabled:opacity-60 md:h-auto md:py-4 md:pr-6 md:pl-7 md:text-[15px] md:leading-[1.2]`;
+const SUBMIT = `${INTER} group inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[18px] leading-none font-semibold text-white transition-colors hover:bg-[#C4006B] disabled:opacity-60 md:h-auto md:rounded-full md:py-4 md:pr-6 md:pl-7 md:text-[15px] md:leading-[1.2]`;
 
 export const unlockKey = (slug: string) => `nazr-resource-access:${slug}`;
 
@@ -62,8 +62,8 @@ function Select({
       <ChevronDown
         aria-hidden="true"
         size={18}
-        strokeWidth={1.75}
-        className="pointer-events-none absolute top-1/2 right-[14px] -translate-y-1/2 text-[#111111]/[0.64]"
+        strokeWidth={2}
+        className="pointer-events-none absolute top-1/2 right-[14px] -translate-y-1/2 text-[#111111]/[0.64] md:text-[#5C5C5C]"
       />
     </span>
   );
@@ -135,9 +135,8 @@ export function ResourceAccessForm({
 
   return (
     <div className="flex w-full flex-col gap-[14px] rounded-[16px] bg-white p-5 md:gap-4 md:rounded-[24px] md:px-10 md:pt-10 md:pb-9">
-      <Heading id={headingId} className={`${INTER} m-0 text-[20px] leading-normal font-semibold text-[#111111] md:text-[22px] md:leading-[1.3] md:font-bold`}>
-        {/* Follows the article's category pill: "Drink safety" -> "Get Drink Safety Resources". */}
-        Get {topic.replace(/(^|\s)(\S)/g, (_, space: string, ch: string) => space + ch.toUpperCase())} Resources
+      <Heading id={headingId} className={`${INTER} m-0 text-[length:min(20px,5.05vw)] leading-[24px] font-semibold uppercase text-[#111111] md:text-[22px] md:leading-[1.3] md:font-bold`}>
+        Get your safety resources
       </Heading>
       {status === "sent" ? (
         <p role="status" className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6]`}>
@@ -203,7 +202,7 @@ export function ResourceAccessForm({
           )}
           <button type="submit" disabled={status === "sending"} className={SUBMIT}>
             {status === "sending" ? "Sending…" : "Get Resources"}
-            <Arrow className="transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="max-md:-mx-1 max-md:size-[22px] transition-transform group-hover:translate-x-0.5" />
           </button>
         </form>
       )}

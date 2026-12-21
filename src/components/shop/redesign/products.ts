@@ -45,7 +45,7 @@ export const SIP_CHECK: ShopProduct = {
   rating: "4.5",
   reviewCount: 32,
   url: `${STORE_URL}/products/sip-check`,
-  image: "/images/shop-new/sip-check.png",
+  image: "/images/shop-new/sip-check-pedestal.webp",
   imageAlt: "Purple Sip Check drink cover on a white pedestal",
 };
 

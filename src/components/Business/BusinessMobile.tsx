@@ -4,17 +4,28 @@ import type { ReactNode } from "react";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 
 // Shared pieces for the Business page MOBILE layout
-// (Figma WebReDesign "BusinessPage - Mobile", node 426:15795, 393 wide).
+// (Figma WebReDesign "BusinessPage - Mobile", node 986:44955, 393 wide).
 // Every block that uses these is wrapped in `md:hidden`; desktop never renders them.
 
 export const MOBILE_ASSETS = "/images/Business/mobile";
 
-export function MobileEyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+// Figma "Eyebrow" (e.g. 986:45013, 986:45082, 986:45142): 28px rule, 12px gap,
+// Inter Medium 12px / 1.2, 14% letter-spacing, uppercase. Section headers centre it;
+// pass `center` when it sits on its own in a centred block.
+export function MobileEyebrow({
+  children,
+  light = false,
+  center = false,
+}: {
+  children: ReactNode;
+  light?: boolean;
+  center?: boolean;
+}) {
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase ${
-        light ? "text-white" : "text-[#E6007E]"
-      }`}
+      className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] uppercase ${
+        center ? "w-fit mx-auto" : ""
+      } ${light ? "text-white" : "text-[#E6007E]"}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${light ? "bg-white" : "bg-[#E6007E]"}`} />
       {children}
@@ -34,19 +45,20 @@ export function MobileSectionHeader({
   dark?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-4">
+    // Figma section "Header" (e.g. 986:45012, 986:45081, 986:45141): centred column, 16px gaps.
+    <div className="flex flex-col items-center gap-4 text-center">
       <MobileEyebrow>{eyebrow}</MobileEyebrow>
-      <h2 className={`${ANTON} m-0 text-[40px] leading-[1.05] uppercase ${dark ? "text-white" : "text-[#111111]"}`}>
+      <h2 className={`${ANTON} m-0 w-full text-[40px] leading-[1.05] uppercase ${dark ? "text-white" : "text-[#111111]"}`}>
         {title}
       </h2>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.55] ${dark ? "text-white/72" : "text-[#111111]/64"}`}>
+      <p className={`${INTER} m-0 w-full text-[14px] leading-[1.55] ${dark ? "text-white/72" : "text-[#111111]/64"}`}>
         {intro}
       </p>
     </div>
   );
 }
 
-// Figma "Button/…": label + "  →" in Inter Semi Bold, 4px corners.
+// Figma "Button/…" (e.g. 986:44992 lg, 986:45078 md): label + "  →" in Inter Semi Bold, 4px corners.
 // lg = 18px text, 16px vertical padding (54 tall); md = 15px text, 14px vertical padding (46 tall).
 export function MobileButton({
   href,
@@ -75,7 +87,7 @@ export function MobileButton({
       }`}
     >
       {children}
-      <MobileArrow className="btn-arrow" size={size} />
+      <MobileArrow size={size} />
     </Link>
   );
 }

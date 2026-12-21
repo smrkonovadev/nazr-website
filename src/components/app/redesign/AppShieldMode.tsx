@@ -8,17 +8,18 @@ import { AppShieldLottie } from "./AppShieldLottie";
 // Mobile follows "AppPage - Mobile" (426:13695): CTA band 426:13968 and Shield Mode 426:13972, whose
 // 361 x 440 visual has its own rings and tags around the same animation, shown at 0.58.
 
+// Desktop: the 94px top border is the dark gap Figma leaves between How SOS Works (ends y 1808) and the band (y 1902).
 export function AppCtaBand() {
   return (
-    <section className="relative w-full bg-[#111111] text-white flex flex-col items-start gap-4 px-4 pt-6 pb-10 md:block md:p-0 md:h-[112px]">
-      <h2 className={`${ANTON} m-0 text-[23px] leading-[1.08] whitespace-nowrap md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
+    <section className="relative w-full bg-[#111111] text-white px-4 pt-6 pb-10 md:p-0 md:h-[206px] md:border-t-[94px] md:border-[#0D100E]">
+      <h2 className={`${ANTON} m-0 text-center text-balance text-[28px] leading-[1.08] md:text-left md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
         HELP THAT MOVES AS FAST AS YOU DO.
       </h2>
       <a
         href={GET_APP_HREF}
-        className={`${INTER} inline-flex w-full justify-center items-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px] md:absolute md:left-[1040px] md:top-[27px]`}
+        className={`${INTER} hidden md:inline-flex justify-center items-center rounded-full bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
       >
-        Get the Nazr App
+        Get the NAZR App
       </a>
     </section>
   );
@@ -31,7 +32,7 @@ function ShieldVisual() {
     <div
       role="img"
       aria-label="NAZR app Shield Mode with live GPS and check-ins active"
-      className="relative h-[440px] overflow-hidden md:overflow-visible md:w-[520px] md:h-[760px]"
+      className="relative h-[440px] overflow-hidden md:overflow-visible md:w-[520px] md:h-[760px] md:origin-top-left md:scale-[1.0606]"
     >
       <span className="md:hidden absolute left-1/2 top-[10px] -translate-x-1/2 size-[420px] rounded-full border border-white/8" />
       <span className="md:hidden absolute left-1/2 top-[60px] -translate-x-1/2 size-[320px] rounded-full border border-white/10" />
@@ -46,12 +47,12 @@ function ShieldVisual() {
       </div>
 
       <span
-        className={`${INTER} absolute left-[14px] top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[26px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
+        className={`${INTER} absolute left-0 top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[-40px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
       >
         GPS live
       </span>
       <span
-        className={`${INTER} absolute right-0 top-[250px] rounded-full bg-[#E6007E] px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-white whitespace-nowrap md:right-auto md:left-[400px] md:top-[240px] md:px-[18px] md:leading-[17px]`}
+        className={`${INTER} absolute right-0 top-[250px] rounded-full bg-[#E6007E] px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-white whitespace-nowrap md:right-auto md:left-[380px] md:top-[330px] md:px-[18px] md:leading-[17px]`}
       >
         Check-in active
       </span>
@@ -76,18 +77,17 @@ export function AppShieldMode() {
   return (
     <section
       aria-labelledby="shield-mode-heading"
-      className="relative w-full overflow-hidden bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-12 md:flex-row md:items-center md:gap-20 md:px-[120px] md:py-0 md:h-[958px]"
+      className="relative w-full overflow-hidden bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-12 md:flex-row md:items-start md:gap-20 md:px-[120px] md:pt-[43.5px] md:pb-0 md:h-[958px]"
     >
-      <div className="md:shrink-0">
+      <div className="md:shrink-0 md:w-[551.5px] md:h-[806px]">
         <ShieldVisual />
       </div>
 
-      <div className="relative flex flex-col items-start gap-4 md:flex-1 md:gap-7">
-        {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps, so a 4px box gap reads as 16px. */}
+      <div className="relative flex flex-col items-center gap-4 text-center md:flex-1 md:items-start md:text-left">
         {/* One h2 holds the eyebrow and the heading, so the feature name is in the heading. */}
-        <h2 id="shield-mode-heading" className="m-0 flex flex-col gap-4 md:gap-1">
+        <h2 id="shield-mode-heading" className="m-0 flex flex-col items-center gap-4 md:items-start md:gap-3">
           <span
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[16px] md:font-bold md:leading-none md:tracking-normal text-[#E6007E] md:block`}
+            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[20px] md:font-normal md:leading-[24px] md:tracking-[0.8px] text-[#E6007E] md:block`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
             SHIELD MODE
@@ -96,7 +96,7 @@ export function AppShieldMode() {
             YOUR SAFETY NET FOR EVERY TRIP.
           </span>
         </h2>
-        <p className={`mb-[8.3px] md:-mb-[6.3px] ${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
+        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
             Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.
@@ -105,13 +105,13 @@ export function AppShieldMode() {
 
         {/* Mobile: 2 x 2 outlined cards. Desktop: a ruled 2 x 2 table. */}
         {/* A list, each big number (strong) with its line. ANTON sets font-normal, so strong stays regular. */}
-        <ul role="list" className={`${INTER} m-0 grid w-full grid-cols-2 gap-2 md:gap-0 md:border-t md:border-[#BDBDBD]/[0.18]`}>
+        <ul role="list" className={`${INTER} m-0 grid w-full grid-cols-2 gap-2 text-left md:grid-cols-[268.7px_299.8px] md:grid-rows-[192px_184px] md:gap-0 md:border-t md:border-[#BDBDBD]/[0.18]`}>
           {STATS.map((s, i) => (
             <li
               key={i}
-              className={`flex flex-col gap-[6px] max-md:rounded-[12px] max-md:border max-md:border-white/12 max-md:p-[14px] md:gap-[10px] md:py-7 ${
+              className={`flex flex-col gap-[6px] max-md:rounded-[12px] max-md:border max-md:border-white/12 max-md:p-[14px] max-md:text-center md:gap-[10px] md:pt-7 ${
                 i % 2 === 0 ? "md:pr-8 md:border-r md:border-[#BDBDBD]/[0.18]" : "md:px-8"
-              } ${i < 2 ? "md:border-b md:border-b-[#BDBDBD]/[0.18]" : ""}`}
+              }`}
             >
               <strong
                 className={`${ANTON} text-[40px] leading-[1.08] md:text-[54px] md:leading-[72px] whitespace-nowrap ${s.pink ? "text-[#E6007E]" : ""}`}
@@ -119,7 +119,7 @@ export function AppShieldMode() {
                 {s.value}
               </strong>{" "}
               <span className="m-0 text-[12px] leading-[1.45] text-white/72 md:text-[15px] md:leading-[23px] md:text-[#BDBDBD]">
-                <span className="md:hidden">{s.short}</span>
+                <span className="capitalize md:hidden">{s.short}</span>
                 <span className="hidden md:inline">{s.text}</span>
               </span>
             </li>
@@ -134,7 +134,7 @@ export function AppShieldMode() {
         </p>
         <a
           href={GET_APP_HREF}
-          className={`${INTER} w-full text-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
+          className={`${INTER} w-full text-center rounded-full bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
         >
           Get the Nazr App
         </a>

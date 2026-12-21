@@ -26,26 +26,13 @@ const MOBILE_PRIVACY_ITEMS = [
 
 function ShieldCheckIcon() {
   return (
-    <svg
-      viewBox="0 0 20 22"
-      fill="none"
+    <Image
+      src="/images/Business/mobile/icon-shield-lg.svg"
+      alt=""
+      width={20}
+      height={22}
       className="w-[19.4px] h-[22px]"
-      aria-hidden="true"
-    >
-      <path
-        d="M10 1.5L2.5 4.8V10.5C2.5 15.3 5.7 19.6 10 20.8C14.3 19.6 17.5 15.3 17.5 10.5V4.8L10 1.5Z"
-        stroke="white"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M6.8 11.2L9 13.4L13.5 8.8"
-        stroke="white"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    />
   );
 }
 
@@ -58,9 +45,9 @@ function PinkCheckIcon() {
       aria-hidden="true"
     >
       <path
-        d="M3.75 9.5L7.25 13L14.25 5.5"
+        d="M15 4.5L6.75 12.75L3 9"
         stroke="#E6007E"
-        strokeWidth="1.8"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -91,22 +78,28 @@ function FlagIcon() {
 
 function AccessibilityIcon() {
   return (
-    <svg viewBox="0 0 22 22" fill="none" className="w-[22px] h-[22px]" aria-hidden="true">
-      <circle cx="11" cy="5" r="1.75" stroke="white" strokeWidth="1.8" />
-      <path
-        d="M7.5 9.2H14.5M11 9.2V13.2M9.2 13.2C7.4 13.5 6.2 15.1 6.4 16.9C6.6 18.6 8.1 19.8 9.8 19.8C11.3 19.8 12.5 18.8 12.9 17.5M11 13.2L14.8 14.2L16.2 18.2"
-        stroke="white"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="white"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-[22px] h-[22px]"
+      aria-hidden="true"
+    >
+      <circle cx="16" cy="4" r="1" />
+      <path d="m18 19 1-7-6 1" />
+      <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+      <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+      <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
     </svg>
   );
 }
 
 function PinkLockIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className="w-[14px] h-[14px] shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className="w-[16px] h-[16px] shrink-0" aria-hidden="true">
       <rect
         x="3"
         y="7"
@@ -127,7 +120,7 @@ function PinkLockIcon() {
 }
 
 const WHITE_CARD =
-  "min-h-[136px] md:min-h-0 bg-white rounded-[14px] md:rounded-[20px] p-[16px] md:p-[28px] flex flex-col gap-[6px] md:gap-3.5 cursor-pointer transition-[box-shadow,transform] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[#EC008C] focus-visible:ring-offset-2";
+  "bg-white rounded-[14px] md:rounded-[16px] p-[16px] md:pt-[28px] md:px-[28px] md:pb-[32px] flex flex-col gap-[6px] md:gap-3.5 cursor-pointer transition-[box-shadow,transform] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[#EC008C] focus-visible:ring-offset-2";
 const WHITE_CARD_IDLE = "hover:shadow-[0_8px_20px_rgba(17,17,17,0.08)]";
 const WHITE_CARD_SELECTED = "shadow-[0_18px_40px_rgba(17,17,17,0.16),0_4px_12px_rgba(236,0,140,0.12)] -translate-y-1";
 
@@ -149,15 +142,16 @@ export function BusinessWhyDifferentSection() {
   });
 
   return (
+    // Figma: desktop "08 What Makes NAZR Different" 986:45739; mobile "07 India Experts" 986:45378.
     <section
       aria-labelledby="why-different-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-20 md:gap-10"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-7"
     >
-      {/* ---------- Row 1: Header + Right Intro ---------- */}
-      <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-start md:justify-between">
-        <div className="flex flex-col items-start gap-[16px] md:gap-0 md:flex-1">
+      {/* ---------- Row 1: Header + Right Intro (986:45740 / 986:45379) ---------- */}
+      <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col items-center text-center md:items-start md:text-left gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`translate-y-[16.6px] md:translate-y-[5.3px] ${INTER} m-0 mb-4 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT MAKES NAZR DIFFERENT
@@ -165,7 +159,7 @@ export function BusinessWhyDifferentSection() {
 
           <h2
             id="why-different-heading"
-            className={`md:-mb-[19.1px] ${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
           >
             <span className="md:hidden">
               DESIGNED BY EXPERTS.
@@ -187,17 +181,17 @@ export function BusinessWhyDifferentSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#4A4A4A] md:w-[440px] md:shrink-0 md:pt-[28px]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           NAZR is India&apos;s first integrated women&apos;s safety ecosystem, built
           around the people who use it and the organisations that look after them.
         </p>
       </div>
 
-      {/* ---------- Row 2: Bento Grid (Large Dark Card + 2x2 White Cards) ---------- */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] md:gap-[24px] md:w-[1200px]">
+      {/* ---------- Row 2: Bento Grid (Large Dark Card + 2x2 White Cards) (986:45745 / 986:45385 + 986:45391) ---------- */}
+      <div className="grid grid-cols-1 md:grid-cols-[616px_560px] gap-6 md:gap-[24px] md:w-[1200px]">
         {/* Large Left Card */}
-        <article className="w-full min-h-[178px] md:w-[588px] md:min-h-[596px] rounded-[16px] md:rounded-[20px] bg-[#0B0B0B] text-white p-[20px] md:p-[40px] flex flex-col justify-start md:justify-end gap-[12px] md:gap-4">
+        <article className="w-full min-h-[178px] md:w-[616px] md:min-h-0 rounded-[16px] bg-[#111111] md:bg-[#090909] text-white p-[20px] md:pt-[28px] md:px-[28px] md:pb-[32px] flex flex-col items-center text-center md:items-start md:text-left justify-start md:justify-end gap-[12px] md:gap-[14px]">
           <span className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#E6007E] md:bg-[#EC008C] shrink-0">
             <span className="md:hidden">
               <ShieldCheckIcon />
@@ -211,7 +205,9 @@ export function BusinessWhyDifferentSection() {
             />
           </span>
 
-          <h3 className="m-0 font-[family-name:var(--font-anton)] font-normal text-[24px] leading-[1.1] uppercase md:font-[family-name:var(--font-inter)] md:font-bold md:text-[20px] md:leading-[1.3] md:normal-case text-white">
+          <span aria-hidden="true" className="hidden md:block h-[6px] shrink-0" />
+
+          <h3 className="m-0 font-[family-name:var(--font-anton)] font-normal text-[24px] leading-[1.1] uppercase md:font-[family-name:var(--font-inter)] md:font-semibold md:text-[28px] md:leading-[1.4] md:normal-case text-white">
             <span className="md:hidden">EXPERT-LED, NOT OFF-THE-SHELF</span>
             <span className="hidden md:inline">Expert-led, not off-the-shelf</span>
           </h3>
@@ -220,7 +216,7 @@ export function BusinessWhyDifferentSection() {
             Psychologists, legal experts and self-defence coaches shape every programme.
           </p>
 
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#BDBDBD] max-w-[460px]`}>
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#BDBDBD]`}>
             Psychologists, legal experts and self-defence coaches shape every
             programme, from what a workshop teaches to how an alert is worded.
           </p>
@@ -229,7 +225,7 @@ export function BusinessWhyDifferentSection() {
         {/* Right 2x2 White Cards */}
         <div className="grid grid-cols-2 gap-[8px] md:gap-[24px]">
           <article {...cardProps(0)}>
-            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               01
             </span>
             <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
@@ -241,20 +237,20 @@ export function BusinessWhyDifferentSection() {
                 className="w-[22px] h-[22px]"
               />
             </span>
-            <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[14px] md:text-[16px] leading-[1.35] text-[#111111]`}>
+            <h3 className={`${INTER} m-0 font-semibold text-[14px] md:text-[16px] leading-[1.35] md:leading-[1.4] text-[#111111]`}>
               Works with what you have
             </h3>
             <p className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#111111A3]`}>
               As-is, via API, or under your brand.
             </p>
-            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#4A4A4A]`}>
+            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#5C5C5C]`}>
               No need to replace your systems. Use NAZR as it is, plug it into your
               existing app or tools through our API, or launch it under your own brand.
             </p>
           </article>
 
           <article {...cardProps(1)}>
-            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               02
             </span>
             <Image
@@ -264,13 +260,13 @@ export function BusinessWhyDifferentSection() {
               height={44}
               className="hidden md:block w-[44px] h-[44px] rounded-[12px] shrink-0"
             />
-            <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[14px] md:text-[16px] leading-[1.35] text-[#111111]`}>
+            <h3 className={`${INTER} m-0 font-semibold text-[14px] md:text-[16px] leading-[1.35] md:leading-[1.4] text-[#111111]`}>
               Care beyond your premises
             </h3>
             <p className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#111111A3]`}>
               On site and on the move.
             </p>
-            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#4A4A4A]`}>
+            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#5C5C5C]`}>
               People are supported on site and on the move. Alerts go to the right
               people based on where someone is, with clear roles for your team and
               their personal contacts.
@@ -278,38 +274,38 @@ export function BusinessWhyDifferentSection() {
           </article>
 
           <article {...cardProps(2)}>
-            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               03
             </span>
             <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
               <FlagIcon />
             </span>
-            <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[14px] md:text-[16px] leading-[1.35] text-[#111111]`}>
+            <h3 className={`${INTER} m-0 font-semibold text-[14px] md:text-[16px] leading-[1.35] md:leading-[1.4] text-[#111111]`}>
               Built for India
             </h3>
             <p className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#111111A3]`}>
               India&apos;s campuses, nights out and helplines.
             </p>
-            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#4A4A4A]`}>
+            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#5C5C5C]`}>
               Made in India, designed around Indian campuses, workplaces and nights out,
               with India&apos;s helplines built into the app.
             </p>
           </article>
 
           <article {...cardProps(3)}>
-            <span className={`${INTER} md:hidden font-bold text-[16px] leading-[1.2] text-[#E6007E]`}>
+            <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               04
             </span>
             <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
               <AccessibilityIcon />
             </span>
-            <h3 className={`${INTER} m-0 font-semibold md:font-bold text-[14px] md:text-[16px] leading-[1.35] text-[#111111]`}>
+            <h3 className={`${INTER} m-0 font-semibold text-[14px] md:text-[16px] leading-[1.35] md:leading-[1.4] text-[#111111]`}>
               Inclusive by design
             </h3>
             <p className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#111111A3]`}>
               Simpler layouts, accessibility built in.
             </p>
-            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#4A4A4A]`}>
+            <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#5C5C5C]`}>
               Built so everyone can use it, with simpler layouts and accessibility
               features for people with disabilities.
             </p>
@@ -317,19 +313,19 @@ export function BusinessWhyDifferentSection() {
         </div>
       </div>
 
-      {/* ---------- Row 3: Dark Privacy / Compliance Card ---------- */}
-      <div className="w-full min-h-[276px] md:min-h-0 md:w-[1200px] rounded-[16px] md:rounded-[20px] bg-[#111111] text-white p-[20px] md:px-[40px] md:py-[32px] flex flex-col gap-[12px] md:gap-5">
-        <div className="flex flex-col md:flex-row md:flex-wrap md:items-baseline gap-y-1 md:gap-x-4">
+      {/* ---------- Row 3: Dark Privacy / Compliance Card (986:45759 / 986:45410) ---------- */}
+      <div className="w-full min-h-[276px] md:min-h-0 md:w-[1200px] rounded-[16px] md:rounded-[24px] bg-[#111111] text-white p-[20px] md:px-[40px] md:pt-[38px] md:pb-[36px] flex flex-col gap-[12px] md:gap-5">
+        <div className="flex flex-col md:flex-row md:flex-wrap md:items-center gap-y-3 md:gap-y-1 md:gap-x-4">
           <h3
             className={`${ANTON} m-0 font-normal text-[24px] md:text-[32px] leading-[1.1] md:leading-[1] tracking-[0] uppercase text-white`}
           >
             <span className="md:hidden">CERTIFIED · TESTED · COMPLIANT</span>
             <span className="hidden md:inline">PRIVACY, BUILT IN.</span>
           </h3>
-          <p className={`${INTER} md:hidden m-0 mt-1 font-normal text-[12px] leading-[1.5] text-[#FFFFFFB8]`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#FFFFFFB8]`}>
             Privacy, built in. Safety should never cost privacy.
           </p>
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.5] text-[#8A8A8A]`}>
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] text-[#BDBDBD]`}>
             Safety should never cost privacy.
           </p>
         </div>
@@ -337,7 +333,7 @@ export function BusinessWhyDifferentSection() {
         {/* Mobile Privacy Checklist */}
         <ul
           role="list"
-          className={`${INTER} md:hidden list-none m-0 p-0 flex flex-col gap-[8px]`}
+          className={`${INTER} md:hidden list-none m-0 p-0 flex flex-col gap-[12px]`}
         >
           {MOBILE_PRIVACY_ITEMS.map((item) => (
             <li
@@ -353,10 +349,10 @@ export function BusinessWhyDifferentSection() {
         {/* Desktop Privacy Grid */}
         <ul
           role="list"
-          className={`${INTER} hidden md:grid list-none m-0 p-0 grid-cols-3 gap-x-8 gap-y-3.5`}
+          className={`${INTER} hidden md:grid list-none m-0 p-0 grid-cols-[repeat(3,360px)] gap-x-4 gap-y-3.5`}
         >
           {PRIVACY_ITEMS.map((item) => (
-            <li key={item} className="flex items-center gap-2.5 text-[13px] leading-[1.4] text-[#D4D4D4]">
+            <li key={item} className="flex items-center gap-2.5 text-[14px] leading-[1.55] text-white whitespace-nowrap">
               <PinkLockIcon />
               <span>{item}</span>
             </li>
@@ -364,11 +360,11 @@ export function BusinessWhyDifferentSection() {
         </ul>
       </div>
 
-      {/* ---------- Row 4: Book a Demo CTA ---------- */}
-      <div className="w-full md:w-[1200px]">
+      {/* ---------- Row 4: Book a Demo CTA (986:45782 / 986:45437), centred on desktop ---------- */}
+      <div className="w-full md:w-[1200px] md:flex md:justify-center">
         <Link
           href="#book-a-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
         >
           <span>Book a Demo</span>
           <Image
@@ -376,7 +372,7 @@ export function BusinessWhyDifferentSection() {
             alt=""
             width={16}
             height={16}
-            className="btn-arrow w-[16px] h-[16px] shrink-0"
+            className="w-[16px] h-[16px] shrink-0"
           />
         </Link>
       </div>
