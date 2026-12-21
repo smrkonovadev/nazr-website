@@ -15,25 +15,25 @@ export const CATEGORIES: Category[] = [
   {
     slug: "personal-safety",
     label: "Personal Safety",
-    image: "/images/resources/category-personal-safety.webp",
+    image: "/images/resources/category-personal-safety.png",
     imageAlt: "Hands holding a phone open on the NAZR app",
   },
   {
     slug: "drink-safety",
     label: "Drink Safety",
-    image: "/images/resources/category-drink-safety.webp",
+    image: "/images/resources/category-drink-safety.png",
     imageAlt: "Drinks sealed with Sip Check anti-spiking stickers",
   },
   {
     slug: "womens-safety",
     label: "Women's Safety",
-    image: "/images/blog/related-phone-walk.webp",
+    image: "/images/resources/featured-cover.png",
     imageAlt: "A woman on a phone call walking down a street at dusk",
   },
   {
     slug: "everyday-awareness",
     label: "Everyday Awareness",
-    image: "/images/blog/related-packing-bag.webp",
+    image: "/images/resources/card-preparedness.png",
     imageAlt: "Packing a tote bag with everyday essentials",
   },
   { slug: "business", label: "Business" },
@@ -61,15 +61,40 @@ export type Guide = {
   kind: string;
   description: string;
   /** The file under /public, e.g. "/resources/everyday-safety-guide.pdf". */
-  href: string;
+  href?: string;
   format: string;
-  /** Badge before the format: "Free", or another access label. */
-  access: string;
+  /** Optional badge before the format: "Free", or another access label. */
+  access?: string;
 };
 
-// The design: "Show only guides that are available and approved." Add each approved file here;
-// the Safety Guides & Downloads section stays hidden while this list is empty.
-export const GUIDES: Guide[] = [];
+// Matches Figma "05 Safety Guides & Downloads" (node 17:502). Replace placeholder descriptions and add
+// `href` paths once the approved PDF files are placed in /public/resources/.
+export const GUIDES: Guide[] = [
+  {
+    title: "Everyday personal safety guide",
+    kind: "[GUIDE]",
+    description: "[Short description of what is inside.]",
+    format: "Downloadable PDF",
+  },
+  {
+    title: "Personal safety checklist",
+    kind: "[CHECKLIST]",
+    description: "[Short description of what is inside.]",
+    format: "Downloadable PDF",
+  },
+  {
+    title: "Drink safety awareness guide",
+    kind: "[GUIDE]",
+    description: "[Short description of what is inside.]",
+    format: "Downloadable PDF",
+  },
+  {
+    title: "Travel safety checklist",
+    kind: "[CHECKLIST]",
+    description: "[Short description of what is inside.]",
+    format: "Downloadable PDF",
+  },
+];
 
 // "Resource of interest" options in the "Get Business Resources" pop-up (ResourceAccessForm), which opens from
 // an article's "Read more". These are the Figma placeholders without their brackets: swap in the real material

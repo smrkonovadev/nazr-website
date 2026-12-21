@@ -33,13 +33,13 @@ export function HelpPolicies() {
     <>
       <nav
         aria-label="Policies"
-        className={`${INTER} hidden w-full items-center gap-4 border-y border-[#E2E2E2] bg-white px-[120px] py-6 md:flex`}
+        className={`${INTER} hidden min-h-[158px] w-full items-center gap-4 border-y border-[#E2E2E2] bg-white px-[120px] py-[28px] md:flex`}
       >
-        <p className="m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#5C5C5C]">
+        <p className="m-0 flex items-center gap-[16px] text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#5C5C5C]">
           <Icon icon={Lock} size={18} className="text-[#E6007E]" />
           Policies
         </p>
-        <ul className="m-0 ml-auto flex flex-wrap items-center justify-between gap-3 p-0 lg:justify-end">
+        <ul className="m-0 ml-auto flex flex-wrap items-center justify-between gap-4 p-0 lg:justify-end">
           {POLICIES.map((p) => (
             <li key={p.label}>
               <Link
@@ -47,7 +47,7 @@ export function HelpPolicies() {
                 className="group flex items-center gap-[6px] rounded-full border border-[#E2E2E2] px-4 py-[10px] text-[14px] leading-[1.4] font-medium text-[#111111] transition-colors hover:border-[#111111]"
               >
                 {p.label}
-                <Icon icon={ArrowRight} size={14} className="btn-arrow text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
+                <Icon icon={ArrowRight} size={14} className="text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
               </Link>
             </li>
           ))}
@@ -55,7 +55,7 @@ export function HelpPolicies() {
       </nav>
 
       {/* Mobile */}
-      <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#111111] px-4 py-10 text-center md:hidden`}>
+      <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#111111] px-4 py-14 text-center md:hidden`}>
         <div className="flex flex-col items-center gap-4">
           <Eyebrow>We&apos;re just a message away</Eyebrow>
           <h2 className={`${ANTON} m-0 text-[40px] leading-none text-white`}>
@@ -67,19 +67,19 @@ export function HelpPolicies() {
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={`${PRIMARY_BUTTON} w-full`}>
           Contact NAZR Support
-          <ButtonArrow className="btn-arrow" />
+          <ButtonArrow />
         </button>
       </div>
 
       {/* Desktop */}
-      <div className={`${INTER} hidden w-full items-center justify-between bg-[#111111] px-[120px] py-6 md:flex`}>
+      <div className={`${INTER} hidden w-full items-center justify-between bg-[#111111] px-[120px] py-[36px] md:flex`}>
         <p className="m-0 flex items-center gap-4">
           <span className={`${ANTON} text-[30px] leading-none text-white`}>STILL NEED HELP?</span>
           <span className="text-[16px] leading-[1.6] text-[#BDBDBD]">We&apos;re just a message away.</span>
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={PRIMARY_BUTTON}>
           Contact NAZR Support
-          <ButtonArrow className="btn-arrow" />
+          <ButtonArrow />
         </button>
       </div>
     </>

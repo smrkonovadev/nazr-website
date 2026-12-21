@@ -73,10 +73,10 @@ export function HelpOrderInfo() {
     <section
       id={SECTION.info}
       aria-labelledby="order-info-heading"
-      className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-10 md:bg-[#111111] md:text-white md:px-[120px] md:py-14`}
+      className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-14 md:bg-[#111111] md:text-white md:px-[120px]`}
     >
       <div className="flex flex-col md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col items-center gap-3 text-center md:items-start md:gap-4 md:text-left">
           <Eyebrow>Delivery Information</Eyebrow>
           <h2 id="order-info-heading" className={`md:-mb-[5.9px] ${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             EVERYTHING ABOUT YOUR ORDER.
@@ -89,14 +89,14 @@ export function HelpOrderInfo() {
 
       {/* Mobile */}
       <div className="md:hidden">
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px] leading-[1.2] font-semibold text-[#E6007E]">
+        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[15px] leading-[1.2] font-semibold text-[#E6007E]">
           <Link href={SHIPPING_POLICY_HREF} className="flex items-center gap-2">
             Shipping Policy
-            <Icon className="btn-arrow" icon={ArrowRight} size={16} />
+            <Icon icon={ArrowRight} size={16} />
           </Link>
           <Link href={RETURNS_POLICY_HREF} className="flex items-center gap-2">
             Returns Policy
-            <Icon className="btn-arrow" icon={ArrowRight} size={16} />
+            <Icon icon={ArrowRight} size={16} />
           </Link>
         </div>
 
@@ -157,10 +157,10 @@ export function HelpOrderInfo() {
         </p>
         <div className="flex gap-6">
           <Link href={SHIPPING_POLICY_HREF} className="whitespace-nowrap underline-offset-4 hover:underline">
-            Shipping Policy <span className="btn-arrow" aria-hidden="true">→</span>
+            Shipping Policy <span aria-hidden="true">→</span>
           </Link>
           <Link href={RETURNS_POLICY_HREF} className="whitespace-nowrap underline-offset-4 hover:underline">
-            Returns Policy <span className="btn-arrow" aria-hidden="true">→</span>
+            Returns Policy <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

@@ -16,7 +16,7 @@ export function HelpRaiseRequest() {
       aria-labelledby="raise-request-heading"
       className={`${INTER} hidden w-full scroll-mt-4 bg-white text-[#111111] md:block md:px-[120px] md:py-10`}
     >
-      <p className="m-0 flex items-center gap-[16px] text-[16px] font-bold tracking-normal leading-none uppercase text-[#E6007E]">
+      <p className="m-0 flex items-center gap-[12px] text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
         <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
         Report a problem
       </p>
@@ -44,10 +44,10 @@ export function HelpRaiseRequest() {
           </div>
           <Link
             href={RAISE_REQUEST_HREF}
-            className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-[4px] bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
+            className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-full bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
           >
             Raise a Request
-            <SmallArrow className="btn-arrow w-[14px] h-[12px] transition-transform group-hover:translate-x-0.5" />
+            <SmallArrow className="w-[14px] h-[12px] transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -63,7 +63,7 @@ export function HelpRaiseRequest() {
               className="group mt-3 inline-flex items-center gap-4 self-start text-[14px] leading-[17px] font-bold text-white hover:text-[#E6007E] transition-colors"
             >
               Check Request Status
-              <SmallArrow className="btn-arrow w-[16px] h-[12px] text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
+              <SmallArrow className="w-[16px] h-[12px] text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

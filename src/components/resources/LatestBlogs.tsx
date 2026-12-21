@@ -54,7 +54,7 @@ function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: Car
       </p>
       <button type="button" onClick={() => onReadMore(post)} className={`${TEXT_LINK} self-start`}>
         Read More
-        <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+        <Arrow className="transition-transform group-hover:translate-x-0.5" />
       </button>
     </article>
   );
@@ -104,7 +104,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
   return (
     <>
       {filters.length > 1 && (
-        <div role="group" aria-label="Filter articles by category" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter articles by category" className="flex flex-wrap gap-1.5 md:gap-2">
           {[{ slug: "all", label: "All" }, ...filters].map((f) => {
             const on = f.slug === active;
             return (
@@ -113,7 +113,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
                 type="button"
                 aria-pressed={on}
                 onClick={() => choose(f.slug)}
-                className={`${INTER} rounded-full px-[14px] py-[10px] text-[12px] leading-normal font-medium whitespace-nowrap transition-colors md:px-[18px] md:text-[14px] md:leading-[1.4] ${
+                className={`${INTER} rounded-full px-[10px] py-[10px] text-[12px] leading-normal font-medium whitespace-nowrap transition-colors md:px-[18px] md:text-[14px] md:leading-[1.4] ${
                   on
                     ? "bg-[#111111] text-white"
                     : "border border-[#111111]/[0.12] bg-white text-[#111111] hover:text-[#111111] md:border-0 md:text-[#5C5C5C]"
