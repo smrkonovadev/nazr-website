@@ -87,7 +87,7 @@ export function AppShieldMode() {
         {/* One h2 holds the eyebrow and the heading, so the feature name is in the heading. */}
         <h2 id="shield-mode-heading" className="m-0 flex flex-col gap-4 md:gap-1">
           <span
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:block`}
+            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[16px] md:font-bold md:leading-none md:tracking-normal text-[#E6007E] md:block`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
             SHIELD MODE

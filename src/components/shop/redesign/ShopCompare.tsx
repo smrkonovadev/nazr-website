@@ -159,7 +159,7 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`-translate-y-[7.6px] md:translate-y-0 ${INTER} m-0 flex items-center gap-2 text-[16px] font-bold tracking-normal leading-none text-[#E6007E]`}>
+      <p className={`${INTER} m-0 flex items-center gap-2 text-[11px] font-bold tracking-normal leading-[13px] text-[#E6007E]`}>
         <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
         COMPARE THE TOOLS
       </p>

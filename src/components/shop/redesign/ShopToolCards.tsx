@@ -109,7 +109,7 @@ function ToolCard({ card }: { card: Card }) {
           aria-label={card.shopLabel}
           className="relative flex w-fit items-center gap-[10px] mt-3 h-[46px] px-5 shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
         >
-          <span className={`${ANTON} text-[17px] leading-none whitespace-nowrap`}>Shop Now</span>
+          <span className={`${INTER} text-[17px] leading-none font-bold whitespace-nowrap`}>Shop Now</span>
           <SmallArrow className="btn-arrow w-[13.8px] h-[11.8px] shrink-0" />
         </a>
       </div>

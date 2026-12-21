@@ -94,7 +94,7 @@ export function AppHero() {
             keep their place. */}
         <h1 id="app-hero-heading" className="m-0 flex flex-col gap-4 md:gap-[28px]">
           <span
-            className={`translate-y-[2.2px] md:translate-y-[2.6px] ${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-white md:gap-3 md:text-[#BDBDBD]`}
+            className={`md:translate-y-[0.6px] ${INTER} m-0 md:-mb-[21px] flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[14px] md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-white md:gap-3 md:text-[#BDBDBD]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             THE FREE NAZR APP
@@ -105,7 +105,7 @@ export function AppHero() {
           </span>
         </h1>
 
-        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:text-[18px] md:leading-[28px] md:text-[#F5F5F5]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-white/72 md:text-[18px] md:leading-[28px] md:text-[#F5F5F5]`}>
           <span className="md:hidden">SOS, Trusted Circle and Shield Mode in one free app.</span>
           <span className="hidden md:inline">
             Part of NAZR, India&apos;s first human safety ecosystem. SOS, your Trusted <br />

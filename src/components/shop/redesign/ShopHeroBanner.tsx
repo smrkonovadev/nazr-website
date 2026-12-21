@@ -39,8 +39,8 @@ const PHOTOS: Photo[] = [
 function MadeInIndia() {
     return (
         <>
-            <span className="text-[#FF9933]">Made</span> <span className="text-[#000080]">in</span>{" "}
-            <span className="text-[#138808]">India.</span>
+            <span className="text-[#FF671F]">Made</span> <span className="text-[#06038D]">in</span>{" "}
+            <span className="text-[#046A38]">India.</span>
         </>
     );
 }
@@ -106,7 +106,7 @@ export function ShopHeroBanner() {
             </h1>
 
             <p
-                className={`${INTER} m-0 mt-4 text-[12px] leading-[1.45] text-[#252525] md:text-[#111111] md:mt-0 md:absolute md:left-[77.16px] md:top-[222.5px] md:text-[20px] md:leading-[25px] md:whitespace-nowrap`}
+                className={`${INTER} m-0 mt-4 w-[266px] text-[16px] leading-[1.45] text-[#252525] md:w-auto md:text-[#111111] md:mt-0 md:absolute md:left-[77.16px] md:top-[222.5px] md:text-[20px] md:leading-[25px] md:whitespace-nowrap`}
             >
                 Explore everyday safety essentials <br className="hidden md:block" />
                 designed to help you feel more <br className="hidden md:block" />
@@ -116,7 +116,7 @@ export function ShopHeroBanner() {
             <a
                 href="#products"
                 aria-label="Explore NAZR safety products"
-                className={`${INTER} mt-4 inline-flex items-center justify-center gap-3 px-7 h-[54px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] font-bold transition-colors whitespace-nowrap md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:h-[56px] md:text-[18px]`}
+                className={`${INTER} mt-4 inline-flex items-center justify-start gap-[10px] w-[200px] px-[22px] py-3 rounded-[8px] bg-[#111111] hover:bg-black text-white text-[16px] font-normal transition-colors whitespace-nowrap md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:w-auto md:justify-center md:gap-3 md:px-7 md:py-0 md:h-[54px] md:rounded-[4px] md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-[19px] md:font-bold`}
             >
                 <span>Explore Products</span>
                 <svg
@@ -212,7 +212,7 @@ export function ShopHeroBanner() {
                         </div>
                     );
                 })}
-                <p className={`${ANTON} absolute right-[6px] top-[2px] m-0 text-right text-[24px] leading-none uppercase whitespace-nowrap`}>
+                <p className={`${ANTON} absolute right-[3px] -top-px m-0 w-[104px] text-center text-[28px] leading-[31px] uppercase`}>
                     <MadeInIndia />
                 </p>
             </div>

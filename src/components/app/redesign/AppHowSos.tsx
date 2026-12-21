@@ -130,7 +130,7 @@ export function AppHowSos() {
         {/* Desktop: the heading's 88px line-height adds 12px above the 64px caps. The eyebrow is a 16px line
             (line-height 100%), so md:-mb-1 keeps the same visible gap as before. */}
         <p
-          className={`translate-y-0 md:translate-y-[9.3px] ${INTER} m-0 md:-mb-1 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:block`}
+          className={`translate-y-0 md:translate-y-[9.3px] ${INTER} m-0 md:-mb-1 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[16px] md:font-bold md:leading-none md:tracking-normal text-[#E6007E] md:block`}
         >
           <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
           HOW SOS WORKS

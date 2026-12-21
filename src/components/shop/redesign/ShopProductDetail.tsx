@@ -66,13 +66,13 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   chips: [
     { label: "45 ml", width: 105 },
     { label: "Clip-on access", width: 144 },
-    { label: "Silver / Pink", width: 136 },
+    { label: "Pink / Silver", width: 136 },
   ],
   colours: {
     label: "Colour",
     options: [
-      { id: "silver", label: "Silver", dot: "#BFC0C4", variantId: 50179967910125 },
       { id: "pink", label: "Pink", dot: "#E6007E", variantId: 50179967877357 },
+      { id: "silver", label: "Silver", dot: "#BFC0C4", variantId: 50179967910125 },
     ],
   },
   pair: { title: "Pair it with SIP CHECK.", text: "NAZR 360° bundle · ₹999", href: "#nazr-360" },
@@ -134,7 +134,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   ringClass: "md:border-white/[0.89]",
   frame: { dx: -8, s: 1448 / 1440 },
   titleX: 762.15,
-  was: { x: 945, y: 284 },
+  was: { x: 945, y: 307 },
   imageBox: { x: 167, y: 87, w: 316, h: 524 },
   mobile: { padding: "pt-8 pb-7", title: "text-[42px]", body: "text-[12px]", imageBox: "top-[34px] w-[146px] h-[240px]" },
 };
@@ -172,7 +172,7 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
   ringClass: "md:border-white/[0.77]",
   frame: { dx: -8, s: 1443 / 1440 },
   titleX: 760.9,
-  was: { x: 945, y: 284 },
+  was: { x: 945, y: 307 },
   imageBox: { x: 124.64, y: 156, w: 386.2, h: 433 },
   mobile: { padding: "py-7", title: "text-[44px]", body: "text-[12px]", imageBox: "top-[36px] w-[214px] h-[240px]" },
 };
@@ -210,7 +210,7 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
       },
     },
     {
-      label: "On a bag",
+      label: "In a bag",
       kind: "photo",
       src: "/onme/on-me-silver-on-handbag.webp",
       alt: "Silver On Me safety spray clipped to a handbag as a bag charm",
@@ -229,7 +229,7 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
   ringClass: "md:border-white/[0.28]",
   frame: { dx: -5, s: 1 },
   titleX: 764.27,
-  was: { x: 933, y: 288 },
+  was: { x: 933, y: 311 },
   // Sized up so the kit fills the rings the way the On Me cut-out does.
   imageBox: { x: 60, y: 90, w: 540, h: 540 },
   mobile: { padding: "py-7", title: "text-[42px]", body: "text-[14px]", imageBox: "top-[8px] w-[300px] h-[300px]" },
@@ -293,7 +293,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       currency: "INR",
     });
 
-  const label = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-[#E6007E]`;
+  const label = `${INTER} m-0 text-[12px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:text-[14px] md:leading-[17px] md:tracking-normal`;
   const headingId = `${product.id}-heading`;
 
   return (
@@ -308,6 +308,12 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
         <div
           className={`relative w-full aspect-square rounded-[12px] overflow-hidden md:aspect-auto md:absolute md:left-[calc(48px*var(--s))] md:top-[48px] md:w-[calc(650px*var(--s))] md:h-[724px] md:rounded-[24px] ${config.cardClass}`}
         >
+          <span
+            aria-hidden="true"
+            className={`${INTER} absolute left-4 top-4 z-10 text-[11px] leading-[13px] font-bold tracking-[0.04em] text-white whitespace-nowrap md:hidden`}
+          >
+            {config.eyebrow.slice(0, 2)} / THE NAZR COLLECTION
+          </span>
           {view.kind === "photo" && (
             <>
               {imageStack("(max-width: 767px) 360px, 654px", "object-cover")}
@@ -378,7 +384,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div className="grid grid-cols-[auto_auto] items-end justify-between gap-3 md:contents">
             <h2 id={headingId} className="contents">
               <span
-                className={`-translate-y-[4.7px] md:translate-y-[3.3px] ${INTER} col-span-2 m-0 text-[16px] font-bold leading-none tracking-normal text-[#E6007E] md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
+                className={`md:translate-y-[3.3px] ${INTER} col-span-2 m-0 text-[12px] font-bold leading-none tracking-[0.04em] text-[#E6007E] md:text-[16px] md:tracking-normal md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
               >
                 {config.eyebrow}
               </span>{" "}
@@ -389,7 +395,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               </span>
             </h2>
             <p className={`${INTER} m-0 flex flex-row-reverse items-center gap-2 md:block`}>
-              <span className="text-[28px] leading-none font-bold md:absolute md:left-0 md:top-[260px] md:text-[54px] md:leading-[65px]">
+              <span className="text-[28px] leading-none font-bold md:absolute md:left-0 md:top-[283px] md:text-[54px] md:leading-[65px]">
                 {formatPrice(product.price)}
               </span>
               <span className="relative inline-block w-fit text-[15px] leading-[18px] text-[#777777] md:absolute md:left-(--wx) md:top-(--wy) md:text-[24px] md:leading-[29px] after:absolute after:left-0 after:top-[9px] after:w-full after:h-px after:bg-[#777777] md:after:top-[14px] md:after:h-[2px]">
@@ -400,18 +406,18 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           </div>
 
           <div className="flex flex-col gap-1 md:contents">
-            <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-bold md:absolute md:left-0 md:top-[186px] md:text-[23px] md:leading-[28px] md:whitespace-nowrap`}>
+            <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-bold md:absolute md:left-0 md:top-[209px] md:text-[23px] md:leading-[28px] md:whitespace-nowrap`}>
               {config.tagline}
             </p>
-            <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[222px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
+            <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[248px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
               {config.body}
             </p>
           </div>
 
-          <span aria-hidden="true" className="block h-px bg-[#E0E0E0] md:bg-[#D8D8D8] md:absolute md:left-0 md:top-[345px] md:w-full" />
+          <span aria-hidden="true" className="block h-px bg-[#E0E0E0] md:bg-[#D8D8D8] md:absolute md:left-0 md:top-[362px] md:w-full" />
 
-          <h3 className={`${label} md:absolute md:left-0 md:top-[369px]`}>THE DETAILS</h3>
-          <ul className="list-none m-0 p-0 flex flex-wrap gap-2 md:absolute md:left-0 md:top-[397px] md:flex-nowrap md:gap-[calc(10px*var(--s))]">
+          <h3 className={`${label} md:absolute md:left-0 md:top-[384px]`}>THE DETAILS</h3>
+          <ul className="list-none m-0 p-0 flex flex-wrap gap-2 md:absolute md:left-0 md:top-[414px] md:flex-nowrap md:gap-[calc(10px*var(--s))]">
             {config.chips.map((chip) => (
               <li
                 key={chip.label}
@@ -425,13 +431,11 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           {config.colours && (
             <>
-              <p className={`${INTER} m-0 text-[14px] leading-[17px] font-bold md:absolute md:left-0 md:top-[461px] md:text-[16px] md:leading-[19px]`}>
-                {config.colours.label}
-              </p>
+              <h3 className={`${label} uppercase md:absolute md:left-0 md:top-[477px]`}>{config.colours.label}</h3>
               <div
                 role="group"
                 aria-label={config.colours.label}
-                className="flex gap-2 md:absolute md:left-0 md:top-[492px] md:gap-[calc(10px*var(--s))]"
+                className="flex gap-2 md:absolute md:left-0 md:top-[507px] md:gap-[calc(10px*var(--s))]"
               >
                 {config.colours.options.map((c) => {
                   const selected = c.id === colourId;
@@ -461,8 +465,8 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           {config.steps && (
             <>
-              <h3 className={`${label} md:absolute md:left-0 md:top-[461px]`}>HOW IT WORKS</h3>
-              <ol className="list-none m-0 p-0 flex gap-2 md:absolute md:left-0 md:top-[489px] md:gap-[calc(11px*var(--s))]">
+              <h3 className={`${label} md:absolute md:left-0 md:top-[479px]`}>HOW IT WORKS</h3>
+              <ol className="list-none m-0 p-0 flex gap-2 md:absolute md:left-0 md:top-[507px] md:gap-[calc(11px*var(--s))]">
                 {config.steps.map((step) => (
                   <li
                     key={step}
@@ -482,7 +486,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Add ${config.cartName} to cart`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[560px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] md:rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Add to cart
             </a>
@@ -492,7 +496,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Buy ${config.cartName} now`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[560px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] md:rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Buy now
             </a>
@@ -500,7 +504,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           <PairBox pair={config.pair} />
 
-          <p className={`${INTER} m-0 text-[12px] leading-[15px] text-[#666666] md:absolute md:left-0 md:top-[730px] md:text-[14px] md:leading-[17px]`}>
+          <p className={`${INTER} m-0 text-[12px] leading-[15px] text-[#666666] md:absolute md:left-0 md:top-[751px] md:text-[14px] md:leading-[17px]`}>
             {config.footnote}
           </p>
         </div>
@@ -511,7 +515,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
 function PairBox({ pair }: { pair: ProductDetailConfig["pair"] }) {
   const className =
-    "relative flex items-center justify-between gap-3 px-4 py-[14px] rounded-[10px] border border-[#E0E0E0] bg-white md:block md:p-0 md:h-[78px] md:rounded-[12px] md:absolute md:left-0 md:top-[634px] md:w-full";
+    "relative flex items-center justify-between gap-3 px-4 py-[14px] rounded-[10px] border border-[#E0E0E0] bg-white md:block md:p-0 md:h-[78px] md:rounded-[12px] md:absolute md:left-0 md:top-[655px] md:w-full";
   const content = (
     <>
       <span className="flex flex-col gap-[3px] min-w-0 md:contents">

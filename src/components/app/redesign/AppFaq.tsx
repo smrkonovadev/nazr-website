@@ -52,7 +52,7 @@ export function AppFaq() {
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-20">
         <div className="max-md:contents flex flex-col items-start md:gap-6 md:w-[400px] md:shrink-0">
           <p
-            className={`translate-y-0 md:translate-y-[5.3px] ${INTER} order-1 m-0 md:-mb-2 flex items-center gap-[10px] text-[16px] font-bold leading-none tracking-normal text-[#111111] md:gap-3 md:text-[#252525]`}
+            className={`translate-y-0 md:translate-y-[5.3px] ${INTER} order-1 m-0 md:-mb-2 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[16px] md:font-bold md:leading-none md:tracking-normal text-[#111111] md:gap-3 md:text-[#252525]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             NEED TO KNOW?
