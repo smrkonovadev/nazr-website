@@ -25,17 +25,17 @@ function Channel({
   external?: boolean;
 }) {
   return (
-    <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-6 md:p-7">
+    <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-6 md:flex-nowrap md:p-[18px]">
       <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px] text-white">
         <Icon icon={icon} size={20} />
       </span>
-      <div className="flex min-w-0 flex-[1_1_140px] flex-col gap-[2px]">
+      <div className="flex min-w-0 flex-[1_1_140px] flex-col gap-[2px] md:flex-1">
         <p className="m-0 text-[18px] leading-[1.4] font-semibold">{title}</p>
         <p className="m-0 truncate text-[12px] leading-[1.5] text-[#5C5C5C]">{detail}</p>
       </div>
       <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={OUTLINE_BUTTON}>
         {cta}
-        <ButtonArrow className="btn-arrow" />
+        <ButtonArrow />
       </a>
     </div>
   );
@@ -119,7 +119,7 @@ export function HelpContact() {
   };
 
   return (
-    <section id={SECTION.contact} aria-labelledby="contact-heading" className={`${INTER} w-full scroll-mt-4 bg-[#F5F5F5] text-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
+    <section id={SECTION.contact} aria-labelledby="contact-heading" className={`${INTER} w-full scroll-mt-4 bg-[#F5F5F5] text-[#111111] px-4 py-14 md:px-[120px]`}>
       {/* Mobile: centred header and the three contact options */}
       <div className="flex flex-col gap-6 md:hidden">
         <div className="flex flex-col items-center gap-4 text-center">
@@ -140,19 +140,19 @@ export function HelpContact() {
               }}
             >
               Fill the Form
-              <ButtonArrow className="btn-arrow" />
+              <ButtonArrow />
             </button>
           </MobileOption>
           <MobileOption n="02" icon={MessageCircle} title="WhatsApp Support" detail={WHATSAPP_DISPLAY}>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={OUTLINE_BUTTON}>
               Chat With Us
-              <ButtonArrow className="btn-arrow" />
+              <ButtonArrow />
             </a>
           </MobileOption>
           <MobileOption n="03" icon={Mail} title="Email Support" detail={SUPPORT_EMAIL}>
             <a href={`mailto:${SUPPORT_EMAIL}`} className={OUTLINE_BUTTON}>
               Email Us
-              <ButtonArrow className="btn-arrow" />
+              <ButtonArrow />
             </a>
           </MobileOption>
         </ul>
@@ -160,9 +160,9 @@ export function HelpContact() {
 
       <div className="mt-6 flex flex-col md:mt-0 md:grid md:grid-cols-[440px_minmax(0,1fr)] md:items-stretch md:gap-16">
         {/* Desktop: heading and channels beside the form */}
-        <div className="hidden flex-col items-stretch justify-between gap-5 md:flex md:w-[440px] md:shrink-0">
+        <div className="hidden flex-col items-stretch gap-5 md:flex md:w-[440px] md:shrink-0">
           <div className="flex flex-col items-start gap-4">
-            <Eyebrow className="translate-y-0 md:translate-y-[4.3px]">Contact Us</Eyebrow>
+            <Eyebrow>Contact Us</Eyebrow>
             <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
               WE&apos;RE HERE TO HELP.
             </h2>
@@ -170,7 +170,7 @@ export function HelpContact() {
           <p className="m-0 text-[16px] leading-[1.6] text-[#5C5C5C]">
             For general questions. Order problems go to Raise a Request above, so we can sort them faster.
           </p>
-          <p className="m-0 flex items-center gap-2 rounded-full bg-white px-[14px] py-[10px] text-[12px] leading-[1.5]">
+          <p className="m-0 flex self-start items-center gap-2 rounded-full bg-white px-[14px] py-[10px] text-[12px] leading-[1.5]">
             <Icon icon={Check} size={16} className="text-[#E6007E]" />
             {RESPONSE_TIME}
           </p>
@@ -181,7 +181,7 @@ export function HelpContact() {
         <form
           id="contact-form"
           onSubmit={submit}
-          className="flex scroll-mt-4 flex-col gap-4 rounded-[16px] bg-white p-6 md:flex-1 md:gap-[18px] md:rounded-[24px] md:p-7"
+          className="flex scroll-mt-4 flex-col gap-4 rounded-[16px] bg-white px-5 py-6 md:flex-1 md:gap-[18px] md:rounded-[24px] md:px-10 md:pt-10 md:pb-9"
         >
           <h3 className="m-0 text-[18px] leading-[1.3] font-bold md:text-[22px]">Send us a message</h3>
           <div className="flex flex-col gap-4 md:flex-row">
@@ -228,7 +228,7 @@ export function HelpContact() {
           <div className="flex flex-col gap-3">
             <button type="submit" disabled={status === "sending"} className={`${PRIMARY_BUTTON} w-full`}>
               {status === "sending" ? "Sending..." : "Send Message"}
-              <ButtonArrow className="btn-arrow" />
+              <ButtonArrow />
             </button>
             <p
               role="status"

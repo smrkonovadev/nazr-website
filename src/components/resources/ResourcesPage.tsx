@@ -25,16 +25,16 @@ const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:le
 const DISPLAY = ANTON;
 
 /** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
-const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
+const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] md:rounded-full border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
 
 /* ---------- 01 Hero (426:18744) ---------- */
 
 function Hero() {
   return (
-    <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 py-10 md:px-[120px] md:py-14">
+    <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 pt-6 pb-12 md:px-[120px] md:py-14">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
-        <div className="flex flex-col items-start gap-4 md:w-[596px] md:shrink-0 md:gap-6">
-          <div className="flex flex-col items-start gap-4">
+        <div className="flex flex-col items-center gap-4 text-center md:w-[596px] md:shrink-0 md:items-start md:gap-6 md:text-left">
+          <div className="flex flex-col items-center gap-4 md:items-start">
             <Eyebrow>Resources &amp; Insights</Eyebrow>
             <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
               Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
@@ -46,13 +46,13 @@ function Hero() {
           </p>
           <Link href="#latest" className={`${BUTTON_PRIMARY_FIT} group`}>
             Explore Resources
-            <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
         {/* The photo leads on mobile. */}
         <div className="relative order-first h-[300px] w-full overflow-hidden rounded-[12px] md:order-none md:h-[560px] md:w-[540px] md:shrink-0 md:rounded-[24px]">
           <Image
-            src="/images/resources/hero-editorial.webp"
+            src="/images/resources/hero-editorial.png"
             alt="A woman in black walking past a stone wall"
             fill
             priority
@@ -69,7 +69,7 @@ function Hero() {
 
 function FeaturedBlog({ post }: { post: Post }) {
   return (
-    <section aria-label="Featured blog" className="flex w-full flex-col gap-5 bg-white px-4 py-10 md:gap-10 md:px-[120px] md:py-14">
+    <section aria-label="Featured blog" className="flex w-full flex-col items-center gap-5 bg-white px-4 py-12 md:items-start md:gap-5 md:px-[120px] md:py-14">
       <Eyebrow>Featured Blog</Eyebrow>
       {/* Figma's card is 1220 wide (527 image + 693 copy), 20px past the right margin. */}
       <Link
@@ -86,7 +86,7 @@ function FeaturedBlog({ post }: { post: Post }) {
           />
         </div>
         <div className="flex min-w-0 flex-col items-start justify-center gap-3 px-1 md:flex-1 md:gap-4 md:px-12">
-          <div className="flex flex-wrap items-center gap-[10px]">
+          <div className="flex flex-col items-start gap-2 md:flex-row md:flex-wrap md:items-center md:gap-[10px]">
             <span className={OUTLINE_TAG}>{post.topic}</span>
             <span className={`${INTER} text-[12px] leading-normal text-[#111111]/[0.48] md:leading-[1.5] md:text-[#5C5C5C]`}>
               {post.date ? `${post.date}  ·  ${post.readTime}` : post.readTime}
@@ -98,7 +98,7 @@ function FeaturedBlog({ post }: { post: Post }) {
           </p>
           <span className={BUTTON_PRIMARY}>
             Read Article
-            <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+            <Arrow className="transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </Link>
@@ -129,9 +129,9 @@ function LatestSection({ category }: { category: string }) {
   const initial = filters.some((f) => f.slug === category) ? category : "all";
 
   return (
-    <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-10 md:gap-10 md:px-[120px] md:py-14">
-      <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
-        <div className="flex flex-col gap-4">
+    <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-14 md:gap-12 md:px-[120px]">
+      <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:gap-6 md:text-left">
+        <div className="flex flex-col items-center gap-4 md:items-start">
           <Eyebrow>Latest Blogs</Eyebrow>
           <h2 id="latest-heading" className={`${H2} text-[#111111]`}>
             Fresh from the NAZR blog.
@@ -139,7 +139,7 @@ function LatestSection({ category }: { category: string }) {
         </div>
         <Link href="/blog" className={`${VIEW_ALL} group`}>
           View All
-          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
       {/* key: a category card link to another category starts the grid on that filter */}
@@ -153,8 +153,8 @@ function LatestSection({ category }: { category: string }) {
 function ExploreByCategory() {
   const cards = CATEGORIES.filter((c) => c.image);
   return (
-    <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 pt-10 pb-6 md:gap-10 md:px-[120px] md:pt-14 md:pb-8">
-      <div className="flex flex-col gap-4">
+    <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 py-14 md:gap-12 md:px-[120px] md:pt-14 md:pb-8">
+      <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
         <Eyebrow>Explore by Category</Eyebrow>
         <h2 id="category-heading" className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[64px] md:leading-[0.95]`}>
           Find what matters to you.
@@ -167,7 +167,7 @@ function ExploreByCategory() {
             <li key={c.slug} className="min-w-0">
               <Link
                 href={`/resources?category=${c.slug}#latest`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[14px] bg-white/[0.06] md:rounded-[20px] md:bg-[#252525]"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[14px] bg-white/[0.06] md:h-[336px] md:rounded-[20px] md:bg-[#252525]"
               >
                 <div className="relative h-[150px] w-full overflow-hidden md:h-[240px]">
                   <Image
@@ -178,18 +178,20 @@ function ExploreByCategory() {
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="flex min-h-[84px] flex-1 items-start justify-between gap-1 pt-3 pr-12 pb-[14px] pl-3 md:min-h-0 md:items-center md:pt-5 md:pr-[22px] md:pb-[22px] md:pl-[22px]">
+                <div className="flex min-h-[84px] flex-1 flex-col justify-between gap-[6px] pt-3 pr-12 pb-[14px] pl-3 md:min-h-0 md:flex-row md:items-center md:justify-between md:gap-2 md:py-5 md:pr-2.5 md:pl-4">
                   <div className="flex min-w-0 flex-col gap-[6px] md:gap-1">
-                    <h3 className={`${DISPLAY} m-0 text-[18px] leading-none uppercase text-white md:text-[32px]`}>{c.label}</h3>
+                    <h3 className={`${DISPLAY} m-0 text-[18px] leading-none uppercase text-white md:origin-left md:scale-x-[0.82] md:text-[32px] md:whitespace-nowrap`}>
+                      {c.label}
+                    </h3>
                     <p className={`${INTER} m-0 text-[12px] leading-normal text-white/[0.48] md:leading-[1.5] md:text-[#BDBDBD]`}>
                       {articleCount(count)}
                     </p>
                   </div>
                   <span
                     aria-hidden="true"
-                    className="absolute right-[10px] bottom-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-white transition-transform group-hover:translate-x-0.5 md:static md:size-10"
+                    className="absolute right-[10px] bottom-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-white transition-transform group-hover:translate-x-0.5 md:static md:size-9"
                   >
-                    <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth className="btn-arrow size-[14px] md:size-[18px]" />
+                    <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth className="size-[14px] md:size-[18px]" />
                   </span>
                 </div>
               </Link>
@@ -208,29 +210,30 @@ function ExploreByCategory() {
 const GUIDE_CHIP = `${INTER} inline-flex items-center rounded-full px-[10px] py-[6px] text-[11px] leading-normal font-semibold tracking-[1.76px] uppercase whitespace-nowrap md:text-[12px] md:leading-[1.2] md:tracking-[1.68px]`;
 
 function GuideRow({ guide }: { guide: Guide }) {
-  const free = guide.access.toLowerCase() === "free";
+  const free = guide.access?.toLowerCase() === "free";
+  const downloadClass = `${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] md:rounded-full bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:py-[14px] md:pr-[22px] md:pl-5`;
   return (
-    <li className="flex flex-col gap-[14px] rounded-[14px] bg-[#F5F5F5] p-4 md:flex-row md:items-center md:gap-7 md:rounded-[20px] md:p-5 md:pr-7">
+    <li className="flex flex-col gap-[14px] rounded-[14px] bg-[#F5F5F5] p-4 md:flex-row md:items-center md:gap-7 md:rounded-[20px] md:py-5 md:pr-7 md:pl-5">
       <div className="flex items-start gap-[14px] md:contents">
         <div
           aria-hidden="true"
-          className="flex h-24 w-[72px] shrink-0 flex-col justify-between rounded-[8px] bg-[#111111] px-2 py-[10px] md:h-[128px] md:w-[96px] md:rounded-[12px] md:px-[14px] md:py-4 md:[filter:drop-shadow(0_8px_10px_rgba(0,0,0,0.15))]"
+          className="flex h-24 w-[72px] shrink-0 flex-col justify-between rounded-[8px] bg-[#111111] px-2 py-[10px] md:h-[128px] md:w-[96px] md:rounded-[12px] md:px-[14px] md:py-[18px] md:[filter:drop-shadow(0_8px_10px_rgba(0,0,0,0.15))]"
         >
           <div className="contents md:flex md:flex-col md:gap-[10px]">
             <span className="block h-[3px] w-5 bg-[#E6007E] md:h-1 md:w-8" />
-            <span className={`${DISPLAY} text-[16px] leading-none text-white uppercase md:text-[16px]`}>{guide.kind}</span>
+            <span className={`${DISPLAY} text-[11px] leading-none text-white uppercase md:text-[18px]`}>{guide.kind}</span>
           </div>
-          <span className="flex items-baseline gap-[2px]">
-            <span className={`${DISPLAY} text-[14px] leading-none text-white md:text-[32px]`}>NAZR</span>
-            <span className={`${INTER} text-[7px] font-semibold tracking-[0.84px] text-[#E6007E] md:hidden`}>PDF</span>
+          <span className="flex items-baseline justify-between gap-[2px]">
+            <span className={`${DISPLAY} text-[14px] leading-none text-white md:text-[26px]`}>NAZR</span>
+            <span className={`${INTER} text-[7px] font-semibold tracking-[0.84px] text-[#E6007E] md:text-[10px] md:tracking-[0.14em]`}>PDF</span>
           </span>
         </div>
         <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
           <div className="flex items-center gap-2">
-            <span className={`${GUIDE_CHIP} text-white md:py-1 ${free ? "bg-[#E6007E]" : "bg-[#111111]"}`}>{guide.access}</span>
-            <span
-              className={`${GUIDE_CHIP} border-[1.5px] border-[#E6007E] text-[#E6007E] md:border md:px-3 md:py-[6px]`}
-            >
+            {guide.access && (
+              <span className={`${GUIDE_CHIP} text-white md:py-1 ${free ? "bg-[#E6007E]" : "bg-[#111111]"}`}>{guide.access}</span>
+            )}
+            <span className={`${GUIDE_CHIP} border-[1.5px] border-[#E6007E] text-[#E6007E] md:border md:px-3 md:py-[6px]`}>
               {guide.format}
             </span>
           </div>
@@ -240,15 +243,19 @@ function GuideRow({ guide }: { guide: Guide }) {
           </p>
         </div>
       </div>
-      <a
-        href={guide.href}
-        download
-        className={`${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:py-[14px] md:pr-[22px] md:pl-5`}
-      >
-        <Download aria-hidden="true" size={16} strokeWidth={2} absoluteStrokeWidth />
-        Download
-        <span className="sr-only">{`${guide.title} (${guide.format})`}</span>
-      </a>
+      {guide.href ? (
+        <a href={guide.href} download className={downloadClass}>
+          <Download aria-hidden="true" size={16} strokeWidth={2} absoluteStrokeWidth />
+          Download
+          <span className="sr-only">{`${guide.title} (${guide.format})`}</span>
+        </a>
+      ) : (
+        <button type="button" aria-disabled="true" title="PDF coming soon" className={`${downloadClass} cursor-default`}>
+          <Download aria-hidden="true" size={16} strokeWidth={2} absoluteStrokeWidth />
+          Download
+          <span className="sr-only">{`${guide.title} (${guide.format})`}</span>
+        </button>
+      )}
     </li>
   );
 }
@@ -256,16 +263,21 @@ function GuideRow({ guide }: { guide: Guide }) {
 function GuidesSection() {
   if (GUIDES.length === 0) return null;
   return (
-    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-10 md:gap-8 md:px-[120px] md:py-14">
-      <div className="flex flex-col gap-4">
-        <Eyebrow>Safety Guides &amp; Downloads</Eyebrow>
-        <h2 id="guides-heading" className={`${H2} text-[#111111]`}>
-          Guides, checklists and PDFs.
-        </h2>
+    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px]">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
+          <Eyebrow>Safety Guides &amp; Downloads</Eyebrow>
+          <h2 id="guides-heading" className={`${H2} text-[#111111]`}>
+            Guides, checklists and PDFs.
+          </h2>
+        </div>
+        <p className={`${INTER} m-0 hidden w-[260px] text-[16px] leading-[1.5] text-[#E6007E] md:block`}>
+          Show only guides that are available and approved.
+        </p>
       </div>
       <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-4">
         {GUIDES.map((g) => (
-          <GuideRow key={g.href} guide={g} />
+          <GuideRow key={g.title} guide={g} />
         ))}
       </ul>
     </section>
@@ -278,9 +290,9 @@ function FinalCta() {
   return (
     <section
       aria-labelledby="resources-cta-heading"
-      className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-10 text-center md:gap-6 md:px-[120px] md:py-14"
+      className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-16 text-center md:gap-7 md:px-[120px] md:py-14"
     >
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-4 md:gap-7">
         <Eyebrow>Keep Learning</Eyebrow>
         <h2
           id="resources-cta-heading"
@@ -292,11 +304,11 @@ function FinalCta() {
       <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:gap-4 md:pt-0">
         <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
           Explore NAZR Products
-          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE_LIGHT} group`}>
           Discover the NAZR App
-          <Arrow className="btn-arrow transition-transform group-hover:translate-x-0.5" />
+          <Arrow className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
     </section>

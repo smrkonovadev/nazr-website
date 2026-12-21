@@ -82,7 +82,7 @@ function QuickAction({ action }: { action: Action }) {
           )}
         </span>
       </span>
-      <Icon icon={ArrowRight} size={18} className="btn-arrow text-white transition-transform group-hover:translate-x-0.5" />
+      <Icon icon={ArrowRight} size={18} className="text-white transition-transform group-hover:translate-x-0.5" />
     </>
   );
 
@@ -129,12 +129,14 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
   return (
     <section aria-labelledby="help-heading" className={`${INTER} w-full bg-white text-[#111111] px-4 py-10 md:px-[120px] md:py-14`}>
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-16">
-        <div className="flex flex-col items-start gap-4 md:flex-1">
-          <Eyebrow className="translate-y-0 md:translate-y-[7.4px]">NAZR Support</Eyebrow>
-          <h1 id="help-heading" className={`${ANTON} m-0 text-[48px] leading-none md:w-[497px] md:text-[80px] md:leading-[90px]`}>
-            HOW CAN WE <span className="text-[#E6007E]">HELP</span> YOU?
-          </h1>
-          <p className="m-0 text-[14px] leading-[1.5] text-[#111111]/64 md:text-[18px] md:leading-[1.6] md:text-[#5C5C5C]">
+        <div className="flex flex-col items-center gap-6 md:flex-1 md:items-start">
+          <div className="flex flex-col items-center gap-3 md:items-start md:gap-6">
+            <Eyebrow>NAZR Support</Eyebrow>
+            <h1 id="help-heading" className={`${ANTON} m-0 text-center text-[48px] leading-none md:w-[497px] md:text-left md:text-[80px] md:leading-[90px]`}>
+              HOW CAN WE <span className="text-[#E6007E]">HELP</span> YOU?
+            </h1>
+          </div>
+          <p className="m-0 text-center text-[14px] leading-[1.5] text-[#111111]/64 md:text-left md:text-[18px] md:leading-[1.6] md:text-[#5C5C5C]">
             <span className="md:hidden">Answers about our products, app or your order — or reach our support team.</span>
             <span className="hidden md:inline">
               Looking for answers about our products, app or your order? Find the information you need or connect with our
@@ -210,7 +212,7 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
         </div>
 
         <div className="flex w-full flex-col gap-3 rounded-[16px] bg-[#111111] p-5 md:w-[500px] md:shrink-0 md:gap-[10px] md:rounded-[24px] md:p-6">
-          <p className="m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">Quick actions</p>
+          <p className="m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">Quick actions</p>
           {ACTIONS.map((action) => (
             <QuickAction key={action.title} action={action} />
           ))}

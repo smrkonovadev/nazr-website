@@ -39,21 +39,21 @@ export function HelpTrackOrder() {
     <section
       id={SECTION.track}
       aria-labelledby="track-heading"
-      className={`${INTER} w-full scroll-mt-4 bg-[#111111] text-white px-4 py-10 md:bg-[#F5F5F5] md:text-[#111111] md:px-[120px] md:py-14`}
+      className={`${INTER} w-full scroll-mt-4 bg-[#111111] text-white px-4 py-14 md:bg-[#F5F5F5] md:text-[#111111] md:px-[120px]`}
     >
-      <div className="flex flex-col items-start gap-4">
-        <Eyebrow>Order Support</Eyebrow>
-        <div className="flex items-center gap-4 md:gap-5">
-          <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white md:p-4">
-            <Icon icon={Package} size={32} className="md:size-7" />
-          </span>
+      <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-center md:gap-5 md:text-left">
+        <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white md:p-4">
+          <Icon icon={Package} size={32} className="md:size-7" />
+        </span>
+        <div className="flex flex-col items-center gap-3 md:items-start md:gap-2">
+          <Eyebrow>Order Support</Eyebrow>
           <h2 id="track-heading" className={`${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             WHERE&apos;S YOUR NAZR ORDER?
           </h2>
         </div>
       </div>
 
-      <p className="m-0 mt-6 text-[14px] leading-[1.5] text-white/72 md:hidden">
+      <p className="m-0 mt-6 text-center text-[14px] leading-[1.5] text-white/72 md:hidden">
         Enter your order details to check the latest delivery status.
       </p>
 
@@ -90,7 +90,7 @@ export function HelpTrackOrder() {
         </label>
         <button type="submit" className={`${PRIMARY_BUTTON} shrink-0`}>
           Track My Order
-          <ButtonArrow className="btn-arrow" />
+          <ButtonArrow />
         </button>
       </form>
 
