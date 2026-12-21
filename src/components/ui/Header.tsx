@@ -42,10 +42,6 @@ const STROKE = {
   strokeLinejoin: "round" as const,
 };
 
-// The mobile wordmark (Figma "logo-nazr", 55 x 44).
-const LOGO_PATH =
-  "M1.12 34.47V9.26H6.3L8.62 21.33V9.26H13.49V34.47H8.57L6.04 21.86V34.47H1.12ZM15.04 34.47L17.47 9.26H26.02L28.42 34.47H23.65L23.29 30.4H20.25L19.94 34.47H15.04ZM20.61 26.37H22.9L21.8 13.56H21.57L20.61 26.37ZM29.3 34.47V29.88L35.08 13.9H29.86V9.26H40.39V13.67L34.52 29.83H40.15V34.47H29.3ZM41.99 34.47V9.26H49.73C51.02 9.26 51.99 9.55 52.65 10.15C53.31 10.73 53.75 11.55 53.97 12.61C54.2 13.66 54.31 14.9 54.31 16.32C54.31 17.69 54.14 18.79 53.78 19.61C53.44 20.44 52.78 21 51.82 21.32C52.61 21.48 53.17 21.88 53.48 22.51C53.81 23.13 53.97 23.93 53.97 24.93V34.47H49V24.6C49 23.86 48.85 23.41 48.54 23.24C48.24 23.06 47.76 22.97 47.09 22.97V34.47H41.99ZM47.12 18.6H48.34C49.04 18.6 49.39 17.84 49.39 16.32C49.39 15.34 49.31 14.69 49.16 14.39C49 14.08 48.72 13.93 48.3 13.93H47.12V18.6Z";
-
 // Nav icons, drawn from the Figma vectors (1.8px strokes).
 function SearchIcon() {
   return (
@@ -197,6 +193,14 @@ interface HeaderProps {
   overlay?: boolean;
 }
 
+// Figma Nazr mobile navbar (2:4286): the NAZR wordmark, 59.23 x 25.78.
+const MOBILE_LOGO_PATH =
+  "M0 25.7812V0H5.77275L8.3562 12.3486V0H13.7781V25.7812H8.29241L5.48567 12.8906V25.7812H0ZM15.5004 25.7812L18.2114 0H27.7316L30.3948 25.7812H25.0845L24.6858 21.621H21.3051L20.9542 25.7812H15.5004ZM21.7037 17.5048H24.2553L23.0273 4.3945H22.7721L21.7037 17.5048ZM31.3835 25.7812V21.0937L37.8101 4.746H32.0054V0H43.7264V4.5117L37.1881 21.0351H43.4553V25.7812H31.3835ZM45.5124 25.7812V0H54.1238C55.559 0 56.6434 0.302701 57.377 0.908201C58.1105 1.5039 58.5996 2.3437 58.8441 3.4277C59.0992 4.5019 59.2268 5.7666 59.2268 7.2216C59.2268 8.6279 59.0301 9.7509 58.6368 10.5908C58.254 11.4306 57.5258 12.0117 56.452 12.3339C57.3344 12.5 57.9511 12.9052 58.3019 13.5498C58.6634 14.1845 58.8441 15.0097 58.8441 16.0253V25.7812H53.3105V15.6884C53.3105 14.9365 53.1405 14.4726 52.8003 14.2968C52.4706 14.1113 51.9338 14.0185 51.1896 14.0185V25.7812H45.5124ZM51.2215 9.5507H52.577C53.3531 9.5507 53.7411 8.7744 53.7411 7.2216C53.7411 6.2158 53.656 5.5566 53.4859 5.2441C53.3158 4.9316 52.9969 4.7753 52.5291 4.7753H51.2215V9.5507Z";
+
+// Figma Nazr mobile navbar (2:4304): the "0" on the cart badge.
+const CART_ZERO_PATH =
+  "M3.19735 7.532C2.53219 7.5296 1.95957 7.3793 1.48057 7.081C1.00374 6.7827 0.636875 6.3507 0.378867 5.7848C0.124124 5.219 -0.00214961 4.5384 2.76792e-05 3.7429C2.76792e-05 2.9499 0.12738 2.274 0.382122 1.7152C0.640131 1.1565 1.00809 0.731599 1.48492 0.440399C1.96392 0.146799 2.53437 0 3.19735 0C3.85925 0 4.42861 0.146799 4.90543 0.440399C5.38552 0.733899 5.75351 1.1601 6.01152 1.7188C6.26952 2.2751 6.39688 2.9499 6.39361 3.7429C6.39361 4.5408 6.26514 5.2226 6.00713 5.7884C5.75239 6.3542 5.38661 6.7863 4.90978 7.0846C4.43296 7.3829 3.86142 7.532 3.19735 7.532ZM3.19735 6.2571C3.65023 6.2571 4.01276 6.0476 4.28383 5.6286C4.55382 5.2096 4.68771 4.581 4.68553 3.7429C4.68553 3.1913 4.62349 2.732 4.49938 2.3651C4.37854 1.9981 4.20653 1.7223 3.98227 1.5377C3.76019 1.353 3.4989 1.2607 3.19735 1.2607C2.74556 1.2607 2.38523 1.4678 2.11416 1.8821C1.84417 2.2964 1.707 2.9167 1.70482 3.7429C1.70482 4.3017 1.76581 4.768 1.88665 5.1421C2.00966 5.5138 2.18382 5.7931 2.40808 5.9802C2.63234 6.1648 2.8958 6.2571 3.19735 6.2571Z";
+
 export function Header({ overlay = false }: HeaderProps) {
   const { setIsMenuOpen } = useNavigation();
   const pathname = usePathname() ?? "/";
@@ -205,39 +209,52 @@ export function Header({ overlay = false }: HeaderProps) {
     <header
       className={`relative z-[60] w-full bg-[#111111] ${overlay ? "md:absolute md:left-0 md:top-0 md:bg-transparent" : ""}`}
     >
-      {/* ---------- Mobile bar (Figma "Homepage - Mobile" nav, node 168:296: 393 x 68) ---------- */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3">
-        <Link href="/" aria-label="NAZR home" className="block hover:opacity-85 transition-opacity">
-          <svg viewBox="0 0 55 44" className="block w-[55px] h-[44px]" aria-hidden="true">
-            <path fill="#E6007E" d={LOGO_PATH} />
+      {/* ---------- Mobile bar (Figma Nazr "Navbar 2", node 2:4284: 393 x 60) ----------
+          Logo 59.23 x 25.78 at (18.66, 16.72); the icon group is 115.4 x 30, 15px from the top and 17.42px from
+          the right. Each icon is Figma's own vector, placed at its Figma offset inside its slot. */}
+      <div className="md:hidden relative h-[60px]">
+        <Link href="/" aria-label="NAZR home" className="absolute left-[18.66px] top-[16.72px] block hover:opacity-85 transition-opacity">
+          <svg viewBox="0 0 59.2268 25.7812" className="block w-[59.23px] h-[25.78px]" aria-hidden="true">
+            <path fill="#E6007E" d={MOBILE_LOGO_PATH} />
           </svg>
         </Link>
-        <div className="flex items-center gap-5">
-          <a href={SHOP_URLS.search} aria-label="Search" className="block text-white hover:text-[#EC008C] transition-colors">
-            <svg viewBox="0 0 20 20" className="block w-[20px] h-[20px]" aria-hidden="true">
-              <path {...STROKE} d="M15.36 8.09C15.36 12.11 12.11 15.36 8.09 15.36C4.07 15.36 0.82 12.11 0.82 8.09C0.82 4.07 4.07 0.82 8.09 0.82C12.11 0.82 15.36 4.07 15.36 8.09Z" />
-              <path {...STROKE} d="M13.55 13.55L19 19" />
+        <div className="absolute right-[17.42px] top-[15px] w-[115.4px] h-[30px]">
+          <a href={SHOP_URLS.search} aria-label="Search" className="absolute left-0 top-[5px] block text-white hover:text-[#EC008C] transition-colors">
+            <svg viewBox="0 0 21.773 20" overflow="visible" className="block w-[21.77px] h-[20px]" aria-hidden="true">
+              <path
+                transform="translate(-0.009 -0.082)"
+                d="M16.7354 8.1727C16.7354 12.1909 13.1919 15.4454 8.81771 15.4454C4.44354 15.4454 0.9 12.1909 0.9 8.1727C0.9 4.1545 4.44354 0.9 8.81771 0.9C13.1919 0.9 16.7354 4.1545 16.7354 8.1727Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <path transform="translate(13.846 12.645)" d="M0.9 0.9L6.83746 6.35461" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </a>
-          <a href={SHOP_URLS.cart} aria-label="Cart" className="block text-white hover:text-[#EC008C] transition-colors">
-            <svg viewBox="0 0 24 28" className="block w-[24px] h-[28px]" aria-hidden="true">
-              <path {...STROKE} d="M0.7 14H16.18L14.63 27.22H2.25L0.7 14Z" />
-              <path {...STROKE} d="M3.79 14V11.67C3.79 10.43 4.28 9.24 5.16 8.37C6.02 7.49 7.21 7 8.44 7C9.67 7 10.85 7.49 11.72 8.37C12.6 9.24 13.08 10.43 13.08 11.67V14" />
-              <circle cx="17.73" cy="6.22" r="6.2" fill="#E6007E" />
-              <text x="17.73" y="9.4" textAnchor="middle" fill="white" fontSize="9" fontWeight="700" className={INTER}>
-                0
-              </text>
+          <a href={SHOP_URLS.cart} aria-label="Cart" className="absolute left-[41.37px] top-0 block text-white hover:text-[#EC008C] transition-colors">
+            <svg viewBox="0 0 30.48 29" overflow="visible" className="block w-[30.48px] h-[29px]" aria-hidden="true">
+              <path
+                transform="translate(0.079 17.1)"
+                d="M0.9 0.9H22.6729L20.4956 10.9H3.07729L0.9 0.9Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <path transform="translate(4.433 9)" d="M0.9 9V6C0.9 2.7 3.83934 0.9 7.43186 0.9C11.0244 0.9 13.9637 2.7 13.9637 6V9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <ellipse cx="22.317" cy="7.5" rx="8.165" ry="7.5" fill="#EC008C" />
+              <path transform="translate(19.118 4.128)" fill="white" d={CART_ZERO_PATH} />
             </svg>
           </a>
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
             aria-label="Open menu"
-            className="flex flex-col gap-[5px] py-[4px] text-white hover:text-[#EC008C] transition-colors"
+            className="absolute left-[91.45px] top-[7px] block text-white hover:text-[#EC008C] transition-colors"
           >
-            <span aria-hidden="true" className="block w-[22px] h-[2px] rounded-[1px] bg-current" />
-            <span aria-hidden="true" className="block w-[22px] h-[2px] rounded-[1px] bg-current" />
-            <span aria-hidden="true" className="block w-[22px] h-[2px] rounded-[1px] bg-current" />
+            <svg viewBox="0 0 23.95 16" overflow="visible" className="block w-[23.95px] h-[16px]" aria-hidden="true">
+              <path transform="translate(0.189 0.1)" d="M0.9 0.9H22.6729M0.9 7.9H22.6729M0.9 14.9H22.6729" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
       </div>

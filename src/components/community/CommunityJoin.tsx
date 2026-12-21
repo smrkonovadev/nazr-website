@@ -1,17 +1,17 @@
 import { ANTON, INTER, ButtonLink, Eyebrow } from "./ui";
 import { CONNECT_HREF, INSTAGRAM_URL, SECTION } from "./communityData";
 
-// Figma "07 Your Voice CTA" mobile (426:15213):  40px heading, full-width buttons.
-// Desktop "06 Join (bold pink)" (426:15544), 1440 x 876, everything centred on pink.
+// Figma "07 Your Voice CTA" mobile (Nazr 2:4490): 64px padding, 40px heading, full-width buttons with Inter Regular labels.
+// Desktop "06 Join (bold pink)" (Nazr 2:4790), 1440 x 677: everything centred on pink, 28px apart.
 export function CommunityJoin() {
   return (
     <section
       id={SECTION.join}
       aria-labelledby="community-join-heading"
-      className="flex w-full scroll-mt-4 flex-col items-center justify-center gap-4 bg-[#E6007E] px-4 py-10 text-center text-white md:gap-5 md:px-[120px] md:py-16"
+      className="flex w-full scroll-mt-4 flex-col items-center justify-center gap-4 bg-[#E6007E] px-4 py-16 text-center text-white md:min-h-[677px] md:gap-7 md:px-[120px] md:py-10"
     >
-      <div className="flex flex-col items-center gap-[16px]">
-        <Eyebrow className="translate-y-0 md:translate-y-[7.6px]" tone="join">Be Part of the Movement</Eyebrow>
+      <div className="flex flex-col items-center gap-[16px] md:gap-7">
+        <Eyebrow tone="join" size="lg">Be Part of the Movement</Eyebrow>
         <h2
           id="community-join-heading"
           className={`${ANTON} m-0 text-[40px] leading-none uppercase md:w-[1000px] md:text-[90px] md:leading-[100px]`}
@@ -23,13 +23,11 @@ export function CommunityJoin() {
       <p className={`${INTER} m-0 text-[14px] leading-[1.5] md:w-[600px] md:text-[18px] md:leading-[1.6]`}>
         Be part of a community that believes awareness, conversations and everyday action can help create safer environments.
       </p>
-      {/* Desktop: two equal columns, so both buttons take the wider label's width and the same height
-          (the black one gets a matching 1.5px border, the same colour as its fill). */}
-      <div className="grid w-full grid-cols-1 gap-3 md:w-auto md:grid-cols-[1fr_1fr] md:gap-4">
-        <ButtonLink href={CONNECT_HREF} variant="black" className="w-full border-[1.5px] border-[#111111] hover:border-[#2E2E2E]">
+      <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:gap-4">
+        <ButtonLink href={CONNECT_HREF} variant="black" className="w-full max-md:font-normal md:w-auto">
           Connect With NAZR
         </ButtonLink>
-        <ButtonLink href={INSTAGRAM_URL} variant="outlineLight" className="w-full">
+        <ButtonLink href={INSTAGRAM_URL} variant="outlineLight" className="w-full max-md:font-normal md:w-auto">
           Follow Us on Instagram
         </ButtonLink>
       </div>

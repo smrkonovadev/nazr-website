@@ -1,74 +1,98 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
 import { H2, INTER, Eyebrow } from "./ui";
 import { CAMPAIGNS, type Campaign } from "./communityData";
 
+// Figma "03 Campaigns (video-first)" (Nazr 2:4731), 1440 x 809: two equal video tiles, 24px apart.
+// Each tile is a 330px #2E2E2E media box (20px corners, 24px padding) with a 72px pink play button
+// bottom-left, then a meta row: an outlined pink tag and the campaign name in Anton 32, 14px apart.
+// The design's "Campaign video or reel" placeholder holds the campaign's own vertical reel, shown whole (contain).
+// Mobile "04 Our Campaigns" (Nazr 2:4358): #111 + 6% white, centred header, 203px wells 14px apart, a 52px play
+// button 16px in, and a centred meta row (Inter Medium 12 tag, Inter Semi Bold 14 caps name).
 export function CommunityCampaigns() {
   return (
     <section
       aria-labelledby="community-campaigns-heading"
-      className="w-full bg-[#252525] px-4 py-10 text-white sm:px-8 md:py-14 lg:px-[120px]"
+      className="flex w-full flex-col gap-4 bg-[#1F1F1F] px-4 py-14 text-white md:bg-[#252525] md:min-h-[809px] md:gap-12 md:p-[120px]"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <div className="mb-8 flex flex-col gap-[16px] md:mb-8">
-          <Eyebrow>Our Campaigns</Eyebrow>
-          <h2
-            id="community-campaigns-heading"
-            className={`${H2} max-w-[1100px] leading-[0.95]`}
-          >
-            TURNING CONVERSATIONS INTO ACTION.
-          </h2>
-          <p className={`${INTER} m-0 max-w-[560px] text-sm leading-relaxed text-white/65 md:max-w-none md:whitespace-nowrap md:text-base`}>
-            Real moments from the people learning, practising and building safer communities with NAZR.
-          </p>
-        </div>
-
-        <ul className="mx-auto m-0 grid w-full max-w-[960px] list-none grid-cols-1 justify-items-center gap-8 p-0 md:grid-cols-2 md:items-start md:gap-8 lg:gap-12">
-          {CAMPAIGNS.map((campaign, index) => (
-            <li key={campaign.name} className="w-full max-w-[400px]">
-              <CampaignTile campaign={campaign} index={index} />
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
+        <Eyebrow>Our Campaigns</Eyebrow>
+        <h2 id="community-campaigns-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[0.95]`}>
+          TURNING CONVERSATIONS INTO ACTION.
+        </h2>
       </div>
+
+      <ul className="m-0 grid list-none grid-cols-1 gap-[14px] p-0 md:grid-cols-2 md:gap-6">
+        {CAMPAIGNS.map((campaign) => (
+          <li key={campaign.name} className="min-w-0">
+            <CampaignTile campaign={campaign} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-function CampaignTile({ campaign, index }: { campaign: Campaign; index: number }) {
+function CampaignTile({ campaign }: { campaign: Campaign }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  function play() {
+    setStarted(true);
+    void videoRef.current?.play();
+  }
+
   return (
-    <article className="campaign-video-card group">
-      <div className="relative isolate mx-auto w-full max-w-[292px] rounded-[28px] border border-white/10 bg-white/[0.035] p-[2px] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-2 -z-10 rounded-[32px] bg-[conic-gradient(from_0deg,rgba(255,31,142,0.42),rgba(236,72,153,0.2),rgba(124,58,237,0.32),rgba(255,31,142,0.42))] opacity-30 blur-2xl transition-[filter,transform] duration-700 motion-safe:animate-[pulse_5s_ease-in-out_infinite] motion-reduce:animate-none group-hover:scale-[1.03] group-hover:brightness-125"
+    <article className="flex flex-col gap-3 md:gap-4">
+      <div className="relative h-[203px] w-full overflow-hidden rounded-[12px] bg-white/8 md:h-[330px] md:bg-[#2E2E2E] md:rounded-[20px]">
+        {/* The reels are 9:16, so the wide tile shows each whole, over a blurred, dimmed copy of its poster. */}
+        <Image
+          src={campaign.poster}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 588px, 100vw"
+          className="scale-110 object-cover opacity-50 blur-2xl"
         />
-        <div className="relative aspect-[9/16] max-h-[520px] w-full overflow-hidden rounded-[26px] bg-[#09090b]">
-          <video
-            className="block size-full object-cover"
-            controls
-            playsInline
-            preload="metadata"
-            aria-label={`${campaign.name} campaign video`}
-          >
-            <source src={campaign.videoUrl} type="video/mp4" />
-            Your browser does not support embedded videos.
-          </video>
-        </div>
-      </div>
-      <div className="mx-auto mt-5 flex w-full max-w-[292px] items-start gap-3 sm:gap-4">
-        <span
-          aria-hidden="true"
-          className={`${INTER} mt-0.5 shrink-0 text-xs font-semibold tracking-[0.2em] text-[#EC008C]`}
+        <video
+          ref={videoRef}
+          className="absolute inset-0 block size-full object-contain"
+          controls={started}
+          playsInline
+          preload="none"
+          poster={campaign.poster}
+          aria-label={`${campaign.name} campaign video`}
+          onPlay={() => setStarted(true)}
         >
-          0{index + 1}
+          <source src={campaign.videoUrl} type="video/mp4" />
+          Your browser does not support embedded videos.
+        </video>
+        {!started && (
+          <button
+            type="button"
+            onClick={play}
+            aria-label={`Play ${campaign.name}`}
+            className="absolute bottom-4 left-4 flex size-[52px] items-center justify-center rounded-full bg-[#E6007E] pl-1 md:pl-0 transition-[background-color,transform] hover:scale-105 hover:bg-[#C4006B] md:bottom-6 md:left-6 md:size-[72px]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- Figma mobile "icon-play", 16 x 18, 20px from the left */}
+            <img src="/images/community/play-mobile.svg" alt="" width={16} height={18} className="h-[18px] w-4 md:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- Figma "Icon/Play", 26px in the 72px button */}
+            <img src="/images/community/play.svg" alt="" width={26} height={26} className="hidden size-[26px] md:block" />
+          </button>
+        )}
+      </div>
+      <div className="flex items-center justify-center gap-3 md:justify-start md:gap-[14px]">
+        <span
+          className={`${INTER} shrink-0 rounded-full border border-[#E6007E] px-3 py-1.5 text-[12px] leading-[normal] font-medium tracking-[0.2em] uppercase text-[#E6007E] md:border-[#EC008C] md:leading-[1.2] md:font-semibold md:tracking-[0.14em] md:text-[#EC008C]`}
+        >
+          {campaign.tag}
         </span>
-        <div>
-          <h3 className={`${INTER} m-0 text-lg leading-tight font-bold uppercase text-white sm:text-xl`}>
-            {campaign.name}
-          </h3>
-          <p className={`${INTER} mb-0 mt-2 text-sm leading-relaxed text-white/60`}>
-            {campaign.description}
-          </p>
-        </div>
+        <h3
+          className={`${INTER} m-0 min-w-0 text-[14px] leading-[normal] font-semibold uppercase text-white md:font-[family-name:var(--font-anton)] md:font-normal md:text-[32px] md:leading-none`}
+        >
+          {campaign.name}
+        </h3>
       </div>
     </article>
   );

@@ -24,25 +24,39 @@ export function PlaceholderGlyph() {
   );
 }
 
-// 28 x 2 rule + 12px caps. Mobile is medium weight with wider tracking; desktop is semibold.
-// "pink" on most sections; "join" is black on mobile and white on desktop (the pink Join band).
+// 28 x 2 rule + caps label. Mobile (Figma "Community Page - Mobile", Nazr 2:4283): Inter Medium 12, 24% tracking,
+// 12px gap. Desktop follows Figma "Eyebrow" (Nazr 1:10):
+// size "sm" is Inter Semi Bold 12 / 1.2 with 14% tracking; size "lg" (Voices, Join) is Inter Bold 16 / 1.2,
+// 14% tracking; both with a 12px gap. Tones: "pink" #EC008C, "voices" #E6007E, "join" black on mobile and
+// white on desktop (the pink Join band).
 export function Eyebrow({
   children,
   tone = "pink",
+  size = "sm",
   className = "",
   as: Tag = "p",
 }: {
   children: React.ReactNode;
-  tone?: "pink" | "join";
+  tone?: "pink" | "voices" | "join";
+  size?: "sm" | "lg";
   className?: string;
   // The element to render, e.g. "h2" when the eyebrow is the section's heading. Defaults to <p>.
   as?: "p" | "span" | "div" | "h2" | "h3";
 }) {
-  const color = tone === "pink" ? "text-[#E6007E] md:text-[#EC008C]" : "text-[#111111] md:text-white";
-  const rule = tone === "pink" ? "bg-[#E6007E] md:bg-[#EC008C]" : "bg-[#111111] md:bg-white";
+  const color = {
+    pink: "text-[#E6007E] md:text-[#EC008C]",
+    voices: "text-[#E6007E]",
+    join: "text-[#111111] md:text-white",
+  }[tone];
+  const rule = {
+    pink: "bg-[#E6007E] md:bg-[#EC008C]",
+    voices: "bg-[#E6007E]",
+    join: "bg-[#111111] md:bg-white",
+  }[tone];
+  const desktop = size === "sm" ? "md:text-[12px] md:font-semibold" : "md:text-[16px] md:font-bold";
   return (
     <Tag
-      className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase ${color} ${className}`}
+      className={`${INTER} m-0 flex items-center gap-3 text-[12px] font-medium leading-[normal] tracking-[0.24em] uppercase whitespace-nowrap md:leading-[1.2] md:tracking-[0.14em] ${desktop} ${color} ${className}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${rule}`} />
       {children}
@@ -53,8 +67,10 @@ export function Eyebrow({
 // Section headings: Anton caps, 40px on mobile and 64px on desktop.
 export const H2 = `${ANTON} m-0 uppercase text-[40px] leading-none md:text-[64px]`;
 
-// Mobile buttons are 52px tall with 4px corners and 18px labels; desktop buttons are 15px. 4px corners throughout (CTA/Primary).
-const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 rounded-[4px] px-6 text-[18px] leading-[normal] font-semibold text-white whitespace-nowrap transition-colors md:h-auto md:gap-[10px] md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
+// Mobile buttons are 52px tall with 4px corners and 18px labels. Desktop follows Figma "Button/Primary"
+// and "Button/Outline Light": pill, 16px 24px 16px 28px padding, Inter Semi Bold 15 / 1.2, 10px gap and an
+// always-visible 16px arrow.
+const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 rounded-[4px] px-6 text-[18px] leading-[normal] font-semibold text-white whitespace-nowrap transition-colors md:h-auto md:gap-[10px] md:rounded-full md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
 
 export const BUTTON_STYLES = {
   pink: `${BUTTON} bg-[#E6007E] hover:bg-[#C4006B]`,
@@ -77,7 +93,7 @@ export function ButtonLink({ href, variant, className = "", ariaLabel, children 
     <>
       {children}
       <SmallArrow className="btn-arrow h-[12px] w-[14px] md:hidden" />
-      <Icon icon={ArrowRight} size={16} className="btn-arrow hidden md:block" />
+      <Icon icon={ArrowRight} size={16} className="hidden md:block" />
     </>
   );
   if (href.startsWith("http")) {

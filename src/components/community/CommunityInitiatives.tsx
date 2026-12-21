@@ -6,7 +6,7 @@ import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { INITIATIVES, SECTION } from "./communityData";
 
 // Figma "03 What We Stand For" mobile (426:15034): a 2 x 2 grid of tab cards over the panel.
-// Desktop "02 Our Initiatives (tabs)" (426:15432), 1440 x 1056: a vertical tab list with the
+// Desktop "02 Our Initiatives (tabs)" (Nazr 2:4709), 1440 x 1056, 120px padding, 48px under the heading: a vertical tab list with the
 // selected initiative's photo, title and line on the right.
 export function CommunityInitiatives() {
   const [active, setActive] = useState(0);
@@ -38,17 +38,17 @@ export function CommunityInitiatives() {
     <section
       id={SECTION.initiatives}
       aria-labelledby="community-initiatives-heading"
-      className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-10 text-white md:gap-8 md:px-[120px] md:py-14"
+      className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:min-h-[1056px] md:gap-12 md:p-[120px]"
     >
-      <div className="flex flex-col gap-[16px]">
-        <Eyebrow className="translate-y-0 md:translate-y-[4.3px]">What We Stand For</Eyebrow>
-        <h2 id="community-initiatives-heading" className={`${H2} md:w-[552px] md:leading-[1.1]`}>
+      <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
+        <Eyebrow>What We Stand For</Eyebrow>
+        <h2 id="community-initiatives-heading" className={`${H2} max-md:text-center md:w-[552px] md:leading-[1.1]`}>
           <span className="block">CREATING AWARENESS.</span>
           <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>
         </h2>
       </div>
 
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-12">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-16">
         <div
           role="tablist"
           aria-label="Our initiatives"
@@ -70,7 +70,7 @@ export function CommunityInitiatives() {
                 aria-controls="initiative-panel"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(i)}
-                className={`flex w-full flex-col items-start gap-1.5 rounded-[14px] border p-3 text-left transition-colors md:h-20 md:flex-row md:items-center md:gap-5 md:rounded-none md:border-0 md:bg-transparent md:py-6 md:pr-0 md:pl-5 ${
+                className={`flex w-full flex-col items-center gap-1.5 rounded-[14px] border p-3 text-center transition-colors md:text-left md:h-20 md:flex-row md:items-center md:gap-5 md:rounded-none md:border-0 md:bg-transparent md:py-6 md:pr-0 md:pl-5 ${
                   selected
                     ? "border-[#E6007E] bg-[#E6007E]/12 text-white md:border-l-[3px] md:border-[#EC008C]"
                     : "border-white/12 text-white/48 hover:text-white/72 md:border-l md:border-white md:text-[#8A8A8A] md:hover:text-[#D9D9D9]"
@@ -119,8 +119,8 @@ export function CommunityInitiatives() {
               />
             ))}
           </div>
-          <h3 className={`${ANTON} mb-0 mt-3 text-[24px] leading-none text-white md:mt-4 md:text-[32px]`}>{current.title}</h3>
-          <p className={`${INTER} mb-0 mt-3 text-[14px] leading-[1.5] text-white/72 md:mt-4 md:w-full md:max-w-[600px] md:text-[16px] md:leading-[1.6] md:text-[#BDBDBD]`}>
+          <h3 className={`${ANTON} mb-0 mt-3 text-center text-[24px] leading-none text-white md:mt-5 md:text-left md:text-[32px]`}>{current.title}</h3>
+          <p className={`${INTER} mb-0 mt-3 text-center text-[14px] leading-[1.5] text-white/72 md:mt-5 md:text-left md:w-full md:max-w-[600px] md:text-[16px] md:leading-[1.6] md:text-[#BDBDBD]`}>
             {current.body}
           </p>
         </div>

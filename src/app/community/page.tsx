@@ -7,6 +7,7 @@ import { CommunityCampaigns } from "@/components/community/CommunityCampaigns";
 import { CommunityEvents } from "@/components/community/CommunityEvents";
 import { CommunityStories } from "@/components/community/CommunityStories";
 import { CommunityJoin } from "@/components/community/CommunityJoin";
+import { CommunityStayConnected } from "@/components/community/CommunityStayConnected";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const TITLE = "The NAZR Community | Safety Awareness, Workshops & Events";
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 // (node 426:14983). The footer comes from the root layout.
 export default function CommunityPage() {
   return (
-    <main className="flex flex-col min-h-screen w-full bg-[#111111]">
+    <main className="arrows-always flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler bgColor="#111111">
         <Header />
         <CommunityHero />
@@ -61,6 +62,12 @@ export default function CommunityPage() {
       <DesktopScaler bgColor="#E6007E">
         <CommunityJoin />
       </DesktopScaler>
+      {/* "08 Keep The Conversation Going" is in the mobile design (Nazr 2:4505) only; desktop leaves it out. */}
+      <div className="md:hidden">
+        <DesktopScaler bgColor="#111111">
+          <CommunityStayConnected />
+        </DesktopScaler>
+      </div>
     </main>
   );
 }
