@@ -7,7 +7,7 @@ export function AboutCtaSection() {
       aria-labelledby="about-cta-heading"
       className="relative isolate w-full border-t border-[#FFFFFF1F] md:border-t-0 text-white opacity-100 bg-[#111111] py-[56px] px-[16px] flex flex-col items-center justify-center text-center gap-6 md:px-[120px] md:pt-[48px] md:pb-[86px] md:gap-[28px]"
     >
-      {/* Desktop background: the glow sits in the middle and fades to near black at both ends */}
+      {/* Desktop background: the glow sits in the middle and fades  black at both ends */}
       <span
         aria-hidden="true"
         className="absolute inset-0 -z-10 hidden md:block"
