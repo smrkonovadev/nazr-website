@@ -53,22 +53,27 @@ export const INITIATIVES: Initiative[] = [
   },
 ];
 
+// Figma's tag reads "[Year]": the year below is a stand-in until the campaign dates are confirmed.
 export type Campaign = {
+  tag: string;
   name: string;
-  description: string;
   videoUrl: string;
+  // A title frame from the reel (2s in), shown until it plays.
+  poster: string;
 };
 
 export const CAMPAIGNS: Campaign[] = [
   {
+    tag: "2026",
     name: "Self-defence in action",
-    description: "Practical training that helps women build confidence and everyday safety skills.",
     videoUrl: "/videos/community-self-defence.mp4",
+    poster: "/images/community/community-self-defence-poster.webp",
   },
   {
+    tag: "2026",
     name: "Safety starts with a conversation",
-    description: "Students come together to explore safety through questions, activities and shared ideas.",
     videoUrl: "/videos/community-safety-conversations.mp4",
+    poster: "/images/community/community-safety-conversations-poster.webp",
   },
 ];
 
@@ -80,6 +85,9 @@ export type CommunityEvent = {
   location: string;
   image: string;
   alt: string;
+  // Mobile (Figma Nazr 2:4392) frames some photos differently: its own photo and crop for the 315 x 282 card.
+  mobileImage?: string;
+  mobilePosition?: string;
 };
 
 export const EVENTS: CommunityEvent[] = [
@@ -90,6 +98,7 @@ export const EVENTS: CommunityEvent[] = [
     name: "NAZR Andaaz",
     location: "Jai Hind College, Mumbai",
     image: "/images/community/Image Placeholder.png",
+    mobileImage: "/images/community/event-andaaz-mobile.webp",
     alt: "Students collaborating around a table during the NAZR Andaaz workshop at Jai Hind College",
   },
   {
@@ -108,6 +117,8 @@ export const EVENTS: CommunityEvent[] = [
     name: "Girls. Powered. By NAZR",
     location: "Combat Lab, Delhi",
     image: "/images/community/Image Placeholder (1).png",
+    mobileImage: "/images/community/event-girls-powered-mobile.webp",
+    mobilePosition: "0% 50%",
     alt: "Participants training with pads during the Girls. Powered. By NAZR self-defence workshop",
   },
 ];
@@ -123,10 +134,10 @@ export const FEATURED_VOICE: Voice = {
 };
 
 export const VOICE_QUOTES: Voice[] = [
-  { quote: "“Very useful app devised for women.”", initial: "S", name: "Student", context: "Jai Hind College safety session" },
-  { quote: "“Eye-opener.”", initial: "S", name: "Student", context: "Jai Hind College safety session" },
+  { quote: '"Very useful app devised for women."', initial: "S", name: "Student", context: "Jai Hind College safety session" },
+  { quote: '"Eye-opener."', initial: "S", name: "Student", context: "Jai Hind College safety session" },
   {
-    quote: "“Amazing.” The word three different students chose to describe NAZR.",
+    quote: '"Amazing." The word three different students chose to describe NAZR.',
     initial: "3",
     name: "3 students",
     context: "Jai Hind College safety session",
@@ -136,7 +147,7 @@ export const VOICE_QUOTES: Voice[] = [
 export const VOICE_MILESTONE = {
   label: "Community milestone",
   figure: "96",
-  text: "people, primarily women, visited WCMMA and Combat Lab in one weekend, including women trying combat training for the first time.",
+  text: "People, primarily women, visited WCMMA and Combat Lab in one weekend, including women trying combat training for the first time.",
   context: "WCMMA x Combat Lab weekend",
 };
 

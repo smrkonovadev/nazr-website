@@ -3,29 +3,27 @@ import { ANTON, INTER, ButtonLink, Eyebrow } from "./ui";
 import { MARQUEE_WORDS, SECTION } from "./communityData";
 
 // Figma "01 Hero" mobile (426:15010): photo first, then eyebrow, heading, copy and full-width buttons.
-// Desktop "01 Hero (giant type)" (426:15397), 1440 x 634: eyebrow over a copy | photo row.
-// On mobile the row is display: contents so its children can be reordered around the eyebrow.
+// Desktop "01 Hero (giant type)" (Nazr 2:4674), 1440 x 634: 80px top / 64px bottom padding, the eyebrow,
+// 40px, then a row (64px gap, bottom-aligned) of the copy column and the 528 x 380 photo, which the
+// 1200px row clips at the right margin. On mobile the row is display: contents so its children can be
+// reordered around the eyebrow. Mobile (Nazr 2:4310): 24px top / 56px bottom padding, everything centred.
 export function CommunityHero() {
   return (
     <section
       aria-labelledby="community-hero-heading"
-      className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-10 text-white md:block md:px-[120px] md:py-14"
+      className="flex w-full flex-col gap-4 bg-[#111111] px-4 pt-6 pb-14 text-white max-md:items-center md:min-h-[634px] md:gap-10 md:px-[120px] md:pt-20 md:pb-16"
     >
-      {/* The eyebrow sits in the copy column (above the heading, 16px apart) so it stays with the heading
-          when the column is bottom-aligned with the photo. Mobile order and gaps are unchanged. */}
-      <div className="max-md:contents md:flex md:items-end md:gap-12">
-        <div className="flex flex-col items-start gap-4 max-md:order-3 md:w-[645px] md:shrink-0 md:gap-7">
-          <div className="flex flex-col items-start gap-[16px]">
-            <Eyebrow className="translate-y-0 md:translate-y-[2.6px]">The NAZR Community</Eyebrow>
-            <h1
-              id="community-hero-heading"
-              className={`${ANTON} m-0 text-[48px] leading-none md:w-[666px] md:text-[90px] md:leading-[90px] md:tracking-[-1.8px]`}
-            >
-              <span className="whitespace-nowrap">TOGETHER, WE MAKE</span>
-              <br />
-              SAFETY <span className="text-[#E6007E]">LOUDER.</span>
-            </h1>
-          </div>
+      <Eyebrow className="max-md:order-2">The NAZR Community</Eyebrow>
+      <div className="max-md:contents md:flex md:items-end md:gap-16 md:overflow-x-clip">
+        <div className="flex flex-col items-start gap-4 max-md:order-3 max-md:w-full max-md:items-center max-md:text-center md:w-[645px] md:shrink-0 md:gap-7">
+          <h1
+            id="community-hero-heading"
+            className={`${ANTON} m-0 text-[48px] leading-none md:w-[666px] md:text-[90px] md:leading-[100px] md:tracking-[-1.8px]`}
+          >
+            <span className="whitespace-nowrap">TOGETHER, WE MAKE</span>
+            <br />
+            SAFETY <span className="text-[#E6007E]">LOUDER.</span>
+          </h1>
           <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/72 md:w-[480px] md:text-[18px] md:leading-[1.6] md:text-[#BDBDBD]`}>
             Building a community where safety conversations matter, awareness grows and people look out for one another.
           </p>
@@ -40,7 +38,7 @@ export function CommunityHero() {
         </div>
         <div className="relative h-[260px] w-full overflow-hidden rounded-[12px] max-md:order-1 md:h-[380px] md:w-[528px] md:shrink-0 md:rounded-[24px]">
           <Image
-            src="/images/community/hero.png"
+            src="/images/community/hero.webp"
             alt="Three friends taking a selfie at a NAZR event, one holding a drink with a NAZR cover"
             fill
             priority

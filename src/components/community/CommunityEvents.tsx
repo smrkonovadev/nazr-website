@@ -1,51 +1,91 @@
+"use client";
+
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { EVENTS } from "./communityData";
 
-// Figma "05 Where We Connect" mobile  stacked black cards with a 282px photo.
-// Desktop "04 Events (posters)" (426:15502), 1440 x 1047: three poster cards with a 300px photo.
+// Figma "05 Where We Connect" mobile (Nazr 2:4392): centred header, then a row of 315px black cards
+// (282px photo) 14px apart that scrolls sideways, and a 186 x 5 progress bar under it.
+// Desktop "04 Events (posters)" (Nazr 2:4758), 1440 x 961, 120px padding: three poster cards with a 300px photo.
+const TRACK = 186;
+const THUMB = 43.823;
+
 export function CommunityEvents() {
+  const [progress, setProgress] = useState(0);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  function onScroll() {
+    const el = listRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 0);
+  }
+
   return (
     <section
       aria-labelledby="community-events-heading"
-      className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-10 text-[#111111] md:gap-8 md:px-[120px] md:py-14"
+      className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-14 text-[#111111] md:min-h-[961px] md:gap-12 md:p-[120px]"
     >
-      <div className="flex flex-col gap-[16px]">
-        <Eyebrow className="translate-y-0 md:translate-y-[4.3px]">Where We Connect</Eyebrow>
-        <h2 id="community-events-heading" className={`mb-[10.8px] md:-mb-[10.5px] ${H2} md:w-[1000px] md:leading-[1.1]`}>
+      <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
+        <Eyebrow>Where We Connect</Eyebrow>
+        {/* Figma sets this heading at Anton's "normal" line height: 96px at 64px. */}
+        <h2 id="community-events-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[96px]`}>
           REAL CONVERSATIONS. REAL CONNECTIONS.
         </h2>
       </div>
-      <ul className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 md:grid-cols-3 md:gap-6">
+      <ul
+        ref={listRef}
+        onScroll={onScroll}
+        className="m-0 flex list-none snap-x snap-mandatory gap-3.5 overflow-x-auto p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible"
+      >
         {EVENTS.map((event, i) => (
-          <li key={i} className="flex flex-col overflow-hidden rounded-[12px] bg-[#111111] md:rounded-[20px]">
+          <li
+            key={i}
+            className="flex w-[315px] shrink-0 snap-start flex-col overflow-hidden rounded-[12px] bg-[#111111] md:w-auto md:shrink md:rounded-[20px]"
+          >
             <div className="relative h-[282px] w-full md:h-[300px]">
-              <Image src={event.image} alt={event.alt} fill sizes="(min-width: 768px) 384px, 100vw" className="object-cover object-top" />
+              {event.mobileImage ? (
+                <>
+                  <Image
+                    src={event.mobileImage}
+                    alt={event.alt}
+                    fill
+                    sizes="315px"
+                    className="object-cover md:hidden"
+                    style={{ objectPosition: event.mobilePosition ?? "50% 50%" }}
+                  />
+                  <Image src={event.image} alt="" fill sizes="384px" className="hidden object-cover object-center md:block" />
+                </>
+              ) : (
+                <Image src={event.image} alt={event.alt} fill sizes="(min-width: 768px) 384px, 315px" className="object-cover object-center" />
+              )}
             </div>
             <div className="flex flex-col items-start gap-2 px-4 pt-4 pb-5 md:gap-2.5 md:px-7 md:pt-6 md:pb-7">
               <p className="m-0 flex items-center gap-3 md:items-end">
                 <span className={`${ANTON} text-[28px] leading-none text-[#E6007E] md:text-[30px] md:leading-[0.92] md:text-[#EC008C]`}>
                   {event.day}
                 </span>
-                <span
-                  className={`${INTER} text-[16px] leading-[normal] font-medium tracking-[2.88px] uppercase text-white/72 md:leading-[1.2] md:font-semibold md:tracking-[1.68px] md:text-[#BDBDBD]`}
-                >
+                <span className={`${INTER} text-[12px] leading-[1.2] font-semibold tracking-[0.14em] uppercase text-[#BDBDBD]`}>
                   {event.monthYear}
                 </span>
               </p>
-              <p
-                className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:text-[#EC008C]`}
-              >
+              <p className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}>
                 {event.kind}
               </p>
-              <h3 className={`${INTER} m-0 text-[18px] leading-[1.2] font-semibold text-white md:text-[22px] md:leading-[1.3] md:font-bold`}>
-                {event.name}
-              </h3>
-              <p className={`${INTER} m-0 text-[14px] leading-[normal] text-white/72 md:leading-[1.55] md:text-[#BDBDBD]`}>{event.location}</p>
+              <h3 className={`${INTER} m-0 text-[22px] leading-[1.3] font-bold text-white`}>{event.name}</h3>
+              <p className={`${INTER} m-0 text-[14px] leading-[1.55] text-[#BDBDBD]`}>{event.location}</p>
             </div>
           </li>
         ))}
       </ul>
+      {/* Scroll position: a pink thumb that slides along a grey track (mobile only). */}
+      <div aria-hidden="true" className="relative mx-auto h-[5px] w-[186px] rounded-full bg-[#959595]/50 md:hidden">
+        <div
+          className="absolute top-0 left-0 h-full rounded-full bg-[#E6007E]"
+          style={{ width: THUMB, transform: `translateX(${progress * (TRACK - THUMB)}px)` }}
+        />
+      </div>
     </section>
   );
 }
