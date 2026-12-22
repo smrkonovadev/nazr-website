@@ -6,7 +6,7 @@ import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { EVENTS } from "./communityData";
 
 // Figma "05 Where We Connect" mobile (Nazr 2:4392): centred header, then a row of 315px black cards
-// (282px photo) 14px apart that scrolls sideways, and a 186 x 5 progress bar under it.
+// (282px photo) 14px apart that scrolls sideways, and a progress bar under it.
 // Desktop "04 Events (posters)" (Nazr 2:4758), 1440 x 961, 120px padding: three poster cards with a 300px photo.
 const TRACK = 186;
 const THUMB = 43.823;
