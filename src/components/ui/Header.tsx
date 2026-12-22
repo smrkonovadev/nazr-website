@@ -12,16 +12,16 @@ import { ANTON, INTER } from "@/components/home/shared";
 type NavLink = { label: string; href: string; x: number; isActive?: (path: string) => boolean };
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/", x: 328, isActive: (p) => p === "/" },
-  { label: "Shop", href: "/shop", x: 443, isActive: (p) => p.startsWith("/shop") },
-  { label: "The App", href: "/nazrapp", x: 559, isActive: (p) => p.startsWith("/nazrapp") },
-  { label: "For Businesses", href: "/business", x: 676, isActive: (p) => p.startsWith("/business") },
-  { label: "Community", href: "/community", x: 846, isActive: (p) => p.startsWith("/community") },
-  { label: "About", href: "/about", x: 988, isActive: (p) => p.startsWith("/about") || p.startsWith("/whynazrexists") },
+  { label: "Home", href: "/", x: 384, isActive: (p) => p === "/" },
+  { label: "Shop", href: "/shop", x: 469, isActive: (p) => p.startsWith("/shop") },
+  { label: "The App", href: "/nazrapp", x: 549, isActive: (p) => p.startsWith("/nazrapp") },
+  { label: "For Businesses", href: "/business", x: 655, isActive: (p) => p.startsWith("/business") },
+  { label: "Community", href: "/community", x: 812, isActive: (p) => p.startsWith("/community") },
+  { label: "About", href: "/about", x: 942, isActive: (p) => p.startsWith("/about") || p.startsWith("/whynazrexists") },
 ];
 
-// "More" sits after About with the same ~51px gap; its dropdown holds the pages that aren't in the bar.
-const MORE_X = 1088;
+// Tabs sit about 40px apart, centred where the Figma row was; "More" follows About with the same gap, and its dropdown holds the pages that aren't in the bar.
+const MORE_X = 1032;
 const MORE_LINKS = [
   { label: "Help Centre", href: "/help", note: "Orders, returns and FAQs" },
   { label: "Resources", href: "/resources", note: "Safety guides and downloads" },

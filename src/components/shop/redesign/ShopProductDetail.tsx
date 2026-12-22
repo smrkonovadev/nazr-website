@@ -494,9 +494,10 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Add ${config.cartName} to cart`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Add to cart
+              <SmallArrow className="btn-arrow w-[13px] h-[11px] md:w-[14px] md:h-[12px]" />
             </a>
             <a
               href={buyNowUrl(variantId)}
@@ -504,9 +505,10 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Buy ${config.cartName} now`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Buy now
+              <SmallArrow className="btn-arrow w-[13px] h-[11px] md:w-[14px] md:h-[12px]" />
             </a>
           </div>
 

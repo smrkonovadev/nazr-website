@@ -243,8 +243,8 @@ export function BusinessDashboardSection() {
           </div>
         </div>
 
-        <div className="bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[150px]">
-          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[110px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
+        <div className="bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
+          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
             <Image
               src="/images/Business/Image Placeholder (1).png"
               alt="Team view response coordination"
