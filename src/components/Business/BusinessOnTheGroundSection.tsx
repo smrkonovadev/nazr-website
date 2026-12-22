@@ -74,7 +74,7 @@ export function BusinessOnTheGroundSection() {
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-center md:items-start gap-[16px] md:gap-[20px] md:flex-1">
           <p
-            className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ON THE GROUND
@@ -90,7 +90,7 @@ export function BusinessOnTheGroundSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-center text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-center text-[#FFFFFFB8]`}
           >
             We go where people are: campuses, gyms and live events.
           </p>
@@ -138,13 +138,13 @@ export function BusinessOnTheGroundSection() {
               </h3>
 
               <p
-                className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#FFFFFFB8]`}
+                className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.5] text-[#FFFFFFB8]`}
               >
                 {card.mobileDescription}
               </p>
 
               <p
-                className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#BDBDBD]`}
+                className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] text-[#BDBDBD]`}
               >
                 {card.description}
               </p>
@@ -188,7 +188,7 @@ export function BusinessOnTheGroundSection() {
       <div className={`${INTER} flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center md:justify-center gap-[12px] md:gap-4 md:w-[1200px]`}>
         <Link
           href="#book-a-demo"
-          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Book a Demo</span>
           <Image
@@ -202,7 +202,7 @@ export function BusinessOnTheGroundSection() {
 
         <Link
           href="/blog"
-          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[57px] py-[16px] px-[20px] rounded-[4px] md:rounded-full border-[1.5px] border-white md:h-[53px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] hover:bg-white/10 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[57px] py-[16px] px-[20px] rounded-[4px] border-[1.5px] border-white md:h-[53px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] hover:bg-white/10 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
         >
           <span>Explore Our Resources</span>
           <Image

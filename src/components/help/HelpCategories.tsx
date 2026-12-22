@@ -38,7 +38,7 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
   return (
     <section aria-labelledby="help-categories-heading" className={`${INTER} w-full bg-[#111111] px-4 py-14 md:px-[120px]`}>
       <div className="flex flex-col items-center gap-3 text-center md:items-start md:gap-4 md:text-left">
-        <Eyebrow>Find what you need</Eyebrow>
+        <Eyebrow className="translate-y-[-4px] md:translate-y-[0px] ">Find what you need</Eyebrow>
         <h2 id="help-categories-heading" className={`${ANTON} m-0 text-[40px] leading-none text-white md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
           WHAT DO YOU NEED HELP WITH?
         </h2>
@@ -53,7 +53,7 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
               onClick={() => onOpenTab(i)}
               className="group flex w-full items-start gap-4 rounded-[16px] bg-[#252525] p-5 text-left transition-colors active:bg-[#2E2E2E]"
             >
-              <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white">
+              <span className="icon-grad flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white">
                 <Icon icon={c.icon} size={28} />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-[6px]">
@@ -62,7 +62,7 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
                   {"  "}
                   {c.title}
                 </span>
-                <span className="text-[12px] leading-[1.55] text-[#BDBDBD]">{c.mobileText}</span>
+                <span className="text-[16px] leading-[1.55] text-[#BDBDBD]">{c.mobileText}</span>
               </span>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-white text-white transition-colors group-hover:bg-white group-hover:text-[#111111]">
                 <Icon icon={ArrowRight} size={18} />
@@ -82,13 +82,13 @@ export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void
               className="group flex h-full w-full flex-col items-start gap-[14px] rounded-[20px] bg-[#252525] p-6 text-left transition-colors hover:bg-[#2E2E2E]"
             >
               <span className="flex w-full items-center justify-between">
-                <span className="flex rounded-[12px] bg-[#E6007E] p-[11px] text-white">
+                <span className="icon-grad flex rounded-[12px] bg-[#E6007E] p-[11px] text-white">
                   <Icon icon={c.icon} size={22} />
                 </span>
                 <Icon icon={ArrowRight} size={18} className="text-white transition-transform group-hover:translate-x-0.5" />
               </span>
               <span className={`${ANTON} text-[30px] leading-none text-white`}>{c.title}</span>
-              <span className="text-[14px] leading-[1.55] text-[#BDBDBD]">{c.text}</span>
+              <span className="text-[16px] leading-[1.55] text-[#BDBDBD]">{c.text}</span>
             </button>
           </li>
         ))}

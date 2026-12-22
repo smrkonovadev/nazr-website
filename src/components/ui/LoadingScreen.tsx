@@ -169,6 +169,7 @@ export function LoadingScreen({ onComplete, duration = 1200, autoHide = true }: 
 
   return (
     <div
+      data-loading-screen
       className={`fixed inset-0 z-[99999] bg-[#0a0a0a] text-[#f4f4f4] overflow-hidden select-none transition-opacity duration-300 ${
         isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}

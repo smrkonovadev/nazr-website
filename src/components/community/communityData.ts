@@ -21,35 +21,31 @@ export type Initiative = {
   position?: { mobile: string; desktop: string };
 };
 
-// The design only fills in the first tab. Tabs 2 to 4 use drafted copy and the page's own
-// event photos until approved ones are supplied.
+// Photos from the Figma (1129:7621, 1141:6562, 1141:6564, 1129:7619). Tabs 2 to 4 still use drafted copy.
 export const INITIATIVES: Initiative[] = [
   {
     title: "WOMEN'S SAFETY AWARENESS",
     body: "Helping women understand and prioritise their personal safety, every day.",
-    image: "/images/community/initiative-awareness.webp",
+    image: "/images/community/initiative-awareness-v2.webp",
     alt: "A NAZR trainer showing a participant a self-defence hold in front of NAZR banners",
-    position: { mobile: "50% 17.7%", desktop: "50% 19.6%" },
   },
   {
     title: "PERSONAL SAFETY EDUCATION",
     body: "Practical workshops on self-defence basics, situational awareness and what to do when something feels wrong.",
-    image: "/images/community/event-2.webp",
+    image: "/images/community/initiative-education-v2.webp",
     alt: "Women stretching on blue mats during a NAZR safety workshop",
   },
   {
     title: "COMMUNITY ENGAGEMENT",
     body: "Campus activities, workshops and community events that bring people together around safety.",
-    image: "/images/community/event-1.webp",
-    alt: "People talking together at a NAZR community evening",
+    image: "/images/community/initiative-engagement-v2.webp",
+    alt: "Two friends laughing together at a NAZR community evening",
   },
   {
     title: "SAFETY CONVERSATIONS",
     body: "Making it normal to talk about safety with friends, at work and on campus, so no one has to figure it out alone.",
-    image: "/images/community/event-3.webp",
+    image: "/images/community/initiative-conversations-v2.webp",
     alt: "A group of women in conversation around a table at a community session",
-    // Shift the photo up in its frame: less wall on top, more of the table.
-    position: { mobile: "50% 68%", desktop: "50% 68%" },
   },
 ];
 

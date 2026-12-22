@@ -28,7 +28,7 @@ export function AboutHeroSection() {
         {/* ---------- Right Contents Container ---------- */}
         <div className="flex flex-col items-center text-center md:items-start md:text-left justify-center gap-[16px] md:gap-[24px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:flex-1 md:min-w-0 opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[0px] md:translate-y-[8px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
             ABOUT NAZR
@@ -44,7 +44,7 @@ export function AboutHeroSection() {
           </h1>
 
           <p
-            className={`${INTER} m-0 font-normal text-[14px] md:text-[18px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-white`}
+            className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-white`}
           >
             NAZR is a personal safety brand built around a simple belief: everyone
             deserves to feel more prepared, aware and confident in their everyday
@@ -52,7 +52,7 @@ export function AboutHeroSection() {
           </p>
 
           <p
-            className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+            className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
           >
             We bring together practical safety products and technology to make
             personal safety more accessible.
@@ -60,10 +60,10 @@ export function AboutHeroSection() {
 
           <Link
             href="/shop"
-            className={`${INTER} max-md:mt-[8px] inline-flex items-center justify-center w-full max-w-[361px] h-[54px] py-[16px] px-[24px] rounded-[4px] md:rounded-full bg-[#E6007E] text-[18px] md:w-[233px] md:max-w-none md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
+            className={`${INTER} max-md:mt-[8px] inline-flex items-center justify-center w-full max-w-[361px] h-[54px] py-[16px] px-[24px] rounded-[4px] bg-[#E6007E] text-[18px] md:w-[233px] md:max-w-none md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors opacity-100 whitespace-nowrap`}
           >
             <span>Explore Our Products</span>
-            <SmallArrow strokeWidth={2} className="btn-arrow btn-arrow-desktop-on max-md:!max-w-none max-md:!mx-[2px] max-md:!opacity-100 max-md:![transform:none] md:mx-[2px] w-[13px] h-[11px] shrink-0" />
+            <SmallArrow strokeWidth={2} className="btn-arrow md:mx-[2px] w-[13px] h-[11px] shrink-0" />
           </Link>
         </div>
       </div>

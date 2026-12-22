@@ -69,7 +69,7 @@ export function AboutApproachSection() {
       {/* ---------- Label & Header Container ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-center text-center md:items-start md:text-left gap-[14px] md:gap-[20px] opacity-100">
         <p
-          className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`translate-y-[-2px] md:translate-y-[4px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
           THE NAZR APPROACH
@@ -124,7 +124,7 @@ export function AboutApproachSection() {
                 </h3>
 
                 <p
-                  className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] md:leading-[1.55] tracking-[0] max-md:leading-[22px] text-[#111111A3] md:text-[#5C5C5C] ${card.number === "01" ? "max-md:tracking-[-0.01em]" : ""}`}
+                  className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] md:leading-[1.55] tracking-[0] max-md:leading-[22px] text-[#111111A3] md:text-[#5C5C5C] ${card.number === "01" ? "max-md:tracking-[-0.01em]" : ""}`}
                 >
                   {card.description}
                 </p>
@@ -135,7 +135,7 @@ export function AboutApproachSection() {
                 className={`${INTER} mt-auto inline-flex items-center gap-2 font-semibold text-[15px] leading-[1.2] tracking-[0] text-[#E6007E] md:text-[#EC008C] hover:opacity-80 transition-opacity w-fit`}
               >
                 <span>{card.linkLabel}</span>
-                <SmallArrow strokeWidth={2} className="btn-arrow btn-arrow-desktop-on max-md:!max-w-none max-md:!mx-[2px] max-md:!opacity-100 max-md:![transform:none] md:mx-[3px] w-[12px] h-[10px] shrink-0" />
+                <SmallArrow strokeWidth={2} className="btn-arrow md:mx-[3px] w-[12px] h-[10px] shrink-0" />
               </Link>
             </div>
           </article>

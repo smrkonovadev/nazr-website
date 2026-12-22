@@ -144,10 +144,10 @@ export function HomeDayTimeline() {
     >
       <div className="border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
         <div className="flex flex-col gap-[16px]">
-          <p className={`translate-y-0 md:translate-y-[17.3px] ${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C]`}>
+          <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C]`}>
             A DAY WITH NAZR
           </p>
-          <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:text-[64px] md:leading-[96px] text-white`}>
+          <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:mb-[26px] md:text-[64px] md:leading-[70px] text-white`}>
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
@@ -232,7 +232,7 @@ export function HomeDayTimeline() {
                       {moment.title}
                     </h3>
                   </div>
-                  <p className={`${INTER} m-0 mt-[6px] text-[14px] leading-[20.3px] md:leading-[21px] text-[#BDBDBD]`}>{moment.body}</p>
+                  <p className={`${INTER} m-0 mt-[6px] text-[16px] leading-[20.3px] md:leading-[21px] text-[#BDBDBD]`}>{moment.body}</p>
                   <div className="mt-3 flex items-center justify-between md:block md:mt-auto">
                     <span
                       className={`${INTER} inline-block rounded-full px-[12px] py-[5px] md:py-[5.5px] text-[12px] leading-[15px] font-bold transition-[background-color,color,box-shadow] duration-500 ${

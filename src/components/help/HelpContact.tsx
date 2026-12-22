@@ -26,7 +26,7 @@ function Channel({
 }) {
   return (
     <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-6 md:flex-nowrap md:p-[18px]">
-      <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px] text-white">
+      <span className="icon-grad flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px] text-white">
         <Icon icon={icon} size={20} />
       </span>
       <div className="flex min-w-0 flex-[1_1_140px] flex-col gap-[2px] md:flex-1">
@@ -76,7 +76,7 @@ function MobileOption({
   return (
     <li className={`flex flex-col items-start gap-[14px] rounded-[16px] p-5 ${dark ? "bg-[#111111] text-white" : "bg-white"}`}>
       <div className="flex w-full items-center justify-between">
-        <span className="flex rounded-[12px] bg-[#E6007E] p-[10px] text-white">
+        <span className="icon-grad flex rounded-[12px] bg-[#E6007E] p-[10px] text-white">
           <Icon icon={icon} size={20} />
         </span>
         <span aria-hidden="true" className={`${ANTON} text-[32px] leading-none ${dark ? "text-[#8A8A8A]" : "text-[#BDBDBD]"}`}>
@@ -123,9 +123,9 @@ export function HelpContact() {
       {/* Mobile: centred header and the three contact options */}
       <div className="flex flex-col gap-6 md:hidden">
         <div className="flex flex-col items-center gap-4 text-center">
-          <Eyebrow>Need Personal Assistance?</Eyebrow>
+          <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Need Personal Assistance?</Eyebrow>
           <h2 className={`${ANTON} m-0 text-[40px] leading-none`}>WE&apos;RE HERE TO HELP.</h2>
-          <p className="m-0 text-[14px] leading-[1.5] text-[#111111]/64">
+          <p className="m-0 text-[16px] leading-[1.5] text-[#111111]/64">
             Can&apos;t find your answer? Get in touch with the NAZR support team.
           </p>
         </div>
@@ -162,7 +162,7 @@ export function HelpContact() {
         {/* Desktop: heading and channels beside the form */}
         <div className="hidden flex-col items-stretch gap-5 md:flex md:w-[440px] md:shrink-0">
           <div className="flex flex-col items-start gap-4">
-            <Eyebrow>Contact Us</Eyebrow>
+            <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Contact Us</Eyebrow>
             <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
               WE&apos;RE HERE TO HELP.
             </h2>

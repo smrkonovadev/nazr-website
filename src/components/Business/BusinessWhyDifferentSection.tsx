@@ -151,7 +151,7 @@ export function BusinessWhyDifferentSection() {
       <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-center text-center md:items-start md:text-left gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT MAKES NAZR DIFFERENT
@@ -174,7 +174,7 @@ export function BusinessWhyDifferentSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3]`}
           >
             India&apos;s first integrated women&apos;s safety ecosystem.
           </p>
@@ -192,7 +192,7 @@ export function BusinessWhyDifferentSection() {
       <div className="grid grid-cols-1 md:grid-cols-[616px_560px] gap-6 md:gap-[24px] md:w-[1200px]">
         {/* Large Left Card */}
         <article className="w-full min-h-[178px] md:w-[616px] md:min-h-0 rounded-[16px] bg-[#111111] md:bg-[#090909] text-white p-[20px] md:pt-[28px] md:px-[28px] md:pb-[32px] flex flex-col items-center text-center md:items-start md:text-left justify-start md:justify-end gap-[12px] md:gap-[14px]">
-          <span className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#E6007E] md:bg-[#EC008C] shrink-0">
+          <span className="icon-grad inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#E6007E] md:bg-[#EC008C] shrink-0">
             <span className="md:hidden">
               <ShieldCheckIcon />
             </span>
@@ -212,11 +212,11 @@ export function BusinessWhyDifferentSection() {
             <span className="hidden md:inline">Expert-led, not off-the-shelf</span>
           </h3>
 
-          <p className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] text-[#FFFFFFB8]`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] text-[#FFFFFFB8]`}>
             Psychologists, legal experts and self-defence coaches shape every programme.
           </p>
 
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[14px] leading-[1.55] text-[#BDBDBD]`}>
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] text-[#BDBDBD]`}>
             Psychologists, legal experts and self-defence coaches shape every
             programme, from what a workshop teaches to how an alert is worded.
           </p>
@@ -228,7 +228,7 @@ export function BusinessWhyDifferentSection() {
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               01
             </span>
-            <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
+            <span className="icon-grad hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
               <Image
                 src="/images/Business/Plug.svg"
                 alt=""
@@ -254,7 +254,7 @@ export function BusinessWhyDifferentSection() {
               02
             </span>
             <Image
-              src="/images/Business/Icon Box2.svg"
+              src="/images/Business/icon-box-2-grad.svg"
               alt=""
               width={44}
               height={44}
@@ -277,7 +277,7 @@ export function BusinessWhyDifferentSection() {
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               03
             </span>
-            <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
+            <span className="icon-grad hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
               <FlagIcon />
             </span>
             <h3 className={`${INTER} m-0 font-semibold text-[14px] md:text-[16px] leading-[1.35] md:leading-[1.4] text-[#111111]`}>
@@ -296,7 +296,7 @@ export function BusinessWhyDifferentSection() {
             <span className={`${INTER} md:hidden font-semibold text-[15px] leading-[1.2] text-[#E6007E]`}>
               04
             </span>
-            <span className="hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
+            <span className="icon-grad hidden md:inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#EC008C] shrink-0">
               <AccessibilityIcon />
             </span>
             <h3 className={`${INTER} m-0 font-semibold text-[14px] md:text-[16px] leading-[1.35] md:leading-[1.4] text-[#111111]`}>
@@ -322,7 +322,7 @@ export function BusinessWhyDifferentSection() {
             <span className="md:hidden">CERTIFIED · TESTED · COMPLIANT</span>
             <span className="hidden md:inline">PRIVACY, BUILT IN.</span>
           </h3>
-          <p className={`${INTER} md:hidden m-0 font-normal text-[12px] leading-[1.5] text-[#FFFFFFB8]`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.5] text-[#FFFFFFB8]`}>
             Privacy, built in. Safety should never cost privacy.
           </p>
           <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] text-[#BDBDBD]`}>
@@ -364,7 +364,7 @@ export function BusinessWhyDifferentSection() {
       <div className="w-full md:w-[1200px] md:flex md:justify-center">
         <Link
           href="#book-a-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
         >
           <span>Book a Demo</span>
           <Image

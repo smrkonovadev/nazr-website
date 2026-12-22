@@ -44,7 +44,7 @@ export function HelpPolicies() {
             <li key={p.label}>
               <Link
                 href={p.href}
-                className="group flex items-center gap-[6px] rounded-full border border-[#E2E2E2] px-4 py-[10px] text-[14px] leading-[1.4] font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                className="group flex items-center gap-[6px] rounded-[4px] border border-[#E2E2E2] px-4 py-[10px] text-[14px] leading-[1.4] font-medium text-[#111111] transition-colors hover:border-[#111111]"
               >
                 {p.label}
                 <Icon icon={ArrowRight} size={14} className="text-[#E6007E] transition-transform group-hover:translate-x-0.5" />
@@ -57,12 +57,12 @@ export function HelpPolicies() {
       {/* Mobile */}
       <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#111111] px-4 py-14 text-center md:hidden`}>
         <div className="flex flex-col items-center gap-4">
-          <Eyebrow>We&apos;re just a message away</Eyebrow>
+          <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">We&apos;re just a message away</Eyebrow>
           <h2 className={`${ANTON} m-0 text-[40px] leading-none text-white`}>
             STILL NEED <span className="text-[#E6007E]">HELP?</span>
           </h2>
         </div>
-        <p className="m-0 text-[14px] leading-[1.5] text-white/72">
+        <p className="m-0 text-[16px] leading-[1.5] text-white/72">
           Our team is here to help you find the right answers, whenever you need it.
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={`${PRIMARY_BUTTON} w-full`}>

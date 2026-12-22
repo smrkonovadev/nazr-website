@@ -267,7 +267,7 @@ function MobileStopCard({ stop, dark, visible }: { stop: Stop; dark: boolean; vi
           </span>
         </p>
         <h3 className={`${ANTON} m-0 text-[24px] leading-[1.08]`}>{stop.title}</h3>
-        <p className="m-0 min-h-[2.9em] text-[14px] leading-[1.45] text-white/72">{stop.short}</p>
+        <p className="m-0 min-h-[2.9em] text-[16px] leading-[1.45] text-white/72">{stop.short}</p>
       </div>
     </article>
   );
@@ -304,7 +304,7 @@ export function AppFollowHerDay() {
       }`}
     >
       <p
-        className={`${INTER} m-0 flex items-center justify-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase transition-colors duration-500 md:block md:text-[20px] md:font-bold md:leading-[24px] md:tracking-[0.04em] md:text-[#EC008C] md:absolute md:left-[89px] md:top-[56px] ${
+        className={`translate-y-[0px] md:translate-y-[-6px] ${INTER} m-0 flex items-center justify-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase transition-colors duration-500 md:block md:font-bold md:leading-[24px] md:tracking-[0.04em] md:text-[#EC008C] md:absolute md:left-[89px] md:top-[56px] ${
           dark ? "text-white" : "text-[#111111]"
         }`}
       >
@@ -320,7 +320,7 @@ export function AppFollowHerDay() {
         FOLLOW HER DAY.
       </h2>
       <p
-        className={`${INTER} m-0 text-center text-[14px] leading-[1.45] transition-colors duration-500 md:text-left md:absolute md:left-[809px] md:top-[166px] md:w-[553px] md:text-[18px] md:leading-[28.74px] ${
+        className={`${INTER} m-0 text-center text-[16px] leading-[1.45] transition-colors duration-500 md:text-left md:absolute md:left-[809px] md:top-[166px] md:w-[553px] md:leading-[28.74px] ${
           dark ? "text-[#F5F5F5]" : "text-[#111111]/80 md:text-[#111111]"
         }`}
       >

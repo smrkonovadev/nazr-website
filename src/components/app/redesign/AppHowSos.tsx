@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Lottie from "lottie-react";
+import Lottie, { type LottieRefCurrentProps } from "lottie-react";
 import { ANTON, INTER } from "@/components/home/shared";
 import { GET_APP_HREF } from "./links";
 
@@ -10,7 +10,8 @@ import { GET_APP_HREF } from "./links";
 //
 // The two phones play the app's SOS animations (previously used by HowSosWorksSection): "Your phone"
 // shows the SOS-active screen, "Riya's phone" follows the guardian side of the active step. The steps
-// advance on their own while the section is on screen, and each one can be picked by hand.
+// advance on their own while the section is on screen, and each one can be picked by hand. Nothing plays
+// before the section is actually on screen: the animations load early but wait on their first frame.
 //
 // Mobile follows "Section / How SOS Works" on "AppPage - Mobile" (986:43636): a light rounded card with
 // the heading centred, then your phone, the steps and the app button, all 16px apart (her phone is hidden). The
@@ -68,7 +69,25 @@ const STEPS: { n: string; who: string; title: string; text: string; short: strin
 // so they are drawn at the phone's aspect ratio and the wider canvas is cropped to the phone.
 const RENDERER = { preserveAspectRatio: "xMidYMid slice" };
 
-function PhoneLottie({ data, label, alt, className = "" }: { data: unknown; label: string; alt: string; className?: string }) {
+function PhoneLottie({
+  data,
+  label,
+  alt,
+  playing,
+  className = "",
+}: {
+  data: unknown;
+  label: string;
+  alt: string;
+  playing: boolean;
+  className?: string;
+}) {
+  const lottie = useRef<LottieRefCurrentProps | null>(null);
+  // Held on its first frame until the section is on screen; paused again while it is scrolled away.
+  useEffect(() => {
+    if (playing) lottie.current?.play();
+    else lottie.current?.pause();
+  }, [playing, data]);
   return (
     <figure className={`m-0 flex min-w-0 flex-1 flex-col items-center gap-4 md:flex-none md:gap-5 md:w-[324px] md:shrink-0 ${className}`}>
       <figcaption className={`${ANTON} text-[28px] leading-[1.08] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
@@ -76,7 +95,7 @@ function PhoneLottie({ data, label, alt, className = "" }: { data: unknown; labe
       <div role="img" aria-label={alt} className="w-full h-[464px] md:w-[318px] md:h-[644px]">
         {data ? (
           <div aria-hidden="true" className="w-full h-full">
-            <Lottie animationData={data} loop autoplay rendererSettings={RENDERER} className="w-full h-full drop-shadow-2xl" />
+            <Lottie lottieRef={lottie} animationData={data} loop autoplay={false} rendererSettings={RENDERER} className="w-full h-full drop-shadow-2xl" />
           </div>
         ) : (
           <div className="w-full h-full rounded-[44px] bg-[#E2E2E2] animate-pulse" />
@@ -88,22 +107,29 @@ function PhoneLottie({ data, label, alt, className = "" }: { data: unknown; labe
 
 export function AppHowSos() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
   const [inView, setInView] = useState(false);
   const [data, setData] = useState<Partial<Record<LottieKey, unknown>>>({});
   const [active, setActive] = useState(0);
 
-  // Track visibility: load the animations once the section is near, and only auto-advance while visible.
+  // Load the animations once the section is near (300px away), but only play them and auto-advance the
+  // steps while a good part of it (30%) is actually on screen.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "300px" });
-    observer.observe(el);
-    return () => observer.disconnect();
+    const nearObserver = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "300px" });
+    const viewObserver = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    nearObserver.observe(el);
+    viewObserver.observe(el);
+    return () => {
+      nearObserver.disconnect();
+      viewObserver.disconnect();
+    };
   }, []);
 
   const loadStarted = useRef(false);
   useEffect(() => {
-    if (!inView || loadStarted.current) return;
+    if (!near || loadStarted.current) return;
     loadStarted.current = true;
     (Object.keys(LOTTIES) as LottieKey[]).forEach((key) => {
       fetch(LOTTIES[key])
@@ -111,7 +137,7 @@ export function AppHowSos() {
         .then((json) => setData((prev) => ({ ...prev, [key]: json })))
         .catch((err) => console.error("Could not load SOS animation", key, err));
     });
-  }, [inView]);
+  }, [near]);
 
   useEffect(() => {
     if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -129,16 +155,16 @@ export function AppHowSos() {
     >
       <div className="flex flex-col items-center gap-4 text-center md:gap-0 md:w-[982px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[20px] md:leading-[29px] md:tracking-[1.44px] text-[#E6007E]`}
+          className={`translate-y-[0px] md:translate-y-[-16px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:leading-[29px] md:tracking-[1.44px] text-[#E6007E]`}
         >
           <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E]" />
           HOW SOS WORKS
         </p>
-        <h2 id="how-sos-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:text-[64px] md:leading-[88px]`}>
+        <h2 id="how-sos-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:mb-[17.8px] md:text-[64px] md:leading-[70.2px]`}>
           ONE TAP. TWO SIDES.
         </h2>
         <p
-          className={`${INTER} m-0 text-[16px] leading-[1.45] text-[#111111]/80 md:text-[18px] md:leading-[28px] md:text-[#3A3A3A]`}
+          className={`${INTER} m-0 text-[16px] leading-[1.45] text-[#111111]/80 md:leading-[28px] md:text-[#3A3A3A]`}
         >
           <span className="md:hidden">What you see, and what your people see, in seconds.</span>
           <span className="hidden md:inline">What happens on your phone, and what your people see on theirs, the moment you need help.</span>
@@ -153,6 +179,7 @@ export function AppHowSos() {
             label="YOUR PHONE"
             alt="NAZR app sending an SOS, with a 5-second countdown to cancel"
             data={data.trigger}
+            playing={inView}
             className="md:order-1"
           />
           {/* Keyed by animation so each guardian view starts from its first frame. */}
@@ -161,6 +188,7 @@ export function AppHowSos() {
             label="HER PHONE"
             alt="SOS alert on WhatsApp with live location, audio and directions to the nearest police station"
             data={data[riyaKey]}
+            playing={inView}
             className="max-md:hidden md:order-3"
           />
         </div>
@@ -193,7 +221,7 @@ export function AppHowSos() {
                     }`}
                   >
                     <span
-                      className={`${INTER} text-[12px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[15px] ${
+                      className={`${INTER} text-[14px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[15px] ${
                         pink ? "text-[#E6007E]" : "text-[#111111] md:text-[#252525]"
                       }`}
                     >
@@ -208,7 +236,7 @@ export function AppHowSos() {
                         {step.title}
                       </button>
                     </h3>
-                    <span className={`${INTER} text-[14px] leading-[1.45] text-[#111111]/80 md:text-[16px] md:leading-[25px] md:text-[#3A3A3A]`}>
+                    <span className={`${INTER} text-[16px] leading-[1.45] text-[#111111]/80 md:leading-[25px] md:text-[#3A3A3A]`}>
                       <span className="md:hidden">{step.short}</span>
                       <span className="hidden md:inline">{step.text}</span>
                     </span>
@@ -220,7 +248,7 @@ export function AppHowSos() {
         </ol>
         <a
           href={GET_APP_HREF}
-          className={`${INTER} md:hidden w-full rounded-full bg-[#E6007E] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold text-white transition-colors hover:bg-[#cc0070]`}
+          className={`${INTER} md:hidden w-full rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold text-white transition-colors hover:bg-[#cc0070]`}
         >
           Get the Nazr App
         </a>

@@ -93,7 +93,7 @@ export function AppPlanTonight() {
               role="tab"
               aria-selected={isActive}
               onClick={() => pick(i)}
-              className={`h-11 rounded-[22px] border-2 text-[15px] leading-[1.45] font-semibold whitespace-nowrap transition-colors md:h-[43.7px] md:rounded-[22.89px] md:border-[2.08px] md:px-[18.73px] md:text-[16.65px] md:leading-normal ${
+              className={`h-11 rounded-[4px] border-2 text-[15px] leading-[1.45] font-semibold whitespace-nowrap transition-colors md:h-[43.7px] md:border-[2.08px] md:px-[18.73px] md:text-[16.65px] md:leading-normal ${
                 isActive ? "border-[#E6007E] bg-[#E6007E]" : "border-white/50 hover:border-white md:border-[#8A8A8A]"
               }`}
             >
@@ -108,13 +108,13 @@ export function AppPlanTonight() {
         aria-live={autoplay ? "off" : "polite"}
         className={`${INTER} rounded-[12px] bg-[#111111] p-4 max-md:text-center md:rounded-[12.49px] md:absolute md:left-[114.45px] md:top-[376.65px] md:w-[657.57px] md:px-[27.05px] md:pt-[27.05px] md:pb-[25px]`}
       >
-        <p className="m-0 text-[12px] font-semibold tracking-[1px] leading-[1.45] text-white/72 md:text-[13.53px] md:leading-[16px] md:tracking-[0.08em] md:text-[#BDBDBD]">
+        <p className="m-0 text-[14px] font-semibold tracking-[1px] leading-[1.45] text-white/72 md:leading-[16px] md:tracking-[0.08em] md:text-[#BDBDBD]">
           NAZR HAS YOU COVERED WITH
         </p>
         {/* key restarts the fade for each plan */}
         <div key={active} className="motion-safe:animate-plan-in">
           <h3 className={`${ANTON} m-0 mt-1 text-[24px] leading-[1.08] text-[#E6007E] md:mt-[4.81px] md:text-[45.78px] md:leading-[69px]`}>{plan.feature}</h3>
-          <p className="m-0 mt-1 text-[14px] leading-[1.45] font-medium md:font-normal md:-mt-[8.66px] md:text-[18px] md:leading-[29.13px]">
+          <p className="m-0 mt-1 text-[16px] leading-[1.45] font-medium md:font-normal md:-mt-[8.66px] md:leading-[29.13px]">
             {plan.short ? (
               <>
                 <span className="md:hidden">{plan.short}</span>
@@ -163,7 +163,7 @@ export function AppPlanTonight() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={APP_STORE_LABEL}
-          className="flex items-center justify-center w-full h-12 rounded-full bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:text-[18.73px]"
+          className="flex items-center justify-center w-full h-12 rounded-[4px] bg-[#E6007E] text-[15px] font-semibold transition-colors hover:bg-[#cc0070] md:mt-[17.3px] md:h-[49.94px] md:text-[18.73px]"
         >
           App Store
         </a>
@@ -172,7 +172,7 @@ export function AppPlanTonight() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={PLAY_STORE_LABEL}
-          className="flex items-center justify-center w-full h-12 rounded-full bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:text-[18.73px]"
+          className="flex items-center justify-center w-full h-12 rounded-[4px] bg-white text-[15px] font-semibold text-[#111111] transition-colors hover:bg-[#EDEDED] md:mt-[16.65px] md:h-[49.94px] md:text-[18.73px]"
         >
           Google Play
         </a>

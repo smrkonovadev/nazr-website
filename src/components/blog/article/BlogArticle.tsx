@@ -22,7 +22,7 @@ import {
 // 02 body with the share rail, 03 key takeaways, 04 related articles, 05 Explore NAZR and
 // 06 the final call to action.
 
-const BODY = `${INTER} m-0 text-[14px] leading-[1.6] text-[#111111e0] md:text-[16px] md:text-[#252525]`;
+const BODY = `${INTER} m-0 text-[16px] leading-[1.6] text-[#111111e0] md:text-[#252525]`;
 /** Secondary text: #111 at 64% on mobile. */
 const MUTED = "text-[#111111a3] md:text-[#5C5C5C]";
 
@@ -161,7 +161,7 @@ function KeyTakeaways({ items }: { items: string[] }) {
     <section aria-labelledby="takeaways-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
       <div className="flex flex-col gap-4 rounded-[16px] bg-[#111111] px-5 py-8 md:w-[960px] md:gap-7 md:rounded-[24px] md:px-14 md:py-12">
         <div className="flex flex-col gap-4 md:gap-7">
-          <p className={`${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
+          <p className={`translate-y-[0px] md:translate-y-[12px] ${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
           <h2 id="takeaways-heading" className={`${SECTION_TITLE} text-white`}>
             The short version
           </h2>
@@ -204,7 +204,7 @@ function RelatedCard({ post, basePath = "/blog" }: { post: Post; basePath?: stri
         <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
       </div>
       <h3 className={`${ANTON} m-0 text-[24px] leading-[1.07] uppercase text-[#111111] md:text-[32px] md:leading-none`}>{post.shortTitle}</h3>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.summary}</p>
+      <p className={`${INTER} m-0 text-[16px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.summary}</p>
       {/* md:mt-auto: the links share one line across the row, however long each title and summary is. */}
       <span className={`${TEXT_LINK} max-md:!gap-1 md:mt-auto`}>
         Read More
@@ -219,7 +219,7 @@ function RelatedArticles({ posts, basePath = "/blog" }: { posts: Post[]; basePat
     <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3">
-          <p className={`${EYEBROW} text-[#E6007E]`}>Related articles</p>
+          <p className={`translate-y-[-4px] md:translate-y-[-4px] ${EYEBROW} text-[#E6007E]`}>Related articles</p>
           <h2 id="related-heading" className={`${SECTION_TITLE} text-[#111111]`}>
             Keep reading
           </h2>
@@ -270,7 +270,7 @@ function ExploreNazr() {
   return (
     <section aria-labelledby="explore-heading" className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 py-12 md:gap-12 md:bg-white md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 text-center md:text-left">
-        <p className={`${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
+        <p className={`translate-y-[-4px] md:translate-y-[-4px] ${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
         <h2 id="explore-heading" className={`${SECTION_TITLE} text-[#111111]`}>
           Prepared never looked so good
         </h2>
@@ -290,7 +290,7 @@ function ExploreNazr() {
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-[6px] md:gap-[10px]">
               <h3 className={`${ANTON} m-0 text-[24px] leading-none uppercase text-[#111111] md:text-[32px]`}>{product.name}</h3>
-              <p className={`${INTER} m-0 text-[14px] leading-[1.6] ${MUTED} md:text-[16px]`}>{product.text}</p>
+              <p className={`${INTER} m-0 text-[16px] leading-[1.6] ${MUTED} md:text-[16px]`}>{product.text}</p>
             </div>
           </li>
         ))}
@@ -317,7 +317,7 @@ function FinalCta() {
       <h2 id="final-cta-heading" className={`${ANTON} m-0 text-[40px] leading-none uppercase text-white md:text-[80px] md:leading-[0.92]`}>
         Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
       </h2>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.6] text-[#ffffffb8] md:text-[18px] md:text-[#BDBDBD]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#ffffffb8] md:text-[#BDBDBD]`}>
         Explore more guides, research and everyday safety insights from NAZR.
       </p>
       {/* mt-6: the mobile design's 8px spacer element, plus the extra 16px gap it brings */}

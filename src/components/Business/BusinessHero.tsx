@@ -39,7 +39,7 @@ export function BusinessHero() {
             className="m-0 flex flex-col items-center md:items-start gap-[20px] md:gap-0"
           >
             <span
-              className={`${INTER} m-0 md:mb-6 flex items-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+              className={`translate-y-[4px] md:translate-y-[8px] ${INTER} m-0 md:mb-6 flex items-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
               <span>
@@ -57,7 +57,7 @@ export function BusinessHero() {
 
           {/* Mobile Copy */}
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-center text-[14px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-center text-[16px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
           >
             Safety tools, your own app, a live partner dashboard and on-ground
             workshops. One plan, built around your people and budget.
@@ -65,7 +65,7 @@ export function BusinessHero() {
 
           {/* Desktop Copy */}
           <p
-            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[18px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
           >
             From everyday safety tools and drink seals to your own safety app, a live
             partner dashboard and on-ground workshops, NAZR builds a safety plan that
@@ -82,7 +82,7 @@ export function BusinessHero() {
           <div className={`${INTER} w-full md:w-auto md:mt-6 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-[12px] md:gap-4`}>
             <Link
               href="#book-a-demo"
-              className="inline-flex items-center justify-center gap-[10px] md:gap-[13px] w-full h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[50px] md:pl-[28px] md:pr-[24px] md:text-[15px] text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-[10px] md:gap-[13px] w-full h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[50px] md:pl-[28px] md:pr-[24px] md:text-[15px] text-white transition-colors whitespace-nowrap"
             >
               <span>Book a Demo</span>
               <SmallArrow strokeWidth={2} className="w-[13px] h-[11px]" />
@@ -90,7 +90,7 @@ export function BusinessHero() {
 
             <Link
               href="/help"
-              className="inline-flex items-center justify-center gap-[10px] md:gap-[13px] w-full h-[57px] py-[16px] px-[20px] rounded-[4px] md:rounded-full border-[1.5px] border-white hover:bg-white/10 text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[53px] md:pl-[28px] md:pr-[24px] md:text-[15px] text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-[10px] md:gap-[13px] w-full h-[57px] py-[16px] px-[20px] rounded-[4px] border-[1.5px] border-white hover:bg-white/10 text-[18px] font-semibold leading-[1.2] md:w-auto md:h-[53px] md:pl-[28px] md:pr-[24px] md:text-[15px] text-white transition-colors whitespace-nowrap"
             >
               <span className="md:hidden">Explore Solutions</span>
               <span className="hidden md:inline">Get in Touch</span>

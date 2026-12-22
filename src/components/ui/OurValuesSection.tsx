@@ -56,7 +56,7 @@ export function OurValuesSection() {
           <h2 className="font-[family-name:var(--font-anton)] text-[48px] leading-[90%] text-[#f4f4f4] m-0 mb-3 tracking-[-0.01em]">
             OUR VALUES
           </h2>
-          <p className="text-[#f4f4f4]/90 font-medium text-[15px] leading-[135%] max-w-[320px] mx-auto tracking-[-0.01em]">
+          <p className="text-[#f4f4f4]/90 font-medium text-[16px] leading-[135%] max-w-[320px] mx-auto tracking-[-0.01em]">
             The values that bring together our unique perspectives, talents and experiences.
           </p>
         </div>
@@ -84,7 +84,7 @@ export function OurValuesSection() {
                 <h3 className="font-[family-name:var(--font-anton)] text-[24px] leading-[100%] uppercase mb-3 tracking-wider text-[#161616] font-bold">
                   {val.title}
                 </h3>
-                <p className="text-[13px] leading-[140%] text-[#161616]/80 font-medium">
+                <p className="text-[16px] leading-[140%] text-[#161616]/80 font-medium">
                   {val.desc}
                 </p>
               </div>
@@ -108,7 +108,7 @@ export function OurValuesSection() {
             <h2 className="font-[family-name:var(--font-anton)] text-[60px] md:text-[100px] lg:text-[120px] leading-[85%] text-[#f4f4f4] m-0 mb-3 tracking-[-0.01em]">
               OUR VALUES
             </h2>
-            <p className="text-[#f4f4f4] font-bold text-[18px] md:text-[22px] max-w-[700px] leading-[130%] tracking-[-0.01em]">
+            <p className="text-[#f4f4f4] font-bold text-[16px] max-w-[700px] leading-[130%] tracking-[-0.01em]">
               The values that bring together our unique perspectives, talents and experiences.
             </p>
           </div>
@@ -128,7 +128,7 @@ export function OurValuesSection() {
                   <h3 className={`font-[family-name:var(--font-anton)] text-[24px] md:text-[30px] leading-[100%] uppercase mb-3 tracking-wider transition-colors duration-300 ${isActive ? 'text-[#f4f4f4]' : 'text-[#f4f4f4]/40 group-hover:text-[#f4f4f4]/80'}`}>
                     {val.title}
                   </h3>
-                  <p className={`text-[14px] md:text-[15px] leading-[150%] max-w-[350px] transition-colors duration-300 ${isActive ? 'text-[#f4f4f4]/90' : 'text-white/30 group-hover:text-white/60'}`}>
+                  <p className={`text-[16px] leading-[150%] max-w-[350px] transition-colors duration-300 ${isActive ? 'text-[#f4f4f4]/90' : 'text-white/30 group-hover:text-white/60'}`}>
                     {val.desc}
                   </p>
                 </div>

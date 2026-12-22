@@ -63,18 +63,18 @@ export function HomeCommunity() {
       id="community"
       className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[835px] scroll-mt-4"
     >
-      <p className={`translate-y-0 md:translate-y-[10.2px] ${INTER} hidden md:block m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
+      <p className={`translate-y-[0px] md:translate-y-[2.1px] ${INTER} hidden md:block m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
         THE NAZR ECOSYSTEM
       </p>
       <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[104px] md:text-[70px] md:leading-[88px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[104px] md:text-[70px] md:leading-[73.6px] md:whitespace-nowrap`}
       >
         <span className="block md:inline text-white">MORE THAN TOOLS.</span>
         <span className="md:hidden"> </span>
         <span className="block md:inline text-[#E6007E] whitespace-nowrap md:ml-[9px]">A COMMUNITY.</span>
       </h2>
       <p
-        className={`${INTER} m-0 mt-4 text-[16px] leading-[24px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[72px] md:top-[207.6px] md:text-[18px] md:whitespace-nowrap`}
+        className={`${INTER} m-0 mt-4 text-[16px] leading-[24px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[72px] md:top-[207.6px] md:whitespace-nowrap`}
       >
         NAZR is built with the women who use it. Come to an event, read their stories, or join us.
       </p>
@@ -93,14 +93,14 @@ export function HomeCommunity() {
         </div>
         <div className="relative mt-3 flex justify-center md:mt-0 md:block md:bg-[#252525] md:h-[116px]">
           <div className="hidden md:block md:absolute md:left-[25px] md:top-[16px]">
-            <p className={`translate-y-0 md:translate-y-[11.6px] ${INTER} m-0 text-[16px] leading-[20px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
-            <h3 className={`${ANTON} m-0 mt-[16px] text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[60px] md:whitespace-nowrap`}>
+            <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] leading-[20px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
+            <h3 className={`${ANTON} m-0 mt-[16px] text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[46px] md:whitespace-nowrap`}>
               SHOW UP. CONNECT.
             </h3>
           </div>
           <Link
             href="/community"
-            className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-[466px] md:top-[51px]`}
+            className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-auto md:right-[24px] md:top-[51px] md:w-auto md:max-w-none`}
           >
             Explore community
             <LongArrow className="btn-arrow w-[24px] h-[18px] shrink-0" />

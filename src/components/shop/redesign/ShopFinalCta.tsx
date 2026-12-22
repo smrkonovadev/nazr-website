@@ -31,7 +31,7 @@ export function ShopFinalCta() {
 
       <span aria-hidden="true" className="hidden md:block absolute left-[558px] top-[15px] w-px h-[120px] bg-white/45" />
 
-      <p className={`${INTER} m-0 w-[226px] text-[15px] leading-[1.45] md:w-auto md:absolute md:left-[608px] md:top-[27px] md:text-[18px] md:leading-[26px] md:whitespace-nowrap`}>
+      <p className={`${INTER} m-0 w-[226px] text-[16px] leading-[1.45] md:w-auto md:absolute md:left-[608px] md:top-[27px] md:leading-[26px] md:whitespace-nowrap`}>
         Explore the NAZR collection and <br className="hidden md:block" />
         find the right safety tool for you.
       </p>
@@ -39,12 +39,12 @@ export function ShopFinalCta() {
       <a
         href="#products"
         aria-label="Shop all NAZR safety products"
-        className="relative flex items-center gap-[10px] h-[50px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:rounded-[7px] md:block md:px-0 md:w-[250px] md:absolute md:left-[608px] md:top-[91px]"
+        className="relative flex items-center justify-center gap-[10px] h-[50px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:h-[50px] md:px-4 md:w-[250px] md:absolute md:left-[608px] md:top-[91px]"
       >
-        <span className={`${ANTON} text-[16px] leading-[24px] whitespace-nowrap md:font-[family-name:var(--font-inter)] md:absolute md:left-[37px] md:top-[13px] md:text-[19px] md:leading-[23px]`}>
+        <span className={`${ANTON} text-[16px] leading-[24px] whitespace-nowrap md:font-[family-name:var(--font-inter)] md:text-[19px] md:leading-[23px]`}>
           Shop All Products
         </span>
-        <SmallArrow className="btn-arrow btn-arrow-desktop-on w-[13px] h-[11px] md:absolute md:left-[200px] md:top-[19.1px] md:w-[13.8px] md:h-[11.8px]" />
+        <SmallArrow className="btn-arrow w-[13px] h-[11px] md:w-[13.8px] md:h-[11.8px]" />
       </a>
     </section>
   );

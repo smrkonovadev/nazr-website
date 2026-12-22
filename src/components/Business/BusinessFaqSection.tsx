@@ -144,7 +144,7 @@ export function BusinessFaqSection() {
       {/* ---------- Header ---------- */}
       <div className="w-full md:w-[880px] mx-auto flex flex-col items-center text-center gap-[16px] md:gap-[20px]">
         <p
-          className={`${INTER} m-0 flex items-center justify-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`translate-y-[0px] md:translate-y-[3.9px] ${INTER} m-0 flex items-center justify-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           FAQS
@@ -158,7 +158,7 @@ export function BusinessFaqSection() {
         </h2>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3]`}
         >
           Can&apos;t find it? Talk to our team.
         </p>
@@ -187,7 +187,7 @@ export function BusinessFaqSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleCategoryChange(category)}
-                className={`w-full md:w-auto md:flex-none h-[36px] md:h-[42px] py-[10px] px-[12px] md:py-[12px] md:px-[20px] rounded-[999px] md:rounded-full text-[12px] md:text-[15px] leading-[1.3] md:leading-[1.2] text-center flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap ${
+                className={`w-full md:w-auto md:flex-none h-[36px] md:h-[42px] py-[10px] px-[12px] md:py-[12px] md:px-[20px] rounded-[4px] text-[12px] md:text-[15px] leading-[1.3] md:leading-[1.2] text-center flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? "bg-[#111111] text-white font-medium md:font-semibold"
                     : "bg-white md:bg-transparent text-[#111111A3] md:text-[#5C5C5C] hover:text-[#111111] font-medium md:font-semibold"
@@ -231,7 +231,7 @@ export function BusinessFaqSection() {
                     aria-hidden="true"
                     className={`w-[28px] h-[28px] md:w-[32px] md:h-[32px] rounded-full shrink-0 inline-flex items-center justify-center transition-colors ${
                       isOpen
-                        ? "bg-[#E6007E] md:bg-[#EC008C] md:border-[1.5px] md:border-[#EC008C] text-white"
+                        ? "bg-[#E6007E] md:bg-[#EC008C] md:border-[1.5px] md:border-transparent text-white"
                         : "bg-[#F5F5F5] md:bg-transparent md:border-[1.5px] md:border-[#111111] text-[#111111]"
                     }`}
                   >
@@ -293,7 +293,7 @@ export function BusinessFaqSection() {
 
           <Link
             href="#book-a-demo"
-            className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[6px] md:gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+            className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[6px] md:gap-[10px] h-[46px] py-[14px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
           >
             <span>Book a Demo</span>
             <Image

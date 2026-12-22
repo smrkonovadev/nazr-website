@@ -16,7 +16,7 @@ export function HelpRaiseRequest() {
       aria-labelledby="raise-request-heading"
       className={`${INTER} hidden w-full scroll-mt-4 bg-white text-[#111111] md:block md:px-[120px] md:py-10`}
     >
-      <p className="m-0 flex items-center gap-[12px] text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+      <p className="translate-y-[0px] md:translate-y-[0px] m-0 flex items-center gap-[12px] text-[14px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
         <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
         Report a problem
       </p>
@@ -30,7 +30,7 @@ export function HelpRaiseRequest() {
       <div className="mt-6 flex flex-col items-stretch gap-4 md:flex-row">
         <div className="flex flex-col gap-5 rounded-[20px] bg-[#F4F4F4] p-6 md:h-[128px] md:w-[720px] md:flex-row md:items-center md:justify-between md:gap-6 md:py-0">
           <div className="flex items-start gap-4 md:self-start md:pt-6">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-[#E6007E] text-white">
+            <span className="icon-grad flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-[#E6007E] text-white">
               <Icon icon={FileText} size={24} />
             </span>
             <div className="flex flex-col">
@@ -44,7 +44,7 @@ export function HelpRaiseRequest() {
           </div>
           <Link
             href={RAISE_REQUEST_HREF}
-            className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-full bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
+            className="group flex h-11 shrink-0 items-center justify-between gap-6 rounded-[4px] bg-[#E6007E] pl-5 pr-5 text-[14px] leading-[17px] font-bold text-white transition-colors hover:bg-[#C4006B] md:w-[204px]"
           >
             Raise a Request
             <SmallArrow className="w-[14px] h-[12px] transition-transform group-hover:translate-x-0.5" />
@@ -52,7 +52,7 @@ export function HelpRaiseRequest() {
         </div>
 
         <div className="flex items-start gap-4 rounded-[20px] bg-[#111111] p-6 text-white md:h-[128px] md:flex-1">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-[#E6007E]">
+          <span className="icon-grad flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-[#E6007E]">
             <Icon icon={FileCheck} size={24} />
           </span>
           <div className="flex flex-col">

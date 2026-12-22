@@ -13,7 +13,7 @@ export function CommunityHero() {
       aria-labelledby="community-hero-heading"
       className="flex w-full flex-col gap-4 bg-[#111111] px-4 pt-6 pb-14 text-white max-md:items-center md:min-h-[634px] md:gap-10 md:px-[120px] md:pt-20 md:pb-16"
     >
-      <Eyebrow className="max-md:order-2">The NAZR Community</Eyebrow>
+      <Eyebrow className="translate-y-[0px] md:translate-y-[37px] max-md:order-2">The NAZR Community</Eyebrow>
       <div className="max-md:contents md:flex md:items-end md:gap-16 md:overflow-x-clip">
         <div className="flex flex-col items-start gap-4 max-md:order-3 max-md:w-full max-md:items-center max-md:text-center md:w-[645px] md:shrink-0 md:gap-7">
           <h1
@@ -24,7 +24,7 @@ export function CommunityHero() {
             <br />
             SAFETY <span className="text-[#E6007E]">LOUDER.</span>
           </h1>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/72 md:w-[480px] md:text-[18px] md:leading-[29px] md:text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-white/72 md:w-[480px] md:leading-[29px] md:text-[#BDBDBD]`}>
             Building a community where safety conversations matter, awareness grows and people look out for one another.
           </p>
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:gap-4">
@@ -38,8 +38,8 @@ export function CommunityHero() {
         </div>
         <div className="relative h-[260px] w-full overflow-hidden rounded-[12px] max-md:order-1 md:h-[380px] md:w-[528px] md:shrink-0 md:rounded-[24px]">
           <Image
-            src="/images/community/hero.webp"
-            alt="Three friends taking a selfie at a NAZR event, one holding a drink with a NAZR cover"
+            src="/images/community/hero-v2.webp"
+            alt="People talking together at a NAZR event, with a NAZR banner behind them"
             fill
             priority
             sizes="(min-width: 768px) 528px, 100vw"

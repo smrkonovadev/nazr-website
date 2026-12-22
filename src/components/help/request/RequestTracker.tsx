@@ -155,7 +155,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
       {/* Ticket card */}
       <div className="flex flex-col gap-5 rounded-[16px] bg-[#111111] p-6 text-white md:p-10">
         <p className={`${INTER} m-0 flex items-center gap-3 text-[18px] leading-[1.2] font-semibold`}>
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#E6007E]">
+          <span className="icon-grad flex size-11 shrink-0 items-center justify-center rounded-full bg-[#E6007E]">
             <Icon icon={Check} size={22} />
           </span>
           Request received
@@ -193,7 +193,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
               {STAGES[0]}
             </span>
           </div>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/64`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-[#111111]/64`}>
             Raised {dateTime(request.raisedAt)} · {platformLabel(request.platform)} · {request.outcome} requested
           </p>
         </div>
@@ -218,7 +218,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
                     <span className={`text-[16px] leading-[1.5] ${done ? "font-semibold text-[#111111]" : "text-[#111111]/64"}`}>{stage}</span>
                     {meta && <span className="text-[12px] leading-[1.5] text-[#111111]/48">{meta}</span>}
                   </p>
-                  {text && <p className="m-0 text-[14px] leading-[1.5] text-[#111111]/64">{text}</p>}
+                  {text && <p className="m-0 text-[16px] leading-[1.5] text-[#111111]/64">{text}</p>}
                 </div>
               </li>
             );

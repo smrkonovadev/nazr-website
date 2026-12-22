@@ -58,7 +58,7 @@ export function SupportSection() {
             SUPPORT
           </h1>
           <p
-            className="mt-3 md:mt-4 text-[#161616]/90 text-[16px] md:text-[18px] leading-[150%] tracking-normal font-normal"
+            className="mt-3 md:mt-4 text-[#161616]/90 text-[16px] leading-[150%] tracking-normal font-normal"
             style={{
               fontFamily: "Roboto, sans-serif",
               fontWeight: 400,
@@ -282,7 +282,7 @@ export function SupportSection() {
             </h3>
             <a
               href="mailto:support@nazrco.in"
-              className="text-[14px] md:text-[16px] text-[#161616] hover:text-[#FF0E97] transition-colors underline underline-offset-2"
+              className="text-[16px] text-[#161616] hover:text-[#FF0E97] transition-colors underline underline-offset-2"
               style={{ fontFamily: "Switzer, var(--font-geist-sans), sans-serif" }}
             >
               support@nazrco.in
@@ -304,7 +304,7 @@ export function SupportSection() {
               BUSINESS HOURS
             </h3>
             <span
-              className="text-[14px] md:text-[16px] text-[#161616]"
+              className="text-[16px] text-[#161616]"
               style={{ fontFamily: "Switzer, var(--font-geist-sans), sans-serif" }}
             >
               10:00 AM - 8:00 PM
@@ -327,7 +327,7 @@ export function SupportSection() {
             </h3>
             <a
               href="tel:+917208940212"
-              className="text-[14px] md:text-[16px] text-[#161616] hover:text-[#FF0E97] transition-colors underline underline-offset-2"
+              className="text-[16px] text-[#161616] hover:text-[#FF0E97] transition-colors underline underline-offset-2"
               style={{ fontFamily: "Switzer, var(--font-geist-sans), sans-serif" }}
             >
               +91- 7208940212
@@ -349,7 +349,7 @@ export function SupportSection() {
               RESPONSE TIME
             </h3>
             <span
-              className="text-[14px] md:text-[16px] text-[#161616]"
+              className="text-[16px] text-[#161616]"
               style={{ fontFamily: "Switzer, var(--font-geist-sans), sans-serif" }}
             >
               Within 24-48 hours on weekdays

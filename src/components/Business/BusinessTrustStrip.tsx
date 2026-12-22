@@ -10,30 +10,30 @@ interface TrustItem {
 
 const TRUST_ITEMS: TrustItem[] = [
   {
-    icon: "/images/Business/Icon.svg",
+    icon: "/images/Business/trust-icon-1-grad.svg",
     label: "DPIIT Recognised Startup",
     labelWidth: "md:w-[118px]",
   },
   {
-    icon: "/images/Business/Icon (1).svg",
+    icon: "/images/Business/trust-icon-2-grad.svg",
     label: "Made in India",
   },
   {
-    icon: "/images/Business/Icon (2).svg",
+    icon: "/images/Business/trust-icon-3-grad.svg",
     label: "Live on the App Store and Google Play",
     labelWidth: "md:w-[150px]",
   },
   {
-    icon: "/images/Business/Icon (3).svg",
+    icon: "/images/Business/trust-icon-4-grad.svg",
     label: "Data hosted in India",
   },
   {
-    icon: "/images/Business/Icon (4).svg",
+    icon: "/images/Business/trust-icon-5-grad.svg",
     label: "India's first anti-spiking drink seal",
     labelWidth: "md:w-[120px]",
   },
   {
-    icon: "/images/Business/Icon (5).svg",
+    icon: "/images/Business/trust-icon-6-grad.svg",
     label: "Built with psychologists, legal experts and self-defence coaches",
     labelWidth: "md:w-[136px]",
   },

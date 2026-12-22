@@ -11,7 +11,7 @@ export function CommunityJoin() {
       className="flex w-full scroll-mt-4 flex-col items-center justify-center gap-4 bg-[#E6007E] px-4 py-16 text-center text-white md:min-h-[677px] md:gap-7 md:px-[120px] md:py-10"
     >
       <div className="flex flex-col items-center gap-[16px] md:gap-7">
-        <Eyebrow tone="join" size="lg">Be Part of the Movement</Eyebrow>
+        <Eyebrow tone="join" size="lg" className="translate-y-[0px] md:translate-y-[12px] ">Be Part of the Movement</Eyebrow>
         <h2
           id="community-join-heading"
           className={`${ANTON} m-0 text-[40px] leading-none uppercase md:w-[1000px] md:text-[90px] md:leading-[100px]`}
@@ -20,7 +20,7 @@ export function CommunityJoin() {
           DIFFERENCE.
         </h2>
       </div>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.5] md:w-[600px] md:text-[18px] md:leading-[29px]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[1.5] md:w-[600px] md:leading-[29px]`}>
         Be part of a community that believes awareness, conversations and everyday action can help create safer environments.
       </p>
       <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:gap-4">

@@ -126,7 +126,7 @@ function CircleArt() {
 export function HomeFeaturedReads() {
   return (
     <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[735px]">
-      <p className={`${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
+      <p className={`translate-y-[0px] md:translate-y-[3px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
         THE NAZR BLOG
       </p>
       <h2

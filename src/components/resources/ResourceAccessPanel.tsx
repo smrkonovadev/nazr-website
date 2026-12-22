@@ -86,7 +86,7 @@ export function ResourceAccessPanel({
               </li>
             ))}
           </ul>
-          <button type="button" onClick={focusForm} className={`${BUTTON_PRIMARY_FIT} group md:rounded-full`}>
+          <button type="button" onClick={focusForm} className={`${BUTTON_PRIMARY_FIT} group`}>
             Request Access
             <Arrow className="max-md:-mx-1 max-md:size-[22px] transition-transform group-hover:translate-x-0.5" />
           </button>

@@ -334,7 +334,7 @@ export function BusinessSafetyPartnerSection() {
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px]">
         <div className="flex flex-col items-center text-center md:text-left md:items-start gap-[16px] md:gap-0 md:flex-1">
           <p
-            className={`${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
             ONE PARTNER, EVERY STAKEHOLDER
@@ -357,7 +357,7 @@ export function BusinessSafetyPartnerSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
           >
             One team to plan it, run it and prove it works, instead of scattered vendors.
           </p>
@@ -472,7 +472,7 @@ export function BusinessSafetyPartnerSection() {
               onMouseEnter={() => setActiveGainIndex(idx)}
               className={`w-full md:w-[384px] rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col gap-[14px] opacity-100 ${lit ? "bg-[#E6007E]" : "bg-[#252525]"} text-white transition-colors duration-200`}
             >
-              <span className={`inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] shrink-0 ${lit ? "bg-[#111111]" : "bg-[#E6007E]"} transition-colors duration-200`}>
+              <span className={`inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] shrink-0 ${lit ? "bg-[#111111]" : "icon-grad bg-[#E6007E]"} transition-colors duration-200`}>
                 <Image
                   src={card.icon}
                   alt=""
@@ -507,7 +507,7 @@ export function BusinessSafetyPartnerSection() {
 
         <Link
           href="#book-a-demo"
-          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
+          className={`${INTER} w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap shrink-0`}
         >
           <span>Book a Demo</span>
           <Image

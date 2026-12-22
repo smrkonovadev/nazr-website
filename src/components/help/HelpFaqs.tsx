@@ -26,7 +26,7 @@ export function HelpFaqs({
   return (
     <section id={SECTION.faqs} aria-labelledby="faqs-heading" className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-14 md:px-[120px]`}>
       <div className="flex flex-col items-center gap-3 text-center md:items-start md:gap-4 md:text-left">
-        <Eyebrow>Got Questions?</Eyebrow>
+        <Eyebrow className="translate-y-[-4px] md:translate-y-[0px] ">Got Questions?</Eyebrow>
         <h2 id="faqs-heading" className={`md:-mb-[19.1px] ${ANTON} m-0 text-[40px] leading-none md:w-[760px] md:text-[64px] md:leading-[72px]`}>
           <span className="max-md:whitespace-nowrap">ANSWERS TO YOUR MOST</span>{" "}
           <br className="md:hidden" />
@@ -48,7 +48,7 @@ export function HelpFaqs({
                 aria-selected={active}
                 aria-controls="faq-panel"
                 onClick={() => onTab(i)}
-                className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[14px] leading-[1.2] font-semibold transition-colors md:px-[22px] md:text-[15px] ${
+                className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-[4px] px-4 py-3 text-[14px] leading-[1.2] font-semibold transition-colors md:px-[22px] md:text-[15px] ${
                   active ? "bg-[#111111] text-white" : "bg-[#F5F5F5] text-[#111111] md:bg-transparent md:text-[#5C5C5C] md:hover:text-[#111111]"
                 }`}
               >
@@ -82,7 +82,7 @@ export function HelpFaqs({
                     aria-hidden="true"
                     className={`flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors ${
                       isOpen
-                        ? "border-[#E6007E] bg-[#E6007E] text-white"
+                        ? "border-transparent bg-[#E6007E] text-white"
                         : "border-[#111111] text-[#111111] group-hover:bg-[#111111] group-hover:text-white"
                     }`}
                   >
@@ -91,7 +91,7 @@ export function HelpFaqs({
                 </button>
               </h3>
               <div id={`${id}-answer`} hidden={!isOpen} className="pt-[14px]">
-                <p className="m-0 text-[14px] leading-[1.6] text-[#5C5C5C] md:text-[16px]">
+                <p className="m-0 text-[16px] leading-[1.6] text-[#5C5C5C]">
                   {item.a}
                   {item.links?.map((l) =>
                     l.external ? (

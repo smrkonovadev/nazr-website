@@ -106,7 +106,7 @@ export function ShopHeroBanner() {
             </h1>
 
             <p
-                className={`${INTER} m-0 mt-4 w-[266px] text-[16px] leading-[1.45] text-[#252525] md:w-auto md:text-[#111111] md:mt-0 md:absolute md:left-[77.16px] md:top-[222.5px] md:text-[20px] md:leading-[25px] md:whitespace-nowrap`}
+                className={`${INTER} m-0 mt-4 w-[266px] text-[16px] leading-[1.45] text-[#252525] md:w-auto md:text-[#111111] md:mt-0 md:absolute md:left-[77.16px] md:top-[222.5px] md:leading-[25px] md:whitespace-nowrap`}
             >
                 Explore everyday safety essentials <br className="hidden md:block" />
                 designed to help you feel more <br className="hidden md:block" />
@@ -116,14 +116,14 @@ export function ShopHeroBanner() {
             <a
                 href="#products"
                 aria-label="Explore NAZR safety products"
-                className={`${INTER} mt-4 inline-flex items-center justify-start gap-[10px] w-[200px] px-[22px] py-3 rounded-[8px] bg-[#111111] hover:bg-black text-white text-[16px] font-normal transition-colors whitespace-nowrap md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:w-[262.5px] md:gap-0 md:pl-[34.2px] md:pr-0 md:pt-0 md:pb-[2px] md:h-[54px] md:rounded-[14px] md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-[19px] md:font-bold`}
+                className={`${INTER} mt-4 inline-flex items-center justify-center gap-[10px] w-[200px] px-[22px] py-3 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] font-normal transition-colors whitespace-nowrap md:mt-0 md:absolute md:left-[77.16px] md:top-[322px] md:w-[262.5px] md:gap-[10px] md:px-6 md:pt-0 md:pb-[2px] md:h-[54px] md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-[19px] md:font-bold`}
             >
                 <span>Explore Products</span>
                 <svg
                     viewBox="0 0 18.45 15.42"
                     fill="none"
                     aria-hidden="true"
-                    className="btn-arrow btn-arrow-desktop-on shrink-0 w-[16px] h-[14px] md:absolute md:left-[209px] md:top-[19.3px] md:w-[18.45px] md:h-[15.42px]"
+                    className="btn-arrow shrink-0 w-[16px] h-[14px] md:w-[18.45px] md:h-[15.42px]"
                 >
                     <path
                         d="M0 7.71H17.04M10.02 14.71L17.04 7.71L10.02 0.71"

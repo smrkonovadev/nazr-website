@@ -81,7 +81,7 @@ function ValueCard({ item }: { item: ValueItem }) {
         </div>
 
         <p
-          className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+          className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
         >
           {item.description}
         </p>
@@ -100,7 +100,7 @@ export function AboutValuesSection() {
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col gap-[14px] md:w-full md:flex-row md:items-end md:justify-between opacity-100">
         <div className="w-full md:w-[640px] flex flex-col items-center text-center md:items-start md:text-left justify-center gap-[14px] md:gap-[20px] opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`translate-y-[-2px] md:translate-y-[4px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
             WHAT WE BELIEVE IN

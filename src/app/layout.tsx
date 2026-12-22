@@ -9,6 +9,7 @@ import { ScaleWrapper } from "@/components/ui/ScaleWrapper";
 import { GlobalZoom } from "@/components/ui/GlobalZoom";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
 import { Footer } from "@/components/ui/Footer";
+import { ButtonArrows } from "@/components/ui/ButtonArrows";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import MetaPixel from "@/components/MetaPixel";
 import { PostHogProvider } from "@/components/PostHogProvider";
@@ -94,6 +95,7 @@ export default function RootLayout({
         <PostHogProvider>
           <MetaPixel />
           <GlobalZoom />
+          <ButtonArrows />
           <LoadingScreen autoHide={true} />
           <MobileImageZoomProvider>
             <SmoothScroll>

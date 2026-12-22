@@ -10,7 +10,7 @@ import { CommunityJoin } from "@/components/community/CommunityJoin";
 import { CommunityStayConnected } from "@/components/community/CommunityStayConnected";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
-const TITLE = "The NAZR Community | Safety Awareness, Workshops & Events";
+const TITLE = "Community | NAZR Safety Awareness, Workshops & Events";
 const DESCRIPTION =
   "Join the NAZR community: women's safety awareness, personal safety education, campaigns, workshops and events where safety conversations matter.";
 
@@ -43,8 +43,8 @@ export default function CommunityPage() {
   return (
     <main className="arrows-always flex flex-col min-h-screen w-full bg-[#111111]">
       <DesktopScaler mobileWidth={393} bgColor="#111111">
-        {/* Figma's desktop menu band is 80px tall here, 20px less than the shared header: tuck the top away. */}
-        <div className="relative z-[60] md:-mt-[19px] md:-mb-px">
+        {/* Same header position as every other page, so the menu doesn't jump when you switch pages. */}
+        <div className="relative z-[60]">
           <Header />
         </div>
         <CommunityHero />

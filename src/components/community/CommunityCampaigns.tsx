@@ -18,7 +18,7 @@ export function CommunityCampaigns() {
       className="flex w-full flex-col gap-4 bg-[#1F1F1F] px-4 py-14 text-white md:bg-[#252525] md:min-h-[809px] md:gap-12 md:p-[120px]"
     >
       <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
-        <Eyebrow>Our Campaigns</Eyebrow>
+        <Eyebrow className="translate-y-[0px] md:translate-y-[4px] ">Our Campaigns</Eyebrow>
         <h2 id="community-campaigns-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[61px]`}>
           TURNING CONVERSATIONS INTO ACTION.
         </h2>
@@ -73,7 +73,7 @@ function CampaignTile({ campaign }: { campaign: Campaign }) {
             type="button"
             onClick={play}
             aria-label={`Play ${campaign.name}`}
-            className="absolute bottom-4 left-4 flex size-[52px] items-center justify-center rounded-full bg-[#E6007E] pl-1 md:pl-0 transition-[background-color,transform] hover:scale-105 hover:bg-[#C4006B] md:bottom-6 md:left-6 md:size-[72px]"
+            className="icon-grad absolute bottom-4 left-4 flex size-[52px] items-center justify-center rounded-full bg-[#E6007E] pl-1 md:pl-0 transition-[background-color,transform] hover:scale-105 hover:bg-[#C4006B] md:bottom-6 md:left-6 md:size-[72px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- Figma mobile "icon-play", 16 x 18, 20px from the left */}
             <img src="/images/community/play-mobile.svg" alt="" width={16} height={18} className="h-[18px] w-4 md:hidden" />

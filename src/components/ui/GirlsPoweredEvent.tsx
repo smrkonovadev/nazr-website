@@ -348,10 +348,10 @@ export function GirlsPoweredEvent() {
             {/* Left Content Column */}
             <div className="w-full max-w-[358px] md:max-w-none md:w-1/2 mx-auto flex flex-col justify-between text-center md:text-left">
               <div>
-                <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal text-white uppercase block">
+                <span className="translate-y-[0px] md:translate-y-[0px] font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal text-white uppercase block">
                   DRESS CODE
                 </span>
-                <h2 className="font-[family-name:var(--font-anton)] text-white text-[40px] md:text-[86px] leading-[100%] md:leading-[90%] tracking-normal md:tracking-[-0.02em] uppercase mt-2 md:mt-4 mb-6 md:mb-8">
+                <h2 className="font-[family-name:var(--font-anton)] text-white text-[40px] md:text-[86px] leading-[100%] md:leading-[90%] tracking-normal md:tracking-[-0.02em] uppercase mt-4 mb-6 md:mb-8">
                   READY TO MOVE
                 </h2>
 

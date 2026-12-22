@@ -159,7 +159,7 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`${INTER} m-0 flex items-center gap-2 text-[11px] font-bold tracking-normal leading-[13px] text-[#E6007E]`}>
+      <p className={`translate-y-[-10px] md:translate-y-[0px] ${INTER} m-0 flex items-center gap-2 text-[14px] font-bold tracking-normal leading-[13px] text-[#E6007E]`}>
         <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
         COMPARE THE TOOLS
       </p>
@@ -168,7 +168,7 @@ function CompareMobile() {
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-[10px] text-[14px] leading-[18px] text-[#5C5C5C]`}>
+      <p className={`${INTER} m-0 mt-[10px] text-[16px] leading-[18px] text-[#5C5C5C]`}>
         Compare the tools, explore their features and
         <br />
         find what suits your everyday needs.
@@ -244,7 +244,7 @@ export function ShopCompare() {
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] max-md:hidden md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:text-[18px] md:leading-[25px] md:whitespace-nowrap`}>
+      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] max-md:hidden md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:leading-[25px] md:whitespace-nowrap`}>
         Compare the tools, explore their <br className="hidden md:block" />
         features and find what suits <br className="hidden md:block" />
         your everyday needs.
@@ -303,7 +303,7 @@ export function ShopCompare() {
                   <span className="border-b-[1.4px] border-[#EC008C] pb-[2px] text-[13px] md:text-[15px] whitespace-nowrap">
                     View<span className="hidden md:inline"> Product</span>
                   </span>
-                  <SmallArrow className="btn-arrow btn-arrow-desktop-on mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
+                  <SmallArrow className="btn-arrow mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
                 </a>
               </td>
             ))}

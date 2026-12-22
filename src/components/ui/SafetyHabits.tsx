@@ -183,7 +183,7 @@ export function SafetyHabits() {
               alt=""
               width={35}
               height={24}
-              className="btn-arrow w-[35px] h-[24px] brightness-0 invert object-contain"
+              className="shrink-0 w-[35px] h-[24px] brightness-0 invert object-contain"
             />
             <span>Get the app</span>
           </Link>

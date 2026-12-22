@@ -178,7 +178,7 @@ export default function GiveawayTermsPage() {
         {/* Bottom CTA & Support Card */}
         <section className="w-full p-6 sm:p-8 rounded-[24px] bg-gradient-to-br from-[#1C0F1E] to-[#0E0610] border border-[#E6007E]/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="flex flex-col gap-1 text-center sm:text-left">
-            <span className="md:mb-3 font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
+            <span className="translate-y-[0px] md:translate-y-[0px] mb-3 font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
               READY TO PARTICIPATE?
             </span>
             <h3 className="font-[family-name:var(--font-anton)] text-[32px] sm:text-[36px] leading-[34px] uppercase text-white m-0">

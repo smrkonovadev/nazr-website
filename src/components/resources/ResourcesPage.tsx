@@ -28,7 +28,7 @@ const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:le
 const DISPLAY = `${ANTON} md:font-[family-name:var(--font-bebas)]`;
 
 /** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
-const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] md:rounded-full border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
+const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
 
 /* ---------- 01 Hero (426:18744) ---------- */
 
@@ -38,12 +38,12 @@ function Hero() {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-center gap-4 text-center md:w-[596px] md:shrink-0 md:items-start md:gap-6 md:text-left">
           <div className="flex flex-col items-center gap-4 md:items-start md:gap-6">
-            <Eyebrow className={`${EYEBROW_MOBILE} ${EYEBROW_LG}`}>Resources &amp; Insights</Eyebrow>
+            <Eyebrow className={`translate-y-[0px] md:translate-y-[8px] ${EYEBROW_MOBILE} ${EYEBROW_LG}`}>Resources &amp; Insights</Eyebrow>
             <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
               Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
             </h1>
           </div>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-white/[0.72] md:text-[18px] md:leading-[1.6] md:text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-white/[0.72] md:leading-[1.6] md:text-[#BDBDBD]`}>
             Blogs, safety guides and downloadable resources on personal safety, drink safety and everyday awareness, all in one
             place.
           </p>
@@ -96,7 +96,7 @@ function FeaturedBlog({ post }: { post: Post }) {
             </span>
           </div>
           <h2 className={`${ANTON} m-0 text-[28px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>{post.title}</h2>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-[#111111]/[0.64] md:leading-[1.6] md:text-[#5C5C5C]`}>
             {post.excerpt}
           </p>
           <span className={BUTTON_PRIMARY}>
@@ -135,7 +135,7 @@ function LatestSection({ category }: { category: string }) {
     <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-14 md:gap-12 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:gap-6 md:text-left">
         <div className="flex flex-col items-center gap-4 md:items-start">
-          <Eyebrow className={`${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Latest Blogs</Eyebrow>
+          <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Latest Blogs</Eyebrow>
           <h2 id="latest-heading" className={`${H2} text-[#111111]`}>
             Fresh from the NAZR blog.
           </h2>
@@ -158,7 +158,7 @@ function ExploreByCategory() {
   return (
     <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 py-14 md:gap-12 md:px-[120px] md:pt-[120px] md:pb-[115px]">
       <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
-        <Eyebrow className={`${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Explore by Category</Eyebrow>
+        <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Explore by Category</Eyebrow>
         <h2 id="category-heading" className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[64px] md:leading-[0.95]`}>
           Find what matters to you.
         </h2>
@@ -192,7 +192,7 @@ function ExploreByCategory() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className="absolute right-[10px] bottom-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-white transition-transform group-hover:translate-x-0.5 md:static md:size-10"
+                    className="icon-grad absolute right-[10px] bottom-3 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-white transition-transform group-hover:translate-x-0.5 md:static md:size-10"
                   >
                     <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth className="hidden md:block" />
                     <span className="block h-[10px] w-3 bg-current [mask-image:url(/images/resources/arrow-12x10.svg)] [mask-repeat:no-repeat] md:hidden" />
@@ -215,7 +215,7 @@ const GUIDE_CHIP = `${INTER} inline-flex items-center rounded-full px-[10px] py-
 
 function GuideRow({ guide }: { guide: Guide }) {
   const free = guide.access?.toLowerCase() === "free";
-  const downloadClass = `${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] md:rounded-full bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:py-[14px] md:pr-[22px] md:pl-5`;
+  const downloadClass = `${INTER} inline-flex h-[46px] w-full shrink-0 items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[15px] leading-[1.2] font-semibold text-white transition-colors hover:bg-[#C4006B] md:h-auto md:w-auto md:gap-2 md:py-[14px] md:pr-[22px] md:pl-5`;
   return (
     <li className="flex flex-col gap-[14px] rounded-[14px] bg-[#F5F5F5] p-4 md:flex-row md:items-center md:gap-7 md:rounded-[20px] md:py-5 md:pr-7 md:pl-5">
       <div className="flex items-start gap-[14px] md:contents">
@@ -242,7 +242,7 @@ function GuideRow({ guide }: { guide: Guide }) {
             </span>
           </div>
           <h3 className={`${ANTON} m-0 text-[24px] leading-none text-[#111111] md:text-[22px] md:leading-[1.3]`}>{guide.title}</h3>
-          <p className={`${INTER} m-0 text-[12px] leading-[17px] text-[#111111]/[0.48] md:text-[14px] md:leading-[1.55] md:text-[#5C5C5C]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[17px] text-[#111111]/[0.48] md:leading-[1.55] md:text-[#5C5C5C]`}>
             {guide.description}
           </p>
         </div>
@@ -270,7 +270,7 @@ function GuidesSection() {
     <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
-          <Eyebrow className={EYEBROW_MOBILE}>Safety Guides &amp; Downloads</Eyebrow>
+          <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} `}>Safety Guides &amp; Downloads</Eyebrow>
           <h2 id="guides-heading" className={`${H2} text-[#111111]`}>
             Guides, checklists and PDFs.
           </h2>
@@ -297,7 +297,7 @@ function FinalCta() {
       className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-16 text-center md:gap-7 md:px-[120px] md:py-[120px]"
     >
       <div className="flex flex-col items-center gap-4 md:gap-7">
-        <Eyebrow className={EYEBROW_MOBILE}>Keep Learning</Eyebrow>
+        <Eyebrow className={`translate-y-[0px] md:translate-y-[12px] ${EYEBROW_MOBILE} `}>Keep Learning</Eyebrow>
         <h2
           id="resources-cta-heading"
           className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}

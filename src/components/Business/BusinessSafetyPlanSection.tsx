@@ -259,7 +259,7 @@ export function BusinessSafetyPlanSection() {
         {/* Left Column */}
         <div className="flex flex-col items-center gap-[16px] md:items-start md:gap-0 md:flex-1 md:min-w-0">
           <p
-            className={`${INTER} m-0 md:mb-6 flex items-center gap-[12px] opacity-100 text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
+            className={`translate-y-[0px] md:translate-y-[8px] ${INTER} m-0 md:mb-6 flex items-center gap-[12px] opacity-100 text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C] shrink-0" />
             BUILD YOUR SAFETY PLAN
@@ -284,7 +284,7 @@ export function BusinessSafetyPlanSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#FFFFFFB8] text-center`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#FFFFFFB8] text-center`}
           >
             Three quick questions, a starting plan in 20 seconds.
           </p>
@@ -302,7 +302,7 @@ export function BusinessSafetyPlanSection() {
               setCurrentStep(1);
               scrollToElement("quiz-card-panel");
             }}
-            className={`${INTER} hidden md:inline-flex mt-6 items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] md:rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] tracking-[0] transition-colors cursor-pointer whitespace-nowrap`}
+            className={`${INTER} hidden md:inline-flex mt-6 items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] tracking-[0] transition-colors cursor-pointer whitespace-nowrap`}
           >
             <span>Build My Plan</span>
             <Image
@@ -354,7 +354,7 @@ export function BusinessSafetyPlanSection() {
                       type="button"
                       onClick={() => setSelectedOrg(pill.id)}
                       aria-pressed={isSelected}
-                      className={`${INTER} w-full min-h-[39px] py-[10px] px-[12px] rounded-[999px] flex items-center justify-center text-center text-[12px] leading-[1.3] whitespace-pre-line transition-colors cursor-pointer ${
+                      className={`${INTER} w-full min-h-[39px] py-[10px] px-[12px] rounded-[4px] flex items-center justify-center text-center text-[12px] leading-[1.3] whitespace-pre-line transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#E6007E14] border-2 border-[#E6007E] font-medium text-[#111111]"
                           : "bg-white border-[1.5px] border-[#1111111F] font-medium text-[#111111]"
@@ -383,7 +383,7 @@ export function BusinessSafetyPlanSection() {
                       type="button"
                       onClick={() => setSelectedSize(pill.id)}
                       aria-pressed={isSelected}
-                      className={`${INTER} w-full min-h-[39px] py-[10px] px-[12px] rounded-[999px] flex items-center justify-center text-center text-[12px] leading-[1.3] transition-colors cursor-pointer ${
+                      className={`${INTER} w-full min-h-[39px] py-[10px] px-[12px] rounded-[4px] flex items-center justify-center text-center text-[12px] leading-[1.3] transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#E6007E14] border-2 border-[#E6007E] font-medium text-[#111111]"
                           : "bg-white border-[1.5px] border-[#1111111F] font-medium text-[#111111]"
@@ -491,7 +491,7 @@ export function BusinessSafetyPlanSection() {
               <button
                 type="button"
                 onClick={handleNext}
-                className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[50px] pl-[28px] pr-[24px] rounded-[4px] md:rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors cursor-pointer`}
+                className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[50px] pl-[28px] pr-[24px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors cursor-pointer`}
               >
                 <span>{currentStep === 3 ? "See My Plan" : "Next"}</span>
                 <Image
@@ -661,7 +661,7 @@ export function BusinessSafetyPlanSection() {
         <div className={`${INTER} flex flex-wrap items-center gap-4`}>
           <Link
             href="#book-a-demo"
-            className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] md:rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-[10px] h-[50px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
           >
             <span>Book a Demo for This Plan</span>
             <Image
@@ -675,7 +675,7 @@ export function BusinessSafetyPlanSection() {
 
           <Link
             href="#book-a-demo"
-            className="inline-flex items-center justify-center gap-[10px] h-[53px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] md:rounded-full border-[1.5px] border-white hover:bg-white/10 text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-[10px] h-[53px] pt-[16px] pr-[24px] pb-[16px] pl-[28px] rounded-[4px] border-[1.5px] border-white hover:bg-white/10 text-white font-semibold text-[15px] leading-[1.2] transition-colors whitespace-nowrap"
           >
             <span>Email Me This Plan</span>
             <Image

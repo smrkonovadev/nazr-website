@@ -85,7 +85,7 @@ export function RaiseRequest() {
               {request ? "We’re on it." : "Raise a request."}
             </h1>
           </div>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/64 md:w-[460px] md:shrink-0 md:pt-5 md:text-[16px] md:leading-[1.6]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-[#111111]/64 md:w-[460px] md:shrink-0 md:pt-5 md:leading-[1.6]`}>
             {request
               ? `Your request ${request.ticket} is in. Keep this ticket ID to check on it. We will reply on the phone or email you gave us.`
               : "Damaged, wrong, missing or delayed? Tell us what happened and we will sort it. One form for every order problem."}

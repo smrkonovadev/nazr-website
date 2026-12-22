@@ -66,7 +66,7 @@ function QuickAction({ action }: { action: Action }) {
   } ${highlight ? "bg-[#E6007E] hover:bg-[#C4006B]" : "bg-[#252525] hover:bg-[#2E2E2E]"}`;
   const body = (
     <>
-      <span className={`flex shrink-0 rounded-[12px] p-[10px] text-white md:p-[9px] ${highlight ? "bg-[#111111]" : "bg-[#E6007E]"}`}>
+      <span className={`flex shrink-0 rounded-[12px] p-[10px] text-white md:p-[9px] ${highlight ? "bg-[#111111]" : "icon-grad bg-[#E6007E]"}`}>
         <Icon icon={icon} size={20} className="md:size-[18px]" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
@@ -131,12 +131,12 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-center gap-6 md:flex-1 md:items-start">
           <div className="flex flex-col items-center gap-3 md:items-start md:gap-6">
-            <Eyebrow>NAZR Support</Eyebrow>
+            <Eyebrow className="translate-y-[-4px] md:translate-y-[8px] ">NAZR Support</Eyebrow>
             <h1 id="help-heading" className={`${ANTON} m-0 text-center text-[48px] leading-none md:w-[497px] md:text-left md:text-[80px] md:leading-[90px]`}>
               HOW CAN WE <span className="text-[#E6007E]">HELP</span> YOU?
             </h1>
           </div>
-          <p className="m-0 text-center text-[14px] leading-[1.5] text-[#111111]/64 md:text-left md:text-[18px] md:leading-[1.6] md:text-[#5C5C5C]">
+          <p className="m-0 text-center text-[16px] leading-[1.5] text-[#111111]/64 md:text-left md:leading-[1.6] md:text-[#5C5C5C]">
             <span className="md:hidden">Answers about our products, app or your order — or reach our support team.</span>
             <span className="hidden md:inline">
               Looking for answers about our products, app or your order? Find the information you need or connect with our

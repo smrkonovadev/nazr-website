@@ -112,7 +112,7 @@ function MarketplaceCard({ platform }: { platform: Exclude<Platform, "website"> 
   const other = MARKETPLACES[platform === "amazon" ? "blinkit" : "amazon"];
   return (
     <div aria-live="polite" className="flex flex-col gap-5 rounded-[14px] border border-[#111111]/12 bg-white p-6 md:p-8">
-      <span className="flex size-11 items-center justify-center rounded-full bg-[#E6007E] text-white">
+      <span className="icon-grad flex size-11 items-center justify-center rounded-full bg-[#E6007E] text-white">
         <Icon icon={ExternalLink} size={20} />
       </span>
       <div className="flex flex-col gap-2">
@@ -458,7 +458,7 @@ export function RequestForm({ onSubmitted }: { onSubmitted: (request: SavedReque
                     aria-describedby={errors.photos ? "request-photos-error" : undefined}
                     className="sr-only scroll-mt-24"
                   />
-                  <span className={`flex size-11 items-center justify-center rounded-full text-white ${photosRequired ? "bg-[#E6007E]" : "bg-[#111111]"}`}>
+                  <span className={`flex size-11 items-center justify-center rounded-full text-white ${photosRequired ? "icon-grad bg-[#E6007E]" : "bg-[#111111]"}`}>
                     <Icon icon={ImageIcon} size={20} />
                   </span>
                   <span className={`${INTER} flex flex-col items-center gap-[2px] pt-1 text-center leading-[1.5]`}>

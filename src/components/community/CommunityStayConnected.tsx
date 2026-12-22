@@ -36,7 +36,7 @@ export function CommunityStayConnected() {
       className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-14 text-white md:h-[671px] md:gap-10 md:p-[120px]"
     >
       <div className="flex flex-col items-center gap-[16px]">
-        <Eyebrow>Stay in the Loop</Eyebrow>
+        <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Stay in the Loop</Eyebrow>
         <h2 id="community-stay-heading" className={`${H2} text-center md:leading-[0.95] md:whitespace-nowrap`}>
           KEEP THE CONVERSATION GOING.
         </h2>

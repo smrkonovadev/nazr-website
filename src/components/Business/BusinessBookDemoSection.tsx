@@ -181,7 +181,7 @@ export function BusinessBookDemoSection() {
         <div className="w-full md:w-[460px] shrink-0 bg-[#E6007E] md:bg-[#EC008C] text-white py-[28px] px-[20px] md:px-[48px] md:py-[56px] flex flex-col justify-between gap-[16px] md:gap-10">
           <div className="flex flex-col items-center md:items-start gap-[16px] md:gap-0">
             <p
-              className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-white`}
+              className={`translate-y-[0px] md:translate-y-[10px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-white`}
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-white" />
               BOOK A DEMO
@@ -206,7 +206,7 @@ export function BusinessBookDemoSection() {
             </h2>
 
             <p
-              className={`${INTER} md:hidden m-0 font-[400] text-[14px] leading-[1.55] text-center text-white`}
+              className={`${INTER} md:hidden m-0 font-[400] text-[16px] leading-[1.55] text-center text-white`}
             >
               Tell us about your organisation. We reply within 2 to 5 working days.
             </p>
@@ -541,7 +541,7 @@ export function BusinessBookDemoSection() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="mt-1 md:mt-0 w-full h-[54px] md:h-[50px] py-[16px] px-[20px] md:p-0 rounded-[4px] md:rounded-full bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] disabled:opacity-60 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] inline-flex items-center justify-center gap-[10px] transition-colors cursor-pointer"
+                className="mt-1 md:mt-0 w-full h-[54px] md:h-[50px] py-[16px] px-[20px] md:p-0 rounded-[4px] bg-[#E6007E] md:bg-[#EC008C] hover:bg-[#cc0070] disabled:opacity-60 text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] inline-flex items-center justify-center gap-[10px] transition-colors cursor-pointer"
               >
                 <span className="md:hidden">
                   {status === "submitting" ? "Submitting..." : "Request a Custom Proposal"}

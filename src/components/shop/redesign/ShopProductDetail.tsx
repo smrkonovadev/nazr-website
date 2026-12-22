@@ -88,7 +88,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
       alt: "NAZR On Me silver safety spray, a pepper spray bag charm",
       imagesByColour: {
         pink: {
-          src: "/images/shop-new/on-me-pink-pedestal.webp",
+          src: "/images/shop-new/on-me-pink-pedestal-v2.webp",
           alt: "NAZR On Me pink safety spray, a pepper spray bag charm that glows in the dark",
         },
       },
@@ -372,7 +372,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                 role="tab"
                 aria-selected={i === viewIndex}
                 onClick={() => setViewIndex(i)}
-                className={`${INTER} rounded-[7px] text-[14px] leading-[17px] font-bold whitespace-nowrap transition-colors md:rounded-[8px] md:text-[15px] md:leading-[18px] ${v.mobileOnly ? "md:hidden" : ""} ${
+                className={`${INTER} rounded-[4px] text-[14px] leading-[17px] font-bold whitespace-nowrap transition-colors md:text-[15px] md:leading-[18px] ${v.mobileOnly ? "md:hidden" : ""} ${
                   i === viewIndex ? "bg-[#111111] text-white" : "text-[#111111] hover:bg-black/[0.05]"
                 }`}
               >
@@ -392,7 +392,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div className="grid grid-cols-[auto_auto] items-end justify-between gap-3 md:contents">
             <h2 id={headingId} className="contents">
               <span
-                className={`${INTER} col-span-2 m-0 text-[12px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:text-[16px] md:leading-none md:tracking-normal md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
+                className={`translate-y-[-4px] md:translate-y-[14px] ${INTER} col-span-2 m-0 text-[14px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:leading-none md:tracking-normal md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
               >
                 {config.eyebrow}
               </span>{" "}
@@ -414,7 +414,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           </div>
 
           <div className="flex flex-col gap-1 md:contents">
-            <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-bold md:absolute md:left-0 md:top-[209px] md:text-[23px] md:leading-[28px] md:whitespace-nowrap`}>
+            <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-bold md:absolute md:left-0 md:top-[209px] md:leading-[28px] md:whitespace-nowrap`}>
               {config.tagline}
             </p>
             <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[248px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
@@ -454,7 +454,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                       aria-label={c.label}
                       aria-pressed={selected}
                       onClick={() => setColourId(c.id)}
-                      className={`${INTER} relative flex items-center gap-2 h-[40px] px-[14px] rounded-[8px] bg-white text-left transition-colors md:block md:px-0 md:w-[calc(112px*var(--s))] md:h-[44px] md:border ${
+                      className={`${INTER} relative flex items-center gap-2 h-[40px] px-[14px] rounded-[4px] bg-white text-left transition-colors md:block md:px-0 md:w-[calc(112px*var(--s))] md:h-[44px] md:border ${
                         selected ? "border-[1.5px] border-[#111111]" : "border border-[#E0E0E0] md:border-[#D0D0D0] hover:border-[#888888]"
                       }`}
                     >
@@ -494,7 +494,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Add ${config.cartName} to cart`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Add to cart
             </a>
@@ -504,7 +504,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Buy ${config.cartName} now`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[8px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center h-[52px] rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Buy now
             </a>

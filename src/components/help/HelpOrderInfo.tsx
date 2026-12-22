@@ -77,7 +77,7 @@ export function HelpOrderInfo() {
     >
       <div className="flex flex-col md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-center gap-3 text-center md:items-start md:gap-4 md:text-left">
-          <Eyebrow>Delivery Information</Eyebrow>
+          <Eyebrow className="translate-y-[-4px] md:translate-y-[0px] ">Delivery Information</Eyebrow>
           <h2 id="order-info-heading" className={`md:-mb-[5.9px] ${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
             EVERYTHING ABOUT YOUR ORDER.
           </h2>
@@ -133,7 +133,7 @@ export function HelpOrderInfo() {
         {COLUMNS.map((col) => (
           <div key={col.title} className="flex flex-col gap-[14px] rounded-[20px] bg-[#252525] p-7">
             <h3 className="m-0 flex items-center gap-3 whitespace-nowrap text-[22px] leading-[1.3] font-bold">
-              <span className="flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px]">
+              <span className="icon-grad flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px]">
                 <Icon icon={col.icon} size={20} />
               </span>
               {col.title}

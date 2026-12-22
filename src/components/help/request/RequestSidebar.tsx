@@ -14,7 +14,7 @@ export function ReceivedPreview() {
   return (
     <div className="flex flex-col gap-3 rounded-[16px] bg-[#111111] p-6 text-white">
       <p className={`${INTER} m-0 flex items-center gap-3 text-[18px] leading-[1.3] font-semibold`}>
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E]">
+        <span className="icon-grad flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E6007E]">
           <Icon icon={Check} size={16} />
         </span>
         Request received

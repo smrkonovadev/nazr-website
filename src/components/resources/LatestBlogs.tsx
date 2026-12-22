@@ -51,7 +51,7 @@ function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: Car
       <h3 className={`${ANTON} m-0 text-[24px] md:min-h-[2.2em] leading-none uppercase text-[#111111] md:text-[28px] md:leading-[1.1] md:text-[#333333]`}>
         {post.title}
       </h3>
-      <p className={`${INTER} m-0 flex-1 text-[14px] max-md:-mr-0.5 md:flex-none leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6] md:text-[#5C5C5C]`}>
+      <p className={`${INTER} m-0 flex-1 text-[16px] max-md:-mr-0.5 md:flex-none leading-[1.5] text-[#111111]/[0.64] md:leading-[1.6] md:text-[#5C5C5C]`}>
         {post.excerpt}
       </p>
       <button type="button" onClick={() => onReadMore(post)} className={`${TEXT_LINK} self-start`}>
@@ -115,7 +115,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
                 type="button"
                 aria-pressed={on}
                 onClick={() => choose(f.slug)}
-                className={`${INTER} rounded-full py-[10px] ${f.slug === "business" ? "px-[9px]" : "px-[14px]"} text-[12px] leading-[15px] font-medium whitespace-nowrap transition-colors md:px-[18px] md:text-[14px] md:leading-[1.4] ${
+                className={`${INTER} rounded-[4px] py-[10px] ${f.slug === "business" ? "px-[9px]" : "px-[14px]"} text-[12px] leading-[15px] font-medium whitespace-nowrap transition-colors md:px-[18px] md:text-[14px] md:leading-[1.4] ${
                   on
                     ? "bg-[#111111] text-white"
                     : "border border-[#111111]/[0.12] bg-white text-[#111111] hover:text-[#111111] md:border-0 md:text-[#5C5C5C]"

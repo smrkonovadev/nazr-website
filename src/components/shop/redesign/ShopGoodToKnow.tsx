@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
+import { ANTON, INTER } from "@/components/home/shared";
 import { RETURNS_POLICY_HREF, SECTION } from "@/components/help/helpData";
 
 // Figma "ShopPage - mobile", "Good to know" (423:11168). Mobile only: the desktop shop page has no FAQ.
@@ -33,21 +33,22 @@ const FAQS: Faq[] = [
 
 export function ShopGoodToKnow() {
   return (
-    <section aria-labelledby="good-to-know" className={`${INTER} w-full bg-white text-[#111111] px-4 py-11`}>
-      <div className="flex flex-col items-start gap-3">
-        <h2 id="good-to-know" className={`${ANTON} m-0 text-[36px] leading-none`}>
-          GOOD TO KNOW.
-        </h2>
-        {/* Figma's text box is 361px wide (393 frame); ours is 358, which would push "products," down a line. */}
-        <p className="-mb-[27.7px] md:mb-0 m-0 self-stretch -mr-2 text-[14px] leading-[1.45] text-[#555555]">
-          Here are some common questions about our products, orders and more.
-        </p>
+    <section aria-labelledby="good-to-know" className={`${INTER} w-full bg-white text-[#111111] px-4 py-12`}>
+      {/* Figma 393 frame: centred heading, 16px intro and an underlined Help Centre link, 12px apart. */}
+      <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex flex-col items-center gap-3 self-stretch">
+          <h2 id="good-to-know" className={`${ANTON} m-0 text-[36px] leading-none`}>
+            GOOD TO KNOW.
+          </h2>
+          <p className="m-0 self-stretch text-[16px] leading-[1.45] text-[#555555]">
+            Here are some common questions about our products, orders and more.
+          </p>
+        </div>
         <Link
           href={`/help#${SECTION.faqs}`}
-          className="flex items-center gap-2 text-[16px] leading-[20px] font-bold text-[#E6007E] hover:text-[#cc0070] transition-colors"
+          className="text-[16px] leading-[19px] font-medium text-[#E6007E] underline underline-offset-2 hover:text-[#cc0070] transition-colors"
         >
           Visit Help Centre
-          <SmallArrow className="btn-arrow w-[13px] h-[11px]" />
         </Link>
       </div>
 

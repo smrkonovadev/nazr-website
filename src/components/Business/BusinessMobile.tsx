@@ -114,7 +114,7 @@ export function MobileIconBox({
   boxClass?: string;
 }) {
   return (
-    <span className={`flex items-center justify-center shrink-0 rounded-[12px] bg-[#E6007E] ${boxClass}`}>
+    <span className={`icon-grad flex items-center justify-center shrink-0 rounded-[12px] bg-[#E6007E] ${boxClass}`}>
       <Image
         src={`${MOBILE_ASSETS}/${icon}`}
         alt=""

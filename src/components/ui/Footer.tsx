@@ -178,18 +178,18 @@ export function Footer() {
           <Link
             href="/shop"
             aria-label="Shop women's safety products"
-            className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-white text-[15px] leading-[normal] font-bold transition-colors md:absolute md:left-[394px] md:top-[967px] md:w-[214px] md:h-[56px] md:p-0 md:text-[16px]`}
+            className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[15px] leading-[normal] font-bold transition-colors md:absolute md:left-[394px] md:top-[967px] md:w-[214px] md:h-[56px] md:p-0 md:text-[16px]`}
           >
             <span className="md:relative md:-top-[1.5px]">Shop the tools</span>
-            <SmallArrow strokeWidth={1.7} className="btn-arrow btn-arrow-desktop-on w-[13.7px] h-[11.7px]" />
+            <SmallArrow strokeWidth={1.7} className="btn-arrow w-[13.7px] h-[11.7px]" />
           </Link>
           <Link
             href="/nazrapp"
             aria-label="Get the NAZR safety app"
-            className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-full border border-[#F7F1E8] md:border-[1.2px] md:border-[rgba(247,241,232,0.7)] md:bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(247,241,232,0.12)] text-white md:text-[#F7F1E8] text-[15px] leading-[normal] font-bold transition-colors md:absolute md:left-[622px] md:top-[967px] md:w-[183px] md:h-[56px] md:p-0 md:text-[16px]`}
+            className={`${INTER} relative flex flex-1 items-center justify-center gap-[8px] h-[48px] rounded-[4px] border border-[#F7F1E8] md:border-[1.2px] md:border-[rgba(247,241,232,0.7)] md:bg-[rgba(0,0,0,0.35)] hover:bg-[rgba(247,241,232,0.12)] text-white md:text-[#F7F1E8] text-[15px] leading-[normal] font-bold transition-colors md:absolute md:left-[622px] md:top-[967px] md:w-[183px] md:h-[56px] md:p-0 md:text-[16px]`}
           >
             <span className="md:relative md:-top-[1.5px]">Get the App</span>
-            <SmallArrow strokeWidth={1.7} className="btn-arrow btn-arrow-desktop-on w-[13.7px] h-[11.7px]" />
+            <SmallArrow strokeWidth={1.7} className="btn-arrow w-[13.7px] h-[11.7px]" />
           </Link>
           <Link
             href="/business"
@@ -205,7 +205,7 @@ export function Footer() {
             </span>
             <SmallArrow
               strokeWidth={1.7}
-              className="btn-arrow btn-arrow-desktop-on w-[13.7px] h-[11.7px] text-[#EC008C] transition-transform group-hover:translate-x-[3px]"
+              className="btn-arrow w-[13.7px] h-[11.7px] text-[#EC008C] transition-transform group-hover:translate-x-[3px]"
             />
           </Link>
         </div>
@@ -248,7 +248,7 @@ export function Footer() {
         <form
           onSubmit={handleJoin}
           noValidate
-          className="relative mt-[10px] w-full max-w-[428px] h-[50px] md:mt-[12px] rounded-full border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[52px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors"
+          className="relative mt-[10px] w-full max-w-[428px] h-[50px] md:mt-[12px] rounded-[4px] border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[52px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors"
         >
           <label htmlFor="footer-contact" className="sr-only">
             Email or WhatsApp number
@@ -270,7 +270,7 @@ export function Footer() {
           <button
             type="submit"
             aria-label={isSubmitted ? "Joined NAZR drops and events" : "Join NAZR drops and events"}
-            className={`${INTER} absolute right-[4px] top-[4px] px-[22px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[87px] h-[40px] md:h-[41px] rounded-full bg-[#E6007E] hover:bg-[#cc0070] text-[14px] leading-[normal] font-bold text-white cursor-pointer transition-colors`}
+            className={`${INTER} absolute right-[4px] top-[4px] px-[22px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[87px] h-[40px] md:h-[41px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[14px] leading-[normal] font-bold text-white cursor-pointer transition-colors`}
           >
             {isSubmitted ? "Joined ✓" : "Join"}
           </button>

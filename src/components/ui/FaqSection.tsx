@@ -67,7 +67,7 @@ export function FaqSection() {
             FAQS
           </h1>
           <p
-            className="font-['Inter',_sans-serif] text-[#161616] max-md:text-[16px] max-md:leading-[150%] max-md:tracking-normal md:text-[17px] m-0 font-normal"
+            className="font-['Inter',_sans-serif] text-[#161616] text-[16px] max-md:leading-[150%] max-md:tracking-normal m-0 font-normal"
           >
             have questions? ask away!
           </p>

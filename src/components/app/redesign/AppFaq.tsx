@@ -52,7 +52,7 @@ export function AppFaq() {
       <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-20">
         <div className="max-md:contents flex flex-col items-start md:gap-6 md:w-[400px] md:shrink-0">
           <p
-            className={`${INTER} order-1 m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[14px] md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-[#111111] md:gap-3 md:text-[#252525]`}
+            className={`translate-y-[0px] md:translate-y-[8px] ${INTER} order-1 m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-[#111111] md:gap-3 md:text-[#252525]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             NEED TO KNOW?
@@ -65,7 +65,7 @@ export function AppFaq() {
             We&apos;ve got <br className="hidden md:block" />
             answers.
           </h2>
-          <p className={`${INTER} order-4 m-0 text-center md:text-left text-[14px] leading-[1.45] text-[#111111]/80 md:text-[18px] md:leading-[28px] md:text-[#252525]`}>
+          <p className={`${INTER} order-4 m-0 text-center md:text-left text-[16px] leading-[1.45] text-[#111111]/80 md:leading-[28px] md:text-[#252525]`}>
             Still stuck? Message the NAZR team on <br className="hidden md:block" />
             WhatsApp.
           </p>
@@ -74,7 +74,7 @@ export function AppFaq() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with NAZR on WhatsApp"
-            className={`${INTER} order-5 max-md:w-full rounded-full border-2 border-[#111111] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold transition-colors hover:bg-[#111111] hover:text-white md:py-4 md:text-[20px] md:leading-[24px] md:font-bold`}
+            className={`${INTER} order-5 max-md:w-full rounded-[4px] border-2 border-[#111111] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold transition-colors hover:bg-[#111111] hover:text-white md:py-4 md:text-[20px] md:leading-[24px] md:font-bold`}
           >
             Chat on WhatsApp
           </a>

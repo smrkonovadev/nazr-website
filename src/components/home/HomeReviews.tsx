@@ -39,11 +39,11 @@ export function HomeReviews() {
   return (
     <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[717px]">
       {/* Header */}
-      <p className={`translate-y-0 md:translate-y-[9.3px] ${INTER} m-0 text-[16px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
+      <p className={`translate-y-[0px] md:translate-y-[2px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
         CUSTOMER REVIEWS
       </p>
       <h2
-        className={`mb-[9.3px] md:mb-0 ${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[72px] md:top-[74px] md:text-[64px] md:leading-[80px]`}
+        className={`mb-[9.3px] md:mb-0 ${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[72px] md:top-[74px] md:text-[64px] md:leading-[69.8px]`}
       >
         WHAT WOMEN ARE SAYING.
       </h2>
@@ -58,8 +58,8 @@ export function HomeReviews() {
       </Link>
 
       {/* Featured quote: card 72, 184, 1296 x 200 with an 8px pink bar. Stars, quote and name share one left edge. */}
-      <figure className="relative m-0 bg-white rounded-[10px] pl-[28px] pr-5 py-[22px] md:p-0 md:absolute md:left-[72px] md:top-[171px] md:w-[1296px] md:h-[200px]">
-        <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-[8px] rounded-l-[10px] md:rounded-[4px] bg-[#E6007E]" />
+      <figure className="relative overflow-hidden m-0 bg-white rounded-[10px] pl-[28px] pr-5 py-[22px] md:p-0 md:absolute md:left-[72px] md:top-[171px] md:w-[1296px] md:h-[200px]">
+        <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-[8px] bg-[#E6007E]" />
         <span className="flex h-[19px] md:block md:h-auto md:absolute md:left-[34px] md:top-[34px]">
           <ReviewStars star="w-[13px] h-[12.4px]" gap="gap-[3.3px] md:gap-[7.78px]" />
         </span>
@@ -106,7 +106,7 @@ export function HomeReviews() {
       {/* Safety partner strip: 1296 x 116, 16px under the review cards */}
       <div className="relative bg-[#111111] rounded-[10px] p-5 flex flex-col gap-[10px] md:p-0 md:block md:absolute md:left-[72px] md:top-[543px] md:w-[1296px] md:h-[116px]">
         <div className="md:absolute md:left-[28px] md:top-[17px]">
-          <p className={`${INTER} m-0 text-[13px] leading-[16px] font-bold text-[#EC008C]`}>SAFETY PARTNER</p>
+          <p className={`${INTER} m-0 text-[14px] leading-[16px] font-bold text-[#EC008C]`}>SAFETY PARTNER</p>
           <p className={`${INTER} m-0 mt-[16px] text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>
             Jai Hind College, Mumbai
           </p>

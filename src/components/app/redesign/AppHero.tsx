@@ -64,7 +64,7 @@ function Toast({ icon, title, text, className, delay }: { icon: ReactNode; title
       style={{ animationDelay: `${delay}ms` }}
       className={`${INTER} absolute z-10 flex items-center gap-[10px] rounded-[14px] bg-white py-[10px] pl-[10px] pr-[14px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] animate-toast-pop motion-reduce:animate-none md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
     >
-      <span className="flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
+      <span className="icon-grad flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
       <span className="flex flex-col gap-[2px] whitespace-nowrap md:gap-0">
         <span className="text-[14px] leading-[18px] font-semibold text-[#111111] md:text-[15px] md:leading-[20px] md:font-bold">{title}</span>
         <span className="text-[12px] leading-[16px] text-[#111111]/72 md:text-[13px] md:leading-[18px] md:text-[#252525]">{text}</span>
@@ -92,7 +92,7 @@ export function AppHero() {
             keep their place. */}
         <h1 id="app-hero-heading" className="m-0 flex flex-col items-center gap-4 md:items-stretch md:gap-[28px]">
           <span
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[14px] md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-white md:gap-3 md:text-[#BDBDBD]`}
+            className={`translate-y-[0px] md:translate-y-[12px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-white md:gap-3 md:text-[#BDBDBD]`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             THE FREE NAZR APP
@@ -103,7 +103,7 @@ export function AppHero() {
           </span>
         </h1>
 
-        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-white/72 md:text-[18px] md:leading-[28px] md:text-[#F5F5F5]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-white/72 md:leading-[28px] md:text-[#F5F5F5]`}>
           <span className="md:hidden">SOS, Trusted Circle and Shield Mode in one free app.</span>
           <span className="hidden md:inline">
             Part of NAZR, India&apos;s first human safety ecosystem. SOS, your Trusted <br />
@@ -118,7 +118,7 @@ export function AppHero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={APP_STORE_LABEL}
-            className="flex flex-1 min-w-0 items-center justify-center gap-2 h-14 rounded-full md:justify-start bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
+            className="flex flex-1 min-w-0 items-center justify-center gap-2 h-14 rounded-[4px] md:justify-start bg-[#E6007E] px-[14px] text-white transition-colors hover:bg-[#cc0070] md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <DownloadIcon />
             <span className="flex flex-col whitespace-nowrap">
@@ -131,7 +131,7 @@ export function AppHero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={PLAY_STORE_LABEL}
-            className="flex flex-1 min-w-0 items-center justify-center gap-2 h-14 rounded-full md:justify-start border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
+            className="flex flex-1 min-w-0 items-center justify-center gap-2 h-14 rounded-[4px] md:justify-start border-2 border-white px-[14px] text-white transition-colors hover:bg-white/10 md:flex-none md:gap-3 md:h-[60px] md:pl-[22px] md:pr-7"
           >
             <PlayIcon />
             <span className="flex flex-col whitespace-nowrap">

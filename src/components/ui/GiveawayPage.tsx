@@ -392,7 +392,7 @@ export function GiveawayPage() {
           {/* Typography Titles & Copy */}
           <div className="w-full flex flex-col items-center text-center z-10 mt-1">
             {/* Giveaway Category Tag */}
-            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] mb-1">
+            <span className="translate-y-[0px] md:translate-y-[0px] font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] mb-4">
               THE NAZR GIVEAWAY • MMASFH
             </span>
 
@@ -479,7 +479,7 @@ export function GiveawayPage() {
         <section id="how-to-enter" className="w-full bg-[#FCEEF4] text-[#171717] px-4 py-8 flex flex-col">
           {/* Header */}
           <div className="flex flex-col gap-1.5 mb-5 px-1">
-            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#262626]">
+            <span className="translate-y-[0px] md:translate-y-[0px] font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#262626] mb-[10px]">
               HOW TO ENTER
             </span>
             <h2 className="font-[family-name:var(--font-anton)] text-[46px] leading-[44px] tracking-[-0.025em] uppercase text-[#0A0A0A]">
@@ -705,7 +705,7 @@ export function GiveawayPage() {
         >
           {/* Header */}
           <div className="flex flex-col gap-1 mb-5 px-1">
-            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
+            <span className="translate-y-[5px] md:translate-y-[5px] font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] mb-[17px]">
               LAST STEP
             </span>
             <h2 className="font-[family-name:var(--font-anton)] text-[36px] leading-[45px] text-white">
@@ -1220,7 +1220,7 @@ export function GiveawayPage() {
         <section className="w-full bg-[#f4f4f4] text-black px-6 py-9 flex flex-col border-t border-[#E5DFD5]">
           {/* Header */}
           <div className="flex flex-col gap-1 mb-8">
-            <span className="font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#111111]">
+            <span className="translate-y-[0px] md:translate-y-[0px] font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#111111] mb-3">
               WHAT HAPPENS WHEN
             </span>
             <h2 className="font-[family-name:var(--font-anton)] text-[44px] leading-[41.8px] tracking-[0.025em] uppercase text-[#111111] m-0">

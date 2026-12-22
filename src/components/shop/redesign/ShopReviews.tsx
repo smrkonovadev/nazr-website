@@ -89,10 +89,10 @@ export function ShopReviews() {
             <span aria-hidden="true">★★★★★</span>
             <span className="sr-only">Rated {REVIEW_SUMMARY.average} out of 5</span>
           </p>
-          <p className="m-0 text-[13px] leading-[16px] tracking-[0.02em] uppercase text-[#FFF8F2] md:text-[18px] md:leading-[22px] md:tracking-normal md:whitespace-nowrap md:relative md:top-[2px]">
+          <p className="m-0 text-[14px] leading-[16px] tracking-[0.02em] uppercase text-[#FFF8F2] md:leading-[22px] md:tracking-normal md:whitespace-nowrap md:relative md:top-[2px]">
             {REVIEW_SUMMARY.average} / 5 from {REVIEW_SUMMARY.total} verified reviews
           </p>
-          <h2 className={`${ANTON} m-0 uppercase text-[46px] leading-[0.98] md:text-[78px]`}>
+          <h2 className={`${ANTON} m-0 mt-[8px] uppercase text-[46px] leading-[0.98] md:mt-[10px] md:text-[78px]`}>
             <span className="block text-white md:text-[#FFF8F2] md:whitespace-nowrap">Women who</span>
             <span className="block mt-[2px] text-[#090909] md:mt-[8px] md:h-[84px] md:whitespace-nowrap">Stare back.</span>
           </h2>
@@ -106,7 +106,7 @@ export function ShopReviews() {
 <a
   href="#products"
   aria-label="Shop NAZR safety products"
-  className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-full bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] transition-colors md:relative md:-left-[5.5px] md:w-[218px] md:h-[52px] md:text-[16px] md:leading-[19px]"
+  className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] transition-colors md:relative md:-left-[5.5px] md:w-[218px] md:h-[52px] md:text-[16px] md:leading-[19px]"
 >
   <span>Shop NAZR</span>
   <SmallArrow className="btn-arrow w-[13.8px] h-[11.8px] shrink-0" />

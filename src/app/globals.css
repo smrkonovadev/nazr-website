@@ -121,76 +121,120 @@ body {
   overflow: visible !important;
 }
 
-/* CTA arrows (class btn-arrow): hidden at rest; on hover or keyboard focus of their link or button the
-   arrow grows in smoothly and the button grows slightly. Nothing is switched on or off: the arrow keeps
-   its own display utilities (so mobile-only or desktop-only arrows still behave) and only its max-width,
-   margin, opacity and transform are animated, so the label glides aside instead of jumping.
-   At rest the negative start margin roughly cancels the flex gap, keeping the label centred.
-   These rules sit outside Tailwind's layers, so they beat its utilities; revert-layer on hover hands the
-   margin back to the arrow's own utilities. */
-.btn-arrow {
-  max-width: 0;
-  margin-inline-start: -0.55em;
+/* CTA arrows. Every button arrow pops in on hover or keyboard focus while the label stays exactly where
+   it is: the arrow never changes size, only its opacity and transform animate. An arrow that ends a
+   centred button is tagged data-ba by ButtonArrows.tsx, which also measures --ba (the arrow's width plus
+   the gap before it); the negative end margin gives that space back, so the label stays centred and the
+   arrow sits in the padding to its right. */
+.btn-arrow,
+[data-ba] {
   opacity: 0;
-  transform: translateX(-4px) scale(0.7);
+  transform: translateX(-6px) scale(0.6);
   transition:
-    max-width 380ms cubic-bezier(0.4, 0, 0.2, 1),
-    margin 380ms cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 260ms ease 60ms,
-    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-ba] {
+  margin-inline-end: calc(-1 * var(--ba, 0px));
+}
+/* An icon before the label (the home "Add to cart" cart) gives its room back on the left instead. */
+[data-ba="start"] {
+  margin-inline-end: 0;
+  margin-inline-start: calc(-1 * var(--ba, 0px));
+}
+/* A pill as wide as its words: pad the left by the arrow's room, so the label sits centred and the arrow
+   pops into the space on the right. */
+[data-bp] {
+  justify-content: center !important;
+  padding-inline-start: var(--bp) !important;
 }
 span.btn-arrow {
   display: inline-block;
-  overflow: hidden;
   vertical-align: bottom;
   white-space: nowrap;
 }
-:is(a, button):is(:hover, :focus-visible) .btn-arrow {
-  max-width: 3em;
-  margin-inline-start: revert-layer;
+:is(a, button):is(:hover, :focus-visible) :is(.btn-arrow, [data-ba]) {
   opacity: 1;
   transform: none;
-  transition:
-    max-width 380ms cubic-bezier(0.4, 0, 0.2, 1),
-    margin 380ms cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 220ms ease,
-    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-:is(a, button):has(> .btn-arrow) {
+:is(a, button):has(> :is(.btn-arrow, [data-ba])) {
   transition-property: color, background-color, border-color, box-shadow, scale;
   transition-duration: 300ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-:is(a, button):has(> .btn-arrow):is(:hover, :focus-visible) {
+:is(a, button):has(> :is(.btn-arrow, [data-ba])):is(:hover, :focus-visible) {
   scale: 1.03;
 }
-/* Pages whose mobile Figma shows the arrows at rest (the Community page, Nazr 2:4283) put "arrows-always"
-   on <main>: below 768px their CTA arrows, and the footer's, stay visible, since phones cannot hover. */
+/* Phones cannot hover: on pages whose mobile Figma shows the arrows (main.arrows-always) they stay visible. */
 @media (max-width: 767px) {
-  body:has(main.arrows-always) .btn-arrow {
-    max-width: 3em;
-    margin-inline-start: revert-layer;
-    opacity: 1;
-    transform: none;
-  }
-}
-/* btn-arrow-desktop-on: the arrow is always visible on desktop (as the shop's Figma draws it); phones keep
-   the hover behaviour above. */
-@media (min-width: 768px) {
-  .btn-arrow.btn-arrow-desktop-on {
-    max-width: none;
-    margin-inline-start: revert-layer;
+  body:has(main.arrows-always) :is(.btn-arrow, [data-ba]) {
     opacity: 1;
     transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-arrow,
-  :is(a, button):is(:hover, :focus-visible) .btn-arrow {
+  [data-ba] {
     transition: opacity 150ms ease;
     transform: none;
   }
-  :is(a, button):has(> .btn-arrow):is(:hover, :focus-visible) {
+  :is(a, button):has(> :is(.btn-arrow, [data-ba])):is(:hover, :focus-visible) {
     scale: none;
   }
+}
+
+/* Home hero intro, on every load: the copy rises in line by line, "STARE BACK." arrives white and a pink
+   wipe sweeps across it with a short glow, and the photo settles. --d is each element's start delay.
+   Only opacity/transform/filter on elements that are themselves positioned, so no layout moves. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-stare-wipe {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes hero-stare-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(230, 0, 126, 0)); }
+  45% { filter: drop-shadow(0 0 18px rgba(230, 0, 126, 0.75)); }
+}
+.hero-rise {
+  animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+.hero-fade {
+  animation: hero-fade 700ms ease-out var(--d, 0ms) both;
+}
+/* Pink on the left half, white on the right, painted through the letters: sliding it across turns the
+   white words pink from left to right, with a soft edge. */
+.hero-stare {
+  background-image: linear-gradient(90deg, #e6007e 0%, #e6007e 45%, #ffffff 55%, #ffffff 100%);
+  background-size: 220% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both,
+    hero-stare-wipe 900ms cubic-bezier(0.65, 0, 0.35, 1) 1500ms both,
+    hero-stare-glow 1200ms ease-out 2050ms;
+}
+/* Held at the start until HeroIntroStart.tsx adds .hero-go (when the loading screen fades). */
+.hero-intro:not(.hero-go) :is(.hero-rise, .hero-fade, .hero-stare) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade,
+  .hero-stare {
+    animation: none;
+  }
+}
+
+/* Icon tiles and round icons: pink at the top left, through plum, to near-black at the bottom right. */
+.icon-grad {
+  background-image: linear-gradient(135deg, #e6007e 0%, #8a1a52 55%, #22080f 100%);
 }

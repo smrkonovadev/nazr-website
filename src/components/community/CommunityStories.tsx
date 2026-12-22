@@ -10,7 +10,7 @@ import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Vo
 
 const ANTON = "font-[family-name:var(--font-anton)] font-normal";
 /** Card labels: 16px caps, pink; on desktop 1.2 line height with 14% tracking (Figma). Bold unless semibold. */
-const LABEL = `${INTER} m-0 text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:leading-[19px] md:tracking-[0.14em]`;
+const LABEL = `${INTER} m-0 text-[14px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:leading-[19px] md:tracking-[0.14em]`;
 const CAPTION = `${INTER} m-0 text-[12px] leading-[1.5]`;
 
 type Review = { quote: string; name: string; bg?: string };
@@ -88,7 +88,7 @@ export function CommunityStories() {
       aria-labelledby="community-stories-heading"
       className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:gap-[48px] md:p-[120px]"
     >
-      <header className="flex flex-col gap-4 max-md:items-center md:gap-5">
+      <header className="flex flex-col gap-4 max-md:items-center">
         <Eyebrow tone="voices" size="lg">Voices of the Community</Eyebrow>
         <h2 id="community-stories-heading" className={`${ANTON} m-0 text-center text-[40px] leading-none text-white md:text-left md:text-[64px] md:leading-[70px]`}>
           EVERY VOICE HAS A STORY.

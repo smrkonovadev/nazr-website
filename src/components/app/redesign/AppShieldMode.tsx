@@ -17,7 +17,7 @@ export function AppCtaBand() {
       </h2>
       <a
         href={GET_APP_HREF}
-        className={`${INTER} hidden md:inline-flex justify-center items-center rounded-full bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
+        className={`${INTER} hidden md:inline-flex justify-center items-center rounded-[4px] bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
       >
         Get the NAZR App
       </a>
@@ -87,16 +87,17 @@ export function AppShieldMode() {
         {/* One h2 holds the eyebrow and the heading, so the feature name is in the heading. */}
         <h2 id="shield-mode-heading" className="m-0 flex flex-col items-center gap-4 md:items-start md:gap-3">
           <span
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[12px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:text-[20px] md:font-normal md:leading-[24px] md:tracking-[0.8px] text-[#E6007E] md:block`}
+            className={`translate-y-[0px] md:translate-y-[-4px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-normal md:leading-[24px] md:tracking-[0.8px] text-[#E6007E] md:block`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
             SHIELD MODE
           </span>{" "}
-          <span className={`${ANTON} m-0 text-[40px] leading-[1.08] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
-            YOUR SAFETY NET FOR EVERY TRIP.
+          <span className={`${ANTON} m-0 text-[40px] leading-[1.08] md:mb-[8.9px] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
+            <span className="md:block md:mb-[8.9px] md:leading-[70.2px]">YOUR SAFETY NET</span>{" "}
+            <span className="md:block">FOR EVERY TRIP.</span>
           </span>
         </h2>
-        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-white/72 md:w-[520px] md:text-[18px] md:leading-[28px] md:text-[#BDBDBD]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-white/72 md:w-[520px] md:leading-[28px] md:text-[#BDBDBD]`}>
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
             Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.
@@ -118,7 +119,7 @@ export function AppShieldMode() {
               >
                 {s.value}
               </strong>{" "}
-              <span className="m-0 text-[12px] leading-[1.45] text-white/72 md:text-[15px] md:leading-[23px] md:text-[#BDBDBD]">
+              <span className="m-0 text-[16px] leading-[1.45] text-white/72 md:leading-[23px] md:text-[#BDBDBD]">
                 <span className="capitalize md:hidden">{s.short}</span>
                 <span className="hidden md:inline">{s.text}</span>
               </span>
@@ -134,7 +135,7 @@ export function AppShieldMode() {
         </p>
         <a
           href={GET_APP_HREF}
-          className={`${INTER} w-full text-center rounded-full bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
+          className={`${INTER} w-full text-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
         >
           Get the Nazr App
         </a>

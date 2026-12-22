@@ -53,10 +53,10 @@ export function Eyebrow({
     voices: "bg-[#E6007E]",
     join: "bg-[#111111] md:bg-white",
   }[tone];
-  const desktop = size === "sm" ? "md:text-[12px] md:leading-[14px] md:font-semibold" : "md:text-[16px] md:leading-[19px] md:font-bold";
+  const desktop = size === "sm" ? "md:leading-[17px] md:font-semibold" : "md:leading-[17px] md:font-bold";
   return (
     <Tag
-      className={`${INTER} m-0 flex items-center gap-3 text-[12px] font-medium leading-[15px] tracking-[0.24em] uppercase whitespace-nowrap md:tracking-[0.14em] ${desktop} ${color} ${className}`}
+      className={`${INTER} m-0 flex items-center gap-3 text-[14px] font-medium leading-[15px] tracking-[0.24em] uppercase whitespace-nowrap md:tracking-[0.14em] ${desktop} ${color} ${className}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${rule}`} />
       {children}
@@ -70,7 +70,7 @@ export const H2 = `${ANTON} m-0 uppercase text-[40px] leading-none md:text-[64px
 // Mobile buttons are 52px tall with 4px corners and 18px labels. Desktop follows Figma "Button/Primary"
 // and "Button/Outline Light": pill, 16px 24px 16px 28px padding, Inter Semi Bold 15 / 1.2, 10px gap and an
 // always-visible 16px arrow.
-const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 rounded-[4px] px-6 text-[18px] leading-[normal] font-semibold text-white whitespace-nowrap transition-colors md:h-auto md:gap-[10px] md:rounded-full md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
+const BUTTON = `${INTER} inline-flex h-[52px] items-center justify-center gap-3 rounded-[4px] px-6 text-[18px] leading-[normal] font-semibold text-white whitespace-nowrap transition-colors md:h-auto md:gap-[10px] md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;
 
 export const BUTTON_STYLES = {
   pink: `${BUTTON} bg-[#E6007E] hover:bg-[#C4006B]`,

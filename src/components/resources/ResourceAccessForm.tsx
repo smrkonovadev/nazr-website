@@ -13,7 +13,7 @@ const LABEL = `${INTER} text-[14px] leading-[17px] font-medium text-[#111111] md
 // Text colour and right padding are set per control (inputs, and selects with or without a choice).
 const CONTROL = `${INTER} h-[47px] w-full rounded-[8px] border border-[#111111]/[0.12] bg-white pl-4 text-[14px] leading-normal outline-none placeholder:text-[#111111]/[0.48] focus:border-[#E6007E] md:h-12 md:rounded-[10px] md:border-[#E2E2E2] md:leading-[1.55] md:placeholder:text-[#8A8A8A]`;
 const INPUT = `${CONTROL} pr-[14px] text-[#111111]`;
-const SUBMIT = `${INTER} group inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[18px] leading-none font-semibold text-white transition-colors hover:bg-[#C4006B] disabled:opacity-60 md:h-auto md:rounded-full md:py-4 md:pr-6 md:pl-7 md:text-[15px] md:leading-[1.2]`;
+const SUBMIT = `${INTER} group inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] bg-[#E6007E] px-6 text-[18px] leading-none font-semibold text-white transition-colors hover:bg-[#C4006B] disabled:opacity-60 md:h-auto md:py-4 md:pr-6 md:pl-7 md:text-[15px] md:leading-[1.2]`;
 
 export const unlockKey = (slug: string) => `nazr-resource-access:${slug}`;
 

@@ -28,9 +28,9 @@ export function CommunityEvents() {
       className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-14 text-[#111111] md:min-h-[961px] md:gap-12 md:p-[120px]"
     >
       <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
-        <Eyebrow>Where We Connect</Eyebrow>
+        <Eyebrow className="translate-y-[0px] md:translate-y-[4px] ">Where We Connect</Eyebrow>
         {/* Figma sets this heading at Anton's "normal" line height: 96px at 64px. */}
-        <h2 id="community-events-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[96px]`}>
+        <h2 id="community-events-heading" className={`${H2} max-md:text-center md:mb-[26px] md:w-[1000px] md:leading-[70px]`}>
           REAL CONVERSATIONS. REAL CONNECTIONS.
         </h2>
       </div>

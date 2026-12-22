@@ -112,13 +112,13 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
-        <p className={`translate-y-[1.8px] md:translate-y-[5.4px] ${INTER} m-0 text-[16px] leading-[20px] font-bold tracking-normal text-[#EC008C]`}>{product.eyebrow}</p>
+        <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] leading-[20px] font-bold tracking-normal text-[#EC008C]`}>{product.eyebrow}</p>
         <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>
           <a href={product.href} onClick={trackView}>
             {product.title}
           </a>
         </h3>
-        <p className={`${INTER} m-0 text-[14px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:text-[15px] md:leading-[22px]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:leading-[22px]`}>
           {product.lines.map((line) => (
             <span key={line} className="md:block md:whitespace-nowrap">
               {line}{" "}
@@ -309,7 +309,7 @@ export function HomeThreeTools() {
         <Link
           href="/shop"
           aria-label="View all women's safety products"
-          className={`${INTER} inline-flex items-center justify-center gap-2 h-[50px] px-5 rounded-[4px] md:gap-[6.4px] md:h-[51.3px] md:w-[241.3px] md:px-0 md:rounded-[4.65px] border-[1.3px] border-white text-white text-[16px] leading-[19px] font-bold hover:bg-white hover:text-[#111111] transition-colors`}
+          className={`${INTER} inline-flex items-center justify-center gap-2 h-[50px] px-5 rounded-[4px] md:gap-[6.4px] md:h-[51.3px] md:w-[241.3px] md:px-0 border-[1.3px] border-white text-white text-[16px] leading-[19px] font-bold hover:bg-white hover:text-[#111111] transition-colors`}
         >
           View all products
           <SmallArrow strokeWidth={1.8} className="btn-arrow w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px]" />

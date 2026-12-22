@@ -36,7 +36,7 @@ export function AboutOurPurposeSection() {
       {/* ---------- Header Block ---------- */}
       <div className="flex flex-col items-center text-center md:items-start md:text-left gap-[14px] md:gap-[38px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px]">
         <p
-          className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-white`}
+          className={`translate-y-[-2px] md:translate-y-[22px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-white" />
           OUR PURPOSE

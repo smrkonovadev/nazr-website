@@ -2,6 +2,7 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/ui/Header";
 import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "./shared";
+import { HeroIntroStart } from "./HeroIntroStart";
 
 // Figma WebReDesign "01_Header_and_Hero" (node 245:1426). Desktop positions are Figma px on the
 // 1440 canvas. The nav itself is the shared Header.
@@ -97,7 +98,8 @@ function HeroPicture() {
 
 export function HomeHero() {
   return (
-      <section className="relative w-full bg-[#111111] text-white overflow-hidden md:h-[820px]">
+      <section className="hero-intro relative w-full bg-[#111111] text-white overflow-hidden md:h-[820px]">
+        <HeroIntroStart />
         {/* Site-wide nav (shared Header), laid over the hero on desktop */}
         <Header overlay />
 
@@ -114,31 +116,32 @@ export function HomeHero() {
         {/* ---------- Copy (desktop: every child is placed at its Figma position) ---------- */}
         <div className="relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
           <p
-            className={`translate-y-0 md:translate-y-[3.6px] ${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
+            className={`translate-y-[0px] md:translate-y-[1px] hero-rise [--d:0ms] ${INTER} m-0 text-[14px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
           >
             SHOP • STYLE • STAY SAFE
           </p>
           <h1
             className={`${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
           >
-            <span className="block text-white">The world stares.</span>
-            <span className="block text-[#E6007E] md:ml-[1px]">Stare back.</span>
+            <span className="hero-rise [--d:120ms] block text-white">The world stares.</span>
+            {/* Rises in white, then a pink wipe "stares back" across it with a short glow (globals.css). */}
+            <span className="hero-rise hero-stare [--d:420ms] block w-fit text-[#E6007E] md:ml-[1px]">Stare back.</span>
           </h1>
           <p
-            className={`${INTER} m-0 text-[14px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`hero-rise [--d:900ms] ${INTER} m-0 text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
           >
             India&apos;s first safety ecosystem for the modern woman.
             <br className="hidden md:block" /> Designed for your commute, your nights out, and every move in between.
           </p>
 
-          <div className="pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
+          <div className="hero-fade [--d:1100ms] pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
             <a
               href={SHOP_LINKS.bundle}
               aria-label="Shop the NAZR 360° safety gift set"
-              className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-0 md:pl-[56.3px] md:justify-start`}
+              className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-6`}
             >
               Shop NAZR 360°
-              <SmallArrow strokeWidth={1.8} className="btn-arrow w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px] md:absolute md:left-[196.7px] md:top-[22.1px]" />
+              <SmallArrow strokeWidth={1.8} className="btn-arrow w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px]" />
             </a>
             <Link
               href="/nazrapp"
@@ -153,7 +156,7 @@ export function HomeHero() {
           </div>
 
           {/* Trust row: mobile flows, desktop places each icon and label at its Figma position */}
-          <ul className={`${INTER} list-none p-0 m-0 pt-2 flex items-center justify-between md:hidden`}>
+          <ul className={`hero-fade [--d:1300ms] ${INTER} list-none p-0 m-0 pt-2 flex items-center justify-between md:hidden`}>
             {TRUST_ITEMS.map(({ line1, line2, mobileIcon }) => (
               <li key={line1} className="flex items-center gap-2">
                 <Image src={mobileIcon.src} alt="" width={mobileIcon.w} height={mobileIcon.h} className="shrink-0" />
@@ -165,7 +168,7 @@ export function HomeHero() {
               </li>
             ))}
           </ul>
-          <ul className={`${INTER} hidden md:block list-none p-0 m-0`}>
+          <ul className={`hero-fade [--d:1300ms] ${INTER} hidden md:block list-none p-0 m-0`}>
             {TRUST_ITEMS.map(({ line1, line2, Icon, icon, text }) => (
               <li key={line1}>
                 <Icon className={`absolute ${icon} text-white`} />

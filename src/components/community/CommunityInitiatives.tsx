@@ -41,7 +41,7 @@ export function CommunityInitiatives() {
       className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:min-h-[1056px] md:gap-12 md:p-[120px]"
     >
       <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
-        <Eyebrow>What We Stand For</Eyebrow>
+        <Eyebrow className="translate-y-[0px] md:translate-y-[4px] ">What We Stand For</Eyebrow>
         <h2 id="community-initiatives-heading" className={`${H2} max-md:text-center md:w-[552px] md:leading-[70px]`}>
           <span className="block">CREATING AWARENESS.</span>
           <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>
@@ -120,7 +120,7 @@ export function CommunityInitiatives() {
             ))}
           </div>
           <h3 className={`${ANTON} mb-0 mt-3 text-center text-[24px] leading-none text-white md:mt-5 md:text-left md:text-[32px]`}>{current.title}</h3>
-          <p className={`${INTER} mb-0 mt-3 text-center text-[14px] leading-[1.5] text-white/72 md:mt-5 md:text-left md:w-full md:max-w-[600px] md:text-[16px] md:leading-[1.6] md:text-[#BDBDBD]`}>
+          <p className={`${INTER} mb-0 mt-3 text-center text-[16px] leading-[1.5] text-white/72 md:mt-5 md:text-left md:w-full md:max-w-[600px] md:leading-[1.6] md:text-[#BDBDBD]`}>
             {current.body}
           </p>
         </div>

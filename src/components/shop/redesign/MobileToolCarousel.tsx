@@ -54,7 +54,7 @@ export function MobileToolCarousel() {
         <div className="mt-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className={`${ANTON} m-0 text-[clamp(30px,9vw,40px)] leading-none`}><a href={`#${current.product.id}`}>{current.product.name}</a></h3>
-            <p className={`${INTER} mt-2 mb-0 text-[14px] leading-5 text-white/85`}>{current.description}</p>
+            <p className={`${INTER} mt-2 mb-0 text-[16px] leading-5 text-white/85`}>{current.description}</p>
           </div>
           <div className="shrink-0 pt-1 text-right">
             <p className={`${ANTON} m-0 text-[28px] leading-none`}>{formatPrice(current.product.price)}</p>
@@ -62,7 +62,7 @@ export function MobileToolCarousel() {
           </div>
         </div>
 
-        <a href={current.product.url} aria-label={current.shopLabel} className={`${INTER} mt-5 flex h-[58px] w-full items-center justify-between rounded-[13px] bg-[#E6007E] px-5 text-[17px] font-bold text-white transition-colors hover:bg-[#c9006e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}><span>Shop Now</span><span className="text-[25px] leading-none" aria-hidden="true"><span className="btn-arrow" aria-hidden="true">↗</span></span></a>
+        <a href={current.product.url} aria-label={current.shopLabel} className={`${INTER} mt-5 flex h-[58px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#E6007E] px-5 text-[17px] font-bold text-white transition-colors hover:bg-[#c9006e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}><span>Shop Now</span><span className="text-[25px] leading-none" aria-hidden="true"><span className="btn-arrow" aria-hidden="true">↗</span></span></a>
 
         <div className="mt-5 grid grid-cols-3 gap-2" aria-label="Choose a product">
           {TOOLS.map(({ product, thumb, color }, index) => <button key={product.id} type="button" onClick={() => select(index)} aria-label={`Show ${product.name}`} aria-pressed={index === active} className={`relative aspect-[1.2] min-w-0 overflow-hidden rounded-[13px] border-2 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${index === active ? "border-[#E6007E] shadow-[0_0_14px_#e6007e55]" : "border-white/15 opacity-75 hover:opacity-100"}`} style={{ backgroundColor: color }}><span className={`absolute ${thumb}`}><Image src={product.id === "nazr-360" ? "/images/shop-new/nazr-360-transparent.png" : product.image} alt="" fill sizes="100px" className="object-contain" /></span><span className="sr-only">{product.name}</span></button>)}

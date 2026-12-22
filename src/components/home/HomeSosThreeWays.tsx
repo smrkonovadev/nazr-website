@@ -99,7 +99,7 @@ export function HomeSosThreeWays() {
           without the hold up.
         </h2>
         <p
-          className={`mb-[7.9px] md:mb-0 ${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[15px] leading-[22.5px] md:text-[16px] md:leading-[19.4px] md:whitespace-nowrap font-normal text-[#161616]`}
+          className={`mb-[7.9px] md:mb-0 ${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[16px] leading-[22.5px] md:leading-[19.4px] md:whitespace-nowrap font-normal text-[#161616]`}
         >
           Three ways to activate SOS. For whichever you can reach the fastest.
         </p>
@@ -151,11 +151,11 @@ export function HomeSosThreeWays() {
               onMouseEnter={() => setHoveredCard(way.id)}
               onMouseLeave={() => setHoveredCard(null)}
               onClick={() => setActiveCard((cur) => (cur === way.id ? null : way.id))}
-              className={`relative grid grid-cols-[auto_1fr] items-center gap-x-[14px] rounded-[14px] bg-white pl-[23px] pr-[18px] py-5 cursor-pointer select-none transition-shadow duration-300 md:block md:p-0 md:h-[153px] ${
+              className={`relative overflow-hidden grid grid-cols-[auto_1fr] items-center gap-x-[14px] rounded-[14px] bg-white pl-[23px] pr-[18px] py-5 cursor-pointer select-none transition-shadow duration-300 md:block md:p-0 md:h-[153px] ${
                 isActive ? "shadow-[0_18px_44px_rgba(22,22,22,0.22),0_6px_14px_rgba(22,22,22,0.12),0_10px_32px_rgba(230,0,126,0.16)]" : ""
               }`}
             >
-              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] rounded-l-[14px] md:rounded-[2px] bg-[#E6007E]" />
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-[#E6007E]" />
 
               {/* Figma: number 38.8, 32.8 / title 92.5, 31 / copy 93, 80 inside the 736 x 153 card.
                   On desktop each description stays on one line: the longest is ~615px of the ~640px available. */}
@@ -177,7 +177,7 @@ export function HomeSosThreeWays() {
                   )}
                 </h3>
                 <p
-                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] text-[14px] leading-[1.45] font-normal md:font-medium md:whitespace-nowrap md:tracking-[-0.02em] text-[#333333]`}
+                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] md:pr-6 text-[16px] leading-[1.45] font-normal md:font-medium md:tracking-[-0.02em] text-[#333333]`}
                 >
                   {way.description}
                 </p>
@@ -192,7 +192,7 @@ export function HomeSosThreeWays() {
         <Link
           href="/nazrapp"
           aria-label="Get the NAZR safety app"
-          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:justify-start md:gap-[9px] md:h-[53px] md:w-[181px] md:pl-[27px] md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
+          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:gap-[8px] md:h-[53px] md:w-[181px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
         >
           <Image
             unoptimized
@@ -200,7 +200,7 @@ export function HomeSosThreeWays() {
             alt=""
             width={35}
             height={24}
-            className="btn-arrow w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
+            className="shrink-0 w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
           />
           Get the app
         </Link>

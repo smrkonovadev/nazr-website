@@ -322,7 +322,7 @@ export function HelpWithoutHoldUp() {
                 alt=""
                 width={20}
                 height={15}
-                className="btn-arrow brightness-0 invert object-contain"
+                className="shrink-0 brightness-0 invert object-contain"
               />
               <span>Get the app</span>
             </Link>
@@ -341,7 +341,7 @@ export function HelpWithoutHoldUp() {
                 alt=""
                 width={20}
                 height={15}
-                className="btn-arrow brightness-0 invert object-contain"
+                className="shrink-0 brightness-0 invert object-contain"
               />
               <span>Get the app</span>
             </Link>

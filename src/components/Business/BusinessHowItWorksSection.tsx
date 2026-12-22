@@ -98,7 +98,7 @@ export function BusinessHowItWorksSection() {
       {/* ---------- Header (986:46080 / 986:45324) ---------- */}
       <div className="flex flex-col items-center text-center gap-[16px] md:gap-5 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 flex items-center justify-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 flex items-center justify-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
           HOW IT WORKS
@@ -112,7 +112,7 @@ export function BusinessHowItWorksSection() {
         </h2>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[14px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3]`}
         >
           We listen first, then build a plan around you.
         </p>
@@ -219,7 +219,7 @@ export function BusinessHowItWorksSection() {
             </h3>
 
             <p
-              className={`${INTER} m-0 font-semibold md:font-medium text-[14px] md:text-[16px] leading-[1.4] text-[#E6007E] md:text-[#EC008C]`}
+              className={`${INTER} m-0 font-semibold md:font-medium text-[16px] leading-[1.4] text-[#E6007E] md:text-[#EC008C]`}
             >
               <span className="md:hidden">{tier.mobileBestFor}</span>
               <span className="hidden md:inline">{tier.bestFor}</span>
@@ -242,7 +242,7 @@ export function BusinessHowItWorksSection() {
       {/* ---------- Bottom CTA (986:46102 / 986:45376): 20px below the tiers on desktop ---------- */}
       <Link
         href="#book-a-demo"
-        className={`${INTER} md:-mt-9 w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] md:rounded-full bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
+        className={`${INTER} md:-mt-9 w-full md:w-auto inline-flex items-center justify-center gap-[10px] h-[54px] py-[16px] px-[20px] rounded-[4px] bg-[#E6007E] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] md:bg-[#EC008C] hover:bg-[#cc0070] text-white font-semibold text-[18px] md:text-[15px] leading-[1.2] transition-colors whitespace-nowrap`}
       >
         <span>Book a Demo</span>
         <Image

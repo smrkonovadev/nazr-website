@@ -79,7 +79,7 @@ function ToolCard({ card }: { card: Card }) {
         <h3 className={`${ANTON} m-0 text-[30px] leading-[40px] text-[#111111] md:absolute md:left-[248px] md:top-[20px] md:text-[36px] md:leading-[54px] md:whitespace-nowrap`}>
           <a href={`#${product.id}`}>{product.name}</a>
         </h3>
-        <p className={`${INTER} m-0 text-[14px] leading-[19px] text-[#252525] md:absolute md:left-[248px] md:top-[71.5px] md:text-[17px] md:leading-[24px] md:whitespace-nowrap`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[19px] text-[#252525] md:absolute md:left-[248px] md:top-[71.5px] md:leading-[24px] md:whitespace-nowrap`}>
           {card.lines[0]} <br className="hidden md:block" />
           {card.lines[1]}
         </p>
@@ -106,14 +106,14 @@ function ToolCard({ card }: { card: Card }) {
           )}
         </p>
 
-        {/* 158 x 46 with the arrow always showing, as in the Figma. */}
+        {/* 158 x 46, label centred; the arrow pops in on hover like every other button. */}
         <a
           href={`#${product.id}`}
           aria-label={card.shopLabel}
-          className="relative flex items-center mt-3 w-[158px] h-[46px] pl-[27px] shrink-0 rounded-[7px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
+          className="relative flex items-center justify-center gap-[7px] mt-3 w-[158px] h-[46px] px-4 shrink-0 rounded-[4px] bg-[#111111] hover:bg-black text-white transition-colors md:mt-0 md:absolute md:left-[248px] md:top-[222px]"
         >
           <span className={`${INTER} text-[17px] leading-none font-bold whitespace-nowrap`}>Shop Now</span>
-          <SmallArrow className="absolute left-[118.8px] top-[17.1px] w-[13.8px] h-[11.8px]" />
+          <SmallArrow className="btn-arrow shrink-0 w-[13.8px] h-[11.8px]" />
         </a>
       </div>
     </article>
