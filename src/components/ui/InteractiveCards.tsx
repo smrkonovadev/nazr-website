@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 
 const row1Images = [
   "/images/c31.webp",

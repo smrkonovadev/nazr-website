@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { Star, Sparkles, Box, Clock, Smartphone, Target, Eye, Truck, Package, ShieldCheck, ZoomIn } from "lucide-react";
 import { trackMetaViewContent } from "@/components/MetaPixel";
 import { useMobileImageZoom } from "@/components/ui/MobileImageZoom";

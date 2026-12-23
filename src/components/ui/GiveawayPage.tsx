@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { useNavigation } from "@/context/NavigationContext";
 import { OwlIcon } from "@/components/home/shared";

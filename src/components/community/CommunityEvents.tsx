@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { EVENTS } from "./communityData";
 

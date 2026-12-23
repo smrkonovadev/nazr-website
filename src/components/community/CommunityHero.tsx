@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER, ButtonLink, Eyebrow } from "./ui";
 import { MARQUEE_WORDS, SECTION } from "./communityData";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 
 export function AboutHero() {
   const [scaledViewportHeight, setScaledViewportHeight] = useState<number | string>("100vh");

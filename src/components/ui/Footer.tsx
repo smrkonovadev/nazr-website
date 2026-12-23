@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { usePathname } from "next/navigation";
 import { validateContact } from "@/lib/validateContact";
 import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "@/components/home/shared";

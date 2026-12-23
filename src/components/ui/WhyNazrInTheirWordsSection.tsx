@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { useState, useEffect } from "react";
 import Lottie from "lottie-react";
 

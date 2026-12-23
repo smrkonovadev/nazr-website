@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER } from "@/components/home/shared";
 import { travelMs, useRouteTravel } from "./useRouteTravel";
 

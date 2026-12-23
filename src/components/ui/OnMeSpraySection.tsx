@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface OnMeSpraySectionProps {

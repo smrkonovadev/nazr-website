@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 
 export function WhyNazrStatement() {
   const containerRef = useRef<HTMLDivElement>(null);

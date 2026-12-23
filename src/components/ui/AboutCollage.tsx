@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export function AboutCollage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { useRef, useState } from "react";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { NAZR_360, ON_ME, SIP_CHECK, formatPrice, type ShopProduct } from "./products";

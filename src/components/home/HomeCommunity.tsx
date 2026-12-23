@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { ANTON, INTER } from "./shared";
 
@@ -13,7 +13,7 @@ const ROWS = [
     body: "Meet the women behind NAZR",
     mobileLabel: "Stories",
     href: "/blog",
-        image: "/images/home/community2.png",
+        image: "/images/home/community2-hd.webp",
     imageAlt: "Group of young women from the NAZR community",
   },
   {
@@ -30,7 +30,7 @@ const ROWS = [
     body: "Be part of what comes next",
     mobileLabel: "Join us",
     href: "https://www.instagram.com/nazr.360/",
-        image: "/images/home/community4.png",
+        image: "/images/community/Image Placeholder.png",
     // Decorative: the row title already says what the card is.
     imageAlt: "",
   },

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { useEffect, useState } from "react";
 import { EYEBROW, SHARE_PILL } from "./articleUi";
 

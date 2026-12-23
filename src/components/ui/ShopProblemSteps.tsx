@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { Star } from "lucide-react";
 
 function HalfStar({ className = "w-3.5 h-3.5 text-[#f4f4f4]" }: { className?: string }) {

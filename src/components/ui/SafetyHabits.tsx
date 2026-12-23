@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { DynamicDotLottie } from "@/components/lottie/DynamicDotLottie";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, CartIcon, INTER, SmallArrow } from "@/components/home/shared";
 import { trackMetaViewContent } from "@/components/MetaPixel";
 import { NAZR_360, ON_ME, SIP_CHECK, addToCartUrl, buyNowUrl, formatPrice, type ShopProduct } from "./products";

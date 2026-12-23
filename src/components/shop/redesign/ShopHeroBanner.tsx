@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER } from "@/components/home/shared";
 
 // Figma WebReDesign "NAZR_Shop_Hero" (node 260:786), 1440 x 432. Mobile: "Shop Hero" (423:10768) of

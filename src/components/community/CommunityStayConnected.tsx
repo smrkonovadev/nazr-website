@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import type { InstagramPost } from "@/app/api/instagram/route";
 import { H2, INTER, ButtonLink, Eyebrow, PlaceholderGlyph } from "./ui";
 import { INSTAGRAM_URL } from "./communityData";

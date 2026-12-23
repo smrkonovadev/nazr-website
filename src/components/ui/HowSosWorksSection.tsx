@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import Lottie, { LottieRefCurrentProps } from "lottie-react";
 
 export function HowSosWorksSection() {

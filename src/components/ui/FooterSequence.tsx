@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 
 // The footer's cinematic photo as a scroll-driven frame sequence (from "Footer video.mp4", 53 frames at 30 fps).
 // The women look to the side until the photo has scrolled most of the way into view, then turn to face the camera

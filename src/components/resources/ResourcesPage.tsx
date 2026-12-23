@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { OwlIcon } from "@/components/home/shared";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";

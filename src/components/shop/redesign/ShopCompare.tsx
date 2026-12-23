@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import type { ReactNode } from "react";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { NAZR_360, ON_ME, SIP_CHECK, formatPrice } from "./products";

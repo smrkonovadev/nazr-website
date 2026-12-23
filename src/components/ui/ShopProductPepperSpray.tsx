@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { useState } from "react";
 import { Star, ShoppingBag } from "lucide-react";
 import { motion } from "framer-motion";

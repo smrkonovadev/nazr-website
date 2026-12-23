@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { motion, useTransform, useMotionValue, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import Lottie from "lottie-react";

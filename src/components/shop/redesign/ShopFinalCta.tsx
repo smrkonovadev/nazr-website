@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { ON_ME } from "./products";
 

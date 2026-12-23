@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SosPhoneMockup } from "@/components/ui/HelpWithoutHoldUp";

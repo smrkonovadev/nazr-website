@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { useRef } from "react";
 import { useScroll } from "framer-motion";
 import { ScrollRevealText } from "./ScrollRevealText";

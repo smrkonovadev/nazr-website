@@ -1,4 +1,4 @@
-import Image, { getImageProps } from "next/image";
+import Image, { getImageProps, zoomSizes } from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { Header } from "@/components/ui/Header";
 import { ANTON, INTER, OwlIcon, SHOP_LINKS, SmallArrow } from "./shared";
@@ -77,10 +77,10 @@ const TRUST_ITEMS = [
 ] as const;
 
 function HeroPicture() {
-  const { props: desktop } = getImageProps({ src: HERO_IMAGE, alt: HERO_ALT, fill: true, sizes: "680px" });
+  const { props: desktop } = getImageProps({ src: HERO_IMAGE, alt: HERO_ALT, fill: true, sizes: zoomSizes("680px"), quality: 85 });
   const {
     props: { srcSet: mobileSrcSet, ...img },
-  } = getImageProps({ src: HERO_IMAGE_MOBILE, alt: HERO_ALT, fill: true, sizes: "(max-width: 767px) 100vw, 680px" });
+  } = getImageProps({ src: HERO_IMAGE_MOBILE, alt: HERO_ALT, fill: true, sizes: zoomSizes("(max-width: 767px) 100vw, 680px"), quality: 85 });
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />

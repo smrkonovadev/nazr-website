@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER } from "@/components/home/shared";
 import { APP_STORE_LABEL, APP_STORE_URL, GET_APP_ID, PLAY_STORE_LABEL, PLAY_STORE_URL } from "./links";
 
