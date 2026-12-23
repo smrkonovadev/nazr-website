@@ -106,7 +106,7 @@ export function ShopHeroBanner() {
             </h1>
 
             <p
-                className={`${INTER} m-0 mt-4 w-[266px] text-[16px] leading-[1.45] text-[#252525] md:w-auto md:text-[#111111] md:mt-0 md:absolute md:left-[77.16px] md:top-[222.5px] md:leading-[25px] md:whitespace-nowrap`}
+                className={`${INTER} m-0 mt-4 w-[266px] text-[16px] leading-[22px] text-[#252525] md:w-auto md:text-[#111111] md:mt-0 md:absolute md:left-[77.16px] md:top-[222.5px] md:leading-[22px] md:whitespace-nowrap`}
             >
                 Explore everyday safety essentials <br className="hidden md:block" />
                 designed to help you feel more <br className="hidden md:block" />

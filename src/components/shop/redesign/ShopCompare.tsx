@@ -159,16 +159,16 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`translate-y-[-10px] md:translate-y-[0px] ${INTER} m-0 flex items-center gap-2 text-[14px] font-bold tracking-normal leading-[13px] text-[#E6007E]`}>
+      <p className={`translate-y-[-10px] md:translate-y-[0px] ${INTER} m-0 flex items-center justify-center gap-2 text-[14px] font-bold tracking-normal leading-[13px] text-[#E6007E]`}>
         <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
         COMPARE THE TOOLS
       </p>
-      <h2 className={`${ANTON} m-0 mt-[6px] uppercase text-[36px] leading-[43px]`}>
+      <h2 className={`${ANTON} m-0 mt-[6px] text-center uppercase text-[36px] leading-[43px]`}>
         Choose your
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-[10px] text-[16px] leading-[18px] text-[#5C5C5C]`}>
+      <p className={`${INTER} m-0 mt-[10px] text-center text-[16px] leading-[18px] text-[#5C5C5C]`}>
         Compare the tools, explore their features and
         <br />
         find what suits your everyday needs.

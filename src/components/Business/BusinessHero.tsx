@@ -65,11 +65,13 @@ export function BusinessHero() {
 
           {/* Desktop Copy */}
           <p
-            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[22px] tracking-[0] text-[#BDBDBD]`}
           >
             From everyday safety tools and drink seals to your own safety app, a live
             partner dashboard and on-ground workshops, NAZR builds a safety plan that
-            fits your space, your people and your budget.
+            fits your
+            <br />
+            space, your people and your budget.
           </p>
 
           <p

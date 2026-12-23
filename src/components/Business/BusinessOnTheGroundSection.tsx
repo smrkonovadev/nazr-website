@@ -1,6 +1,7 @@
 import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
+import { LoadTogether } from "@/components/ui/LoadTogether";
 
 const COMMUNITY_CARDS = [
   {
@@ -97,7 +98,7 @@ export function BusinessOnTheGroundSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
         >
           Products and tech are only part of the picture. Real change happens when
           people understand the risks around them and feel confident looking out for
@@ -106,6 +107,9 @@ export function BusinessOnTheGroundSection() {
         </p>
       </div>
 
+      {/* The cards, the photo strip and the buttons come in together, once every photo has arrived,
+          rather than popping in one by one as each file lands. */}
+      <LoadTogether className="flex flex-col gap-6 md:gap-[56px]">
       {/* ---------- Row 2: 3 Community Cards ---------- */}
       <div className="flex overflow-x-auto snap-x scroll-px-[16px] -mx-[16px] px-[16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-3 gap-[12px] md:gap-[24px] md:w-[1200px]">
         {COMMUNITY_CARDS.map((card) => (
@@ -144,7 +148,7 @@ export function BusinessOnTheGroundSection() {
               </p>
 
               <p
-                className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] text-[#BDBDBD]`}
+                className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] text-[#BDBDBD]`}
               >
                 {card.description}
               </p>
@@ -214,6 +218,7 @@ export function BusinessOnTheGroundSection() {
           />
         </Link>
       </div>
+      </LoadTogether>
     </section>
   );
 }

@@ -79,7 +79,7 @@ function ToolCard({ card }: { card: Card }) {
         <h3 className={`${ANTON} m-0 text-[30px] leading-[40px] text-[#111111] md:absolute md:left-[248px] md:top-[20px] md:text-[36px] md:leading-[54px] md:whitespace-nowrap`}>
           <a href={`#${product.id}`}>{product.name}</a>
         </h3>
-        <p className={`${INTER} m-0 text-[16px] leading-[19px] text-[#252525] md:absolute md:left-[248px] md:top-[71.5px] md:leading-[24px] md:whitespace-nowrap`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-[#252525] md:absolute md:left-[248px] md:top-[71.5px] md:leading-[22px] md:whitespace-nowrap`}>
           {card.lines[0]} <br className="hidden md:block" />
           {card.lines[1]}
         </p>
