@@ -1,5 +1,5 @@
 import Image from "@/components/ui/ZoomImage";
-import { OwlIcon } from "@/components/home/shared";
+import { NazrLabel } from "@/components/home/shared";
 import Link from "next/link";
 import { SITE_URL, relatedPosts, type Block, type Post } from "../posts";
 import { CoverShareButton, ShareRail } from "./ShareRail";
@@ -302,8 +302,7 @@ function ExploreNazr() {
           <Arrow className={ARROW_ON} />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE} ${PILL} group max-md:!gap-[5px]`}>
-          <OwlIcon />
-          Discover the NAZR App
+          <NazrLabel text="Discover the NAZR App" />
         </Link>
       </div>
     </section>

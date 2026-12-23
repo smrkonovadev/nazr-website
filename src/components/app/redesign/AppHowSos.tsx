@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Lottie, { type LottieRefCurrentProps } from "lottie-react";
-import { ANTON, INTER, OwlIcon } from "@/components/home/shared";
+import { ANTON, INTER, NazrLabel } from "@/components/home/shared";
 import { GET_APP_HREF } from "./links";
 
 // Figma WebReDesign "Section / How SOS Works" (node 986:43185): 1440 x 936, pt 34, 20px gap between
@@ -250,8 +250,7 @@ export function AppHowSos() {
           href={GET_APP_HREF}
           className={`${INTER} flex items-center justify-center gap-[10px] md:hidden w-full rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-center text-[18px] leading-[1.45] font-semibold text-white transition-colors hover:bg-[#cc0070]`}
         >
-          <OwlIcon />
-          Get the Nazr App
+          <NazrLabel text="Get the Nazr App" />
         </a>
       </div>
     </section>

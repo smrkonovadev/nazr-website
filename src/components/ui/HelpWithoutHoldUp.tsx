@@ -322,7 +322,7 @@ export function HelpWithoutHoldUp() {
                 alt=""
                 width={20}
                 height={15}
-                className="owl-hover shrink-0 brightness-0 invert object-contain"
+                className="owl-lead shrink-0 brightness-0 invert object-contain"
               />
               <span>Get the app</span>
             </Link>
@@ -333,7 +333,7 @@ export function HelpWithoutHoldUp() {
             {/* Pink Get the app button */}
             <Link
               href="/nazrapp"
-              className="flex items-center justify-center gap-2.5 bg-[#FF0E97] hover:bg-[#E00A85] text-white px-5 py-2.5 rounded-[4px] font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[150%] tracking-[0px] transition-all shadow-sm active:scale-95 whitespace-nowrap h-[44px]"
+              className="flex items-center justify-center gap-1.5 bg-[#FF0E97] hover:bg-[#E00A85] text-white px-5 py-2.5 rounded-[4px] font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[150%] tracking-[0px] transition-all shadow-sm active:scale-95 whitespace-nowrap h-[44px]"
             >
               <Image
                 unoptimized
@@ -341,7 +341,7 @@ export function HelpWithoutHoldUp() {
                 alt=""
                 width={20}
                 height={15}
-                className="owl-hover shrink-0 brightness-0 invert object-contain"
+                className="owl-lead shrink-0 brightness-0 invert object-contain"
               />
               <span>Get the app</span>
             </Link>

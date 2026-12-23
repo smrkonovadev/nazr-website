@@ -1,7 +1,7 @@
 import Image, { getImageProps, zoomSizes } from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { Header } from "@/components/ui/Header";
-import { ANTON, INTER, OwlIcon, SHOP_LINKS, SmallArrow } from "./shared";
+import { ANTON, INTER, NazrLabel, SHOP_LINKS, SmallArrow } from "./shared";
 import { HeroIntroStart } from "./HeroIntroStart";
 
 // Figma WebReDesign "01_Header_and_Hero" (node 245:1426). Desktop positions are Figma px on the
@@ -121,11 +121,11 @@ export function HomeHero() {
             SHOP • STYLE • STAY SAFE
           </p>
           <h1
-            className={`${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
+            className={`hero-thud [--d:1030ms] ${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
           >
             <span className="hero-rise [--d:120ms] block text-white">The world stares.</span>
-            {/* Rises in white, then a pink wipe "stares back" across it with a short glow (globals.css). */}
-            <span className="hero-rise hero-stare [--d:420ms] block w-fit text-[#E6007E] md:ml-[1px]">Stare back.</span>
+            {/* Stomps down in pink once the first line is in, and the headline jolts as it lands (globals.css). */}
+            <span className="hero-stare [--d:700ms] block w-fit text-[#E6007E] md:ml-[1px]">Stare back.</span>
           </h1>
           <p
             className={`hero-rise [--d:900ms] ${INTER} m-0 text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
@@ -137,11 +137,9 @@ export function HomeHero() {
           <div className="hero-fade [--d:1100ms] pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
             <a
               href={SHOP_LINKS.bundle}
-              aria-label="Shop the NAZR 360° safety gift set"
               className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-6`}
             >
-              <OwlIcon />
-              Shop NAZR 360°
+              <NazrLabel text="Shop NAZR" pop={false} />
             </a>
             <Link
               href="/nazrapp"

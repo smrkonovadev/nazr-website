@@ -97,7 +97,7 @@ export function AboutApproachSection() {
             data-ap={card.highlighted ? undefined : ""}
             className={`group w-full pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-[16px] border md:p-[16px] md:rounded-[20px] md:h-[530px] md:bg-transparent bg-white flex flex-col gap-[16px] opacity-100 overflow-hidden transition-[border-color,box-shadow] duration-300 md:hover:shadow-[0_0_10px_rgba(248,0,144,0.55)] ${
               card.highlighted
-                ? "border-[#BDBDBD] md:border-[#E6007E] md:group-has-[[data-ap]:hover]/approach:border-[#BDBDBD]"
+                ? "border-[#BDBDBD] md:border-[#E6007E] md:shadow-[0_0_10px_rgba(248,0,144,0.55)] md:group-has-[[data-ap]:hover]/approach:border-[#BDBDBD] md:group-has-[[data-ap]:hover]/approach:shadow-none"
                 : "border-[#BDBDBD] md:hover:border-[#E6007E]"
             }`}
           >

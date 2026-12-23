@@ -192,7 +192,7 @@ export function HomeSosThreeWays() {
         <Link
           href="/nazrapp"
           aria-label="Get the NAZR safety app"
-          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:gap-[8px] md:h-[53px] md:w-[181px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
+          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:gap-[6px] md:h-[53px] md:w-[181px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
         >
           <Image
             unoptimized
@@ -200,9 +200,9 @@ export function HomeSosThreeWays() {
             alt=""
             width={35}
             height={24}
-            className="owl-hover shrink-0 w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
+            className="owl-lead shrink-0 w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
           />
-          Get the app
+          <span>Get the app</span>
         </Link>
 
         <a

@@ -92,10 +92,108 @@ function tagButtons() {
   }
 }
 
+/** The extra sideways nudge an icon gets on hover from its own classes (hover:/group-hover:translate-x-*), in px. */
+function hoverNudge(el: Element): number {
+  const cls = el.getAttribute("class") || "";
+  const wide = window.matchMedia("(min-width: 768px)").matches;
+  let px = 0;
+  for (const m of cls.matchAll(/(?:^|\s)(md:)?(?:group-hover|hover):(-?)translate-x-(?:\[(-?[\d.]+)px\]|([\d.]+))(?=\s|$)/g)) {
+    if (m[1] && !wide) continue;
+    const v = m[3] !== undefined ? parseFloat(m[3]) : parseFloat(m[4]) * 4;
+    px = m[2] ? -v : v;
+  }
+  return px;
+}
+
+/** On hover, shift the padding so the label and the icon that pops in sit centred together. Measures where the
+ *  label is and where the icon will be, then moves padding from one side to the other (the width stays the same,
+ *  unless one side has no padding left to give). */
+function centreOnHover(button: HTMLElement, arrow: HTMLElement | SVGElement, start: boolean) {
+  const bcs = getComputedStyle(button);
+  if (!button.hasAttribute("data-bp") && bcs.justifyContent !== "center") return;
+  const br = button.getBoundingClientRect();
+  const W = button.offsetWidth;
+  const z = W ? br.width / W : 1;
+  const range = document.createRange();
+  if (start) {
+    range.setStartAfter(arrow);
+    range.setEndAfter(button.lastChild!);
+  } else {
+    range.setStartBefore(button.firstChild!);
+    range.setEndBefore(arrow);
+  }
+  const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+  if (!rects.length || !z) return;
+  const L = (Math.min(...rects.map((r) => r.left)) - br.left) / z;
+  const R = (Math.max(...rects.map((r) => r.right)) - br.left) / z;
+  const acs = getComputedStyle(arrow);
+  const w = parseFloat(acs.width) || 0;
+  const gap = parseFloat(bcs.columnGap) || 0;
+  const tx = hoverNudge(arrow);
+  const left = start ? L - gap - (parseFloat(acs.marginInlineEnd) || 0) - w + tx : L;
+  const right = start ? R : R + gap + (parseFloat(acs.marginInlineStart) || 0) + w + tx;
+  const shift = (left + right) / 2 - W / 2; // > 0: the pair sits right of centre, so move it left
+  if (Math.abs(shift) < 0.25) return;
+  const pl = parseFloat(bcs.paddingLeft) || 0;
+  const pr = parseFloat(bcs.paddingRight) || 0;
+  // Moving the content by `shift` takes 2 x shift of padding change in total, split across both sides.
+  const give = Math.min(Math.abs(shift), shift > 0 ? pl : pr);
+  const take = 2 * Math.abs(shift) - give;
+  const plh = shift > 0 ? pl - give : pl + take;
+  const prh = shift > 0 ? pr + take : pr - give;
+  button.setAttribute("data-bs", "");
+  button.style.setProperty("--plh", `${plh}px`);
+  button.style.setProperty("--prh", `${prh}px`);
+}
+
 function tagArrows() {
+  // Measure with transitions off, so padding mid-animation (hover, or our own resets) never reads as real.
+  const root = document.documentElement;
+  root.setAttribute("data-bm", "");
+  try {
+    measureArrows();
+    centreNazrLabels(window.matchMedia("(min-width: 768px)").matches);
+  } finally {
+    root.removeAttribute("data-bm");
+  }
+}
+
+/** A NAZR button whose owl waits hidden (NazrLabel pop, desktop): even out its padding so the words sit dead
+ *  centre at rest, and so (as they slide apart evenly) with the owl on hover. The width stays the same. */
+function centreNazrLabels(wide: boolean) {
+  for (const el of document.querySelectorAll<HTMLElement>("[data-np]")) el.removeAttribute("data-np");
+  if (!wide) return;
+  for (const pop of document.querySelectorAll<HTMLElement>(".nl-pop")) {
+    const button = pop.closest<HTMLElement>("a, button");
+    const W = button?.offsetWidth;
+    if (!button || !W) continue;
+    const br = button.getBoundingClientRect();
+    const z = br.width / W;
+    const parts = [...pop.querySelectorAll(".nl-before, .nl-after")].map((e) => e.getBoundingClientRect());
+    if (!parts.length || !z) continue;
+    const L = (Math.min(...parts.map((r) => r.left)) - br.left) / z;
+    const R = (Math.max(...parts.map((r) => r.right)) - br.left) / z;
+    const shift = (L + R) / 2 - W / 2; // > 0: the words sit right of centre
+    if (Math.abs(shift) < 0.25) continue;
+    const cs = getComputedStyle(button);
+    const pl = (parseFloat(cs.paddingLeft) || 0) - shift;
+    const pr = (parseFloat(cs.paddingRight) || 0) + shift;
+    if (pl < 0 || pr < 0) continue;
+    button.setAttribute("data-np", "");
+    button.style.setProperty("--npl", `${pl}px`);
+    button.style.setProperty("--npr", `${pr}px`);
+  }
+}
+
+function measureArrows() {
   // Start from the page as written, so a resize re-measures the real padding.
   for (const el of document.querySelectorAll<HTMLElement>("[data-bp]")) el.removeAttribute("data-bp");
   for (const el of document.querySelectorAll<HTMLElement | SVGElement>("[data-ba]")) el.style.setProperty("--ba", "0px");
+  for (const el of document.querySelectorAll<HTMLElement>("[data-bs]")) el.removeAttribute("data-bs");
+  // A desktop-only owl icon shows again if the window narrows to the phone layout (on desktop it stays tagged,
+  // so a re-measure never flashes it).
+  const wide = window.matchMedia("(min-width: 768px)").matches;
+  if (!wide) for (const el of document.querySelectorAll<HTMLElement>(".owl-lead[data-ba]")) el.removeAttribute("data-ba");
   for (const button of document.querySelectorAll<HTMLElement>("a, button")) {
     const cs = getComputedStyle(button);
     if (!cs.display.includes("flex") || cs.flexDirection.startsWith("column")) continue;
@@ -103,12 +201,18 @@ function tagArrows() {
     const label = button.textContent?.trim() ?? "";
     let arrow = lastShown(button);
     let start = false;
+    const first = firstShown(button);
+    const owl = wide && !!first?.classList.contains("owl-lead");
+    const lead = !!first && button.firstChild === first && (first.classList.contains("btn-arrow") || owl);
     // Nothing but whitespace may follow the arrow.
     if (arrow && button.lastChild && button.lastChild !== arrow && button.lastChild.textContent?.trim()) {
       // ...unless it is a .btn-arrow icon placed before the label.
-      const first = firstShown(button);
-      arrow = first?.classList.contains("btn-arrow") && button.firstChild === first ? first : null;
+      arrow = lead ? first : null;
       start = !!arrow;
+    } else if (lead && owl && first !== arrow) {
+      // On desktop an owl before a label in its own span ("[owl] Get the app") waits hidden and pops in too.
+      arrow = first;
+      start = true;
     }
     if (!arrow) continue;
     const arrowText = arrow.textContent?.trim() ?? "";
@@ -125,6 +229,7 @@ function tagArrows() {
       arrow.setAttribute("data-ba", "start");
       // The icon gives its room back on the left, so the label stays centred when it pops in.
       arrow.style.setProperty("--ba", `${width + gap + (parseFloat(acs.marginInlineEnd) || 0) + (pl - pr)}px`);
+      centreOnHover(button, arrow, true);
       continue;
     }
     // Otherwise a centred button, or a short filled or outlined pill (not a card link that happens to end in an arrow).
@@ -141,13 +246,22 @@ function tagArrows() {
     const labelWidth = range.getBoundingClientRect().width / (zoom || 1);
     // A button as wide as its content simply grows; a fixed-width one must still fit the label and arrow.
     const free = button.clientWidth - pl - pr - labelWidth - room;
+    let padded = false;
     if (free < 1 || button.clientWidth - (pr + room) - pr >= labelWidth + room - 0.5) {
+      const tall = range.getBoundingClientRect().height;
       arrow.style.setProperty("--ba", "0px");
       button.setAttribute("data-bp", "");
       button.style.setProperty("--bp", `${pr + room}px`);
+      // A width set by its row (flex-1) cannot grow: if the extra padding wraps the label, undo it.
+      padded = range.getBoundingClientRect().height <= tall + 1;
+      if (!padded) button.removeAttribute("data-bp");
+    }
+    if (padded) {
+      centreOnHover(button, arrow, false);
     } else {
       // A fixed width too narrow for that: give the room back past the end instead.
       arrow.style.setProperty("--ba", `${room - (pl - pr)}px`);
+      centreOnHover(button, arrow, false);
     }
   }
 }
@@ -185,21 +299,5 @@ export function ButtonArrows() {
     };
   }, [pathname]);
 
-  // While the page scrolls, <html data-scrolling> lets the button owls wobble (.owl-hover in globals.css).
-  useEffect(() => {
-    const root = document.documentElement;
-    let idle: ReturnType<typeof setTimeout> | undefined;
-    const onScroll = () => {
-      if (!root.hasAttribute("data-scrolling")) root.setAttribute("data-scrolling", "");
-      clearTimeout(idle);
-      idle = setTimeout(() => root.removeAttribute("data-scrolling"), 180);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      clearTimeout(idle);
-      root.removeAttribute("data-scrolling");
-    };
-  }, []);
   return null;
 }

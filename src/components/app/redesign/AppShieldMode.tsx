@@ -1,4 +1,4 @@
-import { ANTON, INTER, OwlIcon } from "@/components/home/shared";
+import { ANTON, INTER, NazrLabel } from "@/components/home/shared";
 import { GET_APP_HREF } from "./links";
 import { AppShieldLottie } from "./AppShieldLottie";
 
@@ -19,8 +19,7 @@ export function AppCtaBand() {
         href={GET_APP_HREF}
         className={`${INTER} hidden md:inline-flex justify-center items-center gap-[10px] rounded-[4px] bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
       >
-        <OwlIcon />
-        Get the NAZR App
+        <NazrLabel text="Get the NAZR App" />
       </a>
     </section>
   );
@@ -138,8 +137,7 @@ export function AppShieldMode() {
           href={GET_APP_HREF}
           className={`${INTER} flex items-center justify-center gap-[10px] w-full text-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
         >
-          <OwlIcon />
-          Get the Nazr App
+          <NazrLabel text="Get the Nazr App" />
         </a>
       </div>
     </section>

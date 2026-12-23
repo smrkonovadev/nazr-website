@@ -93,7 +93,7 @@ function ProductCard({ product }: { product: Product }) {
     <article
       data-other={product.featured ? undefined : ""}
       className={`group relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full outline outline-[1.5px] -outline-offset-[0.75px] transition-[outline-color,box-shadow] duration-300 hover:outline-[#D41380] hover:shadow-[0_0_10px_rgba(248,0,144,0.55)] md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[606px] ${
-        product.featured ? "outline-[#EC008C] group-has-[[data-other]:hover]/cards:outline-transparent hover:outline-[#D41380]" : "outline-transparent"
+        product.featured ? "outline-[#EC008C] shadow-[0_0_10px_rgba(248,0,144,0.55)] group-has-[[data-other]:hover]/cards:outline-transparent group-has-[[data-other]:hover]/cards:shadow-none hover:outline-[#D41380]" : "outline-transparent"
       }`}
     >
       <div className="relative w-full h-[240px] md:h-[272px] rounded-[12px] bg-[#1B1B1B] overflow-hidden">

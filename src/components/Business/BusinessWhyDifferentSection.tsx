@@ -191,7 +191,18 @@ export function BusinessWhyDifferentSection() {
       {/* ---------- Row 2: Bento Grid (Large Dark Card + 2x2 White Cards) (986:45745 / 986:45385 + 986:45391) ---------- */}
       <div className="grid grid-cols-1 md:grid-cols-[616px_560px] gap-6 md:gap-[24px] md:w-[1200px]">
         {/* Large Left Card */}
-        <article className="w-full min-h-[178px] md:w-[616px] md:min-h-0 rounded-[16px] bg-[#111111] md:bg-[#090909] text-white p-[20px] md:pt-[28px] md:px-[28px] md:pb-[32px] flex flex-col items-center text-center md:items-start md:text-left justify-start md:justify-end gap-[12px] md:gap-[14px]">
+        <article className="group relative isolate overflow-hidden w-full min-h-[178px] md:w-[616px] md:min-h-0 rounded-[16px] bg-[#111111] md:bg-[#090909] text-white p-[20px] md:pt-[28px] md:px-[28px] md:pb-[32px] flex flex-col items-center text-center md:items-start md:text-left justify-start md:justify-end gap-[12px] md:gap-[14px]">
+          {/* Workshop photo behind the copy (Figma 1201:9349), faded to the card colour where the text sits. */}
+          <div aria-hidden="true" className="absolute inset-0 -z-10">
+            <Image
+              src="/images/Business/expert-led-workshop.webp"
+              alt=""
+              fill
+              sizes="(max-width: 767px) 361px, 616px"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,17,0.55)_0%,rgba(17,17,17,0.92)_100%)] md:bg-[linear-gradient(180deg,rgba(9,9,9,0)_25%,rgba(9,9,9,0.75)_58%,#090909_88%)]" />
+          </div>
           <span className="icon-grad inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] bg-[#E6007E] md:bg-[#EC008C] shrink-0">
             <span className="md:hidden">
               <ShieldCheckIcon />

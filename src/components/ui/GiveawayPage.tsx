@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { useNavigation } from "@/context/NavigationContext";
-import { OwlIcon } from "@/components/home/shared";
+import { NazrLabel } from "@/components/home/shared";
 import {
   Check,
   Smartphone,
@@ -1010,8 +1010,7 @@ export function GiveawayPage() {
                   }}
                   className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-anton)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center gap-[10px] uppercase cursor-pointer"
                 >
-                  <OwlIcon />
-                  EXPLORE NAZR
+                  <NazrLabel text="EXPLORE NAZR" />
                 </button>
               </div>
             )}
@@ -1169,14 +1168,14 @@ export function GiveawayPage() {
               </div>
 
               {/* Product Image */}
-              <div className="w-full h-[190px] flex items-center justify-center relative my-auto">
+              <div className="w-full h-[150px] flex items-center justify-center relative my-auto">
                 <div className="absolute w-[130px] h-[130px] bg-pink-500/20 rounded-full blur-2xl pointer-events-none" />
                 <Image
                   src="/images/App imagegiveawy.png"
                   alt="NAZR Women Safety App on iOS and Android"
                   width={220}
                   height={220}
-                  className="max-h-[190px] w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-[150px] w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
@@ -1191,12 +1190,12 @@ export function GiveawayPage() {
                 <p className="font-sans text-[12px] leading-[16px] text-[#F9A8D4]">
                   Shield Mode, Trusted Circle SOS, and 24/7 Helpline Directory. Free forever.
                 </p>
-                <div className="mt-1 flex items-center gap-1.5 w-full">
+                <div className="mt-1 flex flex-col gap-1.5 w-full">
                   <a
                     href="https://apps.apple.com/in/app/nazr-women-safety-app/id6787188929"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[4px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
+                    className="w-full py-2 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[4px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
                   >
                     App Store <ExternalLink className="w-2.5 h-2.5 opacity-70" />
                   </a>
@@ -1204,7 +1203,7 @@ export function GiveawayPage() {
                     href="https://play.google.com/store/apps/details?id=com.nazr.app"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-2 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[4px] flex items-center justify-center gap-1 transition-all text-center shadow-sm"
+                    className="w-full py-2 px-3 bg-white hover:bg-neutral-100 text-[#111111] font-sans font-bold text-[10.5px] leading-[14px] tracking-[0.06em] uppercase rounded-[4px] flex items-center justify-center gap-1.5 transition-all text-center shadow-sm"
                   >
                     Google Play <ExternalLink className="w-2.5 h-2.5 opacity-70" />
                   </a>

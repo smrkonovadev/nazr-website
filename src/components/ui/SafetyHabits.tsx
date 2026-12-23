@@ -175,7 +175,7 @@ export function SafetyHabits() {
           <Link
             href="/nazrapp"
             aria-label="Get the NAZR safety app"
-            className="flex items-center justify-center gap-[8px] h-[42px] px-[20px] md:gap-[10px] md:h-[42px] md:w-[171px] md:px-0 md:[word-spacing:1px] bg-[#E6007E] hover:bg-[#cc0070] border border-[#E6007E] text-[#FFF1EB] rounded-[4px] transition-colors active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[1.5]"
+            className="flex items-center justify-center gap-[8px] h-[42px] px-[20px] md:gap-[6px] md:h-[42px] md:w-[171px] md:px-0 md:[word-spacing:1px] bg-[#E6007E] hover:bg-[#cc0070] border border-[#E6007E] text-[#FFF1EB] rounded-[4px] transition-colors active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[1.5]"
           >
             <Image
               unoptimized
@@ -183,7 +183,7 @@ export function SafetyHabits() {
               alt=""
               width={35}
               height={24}
-              className="owl-hover shrink-0 w-[35px] h-[24px] brightness-0 invert object-contain"
+              className="owl-lead shrink-0 w-[35px] h-[24px] brightness-0 invert object-contain"
             />
             <span>Get the app</span>
           </Link>

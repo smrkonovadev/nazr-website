@@ -158,12 +158,31 @@ span.btn-arrow {
   transform: none;
 }
 :is(a, button):has(> :is(.btn-arrow, [data-ba])) {
-  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-property: color, background-color, border-color, box-shadow, scale, padding-inline-start, padding-inline-end;
   transition-duration: 300ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 :is(a, button):has(> :is(.btn-arrow, [data-ba])):is(:hover, :focus-visible) {
   scale: 1.03;
+}
+/* Centred buttons (ButtonArrows measures each one and sets data-bs with --plh/--prh, the hover padding): on
+   hover the padding shifts so the label and the icon that pops in sit centred together, at the same width. */
+/* While ButtonArrows measures, nothing animates (so it reads final padding, not a value mid-transition). */
+html[data-bm] :is(a, button),
+html[data-bm] :is(a, button) * {
+  transition: none !important;
+}
+@layer base {
+  /* In a layer so it outranks padding a button sets with Tailwind's important (!) utilities. */
+  :is(a, button)[data-bs]:is(:hover, :focus-visible) {
+    padding-inline-start: var(--plh) !important;
+    padding-inline-end: var(--prh) !important;
+  }
+  /* NAZR buttons whose owl waits hidden: even padding, set by ButtonArrows, so the words sit centred. */
+  [data-np] {
+    padding-inline-start: var(--npl) !important;
+    padding-inline-end: var(--npr) !important;
+  }
 }
 /* Phones cannot hover: on pages whose mobile Figma shows the arrows (main.arrows-always) they stay visible. */
 @media (max-width: 767px) {
@@ -183,9 +202,10 @@ span.btn-arrow {
   }
 }
 
-/* Home hero intro, on every load: the copy rises in line by line, "STARE BACK." arrives white and a pink
-   wipe sweeps across it with a short glow, and the photo settles. --d is each element's start delay.
-   Only opacity/transform/filter on elements that are themselves positioned, so no layout moves. */
+/* Home hero intro, on every load: the copy rises in line by line, "STARE BACK." stomps down in pink (drops
+   in oversized, slams to size with a squash and bounce), the headline shakes on the impact with a pink glow,
+   and the photo settles. --d is each element's start delay. Only opacity/transform/translate/filter on
+   elements that are themselves positioned, so no layout moves. */
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
@@ -194,13 +214,25 @@ span.btn-arrow {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes hero-stare-wipe {
-  from { background-position: 100% 0; }
-  to { background-position: 0 0; }
+@keyframes hero-stomp {
+  0% { opacity: 0; transform: translateY(-18px) scale(2.3); filter: blur(10px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  52% { opacity: 1; transform: translateY(4px) scale(1.06, 0.9); filter: blur(0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  70% { transform: translateY(-3px) scale(0.98, 1.03); }
+  86% { transform: translateY(1px) scale(1.01, 0.99); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+/* The thud: the whole headline jolts when the words land. */
+@keyframes hero-thud {
+  0%, 100% { translate: 0 0; }
+  15% { translate: -3px 4px; }
+  30% { translate: 3px -3px; }
+  45% { translate: -2px 2px; }
+  60% { translate: 2px -1px; }
+  80% { translate: -1px 1px; }
 }
 @keyframes hero-stare-glow {
   0%, 100% { filter: drop-shadow(0 0 0 rgba(230, 0, 126, 0)); }
-  45% { filter: drop-shadow(0 0 18px rgba(230, 0, 126, 0.75)); }
+  25% { filter: drop-shadow(0 0 22px rgba(230, 0, 126, 0.85)); }
 }
 .hero-rise {
   animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
@@ -208,28 +240,25 @@ span.btn-arrow {
 .hero-fade {
   animation: hero-fade 700ms ease-out var(--d, 0ms) both;
 }
-/* Pink on the left half, white on the right, painted through the letters: sliding it across turns the
-   white words pink from left to right, with a soft edge. */
+/* Lands about 52% into the stomp: --d + 330ms. */
 .hero-stare {
-  background-image: linear-gradient(90deg, #e6007e 0%, #e6007e 45%, #ffffff 55%, #ffffff 100%);
-  background-size: 220% 100%;
-  background-position: 0 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  transform-origin: 50% 70%;
   animation:
-    hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both,
-    hero-stare-wipe 900ms cubic-bezier(0.65, 0, 0.35, 1) 1500ms both,
-    hero-stare-glow 1200ms ease-out 2050ms;
+    hero-stomp 640ms linear var(--d, 0ms) both,
+    hero-stare-glow 1100ms ease-out calc(var(--d, 0ms) + 330ms);
+}
+.hero-thud {
+  animation: hero-thud 360ms ease-out var(--d, 0ms) both;
 }
 /* Held at the start until HeroIntroStart.tsx adds .hero-go (when the loading screen fades). */
-.hero-intro:not(.hero-go) :is(.hero-rise, .hero-fade, .hero-stare) {
+.hero-intro:not(.hero-go) :is(.hero-rise, .hero-fade, .hero-stare, .hero-thud) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
   .hero-fade,
-  .hero-stare {
+  .hero-stare,
+  .hero-thud {
     animation: none;
   }
 }
@@ -239,35 +268,70 @@ span.btn-arrow {
   background-image: linear-gradient(135deg, #e6007e 0%, #8a1a52 55%, #22080f 100%);
 }
 
-/* Owl icon on "Get the app" buttons: always shown; on hover it pops up and tilts its head. */
+/* NAZR buttons (NazrLabel in home/shared.tsx): the owl sits before the word NAZR. On hover the words slide apart
+   and the owl pops; nothing else moves. "Get the app" buttons with an owl image get the same pop and slide. */
 .owl-hover {
-  transform-origin: 50% 70%;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nl-before,
+.nl-after {
+  display: inline-block;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 :is(a, button):is(:hover, :focus-visible) .owl-hover {
-  animation: owl-peek 0.6s ease-out;
-  transform: scale(1.12);
+  scale: 1.25;
 }
-@keyframes owl-peek {
-  0% { transform: scale(1) rotate(0deg); }
-  30% { transform: scale(1.2) rotate(-12deg); }
-  55% { transform: scale(1.16) rotate(9deg); }
-  80% { transform: scale(1.12) rotate(-4deg); }
-  100% { transform: scale(1.12) rotate(0deg); }
+:is(a, button):is(:hover, :focus-visible) .nl-before {
+  translate: -4px 0;
 }
-/* While the page scrolls (ButtonArrows sets html[data-scrolling]) every button owl wobbles side to side. */
-html[data-scrolling] .owl-hover {
-  animation: owl-wobble 0.5s ease-in-out infinite;
+:is(a, button):is(:hover, :focus-visible) .nl-after {
+  translate: 4px 0;
 }
-@keyframes owl-wobble {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-10deg); }
-  75% { transform: rotate(10deg); }
+/* Every other NAZR button (NazrLabel with pop): on desktop the owl waits hidden and the words sit together,
+   centred; on hover they slide apart and the owl pops in between, 6px from each word. The label keeps that room
+   on both sides, so the button never changes size. Phones cannot hover, so there the owl always shows. */
+@media (min-width: 768px) {
+  .nl-pop {
+    --ow: 26px; /* OwlIcon's desktop width */
+    --og: 6px; /* the gap beside the owl on hover */
+    --os: 0.28em; /* the word space at rest */
+    --nx: calc(var(--ow) / 2 + var(--og) - var(--os) / 2);
+    gap: 0;
+    padding-inline: var(--nx);
+  }
+  .nl-pop .nl-before {
+    margin-inline-end: calc(var(--os) / 2);
+  }
+  .nl-pop .nl-after {
+    margin-inline-start: calc(var(--os) / 2);
+  }
+  .nl-pop .owl-hover {
+    margin-inline: calc(var(--ow) / -2);
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      opacity 0.2s ease,
+      scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  :is(a, button):is(:hover, :focus-visible) .nl-pop .owl-hover {
+    opacity: 1;
+    scale: 1;
+  }
+  :is(a, button):is(:hover, :focus-visible) .nl-pop .nl-before {
+    translate: calc(-1 * var(--nx)) 0;
+  }
+  :is(a, button):is(:hover, :focus-visible) .nl-pop .nl-after {
+    translate: var(--nx) 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(a, button):is(:hover, :focus-visible) .owl-hover,
-  html[data-scrolling] .owl-hover {
-    animation: none;
+  .owl-hover,
+  .nl-before,
+  .nl-after {
+    transition: none;
+  }
+  .nl-pop .owl-hover {
+    transition: opacity 0.15s ease;
   }
 }
 

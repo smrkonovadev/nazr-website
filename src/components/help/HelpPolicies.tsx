@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Lock, TriangleAlert } from "lucide-react";
 import { ANTON, INTER, Eyebrow, Icon, PRIMARY_BUTTON, scrollToId } from "./ui";
 import { RETURNS_POLICY_HREF, SECTION, SHIPPING_POLICY_HREF } from "./helpData";
-import { OwlIcon } from "@/components/home/shared";
+import { NazrLabel } from "@/components/home/shared";
 
 // Figma "00 Safety Strip (new)" (node 426:17673): 1440 x 38 pink bar above the site header.
 // Desktop only: the mobile design (node 426:18265) starts with the navbar.
@@ -67,8 +67,7 @@ export function HelpPolicies() {
           Our team is here to help you find the right answers, whenever you need it.
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={`${PRIMARY_BUTTON} w-full`}>
-          <OwlIcon />
-          Contact NAZR Support
+          <NazrLabel text="Contact NAZR Support" />
         </button>
       </div>
 
@@ -79,8 +78,7 @@ export function HelpPolicies() {
           <span className="text-[16px] leading-[1.6] text-[#BDBDBD]">We&apos;re just a message away.</span>
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={PRIMARY_BUTTON}>
-          <OwlIcon />
-          Contact NAZR Support
+          <NazrLabel text="Contact NAZR Support" />
         </button>
       </div>
     </>

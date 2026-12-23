@@ -4,7 +4,7 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, Image as ImageGlyph } from "lucide-react";
-import { ANTON, INTER, OwlIcon, SmallArrow } from "@/components/home/shared";
+import { ANTON, INTER, NazrLabel, OwlIcon, SmallArrow } from "@/components/home/shared";
 
 export { ANTON, INTER };
 
@@ -85,7 +85,7 @@ type ButtonLinkProps = {
   variant: keyof typeof BUTTON_STYLES;
   className?: string;
   ariaLabel?: string;
-  /** A NAZR button: the owl before the label and no arrow (site-wide button rule). */
+  /** A NAZR button: the owl before the word NAZR and no arrow (site-wide button rule). */
   owl?: boolean;
   children: React.ReactNode;
 };
@@ -94,10 +94,14 @@ type ButtonLinkProps = {
 export function ButtonLink({ href, variant, className = "", ariaLabel, owl = false, children }: ButtonLinkProps) {
   const cls = `${BUTTON_STYLES[variant]} ${className}`;
   const content = owl ? (
-    <>
-      <OwlIcon />
-      {children}
-    </>
+    typeof children === "string" ? (
+      <NazrLabel text={children} />
+    ) : (
+      <>
+        <OwlIcon />
+        {children}
+      </>
+    )
   ) : (
     <>
       {children}

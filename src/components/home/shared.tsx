@@ -70,8 +70,8 @@ export function CartIcon() {
 
 const OWL_MASK = 'url("/images/logosvg.svg") no-repeat center / contain';
 
-/** The NAZR owl for buttons whose label says NAZR: drawn in the button's text colour, it tilts its head on hover
- *  and wobbles while the page scrolls (.owl-hover in globals.css). */
+/** The NAZR owl for buttons whose label says NAZR: drawn in the button's text colour, it pops on hover
+ *  (.owl-hover in globals.css). Buttons use it through NazrLabel. */
 export function OwlIcon({ className = "w-[23px] h-[16px] md:w-[26px] md:h-[18px]" }: { className?: string }) {
   return (
     <span
@@ -79,5 +79,25 @@ export function OwlIcon({ className = "w-[23px] h-[16px] md:w-[26px] md:h-[18px]
       className={`owl-hover inline-block shrink-0 bg-current ${className}`}
       style={{ WebkitMask: OWL_MASK, mask: OWL_MASK }}
     />
+  );
+}
+
+/** A NAZR button's label: the owl sits right before the word NAZR ("Shop [owl] NAZR 360°"). With pop (every
+ *  button but the home hero's) the owl waits hidden on desktop and pops in between the words on hover; without
+ *  it the owl always shows and the words slide apart a little (.nazr-label in globals.css). */
+export function NazrLabel({ text, pop = true }: { text: string; pop?: boolean }) {
+  const at = text.search(/nazr/i);
+  const before = at > 0 ? text.slice(0, at).trimEnd() : "";
+  const after = at >= 0 ? text.slice(at) : text;
+  // Screen readers get the label as one phrase; the split, spaced-out version is only visual.
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className={`nazr-label inline-flex items-center gap-[8px]${pop ? " nl-pop" : ""}`}>
+        {before && <span className="nl-before">{before}</span>}
+        <OwlIcon />
+        <span className="nl-after">{after}</span>
+      </span>
+    </>
   );
 }

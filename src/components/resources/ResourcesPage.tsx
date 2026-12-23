@@ -1,5 +1,5 @@
 import Image from "@/components/ui/ZoomImage";
-import { OwlIcon } from "@/components/home/shared";
+import { NazrLabel } from "@/components/home/shared";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import { POSTS, type Post } from "@/components/blog/posts";
@@ -308,12 +308,10 @@ function FinalCta() {
       </div>
       <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:items-start md:gap-4 md:pt-0">
         <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
-          <OwlIcon />
-          Explore NAZR Products
+          <NazrLabel text="Explore NAZR Products" />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE_LIGHT} group`}>
-          <OwlIcon />
-          Discover the NAZR App
+          <NazrLabel text="Discover the NAZR App" />
         </Link>
       </div>
     </section>

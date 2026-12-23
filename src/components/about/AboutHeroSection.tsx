@@ -2,9 +2,9 @@ import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 
-const ABOUT_HERO_IMAGE = "/images/About/about-hero-portrait.webp";
+const ABOUT_HERO_IMAGE = "/images/About/about-hero-team.webp";
 const ABOUT_HERO_ALT =
-  "Smiling woman talking with friends at a NAZR community event";
+  "Four young women around a table with NAZR materials at a NAZR community event";
 
 export function AboutHeroSection() {
   return (
