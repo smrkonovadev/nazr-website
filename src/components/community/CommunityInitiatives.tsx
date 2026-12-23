@@ -5,7 +5,7 @@ import Image from "@/components/ui/ZoomImage";
 import { ANTON, H2, INTER, Eyebrow } from "./ui";
 import { INITIATIVES, SECTION } from "./communityData";
 
-// Figma "03 What We Stand For" mobile (426:15034): a 2 x 2 grid of tab cards over the panel.
+// Figma "03 What We Stand For" mobile : a 2 x 2 grid of tab cards over the panel.
 // Desktop "02 Our Initiatives (tabs)" (Nazr 2:4709), 1440 x 1056, 120px padding, 48px under the heading: a vertical tab list with the
 // selected initiative's photo, title and line on the right.
 export function CommunityInitiatives() {
