@@ -405,7 +405,7 @@ export function BusinessSafetyPartnerSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
           >
             One team to plan it, run it and prove it works, instead of scattered vendors.
           </p>
@@ -428,7 +428,7 @@ export function BusinessSafetyPartnerSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
         >
           Where other providers stop at the end user, NAZR goes further. One team to
           plan it, run it and prove it works, replacing scattered vendors with a single
@@ -452,7 +452,7 @@ export function BusinessSafetyPartnerSection() {
             <br />
             USER.
           </h3>
-          <p className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 font-normal text-[14px] md:leading-[22px] md:text-[16px] leading-[1.6] text-[#BDBDBD]`}>
             Safety only holds when everyone who shapes it is part of it. NAZR brings
             in each stakeholder, so your approach works from every side.
           </p>
@@ -548,7 +548,7 @@ export function BusinessSafetyPartnerSection() {
       {/* ---------- Row 4: Bottom CTA (986:46076 / 986:45321) ---------- */}
       <div className="flex flex-col items-stretch md:items-center justify-center gap-4 md:w-[1200px] md:flex-row md:gap-6">
         <p
-          className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] text-white text-center`}
+          className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] md:leading-[22px] text-white text-center`}
         >
           See what having NAZR as your Safety Partner could look like.
         </p>

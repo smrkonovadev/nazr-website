@@ -120,7 +120,7 @@ export function CommunityInitiatives() {
             ))}
           </div>
           <h3 className={`${ANTON} mb-0 mt-3 text-center text-[24px] leading-none text-white md:mt-5 md:text-left md:text-[32px]`}>{current.title}</h3>
-          <p className={`${INTER} mb-0 mt-3 text-center text-[16px] leading-[1.5] text-white/72 md:mt-5 md:text-left md:w-full md:max-w-[600px] md:leading-[1.6] md:text-[#BDBDBD]`}>
+          <p className={`${INTER} mb-0 mt-3 text-center text-[16px] leading-[22px] text-white/72 md:mt-5 md:text-left md:w-full md:max-w-[600px] md:leading-[22px] md:text-[#BDBDBD]`}>
             {current.body}
           </p>
         </div>

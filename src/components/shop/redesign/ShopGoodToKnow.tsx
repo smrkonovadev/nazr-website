@@ -40,7 +40,7 @@ export function ShopGoodToKnow() {
           <h2 id="good-to-know" className={`${ANTON} m-0 text-[36px] leading-none`}>
             GOOD TO KNOW.
           </h2>
-          <p className="m-0 self-stretch text-[16px] leading-[1.45] text-[#555555]">
+          <p className="m-0 self-stretch text-[16px] leading-[22px] md:leading-[1.45] text-[#555555]">
             Here are some common questions about our products, orders and more.
           </p>
         </div>

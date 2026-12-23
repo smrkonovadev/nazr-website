@@ -19,7 +19,7 @@ export function ReceivedPreview() {
         </span>
         Request received
       </p>
-      <p className={`${INTER} m-0 text-[14px] leading-[1.5] md:text-[16px]`}>Your ticket ID is NZR-XXXX. We&apos;ll reply within 24 hours.</p>
+      <p className={`${INTER} m-0 text-[14px] leading-[1.5] md:leading-[22px] md:text-[16px]`}>Your ticket ID is NZR-XXXX. We&apos;ll reply within 24 hours.</p>
       <p className={`${INTER} m-0 text-[12px] leading-[1.5] text-white/72`}>
         We reply on the phone number or email you give us. Keep the ticket ID to check on your request.
       </p>

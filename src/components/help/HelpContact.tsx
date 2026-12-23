@@ -125,7 +125,7 @@ export function HelpContact() {
         <div className="flex flex-col items-center gap-4 text-center">
           <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Need Personal Assistance?</Eyebrow>
           <h2 className={`${ANTON} m-0 text-[40px] leading-none`}>WE&apos;RE HERE TO HELP.</h2>
-          <p className="m-0 text-[16px] leading-[1.5] text-[#111111]/64">
+          <p className="m-0 text-[16px] leading-[22px] md:leading-[1.5] text-[#111111]/64">
             Can&apos;t find your answer? Get in touch with the NAZR support team.
           </p>
         </div>
@@ -167,7 +167,7 @@ export function HelpContact() {
               WE&apos;RE HERE TO HELP.
             </h2>
           </div>
-          <p className="m-0 text-[16px] leading-[1.6] text-[#5C5C5C]">
+          <p className="m-0 text-[16px] leading-[22px] text-[#5C5C5C]">
             For general questions. Order problems go to Raise a Request above, so we can sort them faster.
           </p>
           <p className="m-0 flex self-start items-center gap-2 rounded-full bg-white px-[14px] py-[10px] text-[12px] leading-[1.5]">

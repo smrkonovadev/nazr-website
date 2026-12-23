@@ -20,7 +20,7 @@ export function CommunityJoin() {
           DIFFERENCE.
         </h2>
       </div>
-      <p className={`${INTER} m-0 text-[16px] leading-[1.5] md:w-[600px] md:leading-[29px]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[22px] md:w-[600px] md:leading-[22px]`}>
         Be part of a community that believes awareness, conversations and everyday action can help create safer environments.
       </p>
       <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:gap-4">

@@ -51,7 +51,7 @@ function BlogCard({ post, onReadMore }: { post: CardPost; onReadMore: (post: Car
       <h3 className={`${ANTON} m-0 text-[24px] md:min-h-[2.2em] leading-none uppercase text-[#111111] md:text-[28px] md:leading-[1.1] md:text-[#333333]`}>
         {post.title}
       </h3>
-      <p className={`${INTER} m-0 flex-1 text-[16px] max-md:-mr-0.5 md:flex-none leading-[1.5] text-[#111111]/[0.64] md:leading-[1.6] md:text-[#5C5C5C]`}>
+      <p className={`${INTER} m-0 flex-1 text-[16px] max-md:-mr-0.5 md:flex-none leading-[22px] text-[#111111]/[0.64] md:leading-[22px] md:text-[#5C5C5C]`}>
         {post.excerpt}
       </p>
       <button type="button" onClick={() => onReadMore(post)} className={`${TEXT_LINK} self-start`}>
@@ -135,7 +135,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
         ))}
       </ul>
       {shown.length === 0 && (
-        <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#5C5C5C] md:text-[16px]`}>
+        <p className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#5C5C5C] md:leading-[22px] md:text-[16px]`}>
           New articles in this category are on their way. Check back soon.
         </p>
       )}

@@ -206,13 +206,13 @@ export function BusinessBookDemoSection() {
             </h2>
 
             <p
-              className={`${INTER} md:hidden m-0 font-[400] text-[16px] leading-[1.55] text-center text-white`}
+              className={`${INTER} md:hidden m-0 font-[400] text-[16px] leading-[22px] md:leading-[1.55] text-center text-white`}
             >
               Tell us about your organisation. We reply within 2 to 5 working days.
             </p>
 
             <p
-              className={`${INTER} hidden md:block m-0 md:mt-[31px] font-[400] text-[16px] leading-[1.6] text-white`}
+              className={`${INTER} hidden md:block m-0 md:mt-[31px] font-[400] text-[16px] leading-[1.6] md:leading-[22px] text-white`}
             >
               Tell us a little about your organisation, and we&apos;ll get back to you
               within 2 to 5 working days to set up a call or demo.
@@ -231,7 +231,7 @@ export function BusinessBookDemoSection() {
                   "A short call or demo",
                   "Your tailored proposal",
                 ].map((step, index) => (
-                  <li key={step} className="flex items-center gap-[12px] md:gap-3.5 text-[14px] md:text-[16px] leading-[1.5] md:leading-[1.6] font-normal text-white">
+                  <li key={step} className="flex items-center gap-[12px] md:gap-3.5 text-[14px] md:text-[16px] leading-[1.5] md:leading-[22px] font-normal text-white">
                     <span className="inline-flex items-center justify-center w-[28px] h-[28px] rounded-[14px] md:w-[32px] md:h-[32px] md:rounded-full bg-white text-[#E6007E] md:text-[#EC008C] font-semibold text-[14px] md:text-[15px] leading-none shrink-0">
                       {index + 1}
                     </span>

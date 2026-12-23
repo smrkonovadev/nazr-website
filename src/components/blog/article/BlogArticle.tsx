@@ -23,7 +23,7 @@ import {
 // 02 body with the share rail, 03 key takeaways, 04 related articles, 05 Explore NAZR and
 // 06 the final call to action.
 
-const BODY = `${INTER} m-0 text-[16px] leading-[1.6] text-[#111111e0] md:text-[#252525]`;
+const BODY = `${INTER} m-0 text-[16px] leading-[22px] text-[#111111e0] md:text-[#252525]`;
 /** Secondary text: #111 at 64% on mobile. */
 const MUTED = "text-[#111111a3] md:text-[#5C5C5C]";
 
@@ -45,7 +45,7 @@ function ArticleHeader({ post, basePath = "/blog" }: { post: Post; basePath?: st
           <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
         </div>
         <h1 className={`${ANTON} m-0 text-center text-[48px] leading-none uppercase text-[#111111] md:text-left md:text-[80px] md:leading-[1.16]`}>{post.title}</h1>
-        <p className={`${INTER} m-0 text-center text-[14px] leading-[1.6] ${MUTED} md:text-left md:text-[18px]`}>{post.excerpt}</p>
+        <p className={`${INTER} m-0 text-center text-[14px] leading-[1.6] ${MUTED} md:leading-[22px] md:text-left md:text-[18px]`}>{post.excerpt}</p>
         <div className={`${INTER} flex flex-wrap items-center justify-center gap-2 text-[12px] ${MUTED} md:justify-start md:gap-3 md:text-[14px]`}>
           <Image src="/images/blog/nazr-avatar.webp" alt="" width={40} height={40} className="size-8 shrink-0 rounded-full md:size-10" />
           <span className="leading-[1.4] font-medium text-[#111111]">By {post.author ?? "NAZR"}</span>
@@ -93,7 +93,7 @@ function ArticleBlock({ block }: { block: Block }) {
       return (
         <aside className="flex flex-col gap-2 rounded-[14px] border-l-4 border-[#E6007E] bg-[#F5F5F5] p-5 md:rounded-[12px] md:px-7 md:py-6">
           <p className={`${EYEBROW} text-[#E6007E]`}>{block.label}</p>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.4] font-semibold text-[#111111] md:text-[18px]`}>{block.text}</p>
+          <p className={`${INTER} m-0 text-[14px] leading-[1.4] md:leading-[22px] font-semibold text-[#111111] md:text-[18px]`}>{block.text}</p>
         </aside>
       );
     case "list":
@@ -177,7 +177,7 @@ function KeyTakeaways({ items }: { items: string[] }) {
               <span className={`${ANTON} shrink-0 text-[24px] leading-none text-[#E6007E] md:w-[32px] md:text-[32px]`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className={`${INTER} min-w-0 flex-1 text-[14px] leading-[1.6] text-white md:text-[18px]`}>{item}</span>
+              <span className={`${INTER} min-w-0 flex-1 text-[14px] leading-[1.6] text-white md:leading-[22px] md:text-[18px]`}>{item}</span>
             </li>
           ))}
         </ol>
@@ -205,7 +205,7 @@ function RelatedCard({ post, basePath = "/blog" }: { post: Post; basePath?: stri
         <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
       </div>
       <h3 className={`${ANTON} m-0 text-[24px] leading-[1.07] uppercase text-[#111111] md:text-[32px] md:leading-none`}>{post.shortTitle}</h3>
-      <p className={`${INTER} m-0 text-[16px] leading-[1.6] ${MUTED} md:text-[16px]`}>{post.summary}</p>
+      <p className={`${INTER} m-0 text-[16px] leading-[22px] ${MUTED} md:text-[16px]`}>{post.summary}</p>
       {/* md:mt-auto: the links share one line across the row, however long each title and summary is. */}
       <span className={`${TEXT_LINK} max-md:!gap-1 md:mt-auto`}>
         Read More
@@ -291,7 +291,7 @@ function ExploreNazr() {
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-[6px] md:gap-[10px]">
               <h3 className={`${ANTON} m-0 text-[24px] leading-none uppercase text-[#111111] md:text-[32px]`}>{product.name}</h3>
-              <p className={`${INTER} m-0 text-[16px] leading-[1.6] ${MUTED} md:text-[16px]`}>{product.text}</p>
+              <p className={`${INTER} m-0 text-[16px] leading-[22px] ${MUTED} md:text-[16px]`}>{product.text}</p>
             </div>
           </li>
         ))}
@@ -317,7 +317,7 @@ function FinalCta() {
       <h2 id="final-cta-heading" className={`${ANTON} m-0 text-[40px] leading-none uppercase text-white md:text-[80px] md:leading-[0.92]`}>
         Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
       </h2>
-      <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#ffffffb8] md:text-[#BDBDBD]`}>
+      <p className={`${INTER} m-0 text-[16px] leading-[22px] text-[#ffffffb8] md:text-[#BDBDBD]`}>
         Explore more guides, research and everyday safety insights from NAZR.
       </p>
       {/* mt-6: the mobile design's 8px spacer element, plus the extra 16px gap it brings */}

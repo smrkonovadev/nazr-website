@@ -248,7 +248,7 @@ function StopCard({ stop, dark, visible, className, style }: { stop: Stop; dark:
         <span className="mt-[7px] inline-flex items-center h-[23.95px] rounded-[4.79px] border-[1.6px] border-[#E6007E] px-[8px] text-[12.77px] leading-none font-bold">
           {stop.tag}
         </span>
-        <p className="m-0 mt-[8px] w-[274px] text-[15.97px] leading-[23.95px] text-[#BDBDBD]">{stop.text}</p>
+        <p className="m-0 mt-[8px] w-[274px] text-[15.97px] leading-[22px] text-[#BDBDBD]">{stop.text}</p>
       </div>
     </article>
   );
@@ -275,7 +275,7 @@ function MobileStopCard({ stop, dark, visible }: { stop: Stop; dark: boolean; vi
           </span>
         </p>
         <h3 className={`${ANTON} m-0 text-[24px] leading-[1.08]`}>{stop.title}</h3>
-        <p className="m-0 min-h-[2.9em] text-[16px] leading-[1.45] text-white/72">{stop.short}</p>
+        <p className="m-0 min-h-[2.9em] text-[16px] leading-[22px] text-white/72">{stop.short}</p>
       </div>
     </article>
   );
@@ -328,7 +328,7 @@ export function AppFollowHerDay() {
         FOLLOW HER DAY.
       </h2>
       <p
-        className={`${INTER} m-0 text-center text-[16px] leading-[1.45] transition-colors duration-500 md:text-left md:absolute md:left-[809px] md:top-[150px] md:w-[553px] md:leading-[28.74px] ${
+        className={`${INTER} m-0 text-center text-[16px] leading-[22px] transition-colors duration-500 md:text-right md:absolute md:left-[809px] md:top-[150px] md:w-[541.2px] ${
           dark ? "text-[#F5F5F5]" : "text-[#111111]/80 md:text-[#111111]"
         }`}
       >

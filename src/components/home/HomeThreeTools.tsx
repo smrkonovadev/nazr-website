@@ -54,9 +54,10 @@ const PRODUCTS: Product[] = [
     reviewCount: 32,
     price: 444,
     originalPrice: 555,
-    image: "/images/home/product-sip-check.png",
+    // The sharper shop-page cut (686 x 780); on phones it fills the image area like On Me.
+    image: "/images/shop-new/sip-check-pedestal.webp",
     imageAlt: "NAZR Sip Check anti-spiking drink sticker, a drink cover that seals your glass",
-    imageBox: "left-[calc(50%-60.5px)] top-[62px] w-[121px] h-[134px] md:left-[90.1px] md:top-[40px] md:w-[187.8px] md:h-[208px]",
+    imageBox: "left-[calc(50%-98px)] top-[9px] w-[196px] h-[223px] md:left-[94.1px] md:top-[41.5px] md:w-[178.5px] md:h-[203px]",
     href: SHOP_LINKS.sipCheck,
     name: "Sip Check Anti Drink Spike Stickers",
   },
@@ -109,7 +110,7 @@ function ProductCard({ product }: { product: Product }) {
             {product.title}
           </a>
         </h3>
-        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-[#BDBDBD] md:-mt-[3px] md:leading-[22px]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-[#BDBDBD] md:-mt-[3px] md:leading-[22px]`}>
           {product.lines.map((line) => (
             <span key={line} className="md:block md:whitespace-nowrap">
               {line}{" "}
@@ -240,7 +241,7 @@ export function HomeThreeTools() {
         Safety, designed to go with you.
       </h2>
       <p
-        className={`${INTER} m-0 line-clamp-2 self-stretch text-center text-[16px] leading-[24px] text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[391px] md:top-[218px] md:w-[634px] md:text-center md:text-[16px] md:leading-[24px]`}
+        className={`${INTER} m-0 line-clamp-2 self-stretch text-center text-[16px] leading-[22px] text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[391px] md:top-[218px] md:w-[634px] md:text-center md:text-[16px] md:leading-[22px]`}
       >
         A growing range of smart safety products designed to work alongside the NAZR application, providing additional ways
         to stay prepared, connected, and supported.

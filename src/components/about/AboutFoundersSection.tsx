@@ -81,7 +81,7 @@ export function AboutFoundersSection() {
 
               <div className="w-full md:w-[284px] flex flex-col gap-[12px] opacity-100">
                 <p
-                  className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111]`}
+                  className={`${INTER} m-0 font-normal text-[14px] md:leading-[22px] md:text-[16px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111]`}
                 >
                   {founder.quote}
                 </p>

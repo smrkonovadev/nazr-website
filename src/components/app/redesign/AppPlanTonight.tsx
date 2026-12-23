@@ -114,7 +114,7 @@ export function AppPlanTonight() {
         {/* key restarts the fade for each plan */}
         <div key={active} className="motion-safe:animate-plan-in">
           <h3 className={`${ANTON} m-0 mt-1 text-[24px] leading-[1.08] text-[#E6007E] md:mt-[4.81px] md:text-[45.78px] md:leading-[69px]`}>{plan.feature}</h3>
-          <p className="m-0 mt-1 text-[16px] leading-[1.45] font-medium md:font-normal md:-mt-[8.66px] md:leading-[29.13px]">
+          <p className="m-0 mt-1 text-[16px] leading-[22px] font-medium md:font-normal md:-mt-[8.66px]">
             {plan.short ? (
               <>
                 <span className="md:hidden">{plan.short}</span>

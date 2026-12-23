@@ -139,7 +139,7 @@ export function ResourceAccessForm({
         Get your safety resources
       </Heading>
       {status === "sent" ? (
-        <p role="status" className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[1.6]`}>
+        <p role="status" className={`${INTER} m-0 text-[14px] leading-[1.5] text-[#111111]/[0.64] md:text-[16px] md:leading-[22px]`}>
           Thank you. We have your request and will reply to {email.trim()}. Opening your article…
         </p>
       ) : (

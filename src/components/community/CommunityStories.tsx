@@ -123,7 +123,7 @@ export function CommunityStories() {
         <div className="flex flex-col justify-between gap-4 rounded-[20px] bg-[#252525] p-6 md:flex-[1_1_0%] md:gap-0 md:p-10">
           <p className={`${LABEL} md:font-semibold`}>{VOICE_MILESTONE.label}</p>
           <p className={`${ANTON} m-0 text-[96px] leading-[1.1] text-white md:text-[128px] md:leading-[141px]`}>{VOICE_MILESTONE.figure}</p>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#BDBDBD] md:leading-[26px]`}>{VOICE_MILESTONE.text}</p>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#BDBDBD] md:leading-[22px]`}>{VOICE_MILESTONE.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_MILESTONE.context}</p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export function CommunityStories() {
         </p>
         <div className="flex min-w-0 flex-col gap-3 md:flex-1">
           <p className={LABEL}>{VOICE_FOLLOW_UP.label}</p>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-white md:text-[18px] md:leading-[29px]`}>{VOICE_FOLLOW_UP.text}</p>
+          <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-white md:text-[18px] md:leading-[22px]`}>{VOICE_FOLLOW_UP.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_FOLLOW_UP.context}</p>
         </div>
       </div>

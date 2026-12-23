@@ -142,7 +142,7 @@ export function HomeDayTimeline() {
       ref={sectionRef}
       className="relative w-full bg-[#252525] text-white overflow-hidden px-4 pt-12 pb-9 md:px-[72px] md:pt-[91px] md:pb-0 md:h-[703px]"
     >
-      <div className="border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
+      <div className="md:border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
         <div className="flex flex-col gap-[16px]">
           <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C]`}>
             A DAY WITH NAZR
@@ -151,7 +151,7 @@ export function HomeDayTimeline() {
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
-        <p className={`${INTER} m-0 mt-[15px] -mb-[24.8px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[24px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
+        <p className={`${INTER} m-0 mt-[15px] -mb-[24.8px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[22px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
           One tool for every moment of your day.
         </p>
       </div>

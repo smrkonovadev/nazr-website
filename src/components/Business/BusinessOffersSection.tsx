@@ -279,7 +279,7 @@ function OfferCard({
 
         {/* Desktop Copy & Full Includes */}
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#5C5C5C]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] tracking-[0] text-[#5C5C5C]`}
         >
           {card.description}
         </p>
@@ -344,13 +344,13 @@ export function BusinessOffersSection() {
         </div>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
         >
           Made to order. Pick one piece, combine a few, or plug in the whole ecosystem.
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           Every NAZR partnership is made to order. Pick the pieces that fit, combine a
           few, or plug in the whole ecosystem. We shape each plan around your people,
@@ -415,7 +415,7 @@ export function BusinessOffersSection() {
           </ul>
 
           <p
-            className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] tracking-[0] text-[#BDBDBD]`}
           >
             {FEATURED_CARD.description}
           </p>
@@ -453,7 +453,7 @@ export function BusinessOffersSection() {
           Not sure where to start? We&apos;ll <br className="block md:hidden"/>recommend the right mix.
         </p>
         <p
-          className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] tracking-[0] text-[#111111] text-center`}
+          className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] md:leading-[22px] tracking-[0] text-[#111111] text-center`}
         >
           Not sure where to start? Tell us about your organisation and we&apos;ll recommend
           the right mix.

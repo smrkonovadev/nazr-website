@@ -81,7 +81,7 @@ function ValueCard({ item }: { item: ValueItem }) {
         </div>
 
         <p
-          className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+          className={`${INTER} m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
         >
           {item.description}
         </p>

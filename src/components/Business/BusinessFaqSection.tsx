@@ -158,13 +158,13 @@ export function BusinessFaqSection() {
         </h2>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
         >
           Can&apos;t find it? Talk to our team.
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C]`}
         >
           Can&apos;t find what you&apos;re looking for? Talk to our team.
         </p>
@@ -262,7 +262,7 @@ export function BusinessFaqSection() {
                 {isOpen && (
                   <div className="px-[16px] pb-[16px] md:px-[28px] md:pb-[24px]">
                     <p
-                      className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] md:text-[16px] md:leading-[1.6] text-[#111111A3] md:text-[#5C5C5C]`}
+                      className={`${INTER} m-0 font-normal text-[14px] leading-[1.55] md:text-[16px] md:leading-[22px] text-[#111111A3] md:text-[#5C5C5C]`}
                     >
                       {item.mobileAnswer ? (
                         <>

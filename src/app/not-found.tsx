@@ -34,7 +34,7 @@ export default function NotFound() {
           <h1 className={`${ANTON} m-0 text-[48px] leading-none uppercase md:text-[90px] md:leading-[94px]`}>
             Page not <span className="text-[#E6007E]">found.</span>
           </h1>
-          <p className={`${INTER} m-0 max-w-[600px] text-[16px] leading-[1.5] text-white/72 md:text-[18px]`}>
+          <p className={`${INTER} m-0 max-w-[600px] text-[16px] leading-[1.5] text-white/72 md:leading-[22px] md:text-[18px]`}>
             The page you&apos;re looking for has moved or doesn&apos;t exist. Try one of these instead.
           </p>
           <div className={`${INTER} flex flex-wrap gap-3`}>

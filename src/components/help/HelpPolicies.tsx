@@ -63,7 +63,7 @@ export function HelpPolicies() {
             STILL NEED <span className="text-[#E6007E]">HELP?</span>
           </h2>
         </div>
-        <p className="m-0 text-[16px] leading-[1.5] text-white/72">
+        <p className="m-0 text-[16px] leading-[22px] md:leading-[1.5] text-white/72">
           Our team is here to help you find the right answers, whenever you need it.
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={`${PRIMARY_BUTTON} w-full`}>
@@ -75,7 +75,7 @@ export function HelpPolicies() {
       <div className={`${INTER} hidden w-full items-center justify-between bg-[#111111] px-[120px] py-[36px] md:flex`}>
         <p className="m-0 flex items-center gap-4">
           <span className={`${ANTON} text-[30px] leading-none text-white`}>STILL NEED HELP?</span>
-          <span className="text-[16px] leading-[1.6] text-[#BDBDBD]">We&apos;re just a message away.</span>
+          <span className="text-[16px] leading-[1.6] md:leading-[22px] text-[#BDBDBD]">We&apos;re just a message away.</span>
         </p>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={PRIMARY_BUTTON}>
           <NazrLabel text="Contact NAZR Support" />

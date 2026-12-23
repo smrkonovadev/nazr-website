@@ -44,7 +44,7 @@ function Hero() {
               Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
             </h1>
           </div>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-white/[0.72] md:leading-[1.6] md:text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/[0.72] md:leading-[22px] md:text-[#BDBDBD]`}>
             Blogs, safety guides and downloadable resources on personal safety, drink safety and everyday awareness, all in one
             place.
           </p>
@@ -243,7 +243,7 @@ function GuideRow({ guide }: { guide: Guide }) {
             </span>
           </div>
           <h3 className={`${ANTON} m-0 text-[24px] leading-none text-[#111111] md:text-[22px] md:leading-[1.3]`}>{guide.title}</h3>
-          <p className={`${INTER} m-0 text-[16px] leading-[17px] text-[#111111]/[0.48] md:leading-[1.55] md:text-[#5C5C5C]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[17px] text-[#111111]/[0.48] md:leading-[22px] md:text-[#5C5C5C]`}>
             {guide.description}
           </p>
         </div>
@@ -276,7 +276,7 @@ function GuidesSection() {
             Guides, checklists and PDFs.
           </h2>
         </div>
-        <p className={`${INTER} m-0 hidden w-[260px] text-[16px] leading-[1.5] text-[#E6007E] md:block`}>
+        <p className={`${INTER} m-0 hidden w-[260px] text-[16px] leading-[1.5] md:leading-[22px] text-[#E6007E] md:block`}>
           Show only guides that are available and approved.
         </p>
       </div>

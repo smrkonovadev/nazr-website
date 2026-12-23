@@ -22,6 +22,7 @@ export function SectionReveal() {
     const items: HTMLElement[] = [];
     const timers: number[] = [];
     let io: IntersectionObserver | undefined;
+    let ioFast: IntersectionObserver | undefined;
 
     const clear = (el: HTMLElement) => {
       delete el.dataset.reveal;
@@ -67,7 +68,25 @@ export function SectionReveal() {
         // Only once a block is a fifth of the way up the screen, so the animation is seen rather than finished early.
         { rootMargin: "0px 0px -20% 0px" },
       );
-      for (const el of items) io.observe(el);
+      // A short row of buttons should be there the moment it is on screen: no fifth-of-the-way wait, no stagger.
+      ioFast = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target as HTMLElement;
+            ioFast?.unobserve(el);
+            io?.unobserve(el);
+            el.dataset.reveal = el.dataset.reveal === "wait-fade" ? "in-fade" : "in";
+            el.style.setProperty("--rv-delay", "0ms");
+            timers.push(window.setTimeout(() => clear(el), DURATION_MS + 100));
+          }
+        },
+        { rootMargin: "0px 0px -4% 0px" },
+      );
+      for (const el of items) {
+        const buttons = el.getBoundingClientRect().height < 160 && !!el.querySelector("a[href], button");
+        (buttons ? ioFast : io).observe(el);
+      }
       window.addEventListener("scroll", onScroll, { passive: true });
     }, 150);
 
@@ -80,6 +99,7 @@ export function SectionReveal() {
         for (const el of items) {
           if (el.dataset.reveal?.startsWith("wait") && el.getBoundingClientRect().bottom < 0) {
             io?.unobserve(el);
+            ioFast?.unobserve(el);
             clear(el);
           }
         }
@@ -90,6 +110,7 @@ export function SectionReveal() {
       window.clearTimeout(start);
       for (const t of timers) window.clearTimeout(t);
       io?.disconnect();
+      ioFast?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.cancelAnimationFrame(frame);
       for (const el of items) clear(el);

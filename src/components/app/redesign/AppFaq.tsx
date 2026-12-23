@@ -65,7 +65,7 @@ export function AppFaq() {
             We&apos;ve got <br className="hidden md:block" />
             answers.
           </h2>
-          <p className={`${INTER} order-4 m-0 text-center md:text-left text-[16px] leading-[1.45] text-[#111111]/80 md:leading-[28px] md:text-[#252525]`}>
+          <p className={`${INTER} order-4 m-0 text-center md:text-left text-[16px] leading-[22px] text-[#111111]/80 md:text-[#252525]`}>
             Still stuck? Message the NAZR team on <br className="hidden md:block" />
             WhatsApp.
           </p>
@@ -111,18 +111,22 @@ export function AppFaq() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`flex shrink-0 items-center justify-center w-7 h-7 rounded-full border-[1.5px] text-[18px] leading-[18px] font-medium transition-colors md:w-9 md:h-9 md:border-2 md:text-[22px] md:leading-[22px] ${
+                      className={`flex shrink-0 items-center justify-center w-7 h-7 rounded-full border-[1.5px] transition-colors md:w-9 md:h-9 md:border-2 ${
                         isOpen
                           ? "bg-[#E6007E] border-[#E6007E] text-white md:border-[#EC008C]"
                           : "border-[#111111] text-[#111111] group-hover:bg-[#111111] group-hover:text-white"
                       }`}
                     >
-                      {isOpen ? "−" : "+"}
+                      {/* Drawn, not typed: a text + or − sits off-centre in the circle. */}
+                      <svg viewBox="0 0 12 12" className="block w-[10px] h-[10px] md:w-[12px] md:h-[12px]" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M0 6h12" />
+                        {!isOpen && <path d="M6 0v12" />}
+                      </svg>
                     </span>
                   </button>
                 </h3>
                 <div id={id} hidden={!isOpen} className="pt-2 md:pt-3 md:pl-10 md:pr-[60px]">
-                  <p className="m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[16px] md:leading-[26px] md:text-[#252525]">
+                  <p className="m-0 text-[14px] leading-[1.45] text-[#111111]/80 md:text-[16px] md:leading-[22px] md:text-[#252525]">
                     {item.aShort ? (
                       <>
                         <span className="md:hidden">{item.aShort}</span>

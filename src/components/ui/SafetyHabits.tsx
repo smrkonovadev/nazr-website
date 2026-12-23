@@ -114,7 +114,7 @@ export function SafetyHabits() {
         <h2 className="font-[family-name:var(--font-anton)] font-normal uppercase m-0 text-[36px] leading-[36px] md:absolute md:left-0 md:top-[76.4px] md:w-[659px] md:text-[64px] md:leading-[64px]">
           The Safety Habits You Already Have. <span className="text-[#E6007E]">Upgraded.</span>
         </h2>
-        <p className="-mb-[12.4px] md:mb-0 font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[24px] md:absolute md:left-[29px] md:top-[220.4px] md:w-[601px]">
+        <p className="-mb-[12.4px] md:mb-0 font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[22px] md:absolute md:left-[29px] md:top-[220.4px] md:w-[601px]">
           Designed around the routines women already rely on, with smarter tools to keep every journey connected, informed, and secure.
         </p>
       </div>
@@ -175,7 +175,7 @@ export function SafetyHabits() {
           <Link
             href="/nazrapp"
             aria-label="Get the NAZR safety app"
-            className="flex items-center justify-center gap-[8px] h-[42px] px-[20px] md:gap-[6px] md:h-[42px] md:w-[171px] md:px-0 md:[word-spacing:1px] bg-[#E6007E] hover:bg-[#cc0070] border border-[#E6007E] text-[#FFF1EB] rounded-[4px] transition-colors active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[1.5]"
+            className="flex items-center justify-center gap-[6px] h-[42px] px-[20px] md:h-[42px] md:w-[171px] md:px-0 md:[word-spacing:1px] bg-[#E6007E] hover:bg-[#cc0070] border border-[#E6007E] text-[#FFF1EB] rounded-[4px] transition-colors active:scale-95 cursor-pointer font-[family-name:var(--font-roboto)] text-[16px] font-normal leading-[1.5]"
           >
             <Image
               unoptimized
@@ -183,7 +183,7 @@ export function SafetyHabits() {
               alt=""
               width={35}
               height={24}
-              className="owl-lead shrink-0 w-[35px] h-[24px] brightness-0 invert object-contain"
+              className="owl-lead shrink-0 w-[18px] h-[12.83px] brightness-0 invert object-contain"
             />
             <span>Get the app</span>
           </Link>

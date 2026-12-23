@@ -24,7 +24,7 @@ export function CommunityHero() {
             <br />
             SAFETY <span className="text-[#E6007E]">LOUDER.</span>
           </h1>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-white/72 md:w-[480px] md:leading-[29px] md:text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/72 md:w-[480px] md:leading-[22px] md:text-[#BDBDBD]`}>
             Building a community where safety conversations matter, awareness grows and people look out for one another.
           </p>
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:gap-4">

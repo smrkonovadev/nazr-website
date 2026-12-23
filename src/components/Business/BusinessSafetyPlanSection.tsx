@@ -284,13 +284,13 @@ export function BusinessSafetyPlanSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#FFFFFFB8] text-center`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#FFFFFFB8] text-center`}
           >
             Three quick questions, a starting plan in 20 seconds.
           </p>
 
           <p
-            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#BDBDBD]`}
           >
             Answer three quick questions and get a starting plan made for your
             organisation. It takes 20 seconds.
@@ -437,7 +437,7 @@ export function BusinessSafetyPlanSection() {
                 {activeConfig.header}
               </h3>
               <p
-                className={`${INTER} m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#5C5C5C]`}
+                className={`${INTER} m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] tracking-[0] text-[#5C5C5C]`}
               >
                 {activeConfig.subHeading}
               </p>
@@ -583,7 +583,7 @@ export function BusinessSafetyPlanSection() {
             YOUR NAZR PLAN FOR {selectedOrgTitle.toUpperCase()}
           </h3>
           <p
-            className={`${INTER} m-0 font-normal text-[15px] md:text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} m-0 font-normal text-[15px] md:leading-[22px] md:text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
           >
             Based on what you told us, here&apos;s where we&apos;d start.
           </p>

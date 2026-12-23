@@ -95,8 +95,8 @@ export function HomeSosThreeWays() {
           id="sos-three-ways-heading"
           className={`${ANTON} m-0 uppercase text-[36px] leading-[1.05] md:text-[64px] md:leading-[96px] md:whitespace-nowrap text-[#161616]`}
         >
-          Help<span className="md:hidden">.</span> <br className="md:hidden" />
-          without the hold up.
+          Help<span className="md:hidden">.</span> without <br className="md:hidden" />
+          the hold up.
         </h2>
         <p
           className={`mb-[7.9px] md:mb-0 ${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[16px] leading-[22.5px] md:leading-[19.4px] md:whitespace-nowrap font-normal text-[#161616]`}
@@ -177,7 +177,7 @@ export function HomeSosThreeWays() {
                   )}
                 </h3>
                 <p
-                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] md:pr-6 text-[16px] leading-[1.45] font-normal md:font-medium md:tracking-[-0.02em] text-[#333333]`}
+                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] md:pr-6 text-[16px] leading-[22px] font-normal md:font-medium md:tracking-[-0.02em] text-[#333333]`}
                 >
                   {way.description}
                 </p>
@@ -192,7 +192,7 @@ export function HomeSosThreeWays() {
         <Link
           href="/nazrapp"
           aria-label="Get the NAZR safety app"
-          className={`${INTER} inline-flex items-center justify-center gap-[10px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:gap-[6px] md:h-[53px] md:w-[181px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
+          className={`${INTER} inline-flex items-center justify-center gap-[6px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:h-[53px] md:w-[181px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
         >
           <Image
             unoptimized
@@ -200,7 +200,7 @@ export function HomeSosThreeWays() {
             alt=""
             width={35}
             height={24}
-            className="owl-lead shrink-0 w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
+            className="owl-lead shrink-0 w-[18px] h-[12.83px] brightness-0 invert md:sepia-[0.15]"
           />
           <span>Get the app</span>
         </Link>

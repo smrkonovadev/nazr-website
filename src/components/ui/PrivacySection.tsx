@@ -86,7 +86,7 @@ export function PrivacySection() {
 
         {/* Subtitle */}
         <p
-          className="text-[#52525B] text-center max-w-[560px] text-sm md:text-base leading-relaxed mb-12 md:mb-16"
+          className="text-[#52525B] text-center max-w-[560px] text-sm md:leading-[22px] md:text-base leading-relaxed mb-12 md:mb-16"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           Nazr only uses what it needs to get you help,
@@ -209,7 +209,7 @@ export function PrivacySection() {
               </h3>
 
               <p
-                className="mt-4 md:mt-5 text-[#A1A1AA] text-sm md:text-[15px] leading-relaxed m-0"
+                className="mt-4 md:mt-5 text-[#A1A1AA] text-sm md:leading-[22px] md:text-[15px] leading-relaxed m-0"
                 style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
               >
                 Verified helplines, saved in the app.{" "}

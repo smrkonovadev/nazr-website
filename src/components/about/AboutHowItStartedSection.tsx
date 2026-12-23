@@ -104,7 +104,7 @@ export function AboutHowItStartedSection() {
               </h3>
 
               <p
-                className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111A3] md:text-[#5C5C5C] ${item.descriptionClass ?? ""}`}
+                className={`${INTER} m-0 font-normal text-[16px] leading-[22px] tracking-[0] max-md:tracking-[-0.01em] text-[#111111A3] md:text-[#5C5C5C] ${item.descriptionClass ?? ""}`}
               >
                 {item.description}
               </p>

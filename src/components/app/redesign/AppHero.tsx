@@ -58,11 +58,11 @@ function PeopleIcon() {
 }
 
 function Toast({ icon, title, text, className, delay }: { icon: ReactNode; title: string; text: string; className: string; delay: number }) {
-  // Pops in once when the page loads (after the phone), one toast after the other.
+  // Pops in once when the page loads (after the phone), one toast after the other; grows a little on hover.
   return (
     <div
       style={{ animationDelay: `${delay}ms` }}
-      className={`${INTER} absolute z-10 flex items-center gap-[10px] rounded-[14px] bg-white py-[10px] pl-[10px] pr-[14px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] animate-toast-pop motion-reduce:animate-none md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
+      className={`${INTER} absolute z-10 flex items-center gap-[10px] rounded-[14px] bg-white py-[10px] pl-[10px] pr-[14px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] transition-[scale,box-shadow] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.08] hover:shadow-[0_18px_30px_rgba(0,0,0,0.45)] animate-toast-pop motion-reduce:animate-none motion-reduce:hover:scale-100 md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
     >
       <span className="icon-grad flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
       <span className="flex flex-col gap-[2px] whitespace-nowrap md:gap-0">
@@ -103,7 +103,7 @@ export function AppHero() {
           </span>
         </h1>
 
-        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-white/72 md:leading-[28px] md:text-[#F5F5F5]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/72 md:text-[#F5F5F5]`}>
           <span className="md:hidden">SOS, Trusted Circle and Shield Mode in one free app.</span>
           <span className="hidden md:inline">
             Part of NAZR, India&apos;s first human safety ecosystem. SOS, your Trusted <br />
@@ -183,7 +183,7 @@ export function AppHero() {
           {HELPLINES.map((h) => (
             <li
               key={h.number}
-              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:flex-row md:items-baseline md:gap-[10px] md:flex-1 md:rounded-none md:bg-transparent md:p-0"
+              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:relative md:flex-row md:items-baseline md:gap-[10px] md:flex-1 md:rounded-none md:bg-transparent md:p-0 md:not-first:before:absolute md:not-first:before:left-[-20px] md:not-first:before:top-1/2 md:not-first:before:-translate-y-1/2 md:not-first:before:h-[32px] md:not-first:before:w-px md:not-first:before:bg-white/15"
             >
               <a href={`tel:${h.number}`} className={`${ANTON} text-[28px] leading-[1.08] md:leading-[32px] hover:text-[#EC008C] transition-colors`}>
                 {h.number}

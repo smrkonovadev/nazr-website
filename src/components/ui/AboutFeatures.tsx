@@ -151,7 +151,7 @@ function CardItem({
         </h3>
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-          <p className="text-white/90 text-[14px] md:text-[18px] max-w-[450px] leading-relaxed font-medium">
+          <p className="text-white/90 text-[14px] md:leading-[22px] md:text-[18px] max-w-[450px] leading-relaxed font-medium">
             {card.description}
           </p>
 

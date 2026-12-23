@@ -35,7 +35,7 @@ export function AboutCtaSection() {
       </div>
 
       <p
-        className={`${INTER} m-0 max-w-[361px] md:max-w-[620px] font-normal text-[16px] leading-[1.6] max-md:leading-[22px] tracking-[0] text-center text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+        className={`${INTER} m-0 max-w-[361px] md:max-w-[620px] font-normal text-[16px] leading-[22px] tracking-[0] text-center text-[#FFFFFFB8] md:text-[#BDBDBD]`}
       >
         Discover NAZR&apos;s products, explore the app and learn more about what we
         are building.

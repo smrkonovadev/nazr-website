@@ -203,7 +203,7 @@ export function HowSosWorksSection() {
 
           {/* Subtitle (Moved up to tighten gap with Anton title) */}
           <p
-            className="mt-[6px] text-[#A3A3A3] text-center max-w-xl text-[14px] leading-[22.75px] tracking-[0px] md:text-[18px] md:leading-[28px]"
+            className="mt-[6px] text-[#A3A3A3] text-center max-w-xl text-[14px] leading-[22.75px] tracking-[0px] md:text-[18px] md:leading-[22px]"
             style={{
               fontFamily: "var(--font-inter), 'Inter', sans-serif",
               fontWeight: 400,

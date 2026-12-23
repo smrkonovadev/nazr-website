@@ -121,20 +121,20 @@ export function HomeHero() {
             SHOP • STYLE • STAY SAFE
           </p>
           <h1
-            className={`hero-thud [--d:1030ms] ${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
+            className={`hero-thud [--d:930ms] ${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
           >
-            <span className="hero-rise [--d:120ms] block text-white">The world stares.</span>
+            <span className="hero-rise [--d:0ms] block text-white">The world stares.</span>
             {/* Stomps down in pink once the first line is in, and the headline jolts as it lands (globals.css). */}
-            <span className="hero-stare [--d:700ms] block w-fit text-[#E6007E] md:ml-[1px]">Stare back.</span>
+            <span className="hero-stare [--d:600ms] block w-fit text-[#E6007E] md:ml-[1px]">Stare back.</span>
           </h1>
           <p
-            className={`hero-rise [--d:900ms] ${INTER} m-0 text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`hero-rise [--d:0ms] ${INTER} m-0 text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
           >
             India&apos;s first safety ecosystem for the modern woman.
             <br className="hidden md:block" /> Designed for your commute, your nights out, and every move in between.
           </p>
 
-          <div className="hero-fade [--d:1100ms] pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
+          <div className="hero-fade [--d:0ms] pt-2 flex flex-col items-center gap-3 md:p-0 md:block md:pointer-events-auto">
             <a
               href={SHOP_LINKS.bundle}
               className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-6`}
@@ -154,7 +154,7 @@ export function HomeHero() {
           </div>
 
           {/* Trust row: mobile flows, desktop places each icon and label at its Figma position */}
-          <ul className={`hero-fade [--d:1300ms] ${INTER} list-none p-0 m-0 pt-2 flex items-center justify-between md:hidden`}>
+          <ul className={`hero-fade [--d:0ms] ${INTER} list-none p-0 m-0 pt-2 flex items-center justify-between md:hidden`}>
             {TRUST_ITEMS.map(({ line1, line2, mobileIcon }) => (
               <li key={line1} className="flex items-center gap-2">
                 <Image src={mobileIcon.src} alt="" width={mobileIcon.w} height={mobileIcon.h} className="shrink-0" />
@@ -166,7 +166,7 @@ export function HomeHero() {
               </li>
             ))}
           </ul>
-          <ul className={`hero-fade [--d:1300ms] ${INTER} hidden md:block list-none p-0 m-0`}>
+          <ul className={`hero-fade [--d:0ms] ${INTER} hidden md:block list-none p-0 m-0`}>
             {TRUST_ITEMS.map(({ line1, line2, Icon, icon, text }) => (
               <li key={line1}>
                 <Icon className={`absolute ${icon} text-white`} />

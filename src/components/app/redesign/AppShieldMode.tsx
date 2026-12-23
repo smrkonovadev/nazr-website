@@ -62,15 +62,15 @@ function ShieldVisual() {
 
 /** `text` is the desktop copy, `short` the mobile copy from the mobile Figma. */
 const STATS = [
-  { value: "1 TAP", text: "to check in and tell Nazr you’re okay.", short: "to check in and say you’re okay." },
+  { value: "1 TAP", text: "To check in and tell Nazr you’re okay.", short: "To check in and say you’re okay." },
   {
     value: "5 MIN",
     text: "Miss a check-in and your Trusted Circle is alerted within 5 minutes. SOS triggers on its own.",
     short: "Miss a check-in? Your circle is alerted.",
     pink: true,
   },
-  { value: "5 MIN", text: "before you arrive, confirm you’re there or add more time.", short: "before arrival: confirm or add time." },
-  { value: "0 APPS", text: "your Trusted Circle needs to install to get your alerts.", short: "needed by your circle to get alerts." },
+  { value: "5 MIN", text: "Before you arrive, confirm you’re there or add more time.", short: "Before arrival: confirm or add time." },
+  { value: "0 APPS", text: "Your Trusted Circle needs to install to get your alerts.", short: "Needed by your circle to get alerts." },
 ];
 
 export function AppShieldMode() {
@@ -97,7 +97,7 @@ export function AppShieldMode() {
             <span className="md:block">FOR EVERY TRIP.</span>
           </span>
         </h2>
-        <p className={`${INTER} m-0 text-[16px] leading-[1.45] text-white/72 md:w-[520px] md:leading-[28px] md:text-[#BDBDBD]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/72 md:w-[520px] md:text-[#BDBDBD]`}>
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
             Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.
@@ -111,15 +111,15 @@ export function AppShieldMode() {
             <li
               key={i}
               className={`flex flex-col gap-[6px] max-md:rounded-[12px] max-md:border max-md:border-white/12 max-md:p-[14px] max-md:text-center md:gap-[10px] md:pt-7 ${
-                i % 2 === 0 ? "md:pr-8 md:border-r md:border-[#BDBDBD]/[0.18]" : "md:px-8"
-              }`}
+                i % 2 === 0 ? "md:pr-8 md:border-r md:border-[#BDBDBD]/[0.18]" : "md:pl-8"
+              } ${i >= 2 ? "md:border-t md:border-t-[#BDBDBD]/[0.18]" : ""}`}
             >
               <strong
                 className={`${ANTON} text-[40px] leading-[1.08] md:text-[54px] md:leading-[72px] whitespace-nowrap ${s.pink ? "text-[#E6007E]" : ""}`}
               >
                 {s.value}
               </strong>{" "}
-              <span className="m-0 text-[16px] leading-[1.45] text-white/72 md:leading-[23px] md:text-[#BDBDBD]">
+              <span className="m-0 text-[16px] leading-[22px] text-white/72 md:text-[#BDBDBD]">
                 <span className="capitalize md:hidden">{s.short}</span>
                 <span className="hidden md:inline">{s.text}</span>
               </span>

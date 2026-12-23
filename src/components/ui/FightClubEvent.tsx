@@ -788,7 +788,7 @@ export function FightClubEvent() {
             {/* Middle Manifesto Paragraph */}
             <div className="relative z-10 pt-10 sm:pt-12 md:pt-10 px-5 pb-6 sm:p-8 md:p-10 border-b border-[#323438]">
               {/* Desktop Copy */}
-              <p className="hidden md:block font-[family-name:var(--font-inter)] text-sm sm:text-[15px] md:text-[17px] text-[#F1E4DE] leading-[160%] font-normal max-w-5xl">
+              <p className="hidden md:block font-[family-name:var(--font-inter)] text-sm sm:text-[15px] md:text-[17px] text-[#F1E4DE] leading-[160%] md:leading-[22px] font-normal max-w-5xl">
                 NAZR is India’s first women safety ecosystem built around the way you actually live from around the way you actually live. From everyday products to technology, we’re making safety feel simpler, smarter, and more accessible, because preparedness should feel natural.
               </p>
               {/* Mobile Copy */}

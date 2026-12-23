@@ -410,7 +410,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           </div>
 
           <div className="flex flex-col gap-1 md:contents">
-            <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-bold md:absolute md:left-0 md:top-[209px] md:leading-[28px] md:whitespace-nowrap`}>
+            <p className={`${INTER} m-0 text-[16px] leading-[22px] font-bold md:absolute md:left-0 md:top-[209px] md:whitespace-nowrap`}>
               {config.tagline}
             </p>
             <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[248px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>

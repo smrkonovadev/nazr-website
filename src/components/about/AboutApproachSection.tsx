@@ -128,7 +128,7 @@ export function AboutApproachSection() {
                 </h3>
 
                 <p
-                  className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] md:leading-[1.55] tracking-[0] max-md:leading-[22px] text-[#111111A3] md:text-[#5C5C5C] ${card.number === "01" ? "max-md:tracking-[-0.01em]" : ""}`}
+                  className={`${INTER} m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] max-md:leading-[22px] text-[#111111A3] md:text-[#5C5C5C] ${card.number === "01" ? "max-md:tracking-[-0.01em]" : ""}`}
                 >
                   {card.description}
                 </p>

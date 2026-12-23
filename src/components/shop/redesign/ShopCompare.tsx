@@ -244,7 +244,7 @@ export function ShopCompare() {
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] max-md:hidden md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:leading-[25px] md:whitespace-nowrap`}>
+      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] max-md:hidden md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:leading-[22px] md:whitespace-nowrap`}>
         Compare the tools, explore their <br className="hidden md:block" />
         features and find what suits <br className="hidden md:block" />
         your everyday needs.

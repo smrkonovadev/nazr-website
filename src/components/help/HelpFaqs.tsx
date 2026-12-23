@@ -91,7 +91,7 @@ export function HelpFaqs({
                 </button>
               </h3>
               <div id={`${id}-answer`} hidden={!isOpen} className="pt-[14px]">
-                <p className="m-0 text-[16px] leading-[1.6] text-[#5C5C5C]">
+                <p className="m-0 text-[16px] leading-[22px] text-[#5C5C5C]">
                   {item.a}
                   {item.links?.map((l) =>
                     l.external ? (

@@ -129,16 +129,17 @@ body {
 .btn-arrow,
 [data-ba] {
   opacity: 0;
-  transform: translateX(-6px) scale(0.6);
+  transform: translateX(-6px) scale(0.8);
   transition:
-    opacity 220ms ease,
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 260ms ease-out,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-ba] {
   margin-inline-end: calc(-1 * var(--ba, 0px));
 }
 /* An icon before the label (the home "Add to cart" cart) gives its room back on the left instead. */
 [data-ba="start"] {
+  transform: translateX(6px) scale(0.8); /* an icon before the label comes out from the label's side */
   margin-inline-end: 0;
   margin-inline-start: calc(-1 * var(--ba, 0px));
 }
@@ -159,17 +160,33 @@ span.btn-arrow {
 }
 :is(a, button):has(> :is(.btn-arrow, [data-ba])) {
   transition-property: color, background-color, border-color, box-shadow, scale, padding-inline-start, padding-inline-end;
-  transition-duration: 300ms;
+  transition-duration: 350ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 :is(a, button):has(> :is(.btn-arrow, [data-ba])):is(:hover, :focus-visible) {
   scale: 1.03;
 }
+/* A right-aligned arrow link (home "View all articles"): at rest its text ends on the grid edge; on hover the
+   text slides left so the arrow that pops in ends there instead. --slide is the arrow's width plus the gap. */
+.ba-slide > .btn-arrow {
+  transition:
+    opacity 260ms ease-out,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-inline-end 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .ba-slide > .btn-arrow {
+    margin-inline-end: calc(-1 * var(--slide, 0px));
+  }
+  .ba-slide:is(:hover, :focus-visible) > .btn-arrow {
+    margin-inline-end: 0;
+  }
+}
 /* Centred buttons (ButtonArrows measures each one and sets data-bs with --plh/--prh, the hover padding): on
    hover the padding shifts so the label and the icon that pops in sit centred together, at the same width. */
 /* While ButtonArrows measures, nothing animates (so it reads final padding, not a value mid-transition). */
-html[data-bm] :is(a, button),
-html[data-bm] :is(a, button) * {
+html[data-bm] :is(a, button):not(:hover, :focus-visible),
+html[data-bm] :is(a, button):not(:hover, :focus-visible) * {
   transition: none !important;
 }
 @layer base {
@@ -268,18 +285,40 @@ html[data-bm] :is(a, button) * {
   background-image: linear-gradient(135deg, #e6007e 0%, #8a1a52 55%, #22080f 100%);
 }
 
-/* NAZR buttons (NazrLabel in home/shared.tsx): the owl sits before the word NAZR. On hover the words slide apart
-   and the owl pops; nothing else moves. "Get the app" buttons with an owl image get the same pop and slide. */
+/* NAZR buttons (NazrLabel in home/shared.tsx), as in the Figma: "Shop", 6px, then the owl joined to NAZR like the
+   logo, Inter SemiBold 15px / 145%. On hover the words part and the owl pops; nothing else moves. Leading-owl
+   "Get the app" buttons (owl-lead) pop in through ButtonArrows instead. */
+.nazr-label,
+[data-btn] .nazr-label,
+[data-btn] .nazr-label span {
+  font-family: var(--font-inter);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.nazr-label {
+  gap: 6px;
+}
+.nl-after {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
 .owl-hover {
-  transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nl-after .owl-hover {
+  transform-origin: right center; /* it grows away from NAZR, so the two stay joined */
 }
 .nl-before,
 .nl-after {
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nl-before {
   display: inline-block;
-  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 :is(a, button):is(:hover, :focus-visible) .owl-hover {
-  scale: 1.25;
+  scale: 1.15;
 }
 :is(a, button):is(:hover, :focus-visible) .nl-before {
   translate: -4px 0;
@@ -287,31 +326,28 @@ html[data-bm] :is(a, button) * {
 :is(a, button):is(:hover, :focus-visible) .nl-after {
   translate: 4px 0;
 }
-/* Every other NAZR button (NazrLabel with pop): on desktop the owl waits hidden and the words sit together,
-   centred; on hover they slide apart and the owl pops in between, 6px from each word. The label keeps that room
-   on both sides, so the button never changes size. Phones cannot hover, so there the owl always shows. */
+/* Every NAZR button but the home hero's (NazrLabel pop): on desktop the owl waits hidden and the words sit a word
+   space apart, centred; on hover they part and the owl pops in, 6px after "Shop" and joined to NAZR. The label
+   keeps that room on both sides, so the button never changes size. Phones cannot hover: there the owl shows. */
 @media (min-width: 768px) {
   .nl-pop {
-    --ow: 26px; /* OwlIcon's desktop width */
-    --og: 6px; /* the gap beside the owl on hover */
+    --ow: 18px; /* the owl's width */
+    --og: 6px; /* the gap before the owl */
     --os: 0.28em; /* the word space at rest */
-    --nx: calc(var(--ow) / 2 + var(--og) - var(--os) / 2);
-    gap: 0;
+    --nx: calc((var(--ow) + var(--og) - var(--os)) / 2);
+    gap: var(--os);
     padding-inline: var(--nx);
   }
-  .nl-pop .nl-before {
-    margin-inline-end: calc(var(--os) / 2);
-  }
-  .nl-pop .nl-after {
-    margin-inline-start: calc(var(--os) / 2);
-  }
   .nl-pop .owl-hover {
-    margin-inline: calc(var(--ow) / -2);
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    margin-top: -6.415px; /* half its height, so it sits on the word's middle */
     opacity: 0;
-    scale: 0.4;
+    scale: 0.7;
     transition:
-      opacity 0.2s ease,
-      scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity 0.26s ease-out,
+      scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   :is(a, button):is(:hover, :focus-visible) .nl-pop .owl-hover {
     opacity: 1;
@@ -377,8 +413,9 @@ html[data-bm] :is(a, button) * {
   word-spacing: normal;
 }
 :is([data-btn], a[aria-label*="App Store"], a[aria-label*="Google Play"]) {
-  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
-  transition-duration: 300ms;
+  /* The padding too: centred buttons shift it on hover (data-bs), and it must glide, not jump. */
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale, padding-inline-start, padding-inline-end;
+  transition-duration: 350ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 :is([data-btn], a[aria-label*="App Store"], a[aria-label*="Google Play"]):is(:hover, :focus-visible) {

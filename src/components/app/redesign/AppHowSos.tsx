@@ -164,7 +164,7 @@ export function AppHowSos() {
           ONE TAP. TWO SIDES.
         </h2>
         <p
-          className={`${INTER} m-0 text-[16px] leading-[1.45] text-[#111111]/80 md:leading-[28px] md:text-[#3A3A3A]`}
+          className={`${INTER} m-0 text-[16px] leading-[22px] text-[#111111]/80 md:text-[#3A3A3A]`}
         >
           <span className="md:hidden">What you see, and what your people see, in seconds.</span>
           <span className="hidden md:inline">What happens on your phone, and what your people see on theirs, the moment you need help.</span>
@@ -236,7 +236,7 @@ export function AppHowSos() {
                         {step.title}
                       </button>
                     </h3>
-                    <span className={`${INTER} text-[16px] leading-[1.45] text-[#111111]/80 md:leading-[25px] md:text-[#3A3A3A]`}>
+                    <span className={`${INTER} text-[16px] leading-[22px] text-[#111111]/80 md:text-[#3A3A3A]`}>
                       <span className="md:hidden">{step.short}</span>
                       <span className="hidden md:inline">{step.text}</span>
                     </span>

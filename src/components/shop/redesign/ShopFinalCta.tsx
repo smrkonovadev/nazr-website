@@ -31,7 +31,7 @@ export function ShopFinalCta() {
 
       <span aria-hidden="true" className="hidden md:block absolute left-[558px] top-[28px] w-px h-[120px] bg-white/45" />
 
-      <p className={`${INTER} m-0 w-[226px] text-[16px] leading-[1.45] md:w-auto md:absolute md:left-[608px] md:top-[31px] md:leading-[26px] md:whitespace-nowrap`}>
+      <p className={`${INTER} m-0 w-[226px] text-[16px] leading-[22px] md:w-auto md:absolute md:left-[608px] md:top-[31px] md:leading-[22px] md:whitespace-nowrap`}>
         Explore the NAZR collection and <br className="hidden md:block" />
         find the right safety tool for you.
       </p>

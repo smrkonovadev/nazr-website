@@ -158,15 +158,18 @@ function tagArrows() {
   }
 }
 
+/** Whether the element is (inside) a button under the pointer or keyboard focus. */
+const busy = (el: Element) => !!el.closest("a, button")?.matches(":hover, :focus-visible");
+
 /** A NAZR button whose owl waits hidden (NazrLabel pop, desktop): even out its padding so the words sit dead
  *  centre at rest, and so (as they slide apart evenly) with the owl on hover. The width stays the same. */
 function centreNazrLabels(wide: boolean) {
-  for (const el of document.querySelectorAll<HTMLElement>("[data-np]")) el.removeAttribute("data-np");
+  for (const el of document.querySelectorAll<HTMLElement>("[data-np]")) if (!busy(el)) el.removeAttribute("data-np");
   if (!wide) return;
   for (const pop of document.querySelectorAll<HTMLElement>(".nl-pop")) {
     const button = pop.closest<HTMLElement>("a, button");
     const W = button?.offsetWidth;
-    if (!button || !W) continue;
+    if (!button || !W || busy(button)) continue;
     const br = button.getBoundingClientRect();
     const z = br.width / W;
     const parts = [...pop.querySelectorAll(".nl-before, .nl-after")].map((e) => e.getBoundingClientRect());
@@ -187,14 +190,16 @@ function centreNazrLabels(wide: boolean) {
 
 function measureArrows() {
   // Start from the page as written, so a resize re-measures the real padding.
-  for (const el of document.querySelectorAll<HTMLElement>("[data-bp]")) el.removeAttribute("data-bp");
-  for (const el of document.querySelectorAll<HTMLElement | SVGElement>("[data-ba]")) el.style.setProperty("--ba", "0px");
-  for (const el of document.querySelectorAll<HTMLElement>("[data-bs]")) el.removeAttribute("data-bs");
+  // (A button under the pointer is left exactly as it is, so its hover animation never jumps.)
+  for (const el of document.querySelectorAll<HTMLElement>("[data-bp]")) if (!busy(el)) el.removeAttribute("data-bp");
+  for (const el of document.querySelectorAll<HTMLElement | SVGElement>("[data-ba]")) if (!busy(el)) el.style.setProperty("--ba", "0px");
+  for (const el of document.querySelectorAll<HTMLElement>("[data-bs]")) if (!busy(el)) el.removeAttribute("data-bs");
   // A desktop-only owl icon shows again if the window narrows to the phone layout (on desktop it stays tagged,
   // so a re-measure never flashes it).
   const wide = window.matchMedia("(min-width: 768px)").matches;
   if (!wide) for (const el of document.querySelectorAll<HTMLElement>(".owl-lead[data-ba]")) el.removeAttribute("data-ba");
   for (const button of document.querySelectorAll<HTMLElement>("a, button")) {
+    if (busy(button)) continue;
     const cs = getComputedStyle(button);
     if (!cs.display.includes("flex") || cs.flexDirection.startsWith("column")) continue;
     if (parseFloat(cs.fontSize) < 14) continue;

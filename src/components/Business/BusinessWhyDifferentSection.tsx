@@ -174,14 +174,14 @@ export function BusinessWhyDifferentSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
           >
             India&apos;s first integrated women&apos;s safety ecosystem.
           </p>
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           NAZR is India&apos;s first integrated women&apos;s safety ecosystem, built
           around the people who use it and the organisations that look after them.
@@ -223,11 +223,11 @@ export function BusinessWhyDifferentSection() {
             <span className="hidden md:inline">Expert-led, not off-the-shelf</span>
           </h3>
 
-          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] text-[#FFFFFFB8]`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] text-[#FFFFFFB8]`}>
             Psychologists, legal experts and self-defence coaches shape every programme.
           </p>
 
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] text-[#BDBDBD]`}>
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] text-[#BDBDBD]`}>
             Psychologists, legal experts and self-defence coaches shape every
             programme, from what a workshop teaches to how an alert is worded.
           </p>
@@ -333,10 +333,10 @@ export function BusinessWhyDifferentSection() {
             <span className="md:hidden">CERTIFIED · TESTED · COMPLIANT</span>
             <span className="hidden md:inline">PRIVACY, BUILT IN.</span>
           </h3>
-          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.5] text-[#FFFFFFB8]`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.5] text-[#FFFFFFB8]`}>
             Privacy, built in. Safety should never cost privacy.
           </p>
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] text-[#BDBDBD]`}>
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] text-[#BDBDBD]`}>
             Safety should never cost privacy.
           </p>
         </div>

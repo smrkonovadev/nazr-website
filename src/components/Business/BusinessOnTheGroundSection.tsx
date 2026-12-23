@@ -90,14 +90,14 @@ export function BusinessOnTheGroundSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-center text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-center text-[#FFFFFFB8]`}
           >
             We go where people are: campuses, gyms and live events.
           </p>
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
         >
           Products and tech are only part of the picture. Real change happens when
           people understand the risks around them and feel confident looking out for
@@ -138,13 +138,13 @@ export function BusinessOnTheGroundSection() {
               </h3>
 
               <p
-                className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.5] text-[#FFFFFFB8]`}
+                className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.5] text-[#FFFFFFB8]`}
               >
                 {card.mobileDescription}
               </p>
 
               <p
-                className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] text-[#BDBDBD]`}
+                className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] text-[#BDBDBD]`}
               >
                 {card.description}
               </p>

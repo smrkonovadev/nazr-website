@@ -57,7 +57,7 @@ export function BusinessHero() {
 
           {/* Mobile Copy */}
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-center text-[16px] leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
+            className={`${INTER} md:hidden m-0 font-normal text-center text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
           >
             Safety tools, your own app, a live partner dashboard and on-ground
             workshops. One plan, built around your people and budget.
@@ -65,7 +65,7 @@ export function BusinessHero() {
 
           {/* Desktop Copy */}
           <p
-            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#BDBDBD]`}
           >
             From everyday safety tools and drink seals to your own safety app, a live
             partner dashboard and on-ground workshops, NAZR builds a safety plan that
@@ -73,7 +73,7 @@ export function BusinessHero() {
           </p>
 
           <p
-            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] tracking-[0] text-white`}
+            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-white`}
           >
             Start with one, or bring in the whole ecosystem.
           </p>

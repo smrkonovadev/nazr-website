@@ -53,7 +53,7 @@ export function HelpTrackOrder() {
         </div>
       </div>
 
-      <p className="m-0 mt-6 text-center text-[16px] leading-[1.5] text-white/72 md:hidden">
+      <p className="m-0 mt-6 text-center text-[16px] leading-[22px] md:leading-[1.5] text-white/72 md:hidden">
         Enter your order details to check the latest delivery status.
       </p>
 

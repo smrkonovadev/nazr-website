@@ -164,7 +164,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
           <p className={`${INTER} m-0 text-[16px] font-bold leading-none tracking-normal text-white/72 uppercase`}>Your ticket ID</p>
           <p className={`${ANTON} m-0 text-[48px] leading-none md:text-[64px]`}>{request.ticket}</p>
         </div>
-        <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-white/72`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[22px] md:leading-[1.5] text-white/72`}>
           We&apos;ll reply within 24 hours{contactNote}. Keep this ticket ID to check on your request.
         </p>
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -193,7 +193,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
               {STAGES[0]}
             </span>
           </div>
-          <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-[#111111]/64`}>
+          <p className={`${INTER} m-0 text-[16px] leading-[22px] md:leading-[1.5] text-[#111111]/64`}>
             Raised {dateTime(request.raisedAt)} · {platformLabel(request.platform)} · {request.outcome} requested
           </p>
         </div>
@@ -218,7 +218,7 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
                     <span className={`text-[16px] leading-[1.5] ${done ? "font-semibold text-[#111111]" : "text-[#111111]/64"}`}>{stage}</span>
                     {meta && <span className="text-[12px] leading-[1.5] text-[#111111]/48">{meta}</span>}
                   </p>
-                  {text && <p className="m-0 text-[16px] leading-[1.5] text-[#111111]/64">{text}</p>}
+                  {text && <p className="m-0 text-[16px] leading-[22px] md:leading-[1.5] text-[#111111]/64">{text}</p>}
                 </div>
               </li>
             );

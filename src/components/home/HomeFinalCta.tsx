@@ -31,7 +31,7 @@ export function HomeFinalCta() {
       <span aria-hidden="true" className="hidden md:block absolute left-[784.1px] top-[70px] w-px h-[210px] bg-[rgba(17,17,17,0.3)]" />
 
       <p
-        className={`${INTER} m-0 text-[16px] leading-[23.8px] text-[#111111] md:absolute md:left-[844.7px] md:top-[92px] md:leading-[32px] md:whitespace-nowrap`}
+        className={`${INTER} m-0 text-[16px] leading-[22px] text-[#111111] md:absolute md:left-[844.7px] md:top-[92px] md:leading-[22px] md:whitespace-nowrap`}
       >
         For your commute, your nights out,
         <br className="hidden md:block" /> and every move in between.

@@ -161,7 +161,7 @@ export function BusinessDashboardSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] tracking-[0] text-[#111111A3] text-center`}
+            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3] text-center`}
           >
             Swap scattered calls, WhatsApp groups and spreadsheets for one system built
             around your team.
@@ -175,7 +175,7 @@ export function BusinessDashboardSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           Safety is usually run through scattered calls, WhatsApp groups and spreadsheets,
           and things slip through the gaps. The NAZR dashboard brings it all into one
@@ -281,7 +281,7 @@ export function BusinessDashboardSection() {
               {metric.label}
             </h3>
             <p
-              className={`${INTER} m-0 font-normal text-[16px] leading-[1.5] tracking-[0] text-[#111111A3]`}
+              className={`${INTER} m-0 font-normal text-[16px] leading-[22px] md:leading-[1.5] tracking-[0] text-[#111111A3]`}
             >
               {metric.description}
             </p>
@@ -350,7 +350,7 @@ export function BusinessDashboardSection() {
                   </h3>
                 </div>
                 <p
-                  className={`${INTER} m-0 font-normal text-[16px] leading-[1.5] tracking-[0] text-[#111111A3]`}
+                  className={`${INTER} m-0 font-normal text-[16px] leading-[22px] md:leading-[1.5] tracking-[0] text-[#111111A3]`}
                 >
                   {cap.mobileDescription}
                 </p>
@@ -432,11 +432,11 @@ export function BusinessDashboardSection() {
             <span className="md:hidden">YOU ARE NOT ALONE IN THIS</span>
             <span className="hidden md:inline">PLUG AND PLAY, MADE TO FIT.</span>
           </h3>
-          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[1.55] text-[#FFFFFFB8] text-center`}>
+          <p className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] text-[#FFFFFFB8] text-center`}>
             Plug and play, made to fit. You choose the modules, the rules and who sees
             what.
           </p>
-          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] text-[#BDBDBD]`}>
+          <p className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] text-[#BDBDBD]`}>
             Every partner gets a setup shaped around their own needs. You choose the modules,
             the rules and who sees what.
           </p>
@@ -514,7 +514,7 @@ export function BusinessDashboardSection() {
           See it built around your organisation in a 20-minute demo.
         </p>
         <p
-          className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] tracking-[0] text-[#111111] opacity-100 md:w-[760px] md:min-h-[50px]`}
+          className={`${INTER} hidden md:block m-0 font-semibold text-[18px] leading-[1.4] md:leading-[22px] tracking-[0] text-[#111111] opacity-100 md:w-[760px] md:min-h-[50px]`}
         >
           See it built around your organisation. Book a 20-minute demo and we&apos;ll
           walk you through it with your use case.

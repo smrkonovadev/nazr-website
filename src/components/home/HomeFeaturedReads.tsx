@@ -136,7 +136,7 @@ export function HomeFeaturedReads() {
       </h2>
       <Link
         href="/resources"
-        className={`${INTER} order-last self-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-auto md:right-[52px] md:top-[107px] md:text-[18px]`}
+        className={`${INTER} order-last self-stretch w-full justify-center md:self-start md:w-auto md:justify-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-auto md:right-[80px] md:top-[107px] md:text-[18px] md:origin-right ba-slide [--slide:28px]`}
       >
         <span>View all articles</span>
         <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px]" />
@@ -151,7 +151,7 @@ export function HomeFeaturedReads() {
         <article className="flex flex-col rounded-[12px] border border-[#C8C8C8] bg-white p-4 md:p-[24px] transition-colors hover:border-[#999999]">
           <Link
             href={FEATURE.href}
-            className="block relative w-full h-[171.6px] rounded-[8px] bg-[#E9E5E3] overflow-hidden md:h-[296px]"
+            className="block relative w-full aspect-[361/173.082] rounded-[8px] bg-[#E9E5E3] overflow-hidden md:aspect-auto md:h-[296px]"
           >
             <Image unoptimized src="/images/home-mobile/blog-on-the-move.svg" alt="" fill className="md:hidden object-cover" />
             <span className="hidden md:contents">
@@ -186,7 +186,7 @@ export function HomeFeaturedReads() {
                 {FEATURE.title}
               </Link>
             </h3>
-            <p className={`${INTER} m-0 mt-[8px] text-[15px] leading-[22px] md:text-[17px] md:leading-[24px] text-[#555555]`}>
+            <p className={`${INTER} m-0 mt-[8px] text-[15px] leading-[22px] md:text-[17px] md:leading-[22px] text-[#555555]`}>
               {FEATURE.excerpt}
             </p>
             <div className="mt-auto pt-[16px] flex items-center">

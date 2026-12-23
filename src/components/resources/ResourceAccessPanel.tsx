@@ -80,7 +80,7 @@ export function ResourceAccessPanel({
           </p>
           <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-[22px]">
             {ORG_RESOURCES.map((r) => (
-              <li key={r} className={`${INTER} flex items-center gap-3 text-[14px] leading-[1.3] text-[#111111] md:text-[16px] md:leading-[1.6]`}>
+              <li key={r} className={`${INTER} flex items-center gap-3 text-[14px] leading-[1.3] text-[#111111] md:text-[16px] md:leading-[22px]`}>
                 <Check aria-hidden="true" size={18} strokeWidth={2} className="shrink-0 text-[#E6007E]" />
                 {r}
               </li>
