@@ -71,7 +71,12 @@ function tagButtons() {
       if (parent && !parent.closest(".sr-only") && parent.getClientRects().length) label += n.textContent ?? "";
     }
     label = label.trim();
+    // Opt-out: anything inside [data-no-btn] keeps its own type. data-no-btn="mobile" opts out below 768px only,
+    // so a row of tabs whose hover background makes it look button-like does not swap type under the finger.
+    const optOut = el.closest("[data-no-btn]");
+    const optedOut = !!optOut && (optOut.getAttribute("data-no-btn") !== "mobile" || window.innerWidth < 768);
     const ok =
+      !optedOut &&
       !el.closest('header, nav[aria-label="Primary"]') &&
       !el.hasAttribute("aria-expanded") &&
       el.offsetHeight >= 28 &&

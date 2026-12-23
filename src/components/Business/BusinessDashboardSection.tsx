@@ -175,7 +175,7 @@ export function BusinessDashboardSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           Safety is usually run through scattered calls, WhatsApp groups and spreadsheets,
           and things slip through the gaps. The NAZR dashboard brings it all into one
@@ -219,8 +219,8 @@ export function BusinessDashboardSection() {
 
       {/* ---------- Row 3: Admin View & Team View Preview Cards (Desktop only) ---------- */}
       <div className="hidden md:grid md:grid-cols-2 gap-6 opacity-100 md:w-[1200px] md:items-start md:gap-[24px]">
-        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] md:py-0 flex items-center gap-[20px] opacity-100 md:w-[588px]">
-          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#F5F5F5] border border-black/10">
+        <div className="group bg-[#F5F5F5] border border-[#BDBDBD] hover:border-[#E6007E] rounded-[16px] overflow-hidden p-[16px] flex items-center gap-[14px] opacity-100 transition-[border-color,box-shadow] duration-300 hover:shadow-[0_0_0_1px_rgba(230,0,126,0.55),0_0_8px_rgba(230,0,126,0.5),0_0_20px_rgba(230,0,126,0.3)] md:w-[588px]">
+          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0">
             <Image
               src="/images/Business/Image Placeholder(2).png"
               alt="Admin view live route tracking"
@@ -231,7 +231,7 @@ export function BusinessDashboardSection() {
           </div>
           <div className="flex flex-col gap-1.5 min-w-0">
             <h3
-              className={`${INTER} m-0 font-semibold text-[18px] leading-[1.4] tracking-[0] text-[#111111]`}
+              className={`${INTER} m-0 font-semibold text-[18px] leading-[1.4] tracking-[0] text-[#111111] whitespace-nowrap`}
             >
               Admin view
             </h3>
@@ -243,8 +243,8 @@ export function BusinessDashboardSection() {
           </div>
         </div>
 
-        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] md:py-0 flex items-center gap-[20px] opacity-100 md:w-[588px]">
-          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
+        <div className="group bg-[#F5F5F5] border border-[#BDBDBD] hover:border-[#E6007E] rounded-[16px] overflow-hidden p-[16px] flex items-center gap-[14px] opacity-100 transition-[border-color,box-shadow] duration-300 hover:shadow-[0_0_0_1px_rgba(230,0,126,0.55),0_0_8px_rgba(230,0,126,0.5),0_0_20px_rgba(230,0,126,0.3)] md:w-[588px]">
+          <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0">
             <Image
               src="/images/Business/Image Placeholder (1).png"
               alt="Team view response coordination"
@@ -255,7 +255,7 @@ export function BusinessDashboardSection() {
           </div>
           <div className="flex flex-col gap-1.5 min-w-0">
             <h3
-              className={`${INTER} m-0 font-semibold text-[18px] leading-[1.4] tracking-[0] text-[#111111]`}
+              className={`${INTER} m-0 font-semibold text-[18px] leading-[1.4] tracking-[0] text-[#111111] whitespace-nowrap`}
             >
               Team view
             </h3>

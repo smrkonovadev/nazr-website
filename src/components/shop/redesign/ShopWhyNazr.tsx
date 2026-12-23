@@ -42,53 +42,56 @@ type Point = { title: string; text: string; icon: ReactNode; iconBox: string; to
 
 // Icon boxes are the Figma vectors grown by half their 1.7px stroke.
 const POINTS: Point[] = [
-  { title: "Everyday carry", text: "Compact, easy and discreet.", icon: <BagIcon />, iconBox: "md:left-[997.45px] md:top-[41.15px]", top: "md:top-[33px]" },
-  { title: "Thoughtful product design", text: "Built for real situations.", icon: <LayersIcon />, iconBox: "md:left-[997.45px] md:top-[123.15px]", top: "md:top-[111px]" },
-  { title: "Physical tools + technology", text: "Work together for your safety.", icon: <PhoneIcon />, iconBox: "md:left-[1000.45px] md:top-[198.15px]", top: "md:top-[189px]" },
+  { title: "Everyday carry", text: "Compact, easy and discreet.", icon: <BagIcon />, iconBox: "left-[997.45px] top-[41.15px]", top: "top-[33px]" },
+  { title: "Thoughtful product design", text: "Built for real situations.", icon: <LayersIcon />, iconBox: "left-[997.45px] top-[123.15px]", top: "top-[111px]" },
+  { title: "Physical tools + technology", text: "Work together for your safety.", icon: <PhoneIcon />, iconBox: "left-[1000.45px] top-[198.15px]", top: "top-[189px]" },
 ];
 
 export function ShopWhyNazr() {
   return (
-    <section className="relative w-full bg-[#111111] text-white pb-12 md:p-0 md:h-[265px]">
-      <div className="group relative w-full h-[220px] md:absolute md:left-0 md:top-0 md:w-[533px] md:h-[265px] overflow-hidden">
-        <span aria-hidden="true" className="hidden md:block absolute left-0 top-0 w-[519.64px] h-[264px] bg-[linear-gradient(153deg,rgba(236,0,140,0.75),rgba(236,0,140,0.25))]" />
-        <div className="absolute inset-0 md:inset-auto md:left-0 md:top-[1px] md:w-[533px] md:h-[264px]">
-          <Image
-            src="/images/shop-new/why-nazr.jpg"
-            alt="Woman in sunglasses against a pink background"
-            fill
-            sizes="(max-width: 767px) 100vw, 533px"
-            className="object-cover object-[50%_30%] transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-          />
+    <section className="relative w-full bg-[#111111] text-white overflow-hidden md:h-[265px]">
+      {/* One layout at both sizes, as the Figma mobile frame "Why_NAZR_393px" asks: the 1440 x 265 band is drawn
+          as it is on desktop and, below 768px, zoomed down to the 390px phone canvas (390 / 1440). Desktop is
+          inside the page's 1440 canvas already, so there it stays at zoom 1. */}
+      <div className="relative w-full h-[265px] max-md:w-[1440px] max-md:[zoom:calc(390/1440)]">
+        <div className="group absolute left-0 top-0 w-[533px] h-[265px] overflow-hidden">
+          <span aria-hidden="true" className="block absolute left-0 top-0 w-[519.64px] h-[264px] bg-[linear-gradient(153deg,rgba(236,0,140,0.75),rgba(236,0,140,0.25))]" />
+          <div className="absolute left-0 top-[1px] w-[533px] h-[264px]">
+            <Image
+              src="/images/shop-new/why-nazr.jpg"
+              alt="Woman in sunglasses against a pink background"
+              fill
+              sizes="(max-width: 767px) 150px, 533px"
+              className="object-cover object-[50%_30%] transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+            />
+          </div>
         </div>
-      </div>
 
-      <h2 className={`${ANTON} m-0 mt-8 px-5 uppercase text-[64px] leading-[80px] md:mt-0 md:p-0 md:absolute md:left-[539.63px] md:top-[80px] md:text-[88px] md:leading-[132px] md:whitespace-nowrap`}>
-        Why NAZR?
-      </h2>
+        <h2 className={`${ANTON} m-0 p-0 uppercase absolute left-[539.63px] top-[80px] text-[88px] leading-[132px] whitespace-nowrap`}>
+          Why NAZR?
+        </h2>
 
-      <ul className={`${INTER} list-none m-0 mt-4 px-5 md:mt-0 md:p-0`}>
-        {POINTS.map((point, i) => (
-          <li key={point.title} className="relative flex items-start gap-4 py-4 border-t border-white/[0.18] first:border-t-0 md:static md:block md:p-0 md:border-0">
-            <span className={`shrink-0 mt-[2px] md:mt-0 md:absolute ${point.iconBox}`}>{point.icon}</span>
-            <div className="md:contents">
-              <h3 className={`block text-[18px] leading-[23px] font-bold md:absolute md:left-[1047.27px] md:text-[19px] md:whitespace-nowrap ${point.top}`}>
+        <ul className={`${INTER} list-none m-0 p-0`}>
+          {POINTS.map((point, i) => (
+            <li key={point.title} className="static block p-0 border-0">
+              <span className={`absolute ${point.iconBox}`}>{point.icon}</span>
+              <h3 className={`block absolute left-[1047.27px] text-[19px] leading-[23px] font-bold whitespace-nowrap ${point.top}`}>
                 {point.title}
               </h3>
               <span
-                className={`block mt-1 text-[15px] leading-[18px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[1047.27px] md:whitespace-nowrap ${
-                  ["md:top-[60px]", "md:top-[138px]", "md:top-[216px]"][i]
+                className={`block absolute left-[1047.27px] text-[15px] leading-[18px] text-[#BDBDBD] whitespace-nowrap ${
+                  ["top-[60px]", "top-[138px]", "top-[216px]"][i]
                 }`}
               >
                 {point.text}
               </span>
-            </div>
-            {i > 0 && (
-              <span aria-hidden="true" className={`hidden md:block absolute left-[959.33px] w-[405.72px] h-px bg-white/[0.18] ${i === 1 ? "top-[96px]" : "top-[174px]"}`} />
-            )}
-          </li>
-        ))}
-      </ul>
+              {i > 0 && (
+                <span aria-hidden="true" className={`block absolute left-[959.33px] w-[405.72px] h-px bg-white/[0.18] ${i === 1 ? "top-[96px]" : "top-[174px]"}`} />
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

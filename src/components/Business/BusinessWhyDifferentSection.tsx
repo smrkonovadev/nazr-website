@@ -181,7 +181,7 @@ export function BusinessWhyDifferentSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           NAZR is India&apos;s first integrated women&apos;s safety ecosystem, built
           around the people who use it and the organisations that look after them.

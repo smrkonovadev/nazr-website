@@ -428,7 +428,7 @@ export function BusinessSafetyPartnerSection() {
         </div>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#BDBDBD] md:w-[460px] md:shrink-0`}
         >
           Where other providers stop at the end user, NAZR goes further. One team to
           plan it, run it and prove it works, replacing scattered vendors with a single
@@ -452,7 +452,7 @@ export function BusinessSafetyPartnerSection() {
             <br />
             USER.
           </h3>
-          <p className={`${INTER} m-0 font-normal text-[14px] md:leading-[22px] md:text-[16px] leading-[1.6] text-[#BDBDBD]`}>
+          <p className={`${INTER} m-0 font-normal text-[14px] md:text-[16px] leading-[22px] text-[#BDBDBD]`}>
             Safety only holds when everyone who shapes it is part of it. NAZR brings
             in each stakeholder, so your approach works from every side.
           </p>

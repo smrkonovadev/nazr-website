@@ -137,7 +137,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   frame: { dx: -8, s: 1448 / 1440 },
   titleNudge: -0.5,
   imageBox: { x: 118, y: -4.4, w: 416, h: 633 },
-  mobile: { padding: "pt-8 pb-7", title: "text-[42px]", body: "text-[12px]", imageBox: "top-[34px] w-[146px] h-[240px]" },
+  mobile: { padding: "pt-8 pb-7", title: "text-[42px]", body: "text-[12px]", imageBox: "top-[6.5%] w-[53%] h-[87%]" },
 };
 
 const SIP_CHECK_DETAIL: ProductDetailConfig = {
@@ -299,19 +299,13 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       id={product.id}
       aria-labelledby={headingId}
       style={vars}
-      className={`relative w-full bg-[#F5F5F5] text-[#111111] overflow-hidden px-4 md:p-0 md:h-[820px] ${mobile.padding}`}
+      className={`relative w-full bg-[#FAF7F5] text-[#111111] overflow-hidden px-4 md:bg-[#F5F5F5] md:p-0 md:h-[820px] ${mobile.padding}`}
     >
       <div className="md:absolute md:top-0 md:left-(--dx) md:w-[calc(1440px*var(--s))] md:h-[820px]">
         {/* ---------- Image card ---------- */}
         <div
           className={`group/img relative w-full aspect-square rounded-[12px] overflow-hidden md:aspect-auto md:absolute md:left-[calc(48px*var(--s))] md:top-[48px] md:w-[calc(650px*var(--s))] md:h-[724px] md:rounded-[24px] ${config.cardClass}`}
         >
-          <span
-            aria-hidden="true"
-            className={`${INTER} absolute left-4 top-4 z-10 text-[11px] leading-[13px] font-bold tracking-[0.04em] text-white whitespace-nowrap md:hidden`}
-          >
-            {config.eyebrow.slice(0, 2)} / THE NAZR COLLECTION
-          </span>
           {view.kind === "photo" && (
             <>
               {imageStack("(max-width: 767px) 360px, 654px", "object-cover")}
@@ -352,6 +346,9 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div
             role="tablist"
             aria-label={`${product.name} images`}
+            // On mobile these tabs keep their own 14px bold type: the site-wide button rule would otherwise
+            // retag an inactive tab as soon as its hover background appeared, changing size and weight mid-hover.
+            data-no-btn="mobile"
             style={
               {
                 "--tabs": config.views.length,
@@ -410,10 +407,12 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           </div>
 
           <div className="flex flex-col gap-1 md:contents">
-            <p className={`${INTER} m-0 text-[16px] leading-[22px] font-bold md:absolute md:left-0 md:top-[209px] md:whitespace-nowrap`}>
+            {/* 22px leading, 3px lower than the 28px line it replaces, so the text sits where it did. */}
+            <p className={`${INTER} m-0 text-[16px] leading-[22px] font-bold md:absolute md:left-0 md:top-[212px] md:text-[18px] md:whitespace-nowrap`}>
+
               {config.tagline}
             </p>
-            <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[248px] md:text-[18px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
+            <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[248px] md:text-[16px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
               {config.body}
             </p>
           </div>
@@ -450,8 +449,14 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                       aria-label={c.label}
                       aria-pressed={selected}
                       onClick={() => setColourId(c.id)}
-                      className={`${INTER} relative flex items-center gap-2 h-[40px] px-[14px] rounded-[4px] bg-white text-left transition-colors md:block md:px-0 md:w-[calc(112px*var(--s))] md:h-[44px] md:border ${
-                        selected ? "border-[1.5px] border-[#111111]" : "border border-[#E0E0E0] md:border-[#D0D0D0] hover:border-[#888888]"
+                      // Selected swatch picks up the brand pink edge plus a soft outward glow, as on the spec's dark cards.
+                      style={
+                        selected
+                          ? { boxShadow: "0 0 0 1px rgba(230,0,126,0.55), 0 0 6px rgba(230,0,126,0.55), 0 0 16px rgba(230,0,126,0.35)" }
+                          : undefined
+                      }
+                      className={`${INTER} relative flex items-center gap-2 h-[40px] px-[14px] rounded-[4px] bg-white text-left transition-[color,background-color,border-color,box-shadow] duration-200 md:block md:px-0 md:w-[calc(112px*var(--s))] md:h-[44px] md:border ${
+                        selected ? "border-[1.5px] border-[#E6007E]" : "border border-[#E0E0E0] md:border-[#D0D0D0] hover:border-[#888888]"
                       }`}
                     >
                       <span

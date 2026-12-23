@@ -279,7 +279,7 @@ function OfferCard({
 
         {/* Desktop Copy & Full Includes */}
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] tracking-[0] text-[#5C5C5C]`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#5C5C5C]`}
         >
           {card.description}
         </p>
@@ -350,7 +350,7 @@ export function BusinessOffersSection() {
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
+          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#5C5C5C] md:w-[460px] md:shrink-0`}
         >
           Every NAZR partnership is made to order. Pick the pieces that fit, combine a
           few, or plug in the whole ecosystem. We shape each plan around your people,
@@ -415,7 +415,7 @@ export function BusinessOffersSection() {
           </ul>
 
           <p
-            className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.55] md:leading-[22px] tracking-[0] text-[#BDBDBD]`}
+            className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#BDBDBD]`}
           >
             {FEATURED_CARD.description}
           </p>
