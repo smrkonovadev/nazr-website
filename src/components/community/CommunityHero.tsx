@@ -4,7 +4,7 @@ import { MARQUEE_WORDS, SECTION } from "./communityData";
 
 // Figma "01 Hero" mobile (426:15010): photo first, then eyebrow, heading, copy and full-width buttons.
 // Desktop "01 Hero (giant type)" (Nazr 2:4674), 1440 x 634: 80px top / 64px bottom padding, the eyebrow,
-// 40px, then a row (64px gap, bottom-aligned) of the copy column and the 528 x 380 photo, which the
+// 40px, then a row (64px gap, bottom-aligned) of thed the 528 x 380 photo, which the
 // 1200px row clips at the right margin. On mobile the row is display: contents so its children can be
 // reordered around the eyebrow. Mobile (Nazr 2:4310): 24px top / 56px bottom padding, everything centred.
 export function CommunityHero() {
