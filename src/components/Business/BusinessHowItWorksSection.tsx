@@ -191,14 +191,16 @@ export function BusinessHowItWorksSection() {
       </div>
 
       {/* ---------- 3 Engagement Tier Cards (986:46098 / 986:45361) ---------- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[24px] w-full md:w-[1200px]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[24px] w-full md:w-[1200px] group/tiers">
         {TIERS.map((tier) => (
+          // The recommended tier is dark by default; hovering another tier (desktop) moves the dark look there.
           <article
             key={tier.title}
-            className={`rounded-[14px] md:rounded-[20px] p-[20px] md:pt-[32px] md:px-[32px] md:pb-[36px] flex flex-col items-center text-center md:items-start md:text-left gap-[8px] md:gap-[14px] ${
+            data-tier={tier.featured ? undefined : ""}
+            className={`group/tier rounded-[14px] md:rounded-[20px] p-[20px] md:pt-[32px] md:px-[32px] md:pb-[36px] flex flex-col items-center text-center md:items-start md:text-left gap-[8px] md:gap-[14px] transition-colors duration-300 ${
               tier.featured
-                ? "min-h-[160px] md:min-h-0 bg-[#111111] text-white border-2 border-[#E6007E] md:border-0"
-                : "min-h-[120px] md:min-h-0 bg-[#F5F5F5] text-[#111111]"
+                ? "min-h-[160px] md:min-h-0 bg-[#111111] text-white border-2 border-[#E6007E] md:border-0 md:group-has-[[data-tier]:hover]/tiers:bg-[#F5F5F5] md:group-has-[[data-tier]:hover]/tiers:text-[#111111]"
+                : "min-h-[120px] md:min-h-0 bg-[#F5F5F5] text-[#111111] md:hover:bg-[#111111] md:hover:text-white"
             }`}
           >
             {"badge" in tier && tier.badge && (
@@ -210,8 +212,10 @@ export function BusinessHowItWorksSection() {
             )}
 
             <h3
-              className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] md:text-[32px] md:leading-none tracking-[0] uppercase ${
-                tier.featured ? "text-white" : "text-[#111111]"
+              className={`${ANTON} m-0 font-normal text-[24px] leading-[1.1] md:text-[32px] md:leading-none tracking-[0] uppercase transition-colors duration-300 ${
+                tier.featured
+                  ? "text-white md:group-has-[[data-tier]:hover]/tiers:text-[#111111]"
+                  : "text-[#111111] md:group-hover/tier:text-white"
               }`}
             >
               <span className="md:hidden">{tier.mobileTitle}</span>
@@ -226,10 +230,10 @@ export function BusinessHowItWorksSection() {
             </p>
 
             <p
-              className={`${INTER} m-0 font-normal text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] ${
+              className={`${INTER} m-0 font-normal text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] transition-colors duration-300 ${
                 tier.featured
-                  ? "text-[#FFFFFFB8] md:text-[#BDBDBD]"
-                  : "text-[#111111A3] md:text-[#5C5C5C]"
+                  ? "text-[#FFFFFFB8] md:text-[#BDBDBD] md:group-has-[[data-tier]:hover]/tiers:text-[#5C5C5C]"
+                  : "text-[#111111A3] md:text-[#5C5C5C] md:group-hover/tier:text-[#BDBDBD]"
               }`}
             >
               <span className="md:hidden">{tier.mobileDescription}</span>

@@ -28,7 +28,7 @@ const MOBILE_STATES: { title: string; text: string; icon: LucideIcon; color: str
 ];
 
 const FIELD =
-  "h-12 w-full min-w-0 rounded-[12px] bg-[#F5F5F5] px-5 text-[16px] leading-[1.6] text-[#111111] outline-none placeholder:text-[14px] placeholder:text-[#111111]/48 focus:ring-2 focus:ring-[#E6007E]/40 md:h-[52px] md:flex-1 md:rounded-full md:placeholder:text-[16px] md:placeholder:text-[#8A8A8A]";
+  "h-12 w-full min-w-0 rounded-[4px] bg-[#F5F5F5] px-5 text-[16px] leading-[1.6] text-[#111111] outline-none placeholder:text-[14px] placeholder:text-[#111111]/48 focus:ring-2 focus:ring-[#E6007E]/40 md:h-[52px] md:flex-1 md:placeholder:text-[16px] md:placeholder:text-[#8A8A8A]";
 
 export function HelpTrackOrder() {
   const [orderId, setOrderId] = useState("");
@@ -58,7 +58,7 @@ export function HelpTrackOrder() {
       </p>
 
       <form
-        className="mt-6 flex flex-col gap-3 md:mt-[26.1px] md:flex-row md:items-center md:rounded-full md:border md:border-[#E2E2E2] md:bg-white md:p-3"
+        className="mt-6 flex flex-col gap-3 md:mt-[26.1px] md:flex-row md:items-center md:rounded-[8px] md:border md:border-[#E2E2E2] md:bg-white md:p-3"
         onSubmit={(e) => {
           e.preventDefault();
           const text = `Hi NAZR, please share the status of my order.\nOrder ID: ${orderId.trim()}\nPhone or email: ${contact.trim()}`;

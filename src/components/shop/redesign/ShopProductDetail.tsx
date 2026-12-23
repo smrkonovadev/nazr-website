@@ -88,7 +88,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
       alt: "NAZR On Me silver safety spray, a pepper spray bag charm",
       imagesByColour: {
         pink: {
-          src: "/images/shop-new/on-me-pink-pedestal-v2.webp",
+          src: "/images/shop-new/on-me-pink-pedestal-v3.webp",
           alt: "NAZR On Me pink safety spray, a pepper spray bag charm that glows in the dark",
         },
       },

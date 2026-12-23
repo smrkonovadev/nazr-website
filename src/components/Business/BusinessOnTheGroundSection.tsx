@@ -123,7 +123,7 @@ export function BusinessOnTheGroundSection() {
               />
             </div>
 
-            <div className="flex-1 p-[16px] md:px-[24px] md:pt-[24px] md:pb-[44px] flex flex-col gap-[6px] md:gap-3">
+            <div className="flex-1 p-[16px] md:px-[24px] md:pt-[24px] md:pb-[32px] flex flex-col gap-[6px] md:gap-3">
               <span
                 className={`${INTER} inline-flex items-center w-fit font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] md:px-[12px] md:py-[6px] md:rounded-[999px] md:border md:border-[#EC008C]`}
               >
@@ -154,7 +154,7 @@ export function BusinessOnTheGroundSection() {
       </div>
 
       {/* ---------- Row 3: Community Photo Gallery Strip (swipeable on mobile) ---------- */}
-      <div className="flex overflow-x-auto snap-x scroll-px-[16px] -mx-[16px] px-[16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-5 gap-[8px] md:gap-[16px] md:w-[1200px]">
+      <div className="flex overflow-x-auto snap-x scroll-px-[16px] -mx-[16px] px-[16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-5 gap-[8px] md:gap-[16px] md:w-[1200px] md:-mt-[32px]">
         {GALLERY_IMAGES.map((img) => (
           <div
             key={img.src}

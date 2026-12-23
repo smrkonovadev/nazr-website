@@ -315,7 +315,7 @@ export function BusinessWhyDifferentSection() {
 
       {/* ---------- Row 3: Dark Privacy / Compliance Card (986:45759 / 986:45410) ---------- */}
       <div className="w-full min-h-[276px] md:min-h-0 md:w-[1200px] rounded-[16px] md:rounded-[24px] bg-[#111111] text-white p-[20px] md:px-[40px] md:pt-[38px] md:pb-[36px] flex flex-col gap-[12px] md:gap-5">
-        <div className="flex flex-col md:flex-row md:flex-wrap md:items-center gap-y-3 md:gap-y-1 md:gap-x-4">
+        <div className="flex flex-col md:flex-row md:flex-wrap md:items-baseline gap-y-3 md:gap-y-1 md:gap-x-4">
           <h3
             className={`${ANTON} m-0 font-normal text-[24px] md:text-[32px] leading-[1.1] md:leading-[1] tracking-[0] uppercase text-white`}
           >

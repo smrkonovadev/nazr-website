@@ -176,7 +176,7 @@ export function BusinessFaqSection() {
         <div
           role="tablist"
           aria-label="FAQ categories"
-          className={`${INTER} w-full grid grid-cols-2 gap-[8px] md:w-fit md:self-center md:bg-white md:border md:border-[#E2E2E2] md:rounded-full md:p-[6px] md:flex md:flex-nowrap md:items-center md:gap-[6px]`}
+          className={`${INTER} w-full grid grid-cols-2 gap-[8px] md:w-fit md:self-center md:bg-white md:border md:border-[#E2E2E2] md:rounded-[8px] md:p-[6px] md:flex md:flex-nowrap md:items-center md:gap-[6px]`}
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;

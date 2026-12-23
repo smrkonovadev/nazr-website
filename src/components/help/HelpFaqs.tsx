@@ -36,7 +36,7 @@ export function HelpFaqs({
 
       {/* Mobile (node 426:18352): a 2 x 2 grid with a question count. Desktop: one pill bar. */}
       <div role="tablist" aria-label="FAQ topics" className="mt-6 md:mt-10">
-        <div className="grid grid-cols-2 gap-2 md:inline-flex md:gap-[6px] md:rounded-full md:bg-[#F5F5F5] md:p-[6px]">
+        <div className="grid grid-cols-2 gap-2 md:inline-flex md:gap-[6px] md:rounded-[8px] md:bg-[#F5F5F5] md:p-[6px]">
           {FAQ_TABS.map((t, i) => {
             const active = i === tab;
             return (

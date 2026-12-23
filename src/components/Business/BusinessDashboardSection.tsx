@@ -131,7 +131,7 @@ export function BusinessDashboardSection() {
   return (
     <section
       aria-labelledby="partner-dashboard-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:mx-auto md:px-[120px] md:py-[120px] md:gap-[56px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:mx-auto md:px-[120px] md:py-[120px] md:gap-[40px]"
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:min-h-[192px] md:flex-row md:items-end md:justify-between md:gap-[64px] opacity-100">
@@ -185,7 +185,7 @@ export function BusinessDashboardSection() {
       </div>
 
       {/* ---------- Row 2: Laptop & Phone Mockups ---------- */}
-      <div className="w-full h-[192px] bg-white md:bg-transparent rounded-[16px] md:rounded-[24px] p-[16px] flex items-end md:items-center justify-center gap-[12px] opacity-100 md:w-[1200px] md:h-[564px] md:p-[48px] md:gap-[48px]">
+      <div className="w-full h-[192px] bg-white md:bg-transparent rounded-[16px] md:rounded-[24px] p-[16px] flex items-end md:items-center justify-center gap-[12px] opacity-100 md:w-[1200px] md:h-auto md:p-0 md:gap-[48px]">
         <div className="flex-1 md:flex-none md:w-[820px] flex flex-col items-center">
           <div className="group w-[238px] h-[152px] p-[6px] rounded-[10px] bg-[#111111] md:w-[720px] md:h-[450px] md:p-[15px] md:rounded-[18px]">
             <div className="relative w-full h-full rounded-[6px] md:rounded-[10px] overflow-hidden bg-[#FF0090]">
@@ -219,7 +219,7 @@ export function BusinessDashboardSection() {
 
       {/* ---------- Row 3: Admin View & Team View Preview Cards (Desktop only) ---------- */}
       <div className="hidden md:grid md:grid-cols-2 gap-6 opacity-100 md:w-[1200px] md:items-start md:gap-[24px]">
-        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
+        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] md:py-0 flex items-center gap-[20px] opacity-100 md:w-[588px]">
           <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#F5F5F5] border border-black/10">
             <Image
               src="/images/Business/Image Placeholder(2).png"
@@ -243,7 +243,7 @@ export function BusinessDashboardSection() {
           </div>
         </div>
 
-        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
+        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] md:py-0 flex items-center gap-[20px] opacity-100 md:w-[588px]">
           <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
             <Image
               src="/images/Business/Image Placeholder (1).png"
@@ -316,7 +316,7 @@ export function BusinessDashboardSection() {
       </div>
 
       {/* ---------- Row 5 & Row 6: WHAT IT CAN DO ---------- */}
-      <div className="flex flex-col gap-[24px] md:gap-4 md:w-[1200px]">
+      <div className="flex flex-col gap-[24px] md:gap-4 md:w-[1200px] md:mt-[16px] group/caps">
         <p
           className={`${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
         >
@@ -364,7 +364,8 @@ export function BusinessDashboardSection() {
           {CAPABILITIES_ROW_1.map((cap) => (
             <div
               key={cap.title}
-              className="bg-[#F5F5F5] border border-[#BDBDBD] rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[384px]"
+              data-cap=""
+              className="bg-[#F5F5F5] border border-[#BDBDBD] hover:border-[#E6007E] transition-colors duration-300 rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[384px]"
             >
               <Image
                 src={cap.icon}
@@ -392,8 +393,12 @@ export function BusinessDashboardSection() {
           {CAPABILITIES_ROW_2.map((cap) => (
             <div
               key={cap.title}
-              className={`bg-[#F5F5F5] border ${
-                cap.title === "Concern reports" ? "border-[#E6007E]" : "border-[#BDBDBD]"
+              data-cap={cap.title === "Concern reports" ? undefined : ""}
+              className={`bg-[#F5F5F5] border transition-colors duration-300 ${
+                // Concern reports is lit by default; hovering any other card moves the pink outline there.
+                cap.title === "Concern reports"
+                  ? "border-[#E6007E] group-has-[[data-cap]:hover]/caps:border-[#BDBDBD]"
+                  : "border-[#BDBDBD] hover:border-[#E6007E]"
               } rounded-[16px] pt-[28px] pr-[28px] pb-[32px] pl-[28px] flex flex-col items-start gap-[14px] opacity-100 md:w-[384px]`}
             >
               <Image
