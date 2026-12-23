@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { OwlIcon } from "@/components/home/shared";
 import Link from "next/link";
 import { SITE_URL, relatedPosts, type Block, type Post } from "../posts";
 import { CoverShareButton, ShareRail } from "./ShareRail";
@@ -63,14 +64,14 @@ function ArticleHeader({ post, basePath = "/blog" }: { post: Post; basePath?: st
         </div>
       </div>
       {/* 1200 x 540 on desktop, 361 x 240 with a share button on mobile. */}
-      <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[540px] md:rounded-[24px]">
+      <div className="group relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[540px] md:rounded-[24px]">
         <Image
           src={post.cover ?? post.image}
           alt={post.coverAlt ?? post.imageAlt}
           fill
           priority
           sizes="(min-width: 768px) 1200px, 100vw"
-          className={`object-cover ${post.coverPosition ?? ""}`}
+          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] ${post.coverPosition ?? ""}`}
         />
         <CoverShareButton url={`${SITE_URL}${basePath}/${post.slug}`} title={post.title} />
       </div>
@@ -109,8 +110,8 @@ function ArticleBlock({ block }: { block: Block }) {
     case "figure":
       return (
         <figure className="m-0 flex flex-col gap-3">
-          <div className="relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[440px] md:rounded-[16px]">
-            <Image src={block.src} alt={block.alt} fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+          <div className="group relative h-[240px] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5] md:h-[440px] md:rounded-[16px]">
+            <Image src={block.src} alt={block.alt} fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]" />
           </div>
           {block.caption && <figcaption className={`${INTER} text-[12px] leading-[1.5] text-[#1111117a] md:text-[#8A8A8A]`}>{block.caption}</figcaption>}
         </figure>
@@ -279,13 +280,13 @@ function ExploreNazr() {
         {PRODUCTS.map((product) => (
           <li
             key={product.name}
-            className="flex items-center gap-4 rounded-[16px] bg-white p-4 md:h-[280px] md:min-w-0 md:flex-1 md:gap-7 md:rounded-[20px] md:bg-[#F5F5F5] md:py-6 md:pl-6 md:pr-8"
+            className="group flex items-center gap-4 rounded-[16px] bg-white p-4 md:h-[280px] md:min-w-0 md:flex-1 md:gap-7 md:rounded-[20px] md:bg-[#F5F5F5] md:py-6 md:pl-6 md:pr-8"
           >
             <div
               className={`relative shrink-0 overflow-hidden rounded-[12px] md:rounded-[16px] md:[filter:drop-shadow(0_4px_4px_rgba(0,0,0,0.25))] ${product.box}`}
             >
               <div className={`absolute ${product.frame}`}>
-                <Image src={product.image} alt={product.alt} fill sizes="(min-width: 768px) 262px, 150px" className={product.fit} />
+                <Image src={product.image} alt={product.alt} fill sizes="(min-width: 768px) 262px, 150px" className={`${product.fit} transition-transform duration-500 ease-out group-hover:scale-[1.06]`} />
               </div>
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-[6px] md:gap-[10px]">
@@ -301,8 +302,8 @@ function ExploreNazr() {
           <Arrow className={ARROW_ON} />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE} ${PILL} group max-md:!gap-[5px]`}>
+          <OwlIcon />
           Discover the NAZR App
-          <Arrow className={ARROW_ON} />
         </Link>
       </div>
     </section>

@@ -95,10 +95,10 @@ export function AppFaq() {
                     className="group flex w-full items-center justify-between gap-[10px] text-left md:gap-4"
                   >
                     <span className="flex min-w-0 items-center gap-[10px] md:items-start md:gap-4">
-                      <span className="shrink-0 text-[14px] leading-[1.45] font-medium text-[#111111]/60 md:text-[20px] md:leading-[28px] md:text-[#252525]">
+                      <span className="shrink-0 text-[14px] leading-[1.45] font-medium text-[#111111]/60 md:text-[18px] md:leading-[26px] md:text-[#252525]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[14px] leading-[1.45] font-semibold max-md:tracking-[-0.1px] md:text-[20px] md:leading-[28px]">
+                      <span className="text-[14px] leading-[1.45] font-semibold max-md:tracking-[-0.1px] md:text-[18px] md:leading-[26px]">
                         {item.qShort ? (
                           <>
                             <span className="md:hidden">{item.qShort}</span>

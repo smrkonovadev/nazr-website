@@ -132,7 +132,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={SCHEMA} />
-      <main className="flex flex-col min-h-screen bg-[#111111] w-full">
+      <main className="home-grow flex flex-col min-h-screen bg-[#111111] w-full">
         {/* Section order follows the Figma WebReDesign home frame */}
         <DesktopScaler bgColor="#111111">
           <HomeHero />

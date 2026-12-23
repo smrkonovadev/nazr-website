@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
+import { ANTON, CartIcon, INTER, SmallArrow } from "@/components/home/shared";
 import { trackMetaViewContent } from "@/components/MetaPixel";
 import { NAZR_360, ON_ME, SIP_CHECK, addToCartUrl, buyNowUrl, formatPrice, type ShopProduct } from "./products";
 
@@ -51,8 +51,8 @@ interface ProductDetailConfig {
   cardClass: string;
   ringClass: string;
   frame: { dx: number; s: number };
-  titleX: number;
-  was: { x: number; y: number };
+  /** Desktop nudge (px) that puts the name's first letter on the eyebrow's left edge, past Anton's side bearing. */
+  titleNudge: number;
   /** The product cut-out's box inside the card (360-frame px). */
   imageBox: { x: number; y: number; w: number; h: number };
   /** Mobile classes: section padding, title and body size, the cut-out's box (centred) in the square card. */
@@ -135,8 +135,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   cardClass: "bg-[#F3CEDC]",
   ringClass: "md:border-white/[0.89]",
   frame: { dx: -8, s: 1448 / 1440 },
-  titleX: 762.15,
-  was: { x: 945, y: 307 },
+  titleNudge: -0.5,
   imageBox: { x: 118, y: -4.4, w: 416, h: 633 },
   mobile: { padding: "pt-8 pb-7", title: "text-[42px]", body: "text-[12px]", imageBox: "top-[34px] w-[146px] h-[240px]" },
 };
@@ -174,8 +173,7 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
   cardClass: "bg-[#EEDDFF]",
   ringClass: "md:border-white/[0.77]",
   frame: { dx: -8, s: 1443 / 1440 },
-  titleX: 760.9,
-  was: { x: 945, y: 307 },
+  titleNudge: -0.5,
   imageBox: { x: 124.64, y: 156, w: 386.2, h: 433 },
   mobile: { padding: "py-7", title: "text-[44px]", body: "text-[12px]", imageBox: "top-[36px] w-[214px] h-[240px]" },
 };
@@ -231,8 +229,7 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
   cardClass: "bg-[#111111]",
   ringClass: "md:border-white/[0.28]",
   frame: { dx: -5, s: 1 },
-  titleX: 764.27,
-  was: { x: 933, y: 311 },
+  titleNudge: -1.5,
   // The Figma stretches its kit art slightly; this box puts our copy of it in the same place.
   imageBox: { x: 84.6, y: 119.1, w: 488.9, h: 461.1 },
   mobile: { padding: "py-7", title: "text-[42px]", body: "text-[14px]", imageBox: "top-[8px] w-[300px] h-[300px]" },
@@ -266,7 +263,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           aria-hidden={on ? undefined : true}
           fill
           sizes={sizes}
-          className={`${className} transition-opacity duration-300 motion-reduce:transition-none ${on ? "opacity-100" : "opacity-0"}`}
+          className={`${className} transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none md:group-hover/img:scale-[1.05] ${on ? "opacity-100" : "opacity-0"}`}
           style={img.position ? { objectPosition: img.position } : undefined}
         />
       );
@@ -278,9 +275,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
   const vars = {
     "--s": s,
     "--dx": `${frame.dx}px`,
-    "--tx": `${(config.titleX - 758) * s}px`,
-    "--wx": `${(config.was.x - 758) * s}px`,
-    "--wy": `${config.was.y}px`,
+    "--tx": `${config.titleNudge}px`,
     "--ix": `${config.imageBox.x * s}px`,
     "--iy": `${config.imageBox.y}px`,
     "--iw": `${config.imageBox.w * s}px`,
@@ -309,7 +304,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       <div className="md:absolute md:top-0 md:left-(--dx) md:w-[calc(1440px*var(--s))] md:h-[820px]">
         {/* ---------- Image card ---------- */}
         <div
-          className={`relative w-full aspect-square rounded-[12px] overflow-hidden md:aspect-auto md:absolute md:left-[calc(48px*var(--s))] md:top-[48px] md:w-[calc(650px*var(--s))] md:h-[724px] md:rounded-[24px] ${config.cardClass}`}
+          className={`group/img relative w-full aspect-square rounded-[12px] overflow-hidden md:aspect-auto md:absolute md:left-[calc(48px*var(--s))] md:top-[48px] md:w-[calc(650px*var(--s))] md:h-[724px] md:rounded-[24px] ${config.cardClass}`}
         >
           <span
             aria-hidden="true"
@@ -402,11 +397,12 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
                 {product.name}
               </span>
             </h2>
-            <p className={`${INTER} m-0 flex flex-row-reverse items-center gap-2 md:block`}>
-              <span className="text-[28px] leading-none font-bold md:absolute md:left-0 md:top-[283px] md:text-[54px] md:leading-[65px]">
+            {/* Price and the was-price share a baseline, the was-price 24px after the price on every product. */}
+            <p className={`${INTER} m-0 flex flex-row-reverse items-baseline gap-2 md:absolute md:left-0 md:top-[283px] md:flex-row md:gap-[24px]`}>
+              <span className="text-[28px] leading-none font-bold md:text-[54px] md:leading-[65px]">
                 {formatPrice(product.price)}
               </span>
-              <span className="relative inline-block w-fit text-[15px] leading-[18px] text-[#777777] md:absolute md:left-(--wx) md:top-(--wy) md:text-[24px] md:leading-[29px] after:absolute after:left-0 after:top-[9px] after:w-full after:h-px after:bg-[#777777] md:after:top-[14px] md:after:h-[2px]">
+              <span className="relative inline-block w-fit text-[15px] leading-[18px] text-[#777777] md:text-[24px] md:leading-[29px] after:absolute after:left-0 after:top-[9px] after:w-full after:h-px after:bg-[#777777] md:after:top-[14px] md:after:h-[2px]">
                 <span className="sr-only">Was </span>
                 {formatPrice(product.originalPrice)}
               </span>
@@ -496,8 +492,11 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               onClick={track}
               className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
+              {/* Same as the home page: the cart pops in before the label on hover (global .btn-arrow rule). */}
+              <span className="btn-arrow md:mt-[2.8px]">
+                <CartIcon />
+              </span>
               Add to cart
-              <SmallArrow className="btn-arrow w-[13px] h-[11px] md:w-[14px] md:h-[12px]" />
             </a>
             <a
               href={buyNowUrl(variantId)}

@@ -77,12 +77,12 @@ export function AboutHowItStartedSection() {
           >
             {/* Image Card */}
             <div
-              className={`relative w-full h-[240px] md:w-[560px] md:h-[380px] rounded-[12px] md:rounded-[24px] border-0 md:border md:border-black p-0 md:p-[20px] gap-[10px] overflow-hidden shrink-0 opacity-100 ${
+              className={`group relative w-full h-[240px] md:w-[560px] md:h-[380px] rounded-[12px] md:rounded-[24px] border-0 md:border md:border-black p-0 md:p-[20px] gap-[10px] overflow-hidden shrink-0 opacity-100 ${
                 item.reverseDesktop ? "md:order-2" : "md:order-1"
               }`}
             >
-              <Image src={item.mobileImage} alt={item.alt} fill sizes="361px" className="object-cover md:hidden" />
-              <Image src={item.image} alt={item.alt} fill sizes="560px" className="object-cover max-md:hidden" />
+              <Image src={item.mobileImage} alt={item.alt} fill sizes="361px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] md:hidden" />
+              <Image src={item.image} alt={item.alt} fill sizes="560px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] max-md:hidden" />
             </div>
 
             {/* Text Container */}

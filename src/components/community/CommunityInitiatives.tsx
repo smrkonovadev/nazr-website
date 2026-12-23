@@ -95,7 +95,7 @@ export function CommunityInitiatives() {
           aria-labelledby={`initiative-tab-${active}`}
           className="flex min-w-0 flex-col md:flex-1"
         >
-          <div className="relative h-[208px] w-full overflow-hidden rounded-[12px] md:h-[400px] md:rounded-[24px]">
+          <div className="group relative h-[208px] w-full overflow-hidden rounded-[12px] md:h-[400px] md:rounded-[24px]">
             {/* All photos stay mounted so switching tabs is a cross-fade, not a fresh load. */}
             {INITIATIVES.map((item, i) => (
               <Image
@@ -107,7 +107,7 @@ export function CommunityInitiatives() {
                 // Eager: the hidden tabs' photos must be ready before they are picked, or the alt text shows.
                 loading="eager"
                 sizes="(min-width: 768px) 696px, 100vw"
-                className={`object-cover [object-position:var(--pos-m)] md:[object-position:var(--pos-d)] transition-opacity duration-300 ${
+                className={`object-cover [object-position:var(--pos-m)] md:[object-position:var(--pos-d)] [transition:opacity_300ms_cubic-bezier(0.4,0,0.2,1),scale_500ms_ease-out] group-hover:scale-[1.05] ${
                   i === active ? "opacity-100" : "opacity-0"
                 }`}
                 style={

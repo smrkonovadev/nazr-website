@@ -42,9 +42,9 @@ export function CommunityEvents() {
         {EVENTS.map((event, i) => (
           <li
             key={i}
-            className="flex w-[315px] shrink-0 snap-start flex-col overflow-hidden rounded-[12px] bg-[#111111] md:w-auto md:shrink md:rounded-[20px]"
+            className="group flex w-[315px] shrink-0 snap-start flex-col overflow-hidden rounded-[12px] bg-[#111111] md:w-auto md:shrink md:rounded-[20px]"
           >
-            <div className="relative h-[282px] w-full md:h-[300px]">
+            <div className="relative h-[282px] w-full overflow-hidden md:h-[300px]">
               {event.mobileImage ? (
                 <>
                   <Image
@@ -52,13 +52,13 @@ export function CommunityEvents() {
                     alt={event.alt}
                     fill
                     sizes="315px"
-                    className="object-cover md:hidden"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] md:hidden"
                     style={{ objectPosition: event.mobilePosition ?? "50% 50%" }}
                   />
-                  <Image src={event.image} alt="" fill sizes="384px" className="hidden object-cover object-center md:block" />
+                  <Image src={event.image} alt="" fill sizes="384px" className="hidden object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.06] md:block" />
                 </>
               ) : (
-                <Image src={event.image} alt={event.alt} fill sizes="(min-width: 768px) 384px, 315px" className="object-cover object-center" />
+                <Image src={event.image} alt={event.alt} fill sizes="(min-width: 768px) 384px, 315px" className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
               )}
             </div>
             <div className="flex flex-col items-start gap-2 px-4 pt-4 pb-5 md:gap-2.5 md:px-7 md:pt-6 md:pb-7">

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
+import { ANTON, INTER, OwlIcon } from "@/components/home/shared";
 import { REVIEW_SUMMARY } from "./products";
 
 // Figma WebReDesign "Women who stare back reviews" (node 260:1003), 599px tall. The Figma frame is
@@ -108,8 +108,8 @@ export function ShopReviews() {
   aria-label="Shop NAZR safety products"
   className="flex items-center justify-center gap-[8px] w-[200px] h-[50px] rounded-[4px] bg-[#090909] hover:bg-black text-[#FFF8F2] text-[15px] leading-[18px] transition-colors md:relative md:-left-[5.5px] md:w-[218px] md:h-[52px] md:text-[16px] md:leading-[19px]"
 >
+  <OwlIcon />
   <span>Shop NAZR</span>
-  <SmallArrow className="btn-arrow w-[13.8px] h-[11.8px] shrink-0" />
 </a>
       </div>
     </section>

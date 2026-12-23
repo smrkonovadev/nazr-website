@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
+import { ANTON, INTER, OwlIcon, SmallArrow } from "@/components/home/shared";
 
 export function AboutCtaSection() {
   return (
@@ -52,12 +52,11 @@ export function AboutCtaSection() {
 
         <Link
           href="/nazrapp"
-          className={`${INTER} inline-flex items-center justify-center w-full h-[56px] py-[16px] px-[24px] rounded-[4px] border border-white bg-transparent hover:bg-white/10 text-[18px] md:w-[203px] md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[28px] gap-[10px] md:border-0 md:bg-[#EC008C] md:hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors whitespace-nowrap`}
+          className={`${INTER} inline-flex items-center justify-center w-full h-[56px] py-[16px] px-[24px] rounded-[4px] border border-white bg-transparent hover:bg-white/10 text-[18px] md:w-auto md:h-[50px] md:pt-[16px] md:pr-[24px] md:pb-[16px] md:pl-[24px] gap-[10px] md:border-0 md:bg-[#EC008C] md:hover:bg-[#cc0070] text-white font-semibold md:text-[15px] leading-[1.2] tracking-[0] transition-colors whitespace-nowrap`}
         >
-          <span>
-            Discover the <span className="md:hidden">NAZR </span>App
-          </span>
-          <SmallArrow strokeWidth={2} className="btn-arrow md:mx-[2px] w-[12px] h-[10px] shrink-0" />
+          {/* A NAZR button: the owl and no arrow (site-wide rule), on mobile and desktop alike. */}
+          <OwlIcon />
+          <span>Discover the NAZR App</span>
         </Link>
       </div>
     </section>

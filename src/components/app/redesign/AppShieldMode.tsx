@@ -1,4 +1,4 @@
-import { ANTON, INTER } from "@/components/home/shared";
+import { ANTON, INTER, OwlIcon } from "@/components/home/shared";
 import { GET_APP_HREF } from "./links";
 import { AppShieldLottie } from "./AppShieldLottie";
 
@@ -11,14 +11,15 @@ import { AppShieldLottie } from "./AppShieldLottie";
 // Desktop: the 94px top border is the dark gap Figma leaves between How SOS Works (ends y 1808) and the band (y 1902).
 export function AppCtaBand() {
   return (
-    <section className="relative w-full bg-[#111111] text-white px-4 pt-6 pb-10 md:p-0 md:h-[206px] md:border-t-[94px] md:border-[#0D100E]">
+    <section className="relative w-full bg-[#111111] text-white px-4 pt-6 pb-10 md:p-0 md:h-[206px] md:border-t-[94px] md:border-[#111111]">
       <h2 className={`${ANTON} m-0 text-center text-balance text-[28px] leading-[1.08] md:text-left md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
         HELP THAT MOVES AS FAST AS YOU DO.
       </h2>
       <a
         href={GET_APP_HREF}
-        className={`${INTER} hidden md:inline-flex justify-center items-center rounded-[4px] bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
+        className={`${INTER} hidden md:inline-flex justify-center items-center gap-[10px] rounded-[4px] bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
       >
+        <OwlIcon />
         Get the NAZR App
       </a>
     </section>
@@ -135,8 +136,9 @@ export function AppShieldMode() {
         </p>
         <a
           href={GET_APP_HREF}
-          className={`${INTER} w-full text-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
+          className={`${INTER} flex items-center justify-center gap-[10px] w-full text-center rounded-[4px] bg-[#E6007E] px-7 py-[14px] text-[18px] leading-[1.45] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:w-auto md:px-9 md:py-[18px] md:leading-[22px]`}
         >
+          <OwlIcon />
           Get the Nazr App
         </a>
       </div>

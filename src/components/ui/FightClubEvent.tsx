@@ -367,7 +367,7 @@ export function FightClubEvent() {
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-center">
 
               {/* Left: Event Photo (5 cols) */}
-              <div className="md:col-span-5 relative w-full h-[280px] sm:h-[380px] md:h-[460px] overflow-hidden">
+              <div className="group md:col-span-5 relative w-full h-[280px] sm:h-[380px] md:h-[460px] overflow-hidden">
                 <Image
                   src="/images/2ndlastsection.svg"
                   alt="NAZR Fight Social Event"
@@ -461,14 +461,14 @@ export function FightClubEvent() {
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
               {/* Left: Cage Fight Graphic (5 cols) */}
               <div className="md:col-span-5 relative w-full flex items-center justify-center">
-                <div className="relative w-full aspect-[565/538] max-w-[480px] overflow-hidden">
+                <div className="group relative w-full aspect-[565/538] max-w-[480px] overflow-hidden">
                   <Image
                     src="/images/ADJIMAG.svg"
                     alt="NAZR Fight Action"
                     fill
                     priority
                     unoptimized
-                    className="object-contain"
+                    className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                   />
                 </div>
               </div>

@@ -138,14 +138,14 @@ export function BusinessHero() {
         </div>
 
         {/* ---------- Right Column: Hero Photo Card (Figma 986:45800 desktop / 986:44983 mobile) ---------- */}
-        <div className="order-1 md:order-2 relative w-full h-[360px] pb-[12px] pl-[12px] pt-0 pr-0 rounded-[12px] md:mx-0 md:w-[473px] md:h-[653px] md:max-w-none shrink-0 md:rounded-[24px] md:p-[24px] opacity-100 overflow-hidden flex flex-col justify-end">
+        <div className="group order-1 md:order-2 relative w-full h-[360px] pb-[12px] pl-[12px] pt-0 pr-0 rounded-[12px] md:mx-0 md:w-[473px] md:h-[653px] md:max-w-none shrink-0 md:rounded-[24px] md:p-[24px] opacity-100 overflow-hidden flex flex-col justify-end">
           <Image
             src={HERO_IMAGE}
             alt={HERO_ALT}
             fill
             priority
             sizes="(max-width: 767px) 361px, 473px"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
 
           {/* Bottom Pilot Badge Overlay */}

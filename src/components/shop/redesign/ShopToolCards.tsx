@@ -67,11 +67,11 @@ function ToolCard({ card }: { card: Card }) {
   const { product } = card;
   return (
     <article
-      className={`relative flex w-full h-[230px] rounded-[16px] bg-[#F5F5F5] md:block md:absolute md:top-[97px] md:w-[424px] md:h-[282px] ${card.left}`}
+      className={`group relative flex w-full h-[230px] rounded-[16px] bg-[#F5F5F5] md:block md:absolute md:top-[97px] md:w-[424px] md:h-[282px] ${card.left}`}
     >
       <div className={`relative shrink-0 w-[140px] h-full rounded-[16px] overflow-hidden md:absolute md:left-0 md:top-0 md:w-[226px] md:h-[282px] ${card.panel}`}>
         <div className={`absolute inset-3 md:inset-auto ${card.imageBox}`}>
-          <Image src={card.image ?? product.image} alt={card.alt} fill sizes="200px" className="object-fill" />
+          <Image src={card.image ?? product.image} alt={card.alt} fill sizes="200px" className="object-fill transition-[scale] duration-500 ease-out group-hover:scale-[1.06]" />
         </div>
       </div>
 

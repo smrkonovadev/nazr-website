@@ -93,7 +93,7 @@ export function AboutApproachSection() {
         {APPROACH_CARDS.map((card) => (
           <article
             key={card.number}
-            className={`w-full pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-[16px] border md:p-[16px] md:rounded-[20px] md:h-[530px] md:bg-transparent bg-white flex flex-col gap-[16px] opacity-100 overflow-hidden ${
+            className={`group w-full pt-[16px] pr-[16px] pb-[20px] pl-[16px] rounded-[16px] border md:p-[16px] md:rounded-[20px] md:h-[530px] md:bg-transparent bg-white flex flex-col gap-[16px] opacity-100 overflow-hidden ${
               card.highlighted ? "border-[#BDBDBD] md:border-[#E6007E]" : "border-[#BDBDBD]"
             }`}
           >
@@ -104,7 +104,7 @@ export function AboutApproachSection() {
                 alt={card.alt}
                 fill
                 sizes="(max-width: 767px) 329px, 280px"
-                className={card.imageObjectClass ?? "object-cover"}
+                className={`${card.imageObjectClass ?? "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.06]`}
               />
             </div>
 

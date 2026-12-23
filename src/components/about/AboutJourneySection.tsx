@@ -129,7 +129,7 @@ export function AboutJourneySection() {
           return (
           <article
             key={item.title}
-            className={`relative w-full rounded-[14px] bg-[#FFFFFF0F] md:rounded-[16px] md:bg-[#252525] flex flex-col`}
+            className={`group relative w-full rounded-[14px] bg-[#FFFFFF0F] md:rounded-[16px] md:bg-[#252525] flex flex-col`}
           >
             <span
               aria-hidden="true"
@@ -142,8 +142,8 @@ export function AboutJourneySection() {
                 item.imageBgClass ?? "bg-[#1A1A1A]"
               }`}
             >
-              <Image src={item.mobileImage} alt={item.alt} fill sizes="342px" className="object-cover md:hidden" />
-              <Image src={item.image} alt={item.alt} fill sizes="227px" className="object-cover max-md:hidden" />
+              <Image src={item.mobileImage} alt={item.alt} fill sizes="342px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] md:hidden" />
+              <Image src={item.image} alt={item.alt} fill sizes="227px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08] max-md:hidden" />
             </div>
 
             {/* Card Copy */}

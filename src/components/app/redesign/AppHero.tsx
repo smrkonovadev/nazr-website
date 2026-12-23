@@ -84,7 +84,7 @@ export function AppHero() {
   return (
     <section
       aria-labelledby="app-hero-heading"
-      className="relative w-full bg-[#111111] md:bg-[#0D100E] text-white flex flex-col gap-4 px-4 pt-4 pb-8 md:block md:p-0 md:h-[772px]"
+      className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-8 md:block md:p-0 md:h-[772px]"
     >
       {/* ---------- Copy (Figma 986:42973: x 106, y 200.5, 664 wide, 28px gaps; mobile 986:43599, centred) ---------- */}
       <div className="max-md:order-2 flex flex-col items-center gap-4 pb-2 text-center md:items-stretch md:pb-0 md:text-left md:gap-[28px] md:absolute md:left-[106px] md:top-[100.5px] md:w-[664px]">
@@ -175,7 +175,7 @@ export function AppHero() {
       </div>
 
       {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1191 x 64) ---------- */}
-      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-t-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px]">
+      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px]">
         <h2 className={`${ANTON} col-span-2 m-0 max-md:text-center max-md:uppercase md:w-[294px] md:shrink-0 text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
           Verified helplines, built in
         </h2>

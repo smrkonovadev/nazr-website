@@ -187,14 +187,14 @@ export function BusinessDashboardSection() {
       {/* ---------- Row 2: Laptop & Phone Mockups ---------- */}
       <div className="w-full h-[192px] bg-white md:bg-transparent rounded-[16px] md:rounded-[24px] p-[16px] flex items-end md:items-center justify-center gap-[12px] opacity-100 md:w-[1200px] md:h-[564px] md:p-[48px] md:gap-[48px]">
         <div className="flex-1 md:flex-none md:w-[820px] flex flex-col items-center">
-          <div className="w-[238px] h-[152px] p-[6px] rounded-[10px] bg-[#111111] md:w-[720px] md:h-[450px] md:p-[15px] md:rounded-[18px]">
+          <div className="group w-[238px] h-[152px] p-[6px] rounded-[10px] bg-[#111111] md:w-[720px] md:h-[450px] md:p-[15px] md:rounded-[18px]">
             <div className="relative w-full h-full rounded-[6px] md:rounded-[10px] overflow-hidden bg-[#FF0090]">
               <Image
                 src="/images/Business/mobile/dashboard-screen.png"
                 alt="NAZR Partner Dashboard displayed on a laptop"
                 fill
                 sizes="(max-width: 767px) 226px, 690px"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
               />
             </div>
           </div>
@@ -203,7 +203,7 @@ export function BusinessDashboardSection() {
             className="block w-full h-[8px] rounded-[4px] bg-[#1111113D] md:h-[18px] md:rounded-[9px] md:bg-[#BDBDBD]"
           />
         </div>
-        <div className="w-[72px] h-[144px] p-[4px] rounded-[14px] bg-[#111111] shrink-0 md:w-[230px] md:h-[460px] md:p-[10px] md:rounded-[32px]">
+        <div className="group w-[72px] h-[144px] p-[4px] rounded-[14px] bg-[#111111] shrink-0 md:w-[230px] md:h-[460px] md:p-[10px] md:rounded-[32px]">
           <div className="relative w-full h-full rounded-[10px] md:rounded-[24px] overflow-hidden">
             {/* Cropped to the phone so none of the poster's headline shows cut off. */}
             <Image
@@ -211,7 +211,7 @@ export function BusinessDashboardSection() {
               alt="Hands holding a phone with the NAZR app open on Shield Mode"
               fill
               sizes="(max-width: 767px) 64px, 210px"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
             />
           </div>
         </div>
@@ -219,14 +219,14 @@ export function BusinessDashboardSection() {
 
       {/* ---------- Row 3: Admin View & Team View Preview Cards (Desktop only) ---------- */}
       <div className="hidden md:grid md:grid-cols-2 gap-6 opacity-100 md:w-[1200px] md:items-start md:gap-[24px]">
-        <div className="bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
+        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
           <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#F5F5F5] border border-black/10">
             <Image
               src="/images/Business/Image Placeholder(2).png"
               alt="Admin view live route tracking"
               fill
               sizes="180px"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
             />
           </div>
           <div className="flex flex-col gap-1.5 min-w-0">
@@ -243,14 +243,14 @@ export function BusinessDashboardSection() {
           </div>
         </div>
 
-        <div className="bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
+        <div className="group bg-[#F5F5F5] rounded-[16px] p-[20px] flex items-center gap-[20px] opacity-100 md:w-[588px] md:h-[170px]">
           <div className="relative w-[130px] h-[100px] md:w-[180px] md:h-[130px] rounded-[10px] overflow-hidden shrink-0 bg-[#111111]">
             <Image
               src="/images/Business/Image Placeholder (1).png"
               alt="Team view response coordination"
               fill
               sizes="180px"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
             />
           </div>
           <div className="flex flex-col gap-1.5 min-w-0">

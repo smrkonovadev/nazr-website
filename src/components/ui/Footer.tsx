@@ -169,7 +169,7 @@ export function Footer() {
           <span className="text-[#E6007E] max-md:block">STARE BACK.</span>
         </p>
         <p
-          className={`${INTER} m-0 text-[14px] leading-[20.3px] text-[rgba(247,241,232,0.85)] md:absolute md:left-[12px] md:top-[918px] md:w-[1440px] md:text-[17px] md:leading-[normal] md:whitespace-nowrap`}
+          className={`${INTER} m-0 text-[14px] leading-[20.3px] text-[rgba(247,241,232,0.85)] md:absolute md:left-[12px] md:top-[918px] md:w-[1440px] md:text-[16px] md:leading-[normal] md:whitespace-nowrap`}
         >
           India&apos;s first human safety ecosystem. Tools you&apos;ll actually want to carry.
         </p>

@@ -1,7 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/ui/Header";
-import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "./shared";
+import { ANTON, INTER, OwlIcon, SHOP_LINKS, SmallArrow } from "./shared";
 import { HeroIntroStart } from "./HeroIntroStart";
 
 // Figma WebReDesign "01_Header_and_Hero" (node 245:1426). Desktop positions are Figma px on the
@@ -140,8 +140,8 @@ export function HomeHero() {
               aria-label="Shop the NAZR 360° safety gift set"
               className={`${INTER} relative flex w-full items-center justify-center gap-2 h-[54px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold rounded-[4px] transition-colors md:text-[15px] md:leading-[18px] md:absolute md:left-[77px] md:top-[535px] md:w-[260px] md:h-[56px] md:px-6`}
             >
+              <OwlIcon />
               Shop NAZR 360°
-              <SmallArrow strokeWidth={1.8} className="btn-arrow w-[12px] h-[10px] md:w-[13.8px] md:h-[11.8px]" />
             </a>
             <Link
               href="/nazrapp"

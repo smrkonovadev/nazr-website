@@ -83,7 +83,7 @@ const SCHEMA = {
 // from the root layout.
 export default function ShopPage() {
   return (
-    <main className="flex flex-col min-h-screen w-full bg-[#F5F5F5]">
+    <main className="btn-type flex flex-col min-h-screen w-full bg-[#F5F5F5]">
       <JsonLd data={SCHEMA} />
       <DesktopScaler bgColor="#111111">
         <Header />

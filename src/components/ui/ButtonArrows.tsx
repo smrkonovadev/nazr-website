@@ -14,7 +14,9 @@ const ARROW_TEXT = /^[→↗➜]$/;
 function isButtonLike(cs: CSSStyleDeclaration) {
   const filled = cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
   const outlined = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor !== "rgba(0, 0, 0, 0)";
-  return filled || outlined;
+  // Some outlines are drawn with an inset box-shadow instead of a border.
+  const ring = /inset/.test(cs.boxShadow);
+  return filled || outlined || ring;
 }
 
 /** The last child that is actually shown (responsive arrows come in md:hidden / hidden md:block pairs). */
@@ -35,6 +37,60 @@ function firstShown(el: Element) {
 
 const isArrow = (el: Element, text: string) =>
   el.classList.contains("btn-arrow") || el.matches("svg, img") || (!text && !!el.querySelector("svg, img")) || ARROW_TEXT.test(text);
+
+/** Every text node inside the element sits on one line (two-line badges and tabs are not buttons here). */
+function oneLine(el: HTMLElement) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let min = Infinity;
+  let max = -Infinity;
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent?.trim() || n.parentElement?.closest(".sr-only")) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      if (r.width < 1 || r.height < 1) continue;
+      const mid = r.top + r.height / 2;
+      min = Math.min(min, mid);
+      max = Math.max(max, mid);
+    }
+  }
+  return max - min < 8;
+}
+
+/** Site-wide buttons ("Buttons" in globals.css): every real button gets data-btn, so its label is Inter 16px medium
+ *  and it grows a little on hover. A button is a filled or outlined link or button, 28 to 80px tall, with a one-line
+ *  label of up to 40 characters that has words in it (a lone step number is not a label). The site menu, accordion
+ *  toggles, cards and two-line badges or tabs are left alone. */
+function tagButtons() {
+  for (const el of document.querySelectorAll<HTMLElement>("a, button")) {
+    // The visible label: hidden and screen-reader-only text does not count towards its length.
+    let label = "";
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const parent = n.parentElement;
+      if (parent && !parent.closest(".sr-only") && parent.getClientRects().length) label += n.textContent ?? "";
+    }
+    label = label.trim();
+    const ok =
+      !el.closest('header, nav[aria-label="Primary"]') &&
+      !el.hasAttribute("aria-expanded") &&
+      el.offsetHeight >= 28 &&
+      el.offsetHeight <= 80 &&
+      el.offsetWidth <= 800 &&
+      /[a-z]/i.test(label) &&
+      label.length <= 40 &&
+      isButtonLike(getComputedStyle(el)) &&
+      oneLine(el);
+    el.toggleAttribute("data-btn", ok);
+  }
+  // A label that will not fit its button at 16px (a narrow tab, say) keeps its own size rather than spill out, and
+  // so do its sibling buttons, so a row of tabs stays one size.
+  const spill = [...document.querySelectorAll<HTMLElement>("[data-btn]")].filter((el) => el.scrollWidth > el.clientWidth + 1);
+  for (const el of spill) {
+    const row = el.parentElement?.children ?? [el];
+    for (const sib of row) sib.removeAttribute("data-btn");
+  }
+}
 
 function tagArrows() {
   // Start from the page as written, so a resize re-measures the real padding.
@@ -105,6 +161,7 @@ export function ButtonArrows() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         last = performance.now();
+        tagButtons();
         tagArrows();
       });
     };
@@ -127,5 +184,22 @@ export function ButtonArrows() {
       window.removeEventListener("resize", run);
     };
   }, [pathname]);
+
+  // While the page scrolls, <html data-scrolling> lets the button owls wobble (.owl-hover in globals.css).
+  useEffect(() => {
+    const root = document.documentElement;
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      if (!root.hasAttribute("data-scrolling")) root.setAttribute("data-scrolling", "");
+      clearTimeout(idle);
+      idle = setTimeout(() => root.removeAttribute("data-scrolling"), 180);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(idle);
+      root.removeAttribute("data-scrolling");
+    };
+  }, []);
   return null;
 }

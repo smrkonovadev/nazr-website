@@ -111,7 +111,7 @@ export function BusinessOnTheGroundSection() {
         {COMMUNITY_CARDS.map((card) => (
           <article
             key={card.title}
-            className="bg-[#FFFFFF0F] md:bg-[#252525] w-[326px] shrink-0 snap-start md:w-auto rounded-[16px] md:rounded-[20px] md:min-h-[464px] overflow-hidden flex flex-col"
+            className="group bg-[#FFFFFF0F] md:bg-[#252525] w-[326px] shrink-0 snap-start md:w-auto rounded-[16px] md:rounded-[20px] md:min-h-[464px] overflow-hidden flex flex-col"
           >
             <div className="relative w-full h-[160px] md:h-[220px] shrink-0 overflow-hidden bg-[#1B1B1B]">
               <Image
@@ -119,7 +119,7 @@ export function BusinessOnTheGroundSection() {
                 alt={card.alt}
                 fill
                 sizes="(max-width: 767px) 326px, 384px"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
               />
             </div>
 
@@ -158,28 +158,28 @@ export function BusinessOnTheGroundSection() {
         {GALLERY_IMAGES.map((img) => (
           <div
             key={img.src}
-            className="relative w-[86px] shrink-0 snap-start md:w-full h-[120px] md:h-[170px] rounded-[12px] md:rounded-[16px] overflow-hidden bg-[#1B1B1B]"
+            className="group relative w-[86px] shrink-0 snap-start md:w-full h-[120px] md:h-[170px] rounded-[12px] md:rounded-[16px] overflow-hidden bg-[#1B1B1B]"
           >
             <Image
               src={img.src}
               alt={img.alt}
               fill
               sizes="(max-width: 767px) 160px, 228px"
-              className={`object-cover ${"mobileSrc" in img ? "max-md:hidden" : ""}`}
+              className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08] ${"mobileSrc" in img ? "max-md:hidden" : ""}`}
             />
             {"mobileSrc" in img && (
-              <Image src={img.mobileSrc} alt={img.alt} fill sizes="86px" className="object-cover md:hidden" />
+              <Image src={img.mobileSrc} alt={img.alt} fill sizes="86px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08] md:hidden" />
             )}
           </div>
         ))}
         {/* Mobile 6th tile (Figma 986:45474) */}
-        <div className="relative w-[86px] shrink-0 snap-start h-[120px] rounded-[12px] overflow-hidden bg-[#1B1B1B] md:hidden">
+        <div className="group relative w-[86px] shrink-0 snap-start h-[120px] rounded-[12px] overflow-hidden bg-[#1B1B1B] md:hidden">
           <Image
             src={GALLERY_IMAGES[1].src}
             alt={GALLERY_IMAGES[1].alt}
             fill
             sizes="160px"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
           />
         </div>
       </div>

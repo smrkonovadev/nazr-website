@@ -80,14 +80,14 @@ export function HomeCommunity() {
       </p>
 
       {/* Featured: events (photo 72, 270, 720 x 390 + caption bar 720 x 116) */}
-      <article className="mt-[24.2px] flex flex-col md:mt-0 md:absolute md:left-[72px] md:top-[255px] md:w-[720px] md:h-[506px]">
+      <article className="group mt-[24.2px] flex flex-col md:mt-0 md:absolute md:left-[72px] md:top-[255px] md:w-[720px] md:h-[506px]">
         <div className="relative w-full h-[196px] rounded-[14px] overflow-hidden md:rounded-none md:h-[390px] bg-[#252525]">
           <Image
             src="/images/home/community-events.png"
             alt="Women's hands holding pink and silver On Me safety sprays at a NAZR community event"
             fill
             sizes="(max-width: 767px) 350px, 720px"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
           <Link href="/events" aria-label="See upcoming events" className="md:hidden absolute inset-0" />
         </div>
@@ -115,7 +115,7 @@ export function HomeCommunity() {
             <RowLink href={row.href} className="group flex h-[84px] md:h-full">
               <h3 className="sr-only md:hidden">{row.title}</h3>
               <div className="relative shrink-0 w-full h-full rounded-[10px] overflow-hidden md:rounded-none md:w-[208px] bg-[#252525]">
-                <Image src={row.image} alt={row.imageAlt} fill sizes="208px" className="object-cover" />
+                <Image src={row.image} alt={row.imageAlt} fill sizes="208px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
                 <span className={`${INTER} absolute inset-x-0 bottom-0 bg-black/70 px-1 py-1 text-center text-[9px] font-semibold leading-3 text-white md:hidden`}>
                   {row.mobileLabel} →
                 </span>

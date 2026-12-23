@@ -50,7 +50,7 @@ const POINTS: Point[] = [
 export function ShopWhyNazr() {
   return (
     <section className="relative w-full bg-[#111111] text-white pb-12 md:p-0 md:h-[265px]">
-      <div className="relative w-full h-[220px] md:absolute md:left-0 md:top-0 md:w-[533px] md:h-[265px] overflow-hidden">
+      <div className="group relative w-full h-[220px] md:absolute md:left-0 md:top-0 md:w-[533px] md:h-[265px] overflow-hidden">
         <span aria-hidden="true" className="hidden md:block absolute left-0 top-0 w-[519.64px] h-[264px] bg-[linear-gradient(153deg,rgba(236,0,140,0.75),rgba(236,0,140,0.25))]" />
         <div className="absolute inset-0 md:inset-auto md:left-0 md:top-[1px] md:w-[533px] md:h-[264px]">
           <Image
@@ -58,7 +58,7 @@ export function ShopWhyNazr() {
             alt="Woman in sunglasses against a pink background"
             fill
             sizes="(max-width: 767px) 100vw, 533px"
-            className="object-cover object-[50%_30%]"
+            className="object-cover object-[50%_30%] transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
         </div>
       </div>

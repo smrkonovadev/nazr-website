@@ -220,20 +220,20 @@ export function GirlsPoweredEvent() {
           <div className="flex md:hidden flex-col items-center gap-5 w-full max-w-[360px]">
             {/* Top 2 Photos (directly below hero section) */}
             <div className="grid grid-cols-2 gap-3 w-full">
-              <div className="relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
+              <div className="group relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
                 <Image
                   src="/images/g1.svg"
                   alt="Event Moment 1"
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 />
               </div>
-              <div className="relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
+              <div className="group relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
                 <Image
                   src="/images/g2.svg"
                   alt="Event Moment 2"
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 />
               </div>
             </div>
@@ -249,31 +249,31 @@ export function GirlsPoweredEvent() {
             </div>
 
             {/* Middle Wide Photo */}
-            <div className="relative w-full h-[180px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg mt-2">
+            <div className="group relative w-full h-[180px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg mt-2">
               <Image
                 src="/images/action.svg"
                 alt="Boxing Action"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
               />
             </div>
 
             {/* Bottom 2 Photos */}
             <div className="grid grid-cols-2 gap-3 w-full">
-              <div className="relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
+              <div className="group relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
                 <Image
                   src="/images/g4.svg"
                   alt="Event Moment 3"
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 />
               </div>
-              <div className="relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
+              <div className="group relative h-[155px] rounded-[2px] overflow-hidden border border-white/20 shadow-lg">
                 <Image
                   src="/images/g3.svg"
                   alt="Event Moment 4"
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 />
               </div>
             </div>
@@ -335,13 +335,13 @@ export function GirlsPoweredEvent() {
           {/* Desktop 2-column split / Mobile stack */}
           <div className="flex flex-col md:flex-row items-center md:items-stretch gap-10 md:gap-14">
             {/* Mobile Image (exact W: 358px Fill, H: 655px with centered crop) */}
-            <div className="w-full max-w-[358px] mx-auto md:hidden relative h-[655px] overflow-hidden shadow-2xl">
+            <div className="group w-full max-w-[358px] mx-auto md:hidden relative h-[655px] overflow-hidden shadow-2xl">
               <Image
                 src="/images/wow-image.svg"
                 alt="Ready To Move Boxers"
                 fill
                 priority
-                className="object-cover object-center"
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.06]"
               />
             </div>
 
@@ -400,14 +400,14 @@ export function GirlsPoweredEvent() {
           <div className="flex flex-col md:flex-row items-center md:items-stretch gap-8 md:gap-12">
             {/* Left Column: Boxing Ring Photo (5 cols proportional) */}
             <div className="w-full max-w-[340px] sm:max-w-[358px] mx-auto md:mx-0 md:max-w-none md:w-1/2 relative flex items-center justify-center">
-              <div className="relative w-full aspect-[9/16] md:aspect-[584/655] rounded-[3px] overflow-hidden shadow-2xl border border-white/10">
+              <div className="group relative w-full aspect-[9/16] md:aspect-[584/655] rounded-[3px] overflow-hidden shadow-2xl border border-white/10">
                 <Image
                   src="/images/girlspoweradj.svg"
                   alt="Girls Powered Pad Work"
                   fill
                   priority
                   unoptimized
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 />
               </div>
             </div>

@@ -36,14 +36,14 @@ export function CommunityHero() {
             </ButtonLink>
           </div>
         </div>
-        <div className="relative h-[260px] w-full overflow-hidden rounded-[12px] max-md:order-1 md:h-[380px] md:w-[528px] md:shrink-0 md:rounded-[24px]">
+        <div className="group relative h-[260px] w-full overflow-hidden rounded-[12px] max-md:order-1 md:h-[380px] md:w-[528px] md:shrink-0 md:rounded-[24px]">
           <Image
             src="/images/community/hero-v2.webp"
             alt="People talking together at a NAZR event, with a NAZR banner behind them"
             fill
             priority
             sizes="(min-width: 768px) 528px, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
         </div>
       </div>

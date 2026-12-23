@@ -83,7 +83,7 @@ const SCHEMA = {
 // Figma WebReDesign "Desktop - 3" (node 32:121). The footer comes from the root layout.
 export default function NazrAppPage() {
   return (
-    <main className="flex flex-col min-h-screen w-full bg-[#111111]">
+    <main className="btn-type flex flex-col min-h-screen w-full bg-[#111111]">
       <JsonLd data={SCHEMA} />
       <DesktopScaler bgColor="#111111">
         <Header />

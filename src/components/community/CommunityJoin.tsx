@@ -24,7 +24,7 @@ export function CommunityJoin() {
         Be part of a community that believes awareness, conversations and everyday action can help create safer environments.
       </p>
       <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-start md:gap-4">
-        <ButtonLink href={CONNECT_HREF} variant="black" className="w-full max-md:font-normal md:w-auto">
+        <ButtonLink href={CONNECT_HREF} variant="black" owl className="w-full max-md:font-normal md:w-auto">
           Connect With NAZR
         </ButtonLink>
         <ButtonLink href={INSTAGRAM_URL} variant="outlineLight" className="w-full max-md:font-normal md:w-auto">

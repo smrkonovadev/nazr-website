@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackMetaViewContent } from "@/components/MetaPixel";
-import { ANTON, INTER, SmallArrow, Stars, SHOP_LINKS } from "./shared";
+import { ANTON, CartIcon, INTER, SmallArrow, Stars, SHOP_LINKS } from "./shared";
 
 // Figma WebReDesign "02_The_3_Tools" (node 245:1495), 1440 x 1000.
 
@@ -80,16 +80,6 @@ const PRODUCTS: Product[] = [
 ];
 
 // Figma cart: basket path plus two 3.2px wheels.
-function CartIcon() {
-  return (
-    <svg viewBox="0 0 23 20.5" className="w-[20px] h-[18px] md:w-[23px] md:h-[20.5px]" aria-hidden="true">
-      <path d="M0 0.85H4L7 14.85H19L22 4.85H5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-      <circle cx="9" cy="18.85" r="1.6" fill="currentColor" />
-      <circle cx="17" cy="18.85" r="1.6" fill="currentColor" />
-    </svg>
-  );
-}
-
 function ProductCard({ product }: { product: Product }) {
   const trackView = () =>
     trackMetaViewContent({
@@ -101,13 +91,13 @@ function ProductCard({ product }: { product: Product }) {
     });
   return (
     <article
-      className={`relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[606px] ${
-        product.featured ? "outline outline-[1.5px] outline-[#EC008C] -outline-offset-[0.75px]" : ""
+      className={`group relative flex flex-col gap-[14px] bg-[#252525] rounded-[16px] p-3 w-full outline outline-[1.5px] -outline-offset-[0.75px] transition-[outline-color,box-shadow] duration-300 hover:outline-[#D41380] hover:shadow-[0_0_10px_rgba(248,0,144,0.55)] md:gap-0 md:px-4 md:pt-4 md:pb-[14px] md:w-[400px] md:h-[606px] ${
+        product.featured ? "outline-[#EC008C] group-has-[article:hover]/cards:outline-transparent hover:outline-[#EC008C]" : "outline-transparent"
       }`}
     >
       <div className="relative w-full h-[240px] md:h-[272px] rounded-[12px] bg-[#1B1B1B] overflow-hidden">
         <div className={`absolute ${product.imageBox}`}>
-          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 320px, 374px" className="object-contain" />
+          <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 320px, 374px" className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
         </div>
       </div>
 
@@ -299,7 +289,8 @@ export function HomeThreeTools() {
         </div>
       </div>
 
-      <div className="hidden md:flex md:absolute md:left-[80px] md:top-[290px] md:flex-row md:gap-[40px]">
+      {/* NAZR 360° is highlighted until another card is hovered; the highlight comes back when the pointer leaves. */}
+      <div className="group/cards hidden md:flex md:absolute md:left-[80px] md:top-[290px] md:flex-row md:gap-[40px]">
         {PRODUCTS.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

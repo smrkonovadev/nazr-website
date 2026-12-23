@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { OwlIcon } from "@/components/home/shared";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import { POSTS, type Post } from "@/components/blog/posts";
@@ -53,14 +54,14 @@ function Hero() {
           </Link>
         </div>
         {/* The photo leads on mobile. */}
-        <div className="relative order-first h-[300px] w-full overflow-hidden rounded-[12px] md:order-none md:h-[560px] md:w-[540px] md:shrink-0 md:rounded-[24px]">
+        <div className="group relative order-first h-[300px] w-full overflow-hidden rounded-[12px] md:order-none md:h-[560px] md:w-[540px] md:shrink-0 md:rounded-[24px]">
           <Image
             src="/images/resources/hero-editorial.png"
             alt="A woman in black walking past a stone wall"
             fill
             priority
             sizes="(min-width: 768px) 540px, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
         </div>
       </div>
@@ -307,12 +308,12 @@ function FinalCta() {
       </div>
       <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:items-start md:gap-4 md:pt-0">
         <Link href="/shop" className={`${BUTTON_PRIMARY} group`}>
+          <OwlIcon />
           Explore NAZR Products
-          <PageArrow />
         </Link>
         <Link href="/nazrapp" className={`${BUTTON_OUTLINE_LIGHT} group`}>
+          <OwlIcon />
           Discover the NAZR App
-          <PageArrow />
         </Link>
       </div>
     </section>

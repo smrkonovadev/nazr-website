@@ -73,7 +73,7 @@ export function CommunityStayConnected() {
           );
         })}
       </ul>
-      <ButtonLink href={INSTAGRAM_URL} variant="pink">
+      <ButtonLink href={INSTAGRAM_URL} variant="pink" owl>
         Follow NAZR
       </ButtonLink>
     </section>

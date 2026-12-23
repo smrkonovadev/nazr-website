@@ -64,7 +64,13 @@ const ORBIT_KEYFRAMES = `
 @keyframes nazr-orbit-pulse { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(1.75); opacity: 0 } }
 @keyframes nazr-hub-pulse { 0% { transform: scale(1); opacity: .45 } 100% { transform: scale(1.235); opacity: 0 } }
 @keyframes nazr-orbit-flow { to { stroke-dashoffset: -20 } }
+@keyframes nazr-press { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(1.6); opacity: 0 } }
+@keyframes nazr-shot { 0% { offset-distance: 0%; opacity: 0 } 15% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
 `;
+
+// Pressing the NAZR hub opens the cards one at a time, clockwise from the top: Leadership, Teams on the ground,
+// The people you look after, Families and Trusted Circles, Ambassadors and champions (indexes into STAKEHOLDERS).
+const PRESS_ORDER = [0, 2, 4, 3, 1];
 
 /** Mobile hub diagram (Figma "Hub Diagram" 986:45264): the hub pops in with a pulse that stays inside its
  *  halo, then the stakeholder pills appear around it one after another. */
@@ -146,6 +152,14 @@ function StakeholderOrbit() {
   const [shown, setShown] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
+  // The card opened by the last press of the hub, and a counter that restarts the press animations.
+  const [opened, setOpened] = useState<number | null>(null);
+  const [presses, setPresses] = useState(0);
+
+  const press = () => {
+    setOpened((current) => PRESS_ORDER[(current === null ? -1 : PRESS_ORDER.indexOf(current)) + 1] ?? PRESS_ORDER[0]);
+    setPresses((n) => n + 1);
+  };
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -175,7 +189,7 @@ function StakeholderOrbit() {
       <svg aria-hidden="true" viewBox="0 0 792 596" className="absolute inset-0 w-full h-full overflow-visible">
         {NODE_GEOMETRY.map((node, i) => {
           const d = `M${HUB.x} ${HUB.y} L${node.x} ${node.y}`;
-          const active = hovered === i;
+          const active = hovered === i || opened === i;
           return (
             <g
               key={i}
@@ -207,7 +221,22 @@ function StakeholderOrbit() {
         })}
       </svg>
 
-      {/* Hub (Figma "Ring" 986:46054, 320 at 263,138): slowly turning dashed ring, pulsing halo and the NAZR disc. */}
+      {/* Each press sends a dot from the hub to the card it opens. */}
+      {opened !== null && !reduced && (
+        <span
+          key={presses}
+          aria-hidden="true"
+          className="absolute left-0 top-0 z-20 w-[12px] h-[12px] -ml-[6px] -mt-[6px] rounded-full bg-[#EC008C] shadow-[0_0_12px_#EC008C] pointer-events-none"
+          style={{
+            offsetPath: `path("M${HUB.x} ${HUB.y} L${NODE_GEOMETRY[opened].x} ${NODE_GEOMETRY[opened].y}")`,
+            offsetRotate: "0deg",
+            animation: "nazr-shot 600ms cubic-bezier(0.22,1,0.36,1) forwards",
+          }}
+        />
+      )}
+
+      {/* Hub (Figma "Ring" 986:46054, 320 at 263,138): slowly turning dashed ring, pulsing halo and the NAZR disc,
+          which is a push button: each press opens the next card. */}
       <div
         className="absolute left-[263px] top-[138px] w-[320px] h-[320px]"
         style={{
@@ -228,28 +257,47 @@ function StakeholderOrbit() {
               style={{ animation: `nazr-orbit-pulse 3.2s ease-out ${delay}s infinite`, opacity: 0 }}
             />
           ))}
-        <div
-          role="img"
-          aria-label="NAZR central safety partner ecosystem connecting all stakeholders"
-          className="absolute left-1/2 top-1/2 w-[180px] h-[180px] -ml-[90px] -mt-[90px] rounded-full bg-[#EC008C] flex items-center justify-center shadow-[0_0_60px_rgba(236,0,140,0.35)]"
+        {presses > 0 && !reduced && (
+          <span
+            key={presses}
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 w-[180px] h-[180px] -ml-[90px] -mt-[90px] rounded-full border-2 border-[#EC008C] pointer-events-none"
+            style={{ animation: "nazr-press 600ms ease-out forwards" }}
+          />
+        )}
+        <button
+          type="button"
+          onClick={press}
+          aria-label={`NAZR, the safety partner connecting everyone. Press to see who it supports next${opened !== null ? `; showing ${STAKEHOLDERS[opened].title}` : ""}.`}
+          className="absolute left-1/2 top-1/2 w-[180px] h-[180px] -ml-[90px] -mt-[90px] rounded-full bg-[#EC008C] flex items-center justify-center shadow-[0_0_60px_rgba(236,0,140,0.35),inset_0_-6px_0_rgba(0,0,0,0.18)] cursor-pointer select-none transition-[transform,box-shadow] duration-150 ease-out hover:scale-[1.03] active:scale-[0.94] active:shadow-[0_0_30px_rgba(236,0,140,0.35),inset_0_4px_10px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           <span className="font-[family-name:var(--font-anton)] text-[56px] leading-[0.92] text-white">NAZR</span>
-        </div>
+        </button>
+        <span className="sr-only" aria-live="polite">
+          {opened !== null ? `${STAKEHOLDERS[opened].title}: ${STAKEHOLDERS[opened].description}` : ""}
+        </span>
       </div>
 
       {/* Stakeholder cards: the outer box holds the position, the inner one animates. */}
       {STAKEHOLDERS.map((item, i) => {
         const [fx, fy] = NODE_GEOMETRY[i].from;
+        const isOpen = opened === i;
+        // After the first press the other cards step back so the opened one stands out; the entrance delays only
+        // apply to the first reveal, so presses respond at once.
+        const dim = opened !== null && !isOpen && hovered !== i;
+        const delay = reduced || presses > 0 ? 0 : 450 + i * 140;
         return (
           <div key={item.title} className={`absolute w-max z-10 ${item.desktopClass}`}>
             <div
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
-              className="rounded-[14px] border border-[#EC008C] hover:shadow-[0_0_0_1px_#EC008C] bg-[#252525] px-[16px] py-[14px] flex flex-col gap-[6px] transition-[box-shadow] duration-200"
+              className={`rounded-[14px] border border-[#EC008C] px-[16px] py-[14px] flex flex-col gap-[6px] transition-[box-shadow,background-color] duration-200 ${
+                isOpen ? "bg-[#3A1229] shadow-[0_0_0_1px_#EC008C,0_0_28px_rgba(236,0,140,0.45)]" : "bg-[#252525] hover:shadow-[0_0_0_1px_#EC008C]"
+              }`}
               style={{
-                opacity: on ? 1 : 0,
-                transform: on ? "translate(0,0) scale(1)" : `translate(${fx}px,${fy}px) scale(0.92)`,
-                transition: `opacity 600ms ${ease} ${reduced ? 0 : 450 + i * 140}ms, transform 800ms ${ease} ${reduced ? 0 : 450 + i * 140}ms, box-shadow 200ms`,
+                opacity: on ? (dim ? 0.5 : 1) : 0,
+                transform: on ? `translate(0,0) scale(${isOpen ? 1.06 : 1})` : `translate(${fx}px,${fy}px) scale(0.92)`,
+                transition: `opacity 600ms ${ease} ${delay}ms, transform ${presses > 0 ? 450 : 800}ms ${ease} ${delay}ms, box-shadow 200ms, background-color 200ms`,
               }}
             >
               <h4 className={`${INTER} m-0 font-semibold text-[16px] leading-[1.2] text-white whitespace-nowrap`}>{item.title}</h4>

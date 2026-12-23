@@ -14,14 +14,14 @@ export function AboutHeroSection() {
     >
       <div className="flex flex-col gap-[24px] md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-[64px] opacity-100">
         {/* ---------- Left Image (above the copy on mobile) ---------- */}
-        <div className="relative w-full max-w-[361px] h-[380px] mx-auto rounded-[12px] md:mx-0 md:w-[560px] md:h-[640px] md:max-w-none shrink-0 md:rounded-[24px] overflow-hidden">
+        <div className="group relative w-full max-w-[361px] h-[380px] mx-auto rounded-[12px] md:mx-0 md:w-[560px] md:h-[640px] md:max-w-none shrink-0 md:rounded-[24px] overflow-hidden">
           <Image
             src={ABOUT_HERO_IMAGE}
             alt={ABOUT_HERO_ALT}
             fill
             priority
             sizes="(max-width: 767px) 361px, 560px"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
         </div>
 

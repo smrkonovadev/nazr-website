@@ -187,7 +187,7 @@ export function Hero() {
                 alt="NAZR Owl"
                 width={22}
                 height={16}
-                className="brightness-0 invert object-contain"
+                className="owl-hover brightness-0 invert object-contain"
               />
               <span>Shop the tools</span>
             </Link>

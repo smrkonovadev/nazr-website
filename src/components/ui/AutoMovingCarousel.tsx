@@ -30,13 +30,13 @@ export function AutoMovingCarousel({ className }: { className?: string }) {
         {topRow.map((src, idx) => (
           <div
             key={`top-${idx}`}
-            className="w-[228.36px] h-[186.64px] rounded-[8.78px] shrink-0 relative overflow-hidden"
+            className="group w-[228.36px] h-[186.64px] rounded-[8.78px] shrink-0 relative overflow-hidden"
           >
             <Image
               src={src}
               alt={`Carousel Image Top ${idx}`}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
             />
           </div>
         ))}
@@ -47,13 +47,13 @@ export function AutoMovingCarousel({ className }: { className?: string }) {
         {bottomRow.map((src, idx) => (
           <div
             key={`bottom-${idx}`}
-            className="w-[228.36px] h-[186.64px] rounded-[8.78px] shrink-0 relative overflow-hidden"
+            className="group w-[228.36px] h-[186.64px] rounded-[8.78px] shrink-0 relative overflow-hidden"
           >
             <Image
               src={src}
               alt={`Carousel Image Bottom ${idx}`}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
             />
           </div>
         ))}

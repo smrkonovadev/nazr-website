@@ -56,3 +56,28 @@ export function Stars({ size = 15, gap = 8, color = PINK }: { size?: number; gap
     </span>
   );
 }
+
+/** Shopping cart icon for "Add to cart" buttons; pops in before the label on hover (global .btn-arrow rule). */
+export function CartIcon() {
+  return (
+    <svg viewBox="0 0 23 20.5" className="w-[20px] h-[18px] md:w-[23px] md:h-[20.5px]" aria-hidden="true">
+      <path d="M0 0.85H4L7 14.85H19L22 4.85H5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <circle cx="9" cy="18.85" r="1.6" fill="currentColor" />
+      <circle cx="17" cy="18.85" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+const OWL_MASK = 'url("/images/logosvg.svg") no-repeat center / contain';
+
+/** The NAZR owl for buttons whose label says NAZR: drawn in the button's text colour, it tilts its head on hover
+ *  and wobbles while the page scrolls (.owl-hover in globals.css). */
+export function OwlIcon({ className = "w-[23px] h-[16px] md:w-[26px] md:h-[18px]" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`owl-hover inline-block shrink-0 bg-current ${className}`}
+      style={{ WebkitMask: OWL_MASK, mask: OWL_MASK }}
+    />
+  );
+}

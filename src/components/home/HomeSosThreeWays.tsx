@@ -152,7 +152,7 @@ export function HomeSosThreeWays() {
               onMouseLeave={() => setHoveredCard(null)}
               onClick={() => setActiveCard((cur) => (cur === way.id ? null : way.id))}
               className={`relative overflow-hidden grid grid-cols-[auto_1fr] items-center gap-x-[14px] rounded-[14px] bg-white pl-[23px] pr-[18px] py-5 cursor-pointer select-none transition-shadow duration-300 md:block md:p-0 md:h-[153px] ${
-                isActive ? "shadow-[0_18px_44px_rgba(22,22,22,0.22),0_6px_14px_rgba(22,22,22,0.12),0_10px_32px_rgba(230,0,126,0.16)]" : ""
+                isActive ? "shadow-[0_12px_30px_rgba(22,22,22,0.13),0_4px_10px_rgba(22,22,22,0.07),0_8px_24px_rgba(230,0,126,0.09)]" : ""
               }`}
             >
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-[#E6007E]" />
@@ -200,7 +200,7 @@ export function HomeSosThreeWays() {
             alt=""
             width={35}
             height={24}
-            className="shrink-0 w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
+            className="owl-hover shrink-0 w-[30px] h-[20.57px] md:w-[35px] md:h-[24px] brightness-0 invert md:sepia-[0.15]"
           />
           Get the app
         </Link>
@@ -227,6 +227,7 @@ export function HomeSosThreeWays() {
 
         <a
           href={PLAY_STORE_URL}
+          aria-label="Get it on Google Play"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex h-[49px] w-[170px] md:h-[52px] md:w-[180px] transition-opacity hover:opacity-85 md:absolute md:left-[390.5px] md:top-[0.5px]"

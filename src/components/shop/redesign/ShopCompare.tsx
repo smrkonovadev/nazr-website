@@ -178,12 +178,12 @@ function CompareMobile() {
         {CARDS.map(({ product, tag, image, best }) => (
           <li
             key={product.id}
-            className={`flex flex-col items-center h-[225px] rounded-[14px] border ${best ? "bg-[#FDEAF4] border-[#E6007E]" : "bg-white border-[#E4E4E4]"}`}
+            className={`group flex flex-col items-center h-[225px] rounded-[14px] border ${best ? "bg-[#FDEAF4] border-[#E6007E]" : "bg-white border-[#E4E4E4]"}`}
           >
             <p className={`${INTER} m-0 mt-[10px] text-[16px] leading-[16px] font-bold ${best ? "text-[#E6007E]" : "text-[#5C5C5C]"}`}>{tag}</p>
-            <div className={`relative mt-[5px] self-stretch mx-[5px] h-[108px] rounded-[10px] ${best ? "bg-white" : "bg-[#F5F5F5]"}`}>
+            <div className={`relative mt-[5px] self-stretch mx-[5px] h-[108px] rounded-[10px] overflow-hidden ${best ? "bg-white" : "bg-[#F5F5F5]"}`}>
               <div className={`absolute left-1/2 -translate-x-1/2 ${image}`}>
-                <Image src={product.image} alt="" fill sizes="92px" className="object-contain" />
+                <Image src={product.image} alt="" fill sizes="92px" className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
               </div>
             </div>
             <h3 className={`${ANTON} m-0 mt-[5px] text-[20px] leading-[30px] whitespace-nowrap`}>{product.name}</h3>
@@ -264,9 +264,9 @@ export function ShopCompare() {
           <tr>
             <td className="p-0" />
             {COLUMNS.map(({ product, image, thumb }) => (
-              <th key={product.id} scope="col" className="p-0 pb-2 align-top text-center font-normal md:h-[116px] md:pb-0">
+              <th key={product.id} scope="col" className="group p-0 pb-2 align-top text-center font-normal md:h-[116px] md:pb-0">
                 <span className={`relative block mx-auto h-[50px] md:h-[72px] ${thumb}`}>
-                  <Image src={image} alt="" fill sizes="75px" className="object-cover" />
+                  <Image src={image} alt="" fill sizes="75px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
                 </span>
                 <span className={`${ANTON} block mt-[6px] text-[15px] leading-[22px] whitespace-nowrap md:mt-[8px] md:text-[22px] md:leading-[33px]`}>
                   {product.name}

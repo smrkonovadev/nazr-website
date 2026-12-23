@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useNavigation } from "@/context/NavigationContext";
+import { OwlIcon } from "@/components/home/shared";
 import {
   Check,
   Smartphone,
@@ -1007,8 +1008,9 @@ export function GiveawayPage() {
                       window.location.hash = "#meet-nazr";
                     }
                   }}
-                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-anton)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center uppercase cursor-pointer"
+                  className="mt-5 w-full bg-[#0D0D0E] hover:bg-neutral-800 active:scale-[0.99] text-white font-[family-name:var(--font-anton)] text-[20px] leading-[30px] tracking-[0.08em] py-3.5 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] transition-all flex items-center justify-center gap-[10px] uppercase cursor-pointer"
                 >
+                  <OwlIcon />
                   EXPLORE NAZR
                 </button>
               </div>

@@ -56,7 +56,7 @@ export function AboutFoundersSection() {
         {FOUNDERS.map((founder) => (
           <article
             key={founder.name}
-            className="bg-[#F5F5F5] md:bg-white rounded-[16px] md:rounded-[24px] pt-[16px] pr-[16px] pb-[24px] pl-[16px] md:pt-[24px] md:pr-[32px] md:pb-[24px] md:pl-[24px] flex flex-col md:flex-row items-center gap-[20px] md:gap-[28px] w-full min-h-[542px] md:w-[588px] md:min-h-[328px] opacity-100"
+            className="group bg-[#F5F5F5] md:bg-white rounded-[16px] md:rounded-[24px] pt-[16px] pr-[16px] pb-[24px] pl-[16px] md:pt-[24px] md:pr-[32px] md:pb-[24px] md:pl-[24px] flex flex-col md:flex-row items-center gap-[20px] md:gap-[28px] w-full min-h-[542px] md:w-[588px] md:min-h-[328px] opacity-100"
           >
             {/* Portrait Image */}
             <div className="relative w-full h-[320px] rounded-[12px] md:w-[220px] md:h-[280px] md:rounded-[18px] overflow-hidden shrink-0 opacity-100">
@@ -65,7 +65,7 @@ export function AboutFoundersSection() {
                 alt={founder.alt}
                 fill
                 sizes="(max-width: 767px) 329px, 220px"
-                className="object-cover"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
               />
             </div>
 

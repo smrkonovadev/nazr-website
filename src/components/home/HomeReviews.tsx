@@ -85,7 +85,7 @@ export function HomeReviews() {
                 <ReviewStars star="w-[11.4px] h-[10.8px]" gap="gap-[2.8px] md:gap-[7.78px]" />
               </span>
               <blockquote
-                className={`${INTER} m-0 mt-2 text-[17px] leading-[20.5px] md:mt-[6px] md:leading-[23px] text-[#111111] md:whitespace-nowrap`}
+                className={`${INTER} m-0 mt-2 text-[16px] leading-[20.5px] md:mt-[6px] md:leading-[23px] text-[#111111] md:whitespace-nowrap`}
               >
                 {review.lines.map((line) => (
                   <span key={line} className="md:block">
@@ -105,9 +105,9 @@ export function HomeReviews() {
 
       {/* Safety partner strip: 1296 x 116, 16px under the review cards */}
       <div className="relative bg-[#111111] rounded-[10px] p-5 flex flex-col gap-[10px] md:p-0 md:block md:absolute md:left-[72px] md:top-[543px] md:w-[1296px] md:h-[116px]">
-        <div className="md:absolute md:left-[28px] md:top-[17px]">
+        <div className="md:absolute md:left-[28px] md:top-[30px]">
           <p className={`${INTER} m-0 text-[14px] leading-[16px] font-bold text-[#EC008C]`}>SAFETY PARTNER</p>
-          <p className={`${INTER} m-0 mt-[16px] text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>
+          <p className={`${INTER} m-0 mt-[8px] text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>
             Jai Hind College, Mumbai
           </p>
         </div>

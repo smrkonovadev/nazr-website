@@ -214,7 +214,7 @@ function OfferCard({
 }) {
   return (
     <article
-      className={`bg-white rounded-[16px] md:rounded-[20px] opacity-100 overflow-hidden flex flex-col w-full md:w-[588px] ${desktopHeightClass}`}
+      className={`group bg-white rounded-[16px] md:rounded-[20px] opacity-100 overflow-hidden flex flex-col w-full md:w-[588px] ${desktopHeightClass}`}
     >
       {/* Top Media */}
       <div
@@ -227,10 +227,10 @@ function OfferCard({
           alt={card.imageAlt}
           fill
           sizes="(max-width: 767px) 100vw, 588px"
-          className={`${card.imageObjectClass ?? "object-cover"} ${card.mobileImage ? "max-md:hidden" : ""}`}
+          className={`${card.imageObjectClass ?? "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.06] ${card.mobileImage ? "max-md:hidden" : ""}`}
         />
         {card.mobileImage && (
-          <Image src={card.mobileImage} alt={card.imageAlt} fill sizes="100vw" className="object-cover md:hidden" />
+          <Image src={card.mobileImage} alt={card.imageAlt} fill sizes="100vw" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] md:hidden" />
         )}
       </div>
 
@@ -366,7 +366,7 @@ export function BusinessOffersSection() {
       </div>
 
       {/* ---------- Row 3: Card 03 (Featured Institution Layer, Figma 986:45866 / mobile 986:45041) ---------- */}
-      <article className="-mt-3 md:mt-0 w-full min-h-[454px] md:min-h-0 rounded-[16px] md:rounded-[24px] border-2 border-[#E6007E] md:border-[#EC008C] bg-[#111111] text-white opacity-100 overflow-hidden flex flex-col md:w-[1200px] md:h-[464px] md:flex-row">
+      <article className="group -mt-3 md:mt-0 w-full min-h-[454px] md:min-h-0 rounded-[16px] md:rounded-[24px] border-2 border-[#E6007E] md:border-[#EC008C] bg-[#111111] text-white opacity-100 overflow-hidden flex flex-col md:w-[1200px] md:h-[464px] md:flex-row">
         {/* Left Image (560 x 460 inside 2px border) */}
         <div className="relative w-full h-[180px] md:w-[560px] md:h-[460px] shrink-0 overflow-hidden bg-[#111111]">
           <Image
@@ -374,7 +374,7 @@ export function BusinessOffersSection() {
             alt={FEATURED_CARD.imageAlt}
             fill
             sizes="(max-width: 767px) 100vw, 560px"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
         </div>
 
