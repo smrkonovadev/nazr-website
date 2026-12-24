@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/help/request",
   },
+  // A form, not a search landing page: kept out of Google (and the sitemap), links still followed.
+  robots: { index: false, follow: true },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
     title: TITLE,

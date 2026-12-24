@@ -24,6 +24,7 @@ export function CommunityEvents() {
 
   return (
     <section
+      id="events"
       aria-labelledby="community-events-heading"
       className="flex w-full flex-col gap-4 bg-[#F5F5F5] px-4 py-14 text-[#111111] md:min-h-[961px] md:gap-12 md:p-[120px]"
     >

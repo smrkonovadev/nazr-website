@@ -12,15 +12,17 @@ const BLOG_POST = "soft-girl-sharp-instincts";
 export function generateMetadata(): Metadata {
   const post = getPost(BLOG_POST);
   if (!post) return {};
-  const title = `${post.title} | NAZR Blog`;
+  // Same settings as the article's own page (/blog/soft-girl-sharp-instincts), which search engines index.
+  const title = post.seo?.title ?? `${post.title} | NAZR Blog`;
+  const description = post.seo?.description ?? post.excerpt;
+  const ogTitle = post.seo?.ogTitle ?? title;
   return {
     title,
-    description: post.excerpt,
-    // Same article as /blog/soft-girl-sharp-instincts, so search engines index that one.
+    description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title,
-      description: post.excerpt,
+      title: ogTitle,
+      description,
       url: `${SITE_URL}/blog`,
       siteName: "NAZR",
       locale: "en_IN",
@@ -29,8 +31,8 @@ export function generateMetadata(): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description: post.excerpt,
+      title: ogTitle,
+      description,
     },
   };
 }

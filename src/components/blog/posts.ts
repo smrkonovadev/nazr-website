@@ -48,6 +48,8 @@ export type Post = {
   tags?: string[];
   /** Slugs for "Keep reading"; the next posts in this list when not set. */
   related?: string[];
+  /** Search settings from the SEO spec (never shown on the page). Falls back to title and excerpt. */
+  seo?: { title: string; description: string; ogTitle: string };
 };
 
 export const SITE_URL = "https://www.nazrco.in";
@@ -97,6 +99,12 @@ export const POSTS: Post[] = [
     thumb: "/images/resources/featured-cover.png",
     featured: true,
     body: placeholderBody(true),
+    seo: {
+      title: "Why Women Fake Phone Calls Walking Alone | NAZR",
+      description:
+        "Why do women pretend to be on the phone walking alone? The psychology of safety work, the invisible mental load, and what real readiness looks like.",
+      ogTitle: "Why women pretend to be on the phone when walking alone",
+    },
   },
   {
     slug: "drink-spiking",
@@ -115,6 +123,12 @@ export const POSTS: Post[] = [
     cardPosition: "md:object-[50%_7%]",
     featured: false,
     body: placeholderBody(),
+    seo: {
+      title: "Drink Spiking in India: How to Prevent It | NAZR",
+      description:
+        "Why drink spiking stays hidden in India, why \"watch your drink\" is not enough, whether test kits work, and how a drink cover helps prevent it.",
+      ogTitle: "The drink-spiking conversation India is finally having",
+    },
   },
   {
     slug: "soft-girl-sharp-instincts",
@@ -197,6 +211,12 @@ export const POSTS: Post[] = [
     ],
     tags: ["Everyday carry", "Confidence", "Style", "Awareness"],
     related: ["preparedness-becomes-instinct", "women-pretend-phone", "drink-spiking"],
+    seo: {
+      title: "Cute Safety Products Women Actually Carry | NAZR",
+      description:
+        "Why feminine aesthetics and personal safety are merging, the design science of carrying what you love, and safety tools that look like accessories.",
+      ogTitle: "Soft girl, sharp instincts: when safety looks like you",
+    },
   },
   {
     slug: "share-your-location",
@@ -213,6 +233,12 @@ export const POSTS: Post[] = [
     imageAlt: "A hand holding a phone showing a shared live location on a map",
     featured: false,
     body: placeholderBody(),
+    seo: {
+      title: "Is Sharing Your Live Location Safe? Care vs Control | NAZR",
+      description:
+        "How \"share your location\" replaced \"text me when you're home\", when the blue dot means care or control, and how to share your location safely.",
+      ogTitle: "How \"share your location\" became the new \"text me when you're home\"",
+    },
   },
   {
     slug: "preparedness-becomes-instinct",
@@ -229,6 +255,12 @@ export const POSTS: Post[] = [
     thumb: "/images/resources/card-preparedness.png",
     featured: false,
     body: placeholderBody(),
+    seo: {
+      title: "How to Build Safety Habits That Become Instinct | NAZR",
+      description:
+        "Why willpower fails in a scary moment, how long a safety habit takes to form, and the simple if-then plan that turns readiness into a reflex.",
+      ogTitle: "How preparedness becomes instinct",
+    },
   },
   {
     slug: "the-commute-home",
@@ -259,6 +291,12 @@ export const POSTS: Post[] = [
     imageAlt: "Two friends smiling and looking at a phone together at a cafe",
     featured: false,
     body: placeholderBody(),
+    seo: {
+      title: "Who Should Be Your Emergency Contacts? Trusted Circle | NAZR",
+      description:
+        "Who to add as your emergency contacts, why a big group chat is not a safety plan, and how to build a Trusted Circle that will actually respond.",
+      ogTitle: "Who's in your Trusted Circle?",
+    },
   },
 ];
 
