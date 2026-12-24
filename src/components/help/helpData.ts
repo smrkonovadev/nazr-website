@@ -12,12 +12,13 @@ export const RESPONSE_TIME = "We reply within [24 hours], Mon to Sat, 10 am to 7
 export const SHIPPING_POLICY_HREF = "/shipping";
 export const RETURNS_POLICY_HREF = "/shipping#returns-policy";
 
-// Section anchors, used by the quick actions, the category tiles and the footer.
+// Section anchors, used by the quick actions, the category tiles and the footer. Names follow the SEO
+// spec: the product pages link to /help#shipping.
 export const SECTION = {
   track: "track-order",
-  request: "raise-a-request",
-  info: "order-info",
-  faqs: "faqs",
+  request: "raise-request",
+  info: "shipping",
+  faqs: "faq",
   contact: "contact",
 } as const;
 

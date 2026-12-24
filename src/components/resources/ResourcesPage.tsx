@@ -268,7 +268,7 @@ function GuideRow({ guide }: { guide: Guide }) {
 function GuidesSection() {
   if (GUIDES.length === 0) return null;
   return (
-    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px] md:py-[120px]">
+    <section id="guides" aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
           <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} `}>Safety Guides &amp; Downloads</Eyebrow>
