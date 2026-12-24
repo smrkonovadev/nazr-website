@@ -37,8 +37,6 @@ interface ProductDetailConfig {
   cartName: string;
   /** Shown above the name and read with it as one heading. */
   eyebrow: string;
-  /** Heading for the phone's full-screen zoom: two lines, "{colour}" filled in from the colour picked. */
-  zoomTitle: string;
   tagline: string;
   body: string;
   /** Chip widths are fixed in the Figma (360-frame px). */
@@ -65,7 +63,6 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   product: ON_ME,
   cartName: "On Me safety spray",
   eyebrow: "01 / PERSONAL SAFETY SPRAY",
-  zoomTitle: "NAZR ON ME\n{colour} SAFETY SPRAY",
   tagline: "Everyday safety, designed to go with you.",
   body: "A compact safety spray that clips onto your bag or keys.",
   chips: [
@@ -147,7 +144,6 @@ const SIP_CHECK_DETAIL: ProductDetailConfig = {
   product: SIP_CHECK,
   cartName: "Sip Check",
   eyebrow: "02 / TAMPER-EVIDENT DRINK COVER",
-  zoomTitle: "NAZR SIP CHECK\nDRINK COVER",
   tagline: "A peel-and-stick cover for your drink.",
   body: "Designed for social settings, with a slot for your straw.",
   chips: [
@@ -186,7 +182,6 @@ const NAZR_360_DETAIL: ProductDetailConfig = {
   product: NAZR_360,
   cartName: "NAZR 360° bundle",
   eyebrow: "03 / THE BUNDLE",
-  zoomTitle: "NAZR 360\u00b0\nBUNDLE",
   tagline: "Two safety tools. One bundle.",
   body: "ON ME and SIP CHECK, together for your everyday.",
   chips: [
@@ -276,7 +271,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       );
     });
   const colour = config.colours?.options.find((c) => c.id === colourId);
-  const zoomTitle = config.zoomTitle
+  const zoomTitle = product.zoomTitle
     .replace("{colour}", (colour?.label ?? "").toUpperCase())
     .replace(/ {2,}/g, " ");
   const variantId = colour?.variantId ?? config.variantId!;
