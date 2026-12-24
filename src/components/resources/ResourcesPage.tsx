@@ -98,7 +98,7 @@ function FeaturedBlog({ post }: { post: Post }) {
           </div>
           <h2 className={`${ANTON} m-0 text-[28px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>{post.title}</h2>
           <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-[#111111]/[0.64] md:leading-[1.6] md:text-[#5C5C5C]`}>
-            {post.excerpt}
+            {post.seo?.metaDescription ?? post.excerpt}
           </p>
           <span className={BUTTON_PRIMARY}>
             Read Article
@@ -116,7 +116,7 @@ function toCard(post: Post): CardPost {
   return {
     slug: post.slug,
     title: post.title,
-    excerpt: post.excerpt,
+    excerpt: post.seo?.metaDescription ?? post.excerpt,
     topic: post.topic,
     category: categorySlug(post.topic),
     readTime: post.readTime,
