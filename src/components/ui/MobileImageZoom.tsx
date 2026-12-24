@@ -48,6 +48,22 @@ function getCleanImageUrl(src: string): string {
   return src;
 }
 
+/**
+ * The image a container actually shows. Product cards keep every colour or view mounted and fade the
+ * others out, so the first <img> in the markup is often not the one on screen.
+ */
+function visibleImage(root: HTMLElement): HTMLImageElement | null {
+  const images = Array.from(root.querySelectorAll("img"));
+  if (images.length < 2) return images[0] ?? null;
+  const shown = images.filter((img) => {
+    if (img.getAttribute("aria-hidden") === "true") return false;
+    const cs = getComputedStyle(img);
+    return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.01;
+  });
+  // The last one that is showing: stacked layers paint in order, so that is the one on top.
+  return shown[shown.length - 1] ?? images[0];
+}
+
 export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [imageSrc, setImageSrc] = useState<string>("");
@@ -157,7 +173,7 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
       const zoomableContainer = target.closest<HTMLElement>("[data-zoomable='true']");
       if (zoomableContainer) {
         const img =
-          zoomableContainer.querySelector("img") ||
+          visibleImage(zoomableContainer) ||
           (target.tagName === "IMG" ? (target as HTMLImageElement) : null);
         if (img) {
           const rawSrc = img.currentSrc || img.getAttribute("src") || "";
@@ -180,8 +196,8 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
       let imgElement: HTMLImageElement | null = null;
       if (target.tagName === "IMG") {
         imgElement = target as HTMLImageElement;
-      } else if (target.querySelector("img")) {
-        imgElement = target.querySelector("img");
+      } else {
+        imgElement = visibleImage(target);
       }
 
       if (!imgElement) return false;
