@@ -20,8 +20,6 @@ type Product = {
   originalPrice: number;
   image: string;
   imageAlt: string;
-  /** Heading for the phone's full-screen image zoom: two lines, split at the newline. */
-  zoomTitle: string;
   /** Box of the product art in the image panel: mobile (node 168:341, panel ~337 x 240), then desktop (368 x 272). */
   imageBox: string;
   href: string;
@@ -43,7 +41,6 @@ const PRODUCTS: Product[] = [
     originalPrice: 999,
     image: "/images/shop-new/on-me-v3.webp",
     imageAlt: "NAZR On Me pink safety spray bag charm, a pepper spray keychain that glows in the dark",
-    zoomTitle: "NAZR ON ME\nPINK SAFETY SPRAY",
     imageBox: "left-[calc(50%-80px)] top-[10px] w-[160px] h-[220px] md:left-[96.7px] md:top-[18px] md:w-[174.6px] md:h-[240px]",
     href: SHOP_LINKS.onMe,
     name: "On Me Safety Spray",
@@ -59,7 +56,6 @@ const PRODUCTS: Product[] = [
     originalPrice: 555,
     image: "/images/home/product-sip-check.png",
     imageAlt: "NAZR Sip Check anti-spiking drink sticker, a drink cover that seals your glass",
-    zoomTitle: "NAZR SIP CHECK\nDRINK COVER",
     imageBox: "left-[calc(50%-60.5px)] top-[62px] w-[121px] h-[134px] md:left-[90.1px] md:top-[40px] md:w-[187.8px] md:h-[208px]",
     href: SHOP_LINKS.sipCheck,
     name: "Sip Check Anti Drink Spike Stickers",
@@ -76,7 +72,6 @@ const PRODUCTS: Product[] = [
     // The silver bundle on its pedestal, as on the shop page.
     image: "/images/shop-new/nazr-360-silver.webp",
     imageAlt: "NAZR 360° bundle: silver On Me spray, its box and Sip Check drink stickers on a pedestal",
-    zoomTitle: "NAZR 360\u00b0\nBUNDLE",
     imageBox: "left-[calc(50%-115px)] top-[8px] w-[230px] h-[226px] md:left-[54px] md:top-[4px] md:w-[260px] md:h-[252px]",
     href: SHOP_LINKS.bundle,
     name: "NAZR 360° Bundle Pack",
@@ -101,7 +96,7 @@ function ProductCard({ product }: { product: Product }) {
         product.featured ? "outline-[#EC008C] group-has-[[data-other]:hover]/cards:outline-transparent hover:outline-[#D41380]" : "outline-transparent"
       }`}
     >
-      <div data-zoom-title={product.zoomTitle} className="relative w-full h-[240px] md:h-[272px] rounded-[12px] bg-[#1B1B1B] overflow-hidden">
+      <div className="relative w-full h-[240px] md:h-[272px] rounded-[12px] bg-[#1B1B1B] overflow-hidden">
         <div className={`absolute ${product.imageBox}`}>
           <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 767px) 320px, 374px" className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
         </div>
