@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { flushSync } from "react-dom";
 import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER } from "@/components/home/shared";
 
@@ -46,6 +50,15 @@ const CHAPTERS: ChapterItem[] = [
 ];
 
 export function AboutHowItStartedSection() {
+  const [opened, setOpened] = useState<number[]>([]);
+
+  // Phones only: each chapter's copy is cut to three lines until "Read more" is tapped. Desktop shows it in full.
+  const readMore = (index: number) => {
+    flushSync(() => setOpened((current) => [...current, index]));
+    // The button is gone now, so hand keyboard focus to the copy it opened
+    document.getElementById(`chapter-copy-${index}`)?.focus({ preventScroll: true });
+  };
+
   return (
     <section
       aria-labelledby="how-it-started-heading"
@@ -70,7 +83,9 @@ export function AboutHowItStartedSection() {
 
       {/* ---------- 3 Story Chapters ---------- */}
       <div className="flex flex-col gap-6 md:gap-[48px] w-full max-w-[361px] md:max-w-none md:w-[1200px]">
-        {CHAPTERS.map((item) => (
+        {CHAPTERS.map((item, index) => {
+          const open = opened.includes(index);
+          return (
           <article
             key={item.chapter}
             className="w-full flex flex-col gap-[16px] md:w-[1200px] md:h-[380px] md:flex-row md:items-center md:gap-[80px] opacity-100"
@@ -104,13 +119,29 @@ export function AboutHowItStartedSection() {
               </h3>
 
               <p
-                className={`${INTER} m-0 font-normal text-[16px] leading-[22px] tracking-[0] max-md:tracking-[-0.01em] text-[#111111A3] md:text-[#5C5C5C] ${item.descriptionClass ?? ""}`}
+                id={`chapter-copy-${index}`}
+                tabIndex={-1}
+                className={`${INTER} m-0 font-normal text-[16px] leading-[22px] tracking-[0] max-md:tracking-[-0.01em] text-[#111111A3] md:text-[#5C5C5C] outline-none ${open ? "" : "max-md:line-clamp-3"} ${item.descriptionClass ?? ""}`}
               >
                 {item.description}
               </p>
+
+              {!open && (
+                <button
+                  type="button"
+                  aria-label={`Read more: ${item.title.toLowerCase()}`}
+                  aria-expanded={false}
+                  aria-controls={`chapter-copy-${index}`}
+                  onClick={() => readMore(index)}
+                  className={`${INTER} block w-fit md:hidden p-0 text-[14px] leading-[17px] text-[#E6007E] underline underline-offset-[3px] cursor-pointer hover:text-[#EC008C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]`}
+                >
+                  Read more
+                </button>
+              )}
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
