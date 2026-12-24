@@ -10,9 +10,9 @@ export function AboutHeroSection() {
   return (
     <section
       aria-labelledby="about-hero-heading"
-      className="w-full bg-[#111111] text-white overflow-hidden px-[16px] pt-[32px] pb-[48px] md:px-[120px] md:pt-[18px] md:pb-[100px]"
+      className="w-full bg-[#111111] text-white overflow-hidden px-[16px] pt-[32px] pb-[40px] md:px-[120px] md:pt-[18px] md:pb-[100px]"
     >
-      <div className="flex flex-col gap-[24px] md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-[64px] opacity-100">
+      <div className="flex flex-col gap-[40px] md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-[64px] opacity-100">
         {/* ---------- Left Image (above the copy on mobile) ---------- */}
         <div className="group relative w-full max-w-[361px] h-[380px] mx-auto rounded-[12px] md:mx-0 md:w-[560px] md:h-[640px] md:max-w-none shrink-0 md:rounded-[24px] overflow-hidden">
           <Image
@@ -28,7 +28,7 @@ export function AboutHeroSection() {
         {/* ---------- Right Contents Container ---------- */}
         <div className="flex flex-col items-center text-center md:items-start md:text-left justify-center gap-[16px] md:gap-[24px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:flex-1 md:min-w-0 opacity-100">
           <p
-            className={`translate-y-[0px] md:translate-y-[8px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className={`${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
           >
             <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
             ABOUT NAZR

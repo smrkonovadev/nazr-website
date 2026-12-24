@@ -36,7 +36,7 @@ export function AboutMissionVisionSection() {
           className={`translate-y-[0px] md:translate-y-[8px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-white`}
         >
           <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-white" />
-          WHAT DRIVES US
+          THE FUTURE WE SEE
         </p>
 
         <h2

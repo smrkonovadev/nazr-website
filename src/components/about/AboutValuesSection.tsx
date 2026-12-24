@@ -45,14 +45,17 @@ const ROW_2: ValueItem[] = [
 
 function ValueCard({ item }: { item: ValueItem }) {
   return (
-    <article className="w-full min-h-[118px] p-[20px] rounded-[16px] bg-[#FFFFFF0F] flex items-start gap-[16px] md:min-h-[164px] md:rounded-[20px] md:p-[36px] md:bg-[#252525] md:gap-[28px] opacity-100">
+    <article className="w-full min-h-[118px] p-[20px] rounded-[16px] bg-[#FFFFFF0F] flex items-center md:min-h-[164px] md:rounded-[20px] md:p-[36px] md:bg-[#252525] opacity-100">
+      {/* Number + text move as one block, centred vertically so the space
+          above and below is equal however tall the card is stretched. */}
+      <div className="w-full flex items-start gap-[16px] md:gap-[28px]">
       <span
         className={`${ANTON} font-normal text-[40px] leading-[1] md:text-[72px] md:leading-[0.92] tracking-[0] text-[#E6007E] md:text-[#EC008C] shrink-0 max-md:w-[44px]`}
       >
         {item.number}
       </span>
 
-      <div className="flex-1 md:w-[428px] md:min-h-[92px] flex flex-col justify-center md:justify-start gap-[8px] md:gap-[10px] opacity-100">
+      <div className="flex-1 md:w-[428px] flex flex-col justify-center md:justify-start gap-[8px] md:gap-[10px] opacity-100">
         <div className="flex items-center gap-2.5">
           {item.maskPink ? (
             <span
@@ -85,6 +88,7 @@ function ValueCard({ item }: { item: ValueItem }) {
         >
           {item.description}
         </p>
+      </div>
       </div>
     </article>
   );
