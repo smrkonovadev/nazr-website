@@ -5,28 +5,31 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNavigation } from "@/context/NavigationContext";
 import { ANTON, INTER } from "@/components/home/shared";
+import { isHiddenPage } from "./hiddenPages";
 
 // Site-wide nav, Figma WebReDesign "01 Nav" (inside node 245:1426). Every page renders it inside a
 // 1440 DesktopScaler, so desktop positions are Figma px. Mobile keeps a compact bar + the menu drawer.
 
-type NavLink = { label: string; href: string; x: number; isActive?: (path: string) => boolean };
+type NavLink = { label: string; href: string; isActive?: (path: string) => boolean };
 
-const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/", x: 384, isActive: (p) => p === "/" },
-  { label: "Shop", href: "/shop", x: 469, isActive: (p) => p.startsWith("/shop") },
-  { label: "The App", href: "/nazrapp", x: 549, isActive: (p) => p.startsWith("/nazrapp") },
-  { label: "For Businesses", href: "/business", x: 655, isActive: (p) => p.startsWith("/business") },
-  { label: "Community", href: "/community", x: 812, isActive: (p) => p.startsWith("/community") },
-  { label: "About", href: "/about", x: 942, isActive: (p) => p.startsWith("/about") || p.startsWith("/whynazrexists") },
+const ALL_NAV_LINKS: NavLink[] = [
+  { label: "Home", href: "/", isActive: (p) => p === "/" },
+  { label: "Shop", href: "/shop", isActive: (p) => p.startsWith("/shop") },
+  { label: "The App", href: "/nazrapp", isActive: (p) => p.startsWith("/nazrapp") },
+  { label: "For Businesses", href: "/business", isActive: (p) => p.startsWith("/business") },
+  { label: "Community", href: "/community", isActive: (p) => p.startsWith("/community") },
+  { label: "About", href: "/about", isActive: (p) => p.startsWith("/about") || p.startsWith("/whynazrexists") },
 ];
+// Pages in hiddenPages.ts stay out of the bar until they are switched back on.
+const NAV_LINKS = ALL_NAV_LINKS.filter((l) => !isHiddenPage(l.href));
 
 // Tabs sit about 40px apart, centred where the Figma row was; "More" follows About with the same gap, and its dropdown holds the pages that aren't in the bar.
-const MORE_X = 1032;
-const MORE_LINKS = [
+const ALL_MORE_LINKS = [
   { label: "Help Centre", href: "/help", note: "Orders, returns and FAQs" },
   { label: "Resources", href: "/resources", note: "Safety guides and downloads" },
   { label: "Blog", href: "/blog", note: "Stories, insights and safety tips" },
 ];
+const MORE_LINKS = ALL_MORE_LINKS.filter((l) => !isHiddenPage(l.href));
 
 const SHOP_URLS = {
   search: "https://shop.nazrco.in/search",
@@ -116,8 +119,7 @@ function MoreMenu({ pathname }: { pathname: string }) {
   return (
     <li
       ref={rootRef}
-      className="absolute top-[48px]"
-      style={{ left: MORE_X }}
+      className="relative"
       onPointerEnter={(e) => e.pointerType === "mouse" && show()}
       onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
       onBlur={(e) => {
@@ -144,7 +146,7 @@ function MoreMenu({ pathname }: { pathname: string }) {
           pointerType.current = "";
         }}
         className={`flex items-center gap-[6px] h-[32px] text-[16px] leading-[30px] font-bold text-white whitespace-nowrap transition-colors ${
-          active ? "-ml-[19px] px-[19px] rounded-full bg-[#E6007E] hover:bg-[#cc0070]" : open ? "text-[#EC008C]" : "hover:text-[#EC008C]"
+          active ? "-mx-[19px] px-[19px] rounded-full bg-[#E6007E] hover:bg-[#cc0070]" : open ? "text-[#EC008C]" : "hover:text-[#EC008C]"
         }`}
       >
         More
@@ -231,7 +233,8 @@ export function Header({ overlay = false }: HeaderProps) {
               <path transform="translate(13.846 12.645)" d="M0.9 0.9L6.83746 6.35461" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </a>
-          <a href={SHOP_URLS.cart} aria-label="Cart" className="absolute left-[41.37px] top-0 block text-white hover:text-[#EC008C] transition-colors">
+          {/* 4px up, so the basket (handle to base) lines up with the search icon, top and bottom; the badge pokes above. */}
+          <a href={SHOP_URLS.cart} aria-label="Cart" style={{ top: -4 }} className="absolute left-[41.37px] block text-white hover:text-[#EC008C] transition-colors">
             <svg viewBox="0 0 30.48 29" overflow="visible" className="block w-[30.48px] h-[29px]" aria-hidden="true">
               <path
                 transform="translate(0.079 17.1)"
@@ -269,13 +272,16 @@ export function Header({ overlay = false }: HeaderProps) {
           NAZR
         </Link>
 
-        <ul className={`${INTER} list-none m-0 p-0`}>
+        {/* One flex row, 40px between tabs, centred on 737.2 (the middle of the full Figma row, Home to More),
+            so it stays balanced when pages are hidden. The active pill reaches 19px past each side without
+            moving its neighbours. */}
+        <ul className={`${INTER} list-none m-0 p-0 absolute top-[48px] left-[737.2px] -translate-x-1/2 flex items-start gap-[40px]`}>
           {NAV_LINKS.map((link) => {
             const active = link.isActive?.(pathname) ?? false;
-            // The Figma pill is 88px wide around "Home"; other labels get the same 19px side padding.
-            const pill = link.label === "Home" ? "-ml-[19px] w-[88px] text-center" : "-ml-[19px] px-[19px]";
+            // The Figma pill is 88px wide around "Home" (21px each side); other labels get 19px side padding.
+            const pill = link.label === "Home" ? "-mx-[21px] px-[21px]" : "-mx-[19px] px-[19px]";
             return (
-              <li key={link.label} className="absolute top-[48px]" style={{ left: link.x }}>
+              <li key={link.label}>
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}

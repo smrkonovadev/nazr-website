@@ -119,8 +119,8 @@ export function AppShieldMode() {
               >
                 {s.value}
               </strong>{" "}
-              <span className="m-0 text-[16px] leading-[22px] text-white/72 md:text-[#BDBDBD]">
-                <span className="capitalize md:hidden">{s.short}</span>
+              <span className="m-0 text-[14px] leading-[20px] text-white/72 md:text-[16px] md:leading-[22px] md:text-[#BDBDBD]">
+                <span className="md:hidden">{s.short}</span>
                 <span className="hidden md:inline">{s.text}</span>
               </span>
             </li>
@@ -128,7 +128,7 @@ export function AppShieldMode() {
         </ul>
 
         <p
-          className={`${INTER} m-0 rounded-full border-[1.5px] border-white/72 px-4 py-[10px] text-[12px] leading-[1.45] font-semibold whitespace-nowrap md:border-[#BDBDBD] md:px-[18px] md:text-[14px] md:leading-[17px]`}
+          className={`${INTER} m-0 rounded-full border-[1.5px] border-white/72 px-4 py-[10px] text-[14px] leading-[1.45] font-semibold whitespace-nowrap md:border-[#BDBDBD] md:px-[18px] md:text-[14px] md:leading-[17px]`}
         >
           <span className="md:hidden">Your circle can also trigger SOS remotely.</span>
           <span className="hidden md:inline">Your Trusted Circle can also trigger SOS for you, remotely.</span>

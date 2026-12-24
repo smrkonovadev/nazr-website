@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Lottie, { type LottieRefCurrentProps } from "lottie-react";
 import { ANTON, INTER, NazrLabel } from "@/components/home/shared";
 import { GET_APP_HREF } from "./links";
@@ -77,7 +77,7 @@ function PhoneLottie({
   className = "",
 }: {
   data: unknown;
-  label: string;
+  label: ReactNode;
   alt: string;
   playing: boolean;
   className?: string;
@@ -180,7 +180,13 @@ export function AppHowSos() {
             puts the steps between the phones. */}
         <div className="flex w-[233px] justify-center md:contents">
           <PhoneLottie
-            label="YOUR PHONE"
+            // Phones show this one phone only, so it is captioned as the whole journey.
+            label={
+              <>
+                <span className="md:hidden">THE SOS JOURNEY</span>
+                <span className="hidden md:inline">YOUR PHONE</span>
+              </>
+            }
             alt="NAZR app sending an SOS, with a 5-second countdown to cancel"
             data={data.trigger}
             playing={inView}

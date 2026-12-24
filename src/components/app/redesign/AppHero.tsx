@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { SosPhoneMockup } from "@/components/ui/HelpWithoutHoldUp";
 import { ANTON, INTER } from "@/components/home/shared";
 import { APP_STORE_LABEL, APP_STORE_URL, PLAY_STORE_LABEL, PLAY_STORE_URL } from "./links";
@@ -150,7 +150,21 @@ export function AppHero() {
       {/* ---------- Phone + toasts. Desktop: Figma phone 297 x 608 centred at (1059.5, 328); the
           lottie phone sits off-centre in its 372 x 625 canvas, so the wrapper is offset. Mobile:
           Figma phone 208 x 426 centred at (181, 233) of the 361 x 470 visual, so 0.7 of desktop. ---------- */}
-      <div className="max-md:order-1 relative h-[470px] md:static md:h-auto">
+      {/* Phones: the visual (470px, phone and toasts) shrinks just enough for the first block, down to "Free on
+          iOS and Android", to fit the first view with room to spare. Fixed around it: header 60, padding 16,
+          gap 16, copy 313.6, spare 16 = 421.6. The visible canvas height is 100svh / the phone canvas zoom
+          (min(1.1, width / 390)); tan(atan2(a, b)) is a / b as a plain number, kept between 0.7 and 1. */}
+      <div
+        className="app-hero-visual max-md:order-1 relative h-[470px] md:static md:h-auto"
+        // Inline (not a stylesheet rule) on purpose: it needs no CSS rebuild. On 768px and wider the last factor
+        // is 1, so the zoom is exactly 1 there.
+        style={
+          {
+            "--app-hero-z": "clamp(0.7, tan(atan2(calc(100svh / min(1.1, var(--ds-w, 390) / 390) - 421.6px), 470px)), 1)",
+            zoom: "calc(var(--app-hero-z) + (1 - var(--app-hero-z)) * clamp(0, var(--ds-w, 390) - 767, 1))",
+          } as CSSProperties
+        }
+      >
         <div
           role="img"
           aria-label="NAZR app home screen with the SOS button, Shield Mode and quick-dial helplines"

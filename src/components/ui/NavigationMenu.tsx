@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNavigation } from "@/context/NavigationContext";
+import { isHiddenPage } from "./hiddenPages";
 
 export function NavigationMenu() {
   const { isMenuOpen, setIsMenuOpen } = useNavigation();
@@ -85,7 +86,7 @@ export function NavigationMenu() {
             <div className="flex flex-col items-start w-full max-md:my-0 md:my-auto max-md:gap-0 md:gap-1">
 
               {links
-                .filter((link) => !link.hidden)
+                .filter((link) => !link.hidden && !isHiddenPage(link.path))
                 .map((link) => {
                   const isActive =
                     link.path === "/" ? pathname === "/" : pathname?.startsWith(link.path);

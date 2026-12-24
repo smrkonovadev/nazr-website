@@ -204,7 +204,8 @@ function measureArrows() {
   const wide = window.matchMedia("(min-width: 768px)").matches;
   if (!wide) for (const el of document.querySelectorAll<HTMLElement>(".owl-lead[data-ba]")) el.removeAttribute("data-ba");
   for (const button of document.querySelectorAll<HTMLElement>("a, button")) {
-    if (busy(button)) continue;
+    // The site menu is left alone here too: its More toggle keeps its chevron and its padding, so the menu row never moves.
+    if (busy(button) || button.closest('header, nav[aria-label="Primary"]')) continue;
     const cs = getComputedStyle(button);
     if (!cs.display.includes("flex") || cs.flexDirection.startsWith("column")) continue;
     if (parseFloat(cs.fontSize) < 14) continue;
