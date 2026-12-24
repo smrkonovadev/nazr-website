@@ -62,6 +62,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Blog article renamed to its SEO address (Dec 2026)
+      {
+        source: "/blog/women-pretend-phone",
+        destination: "/blog/why-women-pretend-to-be-on-the-phone-walking-alone",
+        permanent: true,
+      },
+      {
+        source: "/resources/women-pretend-phone",
+        destination: "/resources/why-women-pretend-to-be-on-the-phone-walking-alone",
+        permanent: true,
+      },
       {
         source: "/privacy",
         destination: "/privacy-policy",

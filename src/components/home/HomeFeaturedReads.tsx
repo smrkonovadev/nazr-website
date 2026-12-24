@@ -10,7 +10,7 @@ const FEATURE = {
   eyebrow: "01 / WOMEN'S SAFETY",
   title: "Women Pretend to Be on the Phone When Walking Alone: The Psychology Behind the Habit",
   excerpt: "Millions of women do it without thinking. Here's why, and what it says about everyday preparedness.",
-  href: "/blog/women-pretend-phone",
+  href: "/blog/why-women-pretend-to-be-on-the-phone-walking-alone",
   image: "/images/home/featured-women-phone.webp",
 };
 

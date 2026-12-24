@@ -23,6 +23,30 @@ import {
 // 02 body with the share rail, 03 key takeaways, 04 related articles, 05 Explore NAZR and
 // 06 the final call to action.
 
+/** Text with links written as [label](href): site paths use Link, other addresses a plain link. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+        if (!m) return part;
+        const [, label, href] = m;
+        const cls = "font-medium text-[#E6007E] underline underline-offset-2 hover:text-[#C4006B]";
+        return href.startsWith("/") ? (
+          <Link key={i} href={href} className={cls}>
+            {label}
+          </Link>
+        ) : (
+          <a key={i} href={href} className={cls}>
+            {label}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
 const BODY = `${INTER} m-0 text-[16px] leading-[22px] text-[#111111e0] md:text-[#252525]`;
 /** Secondary text: #111 at 64% on mobile. */
 const MUTED = "text-[#111111a3] md:text-[#5C5C5C]";
@@ -44,6 +68,7 @@ function ArticleHeader({ post, basePath = "/blog" }: { post: Post; basePath?: st
           <span className={TOPIC_PILL}>{post.topic}</span>
           <span className={`${INTER} text-[14px] leading-[1.4] font-medium text-[#111111]`}>{post.readTime}</span>
         </div>
+        {post.kicker && <p className={`${EYEBROW} -mb-1 text-center text-[#E6007E] md:mb-[-8px] md:text-left`}>{post.kicker}</p>}
         <h1 className={`${ANTON} m-0 text-center text-[48px] leading-none uppercase text-[#111111] md:text-left md:text-[80px] md:leading-[1.16]`}>{post.title}</h1>
         <p className={`${INTER} m-0 text-center text-[14px] leading-[1.6] ${MUTED} md:leading-[22px] md:text-left md:text-[18px]`}>{post.excerpt}</p>
         <div className={`${INTER} flex flex-wrap items-center justify-center gap-2 text-[12px] ${MUTED} md:justify-start md:gap-3 md:text-[14px]`}>
@@ -84,16 +109,24 @@ function ArticleHeader({ post, basePath = "/blog" }: { post: Post; basePath?: st
 function ArticleBlock({ block }: { block: Block }) {
   switch (block.type) {
     case "lead":
-      return <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-semibold text-[#111111] md:text-[22px] md:font-bold`}>{block.text}</p>;
+      return <p className={`${INTER} m-0 text-[16px] leading-[1.3] font-semibold text-[#111111] md:text-[22px] md:font-bold`}><RichText text={block.text} /></p>;
     case "p":
-      return <p className={BODY}>{block.text}</p>;
+      return (
+        <p className={BODY}>
+          <RichText text={block.text} />
+        </p>
+      );
     case "h2":
       return <h2 className={`${ANTON} m-0 text-[24px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>{block.text}</h2>;
+    case "h3":
+      return <h3 className={`${ANTON} m-0 text-[22px] leading-[1.05] uppercase text-[#111111] md:text-[36px] md:leading-none`}>{block.text}</h3>;
     case "tip":
       return (
         <aside className="flex flex-col gap-2 rounded-[14px] border-l-4 border-[#E6007E] bg-[#F5F5F5] p-5 md:rounded-[12px] md:px-7 md:py-6">
           <p className={`${EYEBROW} text-[#E6007E]`}>{block.label}</p>
-          <p className={`${INTER} m-0 text-[14px] leading-[1.4] md:leading-[22px] font-semibold text-[#111111] md:text-[18px]`}>{block.text}</p>
+          <p className={`${INTER} m-0 text-[14px] leading-[1.4] md:leading-[22px] font-semibold text-[#111111] md:text-[18px]`}>
+            <RichText text={block.text} />
+          </p>
         </aside>
       );
     case "list":
@@ -102,7 +135,9 @@ function ArticleBlock({ block }: { block: Block }) {
           {block.items.map((item) => (
             <li key={item} className="flex gap-[14px]">
               <span aria-hidden="true" className="mt-[7px] size-2 shrink-0 rounded-full bg-[#E6007E] md:mt-[9px]" />
-              <span className={`${BODY} min-w-0 flex-1`}>{item}</span>
+              <span className={`${BODY} min-w-0 flex-1`}>
+                <RichText text={item} />
+              </span>
             </li>
           ))}
         </ul>
@@ -181,6 +216,41 @@ function KeyTakeaways({ items }: { items: string[] }) {
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- FAQ: each question opens on its own; the FAQPage data is in the article page's schema ---------- */
+
+function Faq({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <section aria-labelledby="faq-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
+      <div className="flex flex-col gap-4 md:w-[960px] md:gap-8">
+        <div className="flex flex-col gap-3 md:gap-4">
+          <p className={`${EYEBROW} text-[#E6007E]`}>FAQ</p>
+          <h2 id="faq-heading" className={`${SECTION_TITLE} text-[#111111]`}>
+            Frequently asked questions
+          </h2>
+        </div>
+        <ul className="m-0 flex list-none flex-col p-0">
+          {items.map(({ q, a }) => (
+            <li key={q} className="border-t border-[#E2E2E2] last:border-b">
+              <details className="group/faq">
+                <summary className={`${INTER} flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-[16px] leading-[1.35] font-semibold text-[#111111] md:py-6 md:text-[20px] [&::-webkit-details-marker]:hidden`}>
+                  <h3 className="m-0 text-inherit [font:inherit]">{q}</h3>
+                  <span
+                    aria-hidden="true"
+                    className="mt-[2px] flex size-6 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-[18px] leading-none text-[#E6007E] transition-transform group-open/faq:rotate-45 md:size-8 md:text-[22px]"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className={`${BODY} pb-5 md:max-w-[820px] md:pb-7`}>{a}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -336,6 +406,7 @@ export function BlogArticle({ post, basePath = "/blog" }: { post: Post; basePath
         <ArticleHeader post={post} basePath={basePath} />
         <ArticleBody post={post} basePath={basePath} />
         {post.takeaways && post.takeaways.length > 0 && <KeyTakeaways items={post.takeaways} />}
+        {post.faq && post.faq.length > 0 && <Faq items={post.faq} />}
       </article>
       <RelatedArticles posts={relatedPosts(post)} basePath={basePath} />
       <ExploreNazr />
