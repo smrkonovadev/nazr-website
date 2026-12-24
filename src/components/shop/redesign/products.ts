@@ -21,6 +21,11 @@ export interface ShopProduct {
   /** Cut-out of the product on its pedestal (from the Figma file). */
   image: string;
   imageAlt: string;
+  /**
+   * Heading for the phone's full-screen image zoom, two lines split at the newline. Set on the
+   * product's images with data-zoom-title; "{colour}" is filled in from the colour on screen.
+   */
+  zoomTitle: string;
 }
 
 export const ON_ME: ShopProduct = {
@@ -34,6 +39,7 @@ export const ON_ME: ShopProduct = {
   url: `${STORE_URL}/products/on-me-spray`,
   image: "/images/shop-new/on-me-v3.webp",
   imageAlt: "Pink On Me safety spray with its owl clip on a white pedestal",
+  zoomTitle: "NAZR ON ME\n{colour} SAFETY SPRAY",
 };
 
 export const SIP_CHECK: ShopProduct = {
@@ -47,6 +53,7 @@ export const SIP_CHECK: ShopProduct = {
   url: `${STORE_URL}/products/sip-check`,
   image: "/images/shop-new/sip-check-pedestal.webp",
   imageAlt: "Purple Sip Check drink cover on a white pedestal",
+  zoomTitle: "NAZR SIP CHECK\nDRINK COVER",
 };
 
 export const NAZR_360: ShopProduct = {
@@ -60,6 +67,7 @@ export const NAZR_360: ShopProduct = {
   url: `${STORE_URL}/products/bundle`,
   image: "/images/shop-new/nazr-360.jpg",
   imageAlt: "NAZR 360° bundle: On Me spray, its box and Sip Check covers on a pedestal",
+  zoomTitle: "NAZR 360\u00b0\nBUNDLE",
 };
 
 export const SHOP_PRODUCTS = [ON_ME, SIP_CHECK, NAZR_360];

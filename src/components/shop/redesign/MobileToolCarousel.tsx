@@ -42,7 +42,7 @@ export function MobileToolCarousel() {
         </div>
 
         <div onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { startX.current = null; }} className="touch-pan-y select-none">
-          <div key={current.product.id} className="group relative aspect-[1.18] w-full overflow-hidden rounded-[24px] transition-colors duration-500 motion-reduce:transition-none" style={{ backgroundColor: current.color }}>
+          <div key={current.product.id} data-zoom-title={current.product.zoomTitle.replace("{colour}", "SILVER")} className="group relative aspect-[1.18] w-full overflow-hidden rounded-[24px] transition-colors duration-500 motion-reduce:transition-none" style={{ backgroundColor: current.color }}>
             <svg className="pointer-events-none absolute inset-[8%] h-[84%] w-[84%] animate-[orbit_18s_linear_infinite] motion-reduce:animate-none" viewBox="0 0 360 300" fill="none" aria-hidden="true"><ellipse cx="180" cy="150" rx="150" ry="82" stroke="#E6007E" strokeOpacity=".55" strokeWidth="1.2" transform="rotate(-24 180 150)"/><ellipse cx="180" cy="150" rx="140" ry="94" stroke="#E6007E" strokeOpacity=".32" strokeWidth="1.2" transform="rotate(27 180 150)"/></svg>
             <Star className="absolute right-[11%] top-[13%] h-8 w-8 animate-pulse motion-reduce:animate-none" />
             <Star className="absolute left-[10%] bottom-[15%] h-4 w-4 animate-pulse motion-reduce:animate-none" />
