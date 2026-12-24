@@ -6,9 +6,11 @@ import { ANTON, INTER, SmallArrow } from "@/components/home/shared";
 import { NAZR_360, ON_ME, SIP_CHECK, formatPrice, type ShopProduct } from "./products";
 
 // alt and shopLabel: the SEO spec's card photo alt text and "Shop Now" accessible names.
-const TOOLS: { product: ShopProduct; alt: string; shopLabel: string; description: string; color: string; thumb: string }[] = [
+// inset: how much room the photo leaves inside the card. The Sip Check sticker is drawn larger in its
+// file than the other two, so it sits back a little further.
+const TOOLS: { product: ShopProduct; alt: string; shopLabel: string; description: string; color: string; thumb: string; inset?: string }[] = [
   { product: ON_ME, alt: "NAZR On Me silver safety spray, a pepper spray bag charm", shopLabel: "Shop On Me safety spray", description: "Your everyday safety spray.", color: "#EBD2DB", thumb: "left-[22px] top-[2px] w-[58px] h-[96px]" },
-  { product: SIP_CHECK, alt: "NAZR Sip Check anti-spiking drink sticker, a drink cover for your glass", shopLabel: "Shop Sip Check anti-spiking drink sticker", description: "Anti-spiking drink stickers.", color: "#EEDDFF", thumb: "left-[5px] top-[7px] w-[91px] h-[86px]" },
+  { product: SIP_CHECK, alt: "NAZR Sip Check anti-spiking drink sticker, a drink cover for your glass", shopLabel: "Shop Sip Check anti-spiking drink sticker", description: "Anti-spiking drink stickers.", color: "#EEDDFF", thumb: "left-[5px] top-[7px] w-[91px] h-[86px]", inset: "inset-[8%]" },
   { product: NAZR_360, alt: "NAZR 360° safety gift set with silver On Me safety spray and Sip Check stickers", shopLabel: "Shop the NAZR 360° safety gift set", description: "Two safety tools. One bundle.", color: "#080808", thumb: "left-[3px] top-[10px] w-[94px] h-[80px]" },
 ];
 
@@ -44,8 +46,8 @@ export function MobileToolCarousel() {
             <svg className="pointer-events-none absolute inset-[8%] h-[84%] w-[84%] animate-[orbit_18s_linear_infinite] motion-reduce:animate-none" viewBox="0 0 360 300" fill="none" aria-hidden="true"><ellipse cx="180" cy="150" rx="150" ry="82" stroke="#E6007E" strokeOpacity=".55" strokeWidth="1.2" transform="rotate(-24 180 150)"/><ellipse cx="180" cy="150" rx="140" ry="94" stroke="#E6007E" strokeOpacity=".32" strokeWidth="1.2" transform="rotate(27 180 150)"/></svg>
             <Star className="absolute right-[11%] top-[13%] h-8 w-8 animate-pulse motion-reduce:animate-none" />
             <Star className="absolute left-[10%] bottom-[15%] h-4 w-4 animate-pulse motion-reduce:animate-none" />
-            <div className="absolute inset-[7%] animate-[float_4s_ease-in-out_infinite] motion-reduce:animate-none">
-              <Image src={current.product.id === "nazr-360" ? "/images/shop-new/nazr-360-transparent.png" : current.product.image} alt={current.alt} fill priority sizes="(max-width: 767px) 90vw" className="object-contain p-[3%] transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
+            <div className={`absolute ${current.inset ?? "inset-[4%]"} animate-[float_4s_ease-in-out_infinite] motion-reduce:animate-none`}>
+              <Image src={current.product.id === "nazr-360" ? "/images/shop-new/nazr-360-transparent.png" : current.product.image} alt={current.alt} fill priority sizes="(max-width: 767px) 90vw" className="object-contain p-[1%] transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
             </div>
             <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-[5px]" aria-hidden="true">{TOOLS.map((tool, i) => <span key={tool.product.id} className={`h-1 rounded-full transition-all duration-300 ${i === active ? "w-8 bg-[#E6007E]" : "w-[18px] bg-[#E6007E]/35"}`} />)}</div>
           </div>

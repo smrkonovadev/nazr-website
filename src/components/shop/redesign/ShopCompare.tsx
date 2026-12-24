@@ -298,12 +298,14 @@ export function ShopCompare() {
                 <a
                   href={`#${product.id}`}
                   aria-label={viewLabel}
-                  className="group inline-flex items-start gap-1 md:gap-[7px] text-[#EC008C] font-bold"
+                  className="group relative inline-flex items-start text-[#EC008C] font-bold"
                 >
                   <span className="border-b-[1.4px] border-[#EC008C] pb-[2px] text-[13px] md:text-[15px] whitespace-nowrap">
                     View<span className="hidden md:inline"> Product</span>
                   </span>
-                  <SmallArrow className="btn-arrow mt-[2.5px] w-[11px] h-[9.4px] md:mt-[4.1px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
+                  {/* Out of the flow, so the label itself sits centred in the column; the arrow still
+                      pops in to its right on hover (.btn-arrow in globals.css). */}
+                  <SmallArrow className="btn-arrow absolute left-full top-[2.5px] ml-1 w-[11px] h-[9.4px] md:top-[4.1px] md:ml-[7px] md:w-[13.8px] md:h-[11.8px] transition-transform group-hover:translate-x-[2px]" />
                 </a>
               </td>
             ))}

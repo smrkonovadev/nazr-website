@@ -6,7 +6,7 @@ import { ON_ME } from "./products";
 // The Figma frame starts at x -24, so its x values are shifted by -24 here. Mobile follows the pink
 // banner of "ShopPage - mobile" (423:11191), 352px tall.
 
-// Mobile shows the silver On Me, desktop the pink one from the Figma; only one is displayed at a time.
+// One spray is displayed at a time: the mobile banner and the desktop one each have their own box.
 
 export function ShopFinalCta() {
   return (
@@ -18,9 +18,9 @@ export function ShopFinalCta() {
 
       <span aria-hidden="true" className="hidden md:block absolute left-[1039.46px] top-[-98px] w-[409.66px] h-[380px] rounded-[50%] bg-[#FF4FB0]/35" />
       <div
-        className="group hidden md:block absolute left-[1186.58px] top-[-12.57px] w-[112.77px] h-[201.54px] [transform:rotate(-16.77deg)_skewX(2.53deg)]"
+        className="group hidden md:block absolute left-[1176.78px] top-[-12.57px] w-[132.45px] h-[201.54px] [transform:rotate(-16.77deg)_skewX(2.53deg)]"
       >
-        <Image src="/images/shop-new/on-me-pink-cutout.webp" alt="Pink NAZR On Me safety spray" fill sizes="113px" className="object-fill transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
+        <Image src="/images/shop-new/on-me-silver-pedestal.webp" alt="Silver NAZR On Me safety spray" fill sizes="133px" className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
       </div>
 
       <h2 className={`${ANTON} m-0 w-[236px] uppercase text-[40px] leading-none md:w-auto md:absolute md:left-[72px] md:top-[24px] md:text-[60px] md:leading-[64px] md:whitespace-nowrap`}>

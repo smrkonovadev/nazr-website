@@ -68,7 +68,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   chips: [
     { label: "45 ml", width: 105 },
     { label: "Clip-on access", width: 144 },
-    { label: "Silver / Pink", width: 136 },
+    { label: "Luminous Finish", width: 152 },
   ],
   colours: {
     label: "Colour",
@@ -263,7 +263,9 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           aria-hidden={on ? undefined : true}
           fill
           sizes={sizes}
-          className={`${className} transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none md:group-hover/img:scale-[1.05] ${on ? "opacity-100" : "opacity-0"}`}
+          // A faded-out layer still answers taps, which handed the mobile zoom the wrong colour: only the
+          // layer on screen takes pointer events.
+          className={`${className} transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none md:group-hover/img:scale-[1.05] ${on ? "opacity-100" : "opacity-0 pointer-events-none"}`}
           style={img.position ? { objectPosition: img.position } : undefined}
         />
       );
