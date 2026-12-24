@@ -4,7 +4,7 @@ import { ANTON, INTER } from "./shared";
 
 // Figma WebReDesign "NAZR_Community_01_Editorial" (node 245:2000), 1440 x 850.
 // Desktop values are row text positions are panel.
-// Mobile follows "Community" (node 168:816): heading, copy, the events photo and three thumbnails,
+// Mobile follows "Community" heading, copy, the events photo and three thumbnails,
 // each still linking where its desktop row goes.
 
 const ROWS = [
