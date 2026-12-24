@@ -47,18 +47,6 @@ export type Post = {
   author?: string;
   /** Publication date, e.g. "12 December 2026". Left out of the byline when not set. */
   date?: string;
-  /** The same date as YYYY-MM-DD, for the BlogPosting structured data. */
-  datePublished?: string;
-  /** Search settings. Each falls back to the article's own title, excerpt or picture. */
-  seo?: {
-    /** <title>, used as given (no " | NAZR Blog" added). */
-    metaTitle?: string;
-    /** Meta description; also the summary on the Resources and blog listing cards. */
-    metaDescription?: string;
-    ogTitle?: string;
-    /** 1200 x 630 share picture. */
-    ogImage?: string;
-  };
   body: Block[];
   takeaways?: string[];
   /** Questions and answers after the takeaways (also published as FAQ structured data). */
@@ -66,6 +54,16 @@ export type Post = {
   tags?: string[];
   /** Slugs for "Keep reading"; the next posts in this list when not set. */
   related?: string[];
+  /** Search settings from the SEO spec (never shown on the page). Each falls back to the title, excerpt or picture. */
+  seo?: {
+    /** <title>, used as given (no " | NAZR Blog" added). */
+    title?: string;
+    /** Meta description; also the summary on the Resources listing cards. */
+    description?: string;
+    ogTitle?: string;
+    /** 1200 x 630 share picture. */
+    ogImage?: string;
+  };
 };
 
 export const SITE_URL = "https://www.nazrco.in";
@@ -90,8 +88,8 @@ export const POSTS: Post[] = [
     coverAlt: "Woman walking alone at night holding a phone to her ear",
     featured: true,
     seo: {
-      metaTitle: "Why Women Fake Phone Calls Walking Alone | NAZR",
-      metaDescription:
+      title: "Why Women Fake Phone Calls Walking Alone | NAZR",
+      description:
         "Why do women pretend to be on the phone walking alone? The psychology of safety work, the invisible mental load, and what real readiness looks like.",
       ogTitle: "Why women pretend to be on the phone when walking alone",
       ogImage: "/og/blog-why-women-pretend-to-be-on-the-phone.jpg",
@@ -302,6 +300,12 @@ export const POSTS: Post[] = [
     cover: "/images/blog/drink-spiking-cover.webp",
     coverAlt: "A woman placing a purple Sip Check seal over a cocktail glass at a bar",
     featured: false,
+    seo: {
+      title: "Drink Spiking in India: How to Prevent It | NAZR",
+      description:
+        "Why drink spiking stays hidden in India, why \"watch your drink\" is not enough, whether test kits work, and how a drink cover helps prevent it.",
+      ogTitle: "The drink-spiking conversation India is finally having",
+    },
     body: [
       { type: "p", text: "She wakes up with a gap where part of the night should be." },
       {
@@ -459,6 +463,12 @@ export const POSTS: Post[] = [
     cover: "/images/blog/soft-girl-cover.webp",
     coverAlt: "A pink bag with the On Me safety spray clipped on, beside perfume, lip balm, keys on a ribbon and a phone open on the NAZR app",
     featured: false,
+    seo: {
+      title: "Cute Safety Products Women Actually Carry | NAZR",
+      description:
+        "Why feminine aesthetics and personal safety are merging, the design science of carrying what you love, and safety tools that look like accessories.",
+      ogTitle: "Soft girl, sharp instincts: when safety looks like you",
+    },
     body: [
       {
         type: "p",
@@ -584,6 +594,12 @@ export const POSTS: Post[] = [
     cover: "/images/blog/share-your-location-cover.webp",
     coverAlt: "A woman in the back of a cab at night holding a phone with Shield Mode switched on in the NAZR app",
     featured: false,
+    seo: {
+      title: "Is Sharing Your Live Location Safe? Care vs Control | NAZR",
+      description:
+        "How \"share your location\" replaced \"text me when you're home\", when the blue dot means care or control, and how to share your location safely.",
+      ogTitle: "How \"share your location\" became the new \"text me when you're home\"",
+    },
     body: [
       {
         type: "p",
@@ -729,6 +745,12 @@ export const POSTS: Post[] = [
     cover: "/images/blog/preparedness-becomes-instinct-cover.webp",
     coverAlt: "A hand slipping a holographic box of Sip Check anti drink spike stickers into a black handbag",
     featured: false,
+    seo: {
+      title: "How to Build Safety Habits That Become Instinct | NAZR",
+      description:
+        "Why willpower fails in a scary moment, how long a safety habit takes to form, and the simple if-then plan that turns readiness into a reflex.",
+      ogTitle: "How preparedness becomes instinct",
+    },
     body: [
       {
         type: "p",
@@ -1005,6 +1027,12 @@ export const POSTS: Post[] = [
     cover: "/images/blog/trusted-circle-cover.webp",
     coverAlt: "Illustration of a young woman looking at her phone, surrounded by a circle of caring hands",
     featured: false,
+    seo: {
+      title: "Who Should Be Your Emergency Contacts? Trusted Circle | NAZR",
+      description:
+        "Who to add as your emergency contacts, why a big group chat is not a safety plan, and how to build a Trusted Circle that will actually respond.",
+      ogTitle: "Who's in your Trusted Circle?",
+    },
     body: [
       {
         type: "p",

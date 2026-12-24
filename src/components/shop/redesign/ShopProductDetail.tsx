@@ -271,6 +271,9 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       );
     });
   const colour = config.colours?.options.find((c) => c.id === colourId);
+  const zoomTitle = product.zoomTitle
+    .replace("{colour}", (colour?.label ?? "").toUpperCase())
+    .replace(/ {2,}/g, " ");
   const variantId = colour?.variantId ?? config.variantId!;
 
   const { s } = frame;
@@ -306,6 +309,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
       <div className="md:absolute md:top-0 md:left-(--dx) md:w-[calc(1440px*var(--s))] md:h-[820px]">
         {/* ---------- Image card ---------- */}
         <div
+          data-zoom-title={zoomTitle}
           className={`group/img relative w-full aspect-square rounded-[12px] overflow-hidden md:aspect-auto md:absolute md:left-[calc(48px*var(--s))] md:top-[48px] md:w-[calc(650px*var(--s))] md:h-[724px] md:rounded-[24px] ${config.cardClass}`}
         >
           {view.kind === "photo" && (

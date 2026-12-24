@@ -3,32 +3,29 @@ import Link from "next/link";
 import { ANTON, INTER, SmallArrow } from "./shared";
 
 // Figma WebReDesign "NAZR_Blog_01_Magazine" (node 245:2032), 1440 x 790.
-// Desktop values are Figma px; art positions are relative to their card. Mobile follows "Blog"
-// (node 168:824), whose art is the desktop art scaled down (kept as flat SVGs in /images/home-mobile).
+// Desktop values are Figma px; mobile follows "Blog" (node 168:824). Each card shows its article's
+// photo (/images/home/featured-*.webp), cropped to the art box with object-cover.
 
 const FEATURE = {
-  eyebrow: "01 / EVERYDAY SAFETY",
-  title: "Small safety habits for your everyday commute",
-  excerpt: "Practical ways to make your daily routine more prepared.",
-  href: "/blog/preparedness-becomes-instinct",
+  eyebrow: "01 / WOMEN'S SAFETY",
+  title: "Women Pretend to Be on the Phone When Walking Alone: The Psychology Behind the Habit",
+  excerpt: "Millions of women do it without thinking. Here's why, and what it says about everyday preparedness.",
+  href: "/blog/why-women-pretend-to-be-on-the-phone-walking-alone",
+  image: "/images/home/featured-women-phone.webp",
 };
 
 const SIDE_READS = [
   {
-    eyebrow: "NIGHTLIFE",
-    lines: ["Going out? Make drink", "safety part of the plan."],
+    eyebrow: "DRINK SAFETY",
+    lines: ["India's Drink-Spiking", "Conversation Is Changing"],
     href: "/blog/drink-spiking",
-    art: "glass" as const,
-    mobileArt: "/images/home-mobile/blog-sip-smart.svg",
-    label: "SIP SMART.",
+    image: "/images/home/featured-drink-spiking.webp",
   },
   {
-    eyebrow: "TECH & SAFETY",
-    lines: ["Why a trusted circle", "matters."],
+    eyebrow: "PERSONAL SAFETY",
+    lines: ["“Share Your Location” Replaced", "“Text Me When You're Home”"],
     href: "/blog/share-your-location",
-    art: "circle" as const,
-    mobileArt: "/images/home-mobile/blog-stay-close.svg",
-    label: "STAY CLOSE.",
+    image: "/images/home/featured-share-location.webp",
   },
 ];
 
@@ -59,73 +56,9 @@ function ReadMore({ href, title, size, className }: { href: string; title: strin
   );
 }
 
-/** Feature art: three concentric pink rings (Figma 205 / 159.5 / 114, 2px stroke, outer ring at 423.1, 62). */
-function RingsArt() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute right-[24px] top-[24px] w-[205px] h-[205px] scale-[0.6] origin-top-right md:scale-100 md:right-auto md:left-[423.1px] md:top-[62px]"
-    >
-      {[
-        { s: 205, o: 0 },
-        { s: 159.5, o: 22.8 },
-        { s: 114, o: 45.5 },
-      ].map(({ s, o }) => (
-        <span
-          key={s}
-          className="absolute rounded-full border-2 border-[#E6007E]"
-          style={{ width: s, height: s, left: o, top: o }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function GlassArt() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 80.28 90.84"
-      fill="none"
-      className="btn-arrow absolute left-[56%] top-[15%] w-[56px] h-[64px] md:left-[126.4px] md:top-[24.9px] md:w-[80.28px] md:h-[90.84px]"
-    >
-      <path
-        d="M78.78 33.31C78.78 40.36 61.48 46.07 40.14 46.07C18.8 46.07 1.5 40.36 1.5 33.31C1.5 26.27 18.8 20.56 40.14 20.56C61.48 20.56 78.78 26.27 78.78 33.31Z"
-        stroke="white"
-        strokeWidth="3"
-      />
-      <path d="M1.5 33.31L15.02 89.34H65.26L78.78 33.31M40.14 33.31L50.96 0.47" stroke="white" strokeWidth="3" />
-    </svg>
-  );
-}
-
-/** Five interlocking 45.5px rings, as drawn in Figma (group at 122.4, 47.6). */
-function CircleArt() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute right-[10px] top-[12px] w-[91px] h-[77.2px] scale-[0.6] origin-top-right md:scale-100 md:right-auto md:left-[122.4px] md:top-[47.6px]"
-    >
-      {[
-        [22.8, 13.7],
-        [0, 0],
-        [45.4, 0],
-        [0, 31.7],
-        [45.4, 31.7],
-      ].map(([x, y]) => (
-        <span
-          key={`${x}-${y}`}
-          className="absolute w-[45.5px] h-[45.5px] rounded-full border-2 border-[#EC008C]"
-          style={{ left: x, top: y }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export function HomeFeaturedReads() {
   return (
-    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[735px]">
+    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[789px]">
       <p className={`translate-y-[0px] md:translate-y-[3px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
         THE NAZR BLOG
       </p>
@@ -153,28 +86,13 @@ export function HomeFeaturedReads() {
             href={FEATURE.href}
             className="block relative w-full aspect-[361/173.082] rounded-[8px] bg-[#E9E5E3] overflow-hidden md:aspect-auto md:h-[296px]"
           >
-            <Image unoptimized src="/images/home-mobile/blog-on-the-move.svg" alt="" fill className="md:hidden object-cover" />
-            <span className="hidden md:contents">
-              <RingsArt />
-              <span className="absolute left-[18px] bottom-[18px] md:left-[27px] md:bottom-[26px]">
-                <Image
-                  unoptimized
-                  src="/images/home/blog-on-the.svg"
-                  alt=""
-                  width={226}
-                  height={59}
-                  className="block w-[136px] h-auto md:w-[225.84px] md:h-[58.8px]"
-                />
-                <Image
-                  unoptimized
-                  src="/images/home/blog-move.svg"
-                  alt=""
-                  width={204}
-                  height={59}
-                  className="block mt-[10px] w-[123px] h-auto md:mt-[6.8px] md:ml-[1.4px] md:w-[203.84px] md:h-[58.96px]"
-                />
-              </span>
-            </span>
+            <Image
+              src={FEATURE.image}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 682px, 100vw"
+              className="object-cover"
+            />
             <span className="sr-only">{FEATURE.title}</span>
           </Link>
           <div className="mt-4 md:mt-[20px] flex flex-col flex-1">
@@ -199,23 +117,14 @@ export function HomeFeaturedReads() {
         <div className="flex flex-col gap-4 md:gap-[24px] md:h-full">
           {SIDE_READS.map((read) => (
             <article
-              key={read.label}
+              key={read.href}
               className="flex flex-1 items-start gap-[14px] rounded-[12px] border border-[#C8C8C8] bg-white p-4 md:items-stretch md:gap-[20px] md:p-[20px] transition-colors hover:border-[#999999]"
             >
               <Link
                 href={read.href}
-                className={`relative shrink-0 block w-[130px] h-[95px] rounded-[8px] overflow-hidden md:w-[230px] md:h-[168px] md:self-center ${
-                  read.art === "glass" ? "bg-[#E6007E]" : "bg-[#252525]"
-                }`}
+                className={`relative shrink-0 block w-[130px] h-[95px] rounded-[8px] overflow-hidden md:w-[230px] md:h-[168px] md:self-center bg-[#252525]`}
               >
-                <Image unoptimized src={read.mobileArt} alt="" fill className="md:hidden object-cover" />
-                <span className="hidden md:contents">{read.art === "glass" ? <GlassArt /> : <CircleArt />}</span>
-                <span
-                  aria-hidden="true"
-                  className={`${ANTON} hidden md:block absolute left-[12px] bottom-[8px] text-[13px] leading-[20px] text-white md:left-[21px] md:top-[111.5px] md:bottom-auto md:text-[18px] md:leading-[27px] md:whitespace-nowrap`}
-                >
-                  {read.label}
-                </span>
+                <Image src={read.image} alt="" fill sizes="(min-width: 768px) 230px, 130px" className="object-cover" />
                 <span className="sr-only">{read.lines.join(" ")}</span>
               </Link>
               {/* Desktop: the text column is the art's height plus the label's cap offset (4.2px) and Read more's

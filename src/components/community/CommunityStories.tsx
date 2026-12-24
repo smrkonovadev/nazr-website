@@ -85,6 +85,7 @@ function Person({ voice, featured = false }: { voice: Voice; featured?: boolean 
 export function CommunityStories() {
   return (
     <section
+      id="stories"
       aria-labelledby="community-stories-heading"
       className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:gap-[48px] md:p-[120px]"
     >

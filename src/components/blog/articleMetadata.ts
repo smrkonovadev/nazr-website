@@ -7,8 +7,8 @@ import { SITE_URL, type Post } from "./posts";
  */
 export function articleMetadata(post: Post, section: "blog" | "resources"): Metadata {
   const fallbackTitle = `${post.title} | NAZR ${section === "blog" ? "Blog" : "Resources"}`;
-  const title = post.seo?.metaTitle ?? fallbackTitle;
-  const description = post.seo?.metaDescription ?? post.excerpt;
+  const title = post.seo?.title ?? fallbackTitle;
+  const description = post.seo?.description ?? post.excerpt;
   const shareTitle = post.seo?.ogTitle ?? title;
   const image = post.seo?.ogImage
     ? { url: `${SITE_URL}${post.seo.ogImage}`, width: 1200, height: 630, alt: post.coverAlt ?? post.imageAlt }
@@ -26,7 +26,6 @@ export function articleMetadata(post: Post, section: "blog" | "resources"): Meta
       siteName: "NAZR",
       locale: "en_IN",
       type: "article",
-      ...(post.datePublished ? { publishedTime: post.datePublished } : {}),
       images: [image],
     },
     twitter: {

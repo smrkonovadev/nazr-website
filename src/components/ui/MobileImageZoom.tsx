@@ -19,7 +19,8 @@ interface MobileImageZoomContextType {
     initialScale?: number,
     gallery?: string[],
     initialIndex?: number,
-    onIndexChange?: (index: number) => void
+    onIndexChange?: (index: number) => void,
+    title?: string
   ) => void;
   closeZoom: () => void;
   isOpen: boolean;
@@ -64,10 +65,18 @@ function visibleImage(root: HTMLElement): HTMLImageElement | null {
   return shown[shown.length - 1] ?? images[0];
 }
 
+/** The zoom header's heading for an image: a page-set [data-zoom-title] on it or an ancestor. */
+function zoomTitleOf(el: Element | null): string {
+  return el?.closest<HTMLElement>("[data-zoom-title]")?.getAttribute("data-zoom-title") || "";
+}
+
 export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [imageSrc, setImageSrc] = useState<string>("");
   const [imageAlt, setImageAlt] = useState<string>("");
+  // Heading shown in the zoom header: the nearest [data-zoom-title] ("NAZR\nON ME SILVER SAFETY SPRAY"),
+  // falling back to the image's alt when a page doesn't set one.
+  const [imageTitle, setImageTitle] = useState<string>("");
   const [startScale, setStartScale] = useState(1);
   const [galleryImages, setGalleryImages] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -99,12 +108,14 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
       initialScale: number = 1,
       gallery: string[] = [],
       initialIndex: number = 0,
-      onIndexChange?: (index: number) => void
+      onIndexChange?: (index: number) => void,
+      title: string = ""
     ) => {
       if (window.innerWidth >= 768) return; // Mobile only
       const cleanSrc = getCleanImageUrl(src);
       setImageSrc(cleanSrc);
       setImageAlt(alt);
+      setImageTitle(title);
       setStartScale(initialScale);
       setGalleryImages(gallery && gallery.length > 0 ? gallery : [cleanSrc]);
       setCurrentIndex(initialIndex);
@@ -185,7 +196,9 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
               img.alt || "",
               isDoubleTap ? 2.5 : 1,
               parsedGallery,
-              parsedIndex
+              parsedIndex,
+              undefined,
+              zoomTitleOf(img)
             );
             return true;
           }
@@ -232,7 +245,9 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
           imgElement.alt || "",
           isDoubleTap ? 2.5 : 1,
           parsedGallery,
-          parsedIndex
+          parsedIndex,
+          undefined,
+          zoomTitleOf(imgElement)
         );
         return true;
       }
@@ -297,6 +312,7 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
         <MobileImageZoomModal
           src={imageSrc}
           alt={imageAlt}
+          title={imageTitle}
           initialScale={startScale}
           gallery={galleryImages}
           initialIndex={currentIndex}
@@ -311,6 +327,7 @@ export function MobileImageZoomProvider({ children }: { children: ReactNode }) {
 interface ModalProps {
   src: string;
   alt: string;
+  title?: string;
   initialScale?: number;
   gallery?: string[];
   initialIndex?: number;
@@ -321,6 +338,7 @@ interface ModalProps {
 function MobileImageZoomModal({
   src,
   alt,
+  title = "",
   initialScale = 1,
   gallery = [],
   initialIndex = 0,
@@ -554,6 +572,12 @@ function MobileImageZoomModal({
     }
   };
 
+  // A page-set title breaks where its newline is; anything else breaks after the first word.
+  const titleText = (title || alt || "Product View").trim();
+  const breakIdx = titleText.includes("\n") ? titleText.indexOf("\n") : titleText.indexOf(" ");
+  const titleLine1 = breakIdx === -1 ? titleText : titleText.slice(0, breakIdx).trim();
+  const titleLine2 = breakIdx === -1 ? "" : titleText.slice(breakIdx + 1).trim();
+
   if (!mounted) return null;
 
   return createPortal(
@@ -576,9 +600,14 @@ function MobileImageZoomModal({
         className="w-full flex items-center justify-between px-5 pt-safe pt-4 pb-2 z-30 bg-gradient-to-b from-[#FAF7F5] via-[#FAF7F5]/90 to-transparent shrink-0"
       >
         <div className="flex flex-col">
-          <span className="text-[#161616] font-[family-name:var(--font-anton)] text-[22px] tracking-wide uppercase line-clamp-1 max-w-[240px]">
-            {alt || "Product View"}
+          <span className="text-[#161616] font-[family-name:var(--font-anton)] text-[20px] leading-[1.05] tracking-wide uppercase max-w-[270px] truncate">
+            {titleLine1}
           </span>
+          {titleLine2 && (
+            <span className="text-[#161616] font-[family-name:var(--font-anton)] text-[20px] leading-[1.05] tracking-wide uppercase max-w-[270px] truncate">
+              {titleLine2}
+            </span>
+          )}
           <span className="text-[#161616]/60 text-[11px] font-sans font-medium">
             {images.length > 1 ? `${activeIdx + 1} of ${images.length} • ` : ""}Pinch to zoom
           </span>

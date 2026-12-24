@@ -1,9 +1,7 @@
 import Image from "@/components/ui/ZoomImage";
 import { NazrLabel } from "@/components/home/shared";
 import Link from "next/link";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, relatedPosts, type Block, type Post } from "../posts";
-import { ORGANIZATION_ID } from "@/lib/seo";
 import { CoverShareButton, ShareRail } from "./ShareRail";
 import {
   ANTON,
@@ -223,7 +221,7 @@ function KeyTakeaways({ items }: { items: string[] }) {
   );
 }
 
-/* ---------- FAQ: each question opens on its own; the FAQPage data is in ArticleSchema ---------- */
+/* ---------- FAQ: each question opens on its own; the FAQPage data is in the article page's schema ---------- */
 
 function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
@@ -401,43 +399,9 @@ function FinalCta() {
   );
 }
 
-/** Strips [label](href) link markup, for structured data that must match the visible text. */
-const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
-
-/* ---------- Structured data: BlogPosting, plus FAQPage when the article has questions ---------- */
-
-function ArticleSchema({ post }: { post: Post }) {
-  const url = `${SITE_URL}/blog/${post.slug}`;
-  const graph: Record<string, unknown>[] = [
-    {
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.seo?.metaDescription ?? post.excerpt,
-      image: `${SITE_URL}${post.seo?.ogImage ?? post.cover ?? post.image}`,
-      // A named writer once the post has one; until then the article is credited to NAZR itself.
-      author: post.author ? { "@type": "Person", name: post.author } : { "@id": ORGANIZATION_ID },
-      publisher: { "@id": ORGANIZATION_ID },
-      ...(post.datePublished ? { datePublished: post.datePublished } : {}),
-      mainEntityOfPage: url,
-    },
-  ];
-  if (post.faq && post.faq.length > 0) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: post.faq.map(({ q, a }) => ({
-        "@type": "Question",
-        name: plain(q),
-        acceptedAnswer: { "@type": "Answer", text: plain(a) },
-      })),
-    });
-  }
-  return <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />;
-}
-
 export function BlogArticle({ post, basePath = "/blog" }: { post: Post; basePath?: string }) {
   return (
     <div className="flex w-full flex-col">
-      <ArticleSchema post={post} />
       <article className="flex w-full flex-col">
         <ArticleHeader post={post} basePath={basePath} />
         <ArticleBody post={post} basePath={basePath} />

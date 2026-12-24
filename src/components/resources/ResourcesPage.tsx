@@ -98,7 +98,7 @@ function FeaturedBlog({ post }: { post: Post }) {
           </div>
           <h2 className={`${ANTON} m-0 text-[28px] leading-none uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}>{post.title}</h2>
           <p className={`${INTER} m-0 text-[16px] leading-[1.5] text-[#111111]/[0.64] md:leading-[1.6] md:text-[#5C5C5C]`}>
-            {post.seo?.metaDescription ?? post.excerpt}
+            {post.seo?.description ?? post.excerpt}
           </p>
           <span className={BUTTON_PRIMARY}>
             Read Article
@@ -116,7 +116,7 @@ function toCard(post: Post): CardPost {
   return {
     slug: post.slug,
     title: post.title,
-    excerpt: post.seo?.metaDescription ?? post.excerpt,
+    excerpt: post.seo?.description ?? post.excerpt,
     topic: post.topic,
     category: categorySlug(post.topic),
     readTime: post.readTime,
@@ -268,7 +268,7 @@ function GuideRow({ guide }: { guide: Guide }) {
 function GuidesSection() {
   if (GUIDES.length === 0) return null;
   return (
-    <section aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px] md:py-[120px]">
+    <section id="guides" aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
           <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} `}>Safety Guides &amp; Downloads</Eyebrow>
