@@ -53,10 +53,11 @@ export function AboutFoundersSection() {
 
       {/* Cards Container */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px] w-full max-w-[361px] md:max-w-none md:w-[1200px] md:min-h-[328px] md:gap-[24px] opacity-100">
-        {FOUNDERS.map((founder) => (
+        {FOUNDERS.map((founder, index) => (
           <article
             key={founder.name}
-            className="group bg-[#F5F5F5] md:bg-white rounded-[16px] md:rounded-[24px] pt-[16px] pr-[16px] pb-[24px] pl-[16px] md:pt-[24px] md:pr-[32px] md:pb-[24px] md:pl-[24px] flex flex-col md:flex-row items-center gap-[20px] md:gap-[28px] w-full min-h-[542px] md:w-[588px] md:min-h-[328px] opacity-100"
+            // Phones: Aishani's card (second in the list) comes first. Desktop keeps the list order.
+            className={`${index === 1 ? "max-md:order-first" : ""} group bg-[#F5F5F5] md:bg-white rounded-[16px] md:rounded-[24px] pt-[16px] pr-[16px] pb-[24px] pl-[16px] md:pt-[24px] md:pr-[32px] md:pb-[24px] md:pl-[24px] flex flex-col md:flex-row items-center gap-[20px] md:gap-[28px] w-full min-h-[542px] md:w-[588px] md:min-h-[328px] opacity-100`}
           >
             {/* Portrait Image */}
             <div className="relative w-full h-[320px] rounded-[12px] md:w-[220px] md:h-[280px] md:rounded-[18px] overflow-hidden shrink-0 opacity-100">
@@ -81,7 +82,7 @@ export function AboutFoundersSection() {
 
               <div className="w-full md:w-[284px] flex flex-col gap-[12px] opacity-100">
                 <p
-                  className={`${INTER} m-0 font-normal text-[14px] md:leading-[22px] md:text-[16px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111]`}
+                  className={`${INTER} m-0 font-normal text-[16px] md:leading-[22px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#111111]`}
                 >
                   {founder.quote}
                 </p>

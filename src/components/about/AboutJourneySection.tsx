@@ -38,6 +38,7 @@ const MILESTONES: JourneyMilestone[] = [
     image: "/images/About/Vector (1).png",
     mobileImage: "/images/About/mobile/journey-2.webp",
     alt: "Early 3D-printed On Me spray prototypes and Sip Check disc samples",
+    short: true,
   },
   {
     date: "08/2026",
@@ -58,6 +59,7 @@ const MILESTONES: JourneyMilestone[] = [
     image: "/images/About/Vector (3).png",
     mobileImage: "/images/About/mobile/journey-4.webp",
     alt: "Hand tapping SOS on the launched NAZR mobile application",
+    short: true,
   },
   {
     date: "09/2026",
@@ -75,7 +77,7 @@ const MILESTONES: JourneyMilestone[] = [
 export function AboutJourneySection() {
   const [opened, setOpened] = useState<number[]>([]);
 
-  // Phones only: the copy is cut short until "Read more" is tapped. Desktop always shows it in full.
+  // The copy is cut short (four lines on desktop) until "Read more" is clicked, which opens it in full.
   const readMore = (index: number) => {
     flushSync(() => setOpened((current) => [...current, index]));
     // The button is gone now, so hand keyboard focus to the copy it opened
@@ -173,7 +175,9 @@ export function AboutJourneySection() {
                 id={`journey-copy-${index}`}
                 tabIndex={-1}
                 className={`${INTER} m-0 font-normal text-[14px] leading-[1.6] tracking-[0] max-md:leading-[22px] max-md:tracking-[-0.01em] text-[#FFFFFFB8] md:text-[#BDBDBD] outline-none md:mt-[8px] md:leading-[20px] ${
-                  open ? "" : `max-md:overflow-hidden ${item.shortOnPhone ? "max-md:max-h-[66px]" : "max-md:max-h-[88px]"}`
+                  open || item.short
+                    ? ""
+                    : `max-md:overflow-hidden ${item.shortOnPhone ? "max-md:max-h-[66px]" : "max-md:max-h-[88px]"} md:line-clamp-4`
                 }`}
               >
                 {item.description}
@@ -186,7 +190,7 @@ export function AboutJourneySection() {
                   aria-expanded={false}
                   aria-controls={`journey-copy-${index}`}
                   onClick={() => readMore(index)}
-                  className={`${INTER} block w-fit md:hidden p-0 text-[14px] leading-[17px] text-[#E6007E] underline underline-offset-[3px] cursor-pointer hover:text-[#EC008C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
+                  className={`${INTER} block w-fit md:mt-[8px] p-0 text-[14px] leading-[17px] text-[#E6007E] underline underline-offset-[3px] cursor-pointer hover:text-[#EC008C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
                 >
                   Read more
                 </button>
