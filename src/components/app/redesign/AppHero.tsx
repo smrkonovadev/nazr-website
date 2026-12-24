@@ -87,7 +87,7 @@ export function AppHero() {
       className="relative w-full bg-[#111111] text-white flex flex-col gap-4 px-4 pt-4 pb-8 md:block md:p-0 md:h-[772px]"
     >
       {/* ---------- Copy (Figma 986:42973: x 106, y 200.5, 664 wide, 28px gaps; mobile 986:43599, centred) ---------- */}
-      <div className="max-md:order-2 flex flex-col items-center gap-4 pb-2 text-center md:items-stretch md:pb-0 md:text-left md:gap-[28px] md:absolute md:left-[106px] md:top-[100.5px] md:w-[664px]">
+      <div className="app-hero-centre max-md:order-2 flex flex-col items-center gap-4 pb-2 text-center md:items-stretch md:pb-0 md:text-left md:gap-[28px] md:absolute md:left-[106px] md:top-[100.5px] md:w-[664px]">
         {/* One h1 holds the eyebrow and the headline; it repeats the column's flex and gaps so both
             keep their place. */}
         <h1 id="app-hero-heading" className="m-0 flex flex-col items-center gap-4 md:items-stretch md:gap-[28px]">
@@ -174,16 +174,18 @@ export function AppHero() {
         />
       </div>
 
-      {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1191 x 64) ---------- */}
-      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:items-center md:gap-10 md:rounded-[16px] md:bg-[#252525] md:px-10 md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px]">
-        <h2 className={`${ANTON} col-span-2 m-0 max-md:text-center max-md:uppercase md:w-[294px] md:shrink-0 text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
+      {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1191 x 64; row, space-between, padding 28 40,
+          gap 40, #252525; all four corners 16). Each helpline hugs its number and label; the dividers sit in the
+          middle of the gaps (--hg is half a gap). ---------- */}
+      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:flex-row md:justify-between md:items-center md:gap-10 md:rounded-[16px] md:bg-[#252525] md:px-10 md:py-[28px] md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px] [--hg:39px]">
+        <h2 className={`${ANTON} col-span-2 m-0 uppercase max-md:text-center md:w-[294px] md:shrink-0 text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
           Verified helplines, built in
         </h2>
         <ul role="list" className="contents list-none m-0 p-0">
           {HELPLINES.map((h) => (
             <li
               key={h.number}
-              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:relative md:flex-row md:items-baseline md:gap-[10px] md:flex-1 md:rounded-none md:bg-transparent md:p-0 md:not-first:before:absolute md:not-first:before:left-[-20px] md:not-first:before:top-1/2 md:not-first:before:-translate-y-1/2 md:not-first:before:h-[32px] md:not-first:before:w-px md:not-first:before:bg-white/15"
+              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:relative md:flex-row md:justify-between md:items-baseline md:gap-[10px] md:flex-none md:rounded-none md:bg-transparent md:p-0 md:not-first:before:absolute md:not-first:before:left-[calc(-1*var(--hg,20px)-0.5px)] md:not-first:before:top-1/2 md:not-first:before:-translate-y-1/2 md:not-first:before:h-[32px] md:not-first:before:w-px md:not-first:before:bg-white/15"
             >
               <a href={`tel:${h.number}`} className={`${ANTON} text-[28px] leading-[1.08] md:leading-[32px] hover:text-[#EC008C] transition-colors`}>
                 {h.number}

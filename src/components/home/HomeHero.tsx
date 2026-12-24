@@ -114,21 +114,21 @@ export function HomeHero() {
         </div>
 
         {/* ---------- Copy (desktop: every child is placed at its Figma position) ---------- */}
-        <div className="relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
+        <div className="hero-centre relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
           <p
-            className={`translate-y-[0px] md:translate-y-[1px] hero-rise [--d:0ms] ${INTER} m-0 text-[14px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
+            className={`translate-y-[0px] md:translate-y-[1px] hero-rise [--d:0ms] ${INTER} m-0 text-center md:text-left text-[14px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
           >
             SHOP • STYLE • STAY SAFE
           </p>
           <h1
-            className={`hero-thud [--d:930ms] ${ANTON} uppercase m-0 text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
+            className={`hero-thud [--d:930ms] ${ANTON} uppercase m-0 text-center md:text-left text-[48px] leading-[1.05] whitespace-nowrap md:absolute md:left-[73px] md:top-[243px] md:text-[90px] md:leading-[94px] md:whitespace-nowrap`}
           >
             <span className="hero-rise [--d:0ms] block text-white">The world stares.</span>
             {/* Stomps down in pink once the first line is in, and the headline jolts as it lands (globals.css). */}
-            <span className="hero-stare [--d:600ms] block w-fit text-[#E6007E] md:ml-[1px]">Stare back.</span>
+            <span className="hero-stare [--d:600ms] block w-fit mx-auto text-[#E6007E] md:mx-0 md:ml-[1px]">Stare back.</span>
           </h1>
           <p
-            className={`hero-rise [--d:0ms] ${INTER} m-0 text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`hero-rise [--d:0ms] ${INTER} m-0 text-center md:text-left text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
           >
             India&apos;s first safety ecosystem for the modern woman.
             <br className="hidden md:block" /> Designed for your commute, your nights out, and every move in between.

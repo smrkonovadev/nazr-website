@@ -21,7 +21,7 @@ export function HomeFinalCta() {
         NAZR / EVERYDAY SAFETY
       </p>
       <h2
-        className={`${ANTON} m-0 uppercase text-[48px] leading-[52.8px] md:absolute md:left-[68px] md:top-[101px] md:text-[80px] md:leading-[80px] md:whitespace-nowrap`}
+        className={`${ANTON} m-0 uppercase text-[48px] leading-[48.1px] md:absolute md:left-[68px] md:top-[101px] md:text-[80px] md:leading-[80px] md:whitespace-nowrap`}
       >
         Carry with
         <br />

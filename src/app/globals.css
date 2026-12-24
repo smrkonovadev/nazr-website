@@ -267,6 +267,26 @@ html[data-bm] :is(a, button):not(:hover, :focus-visible) * {
 .hero-thud {
   animation: hero-thud 360ms ease-out var(--d, 0ms) both;
 }
+/* Desktop hero copy (SHOP • STYLE • STAY SAFE down to the trust row: 213 to 671, 458px) sits centred between
+   the nav (bottom 80) and the bottom of the first view, so the space above and below it match on any screen
+   height. vh is zoomed with the 1440 canvas, so the visible canvas height is 100vh / zoom, capped at the
+   hero's 820. Centred top = 80 + (view - 80 - 458) / 2, so the shift from 213 is view / 2 - 402; at most 8
+   down (the full 820 hero) and 109 up (24px left above the block). */
+@media (min-width: 768px) {
+  .hero-centre {
+    --hero-view: min(calc(100vh * 1440 / var(--ds-w, 1440)), 820px);
+    translate: 0 clamp(-109px, calc(var(--hero-view) / 2 - 402px), 8px);
+  }
+}
+/* App hero, desktop: the same for the copy column (THE FREE NAZR APP down to "Free on iOS and Android",
+   page y 212.5 to 672.5, 460px; nav bottom 80). It centres in the first view, or above the helplines strip
+   (page y 776.5) once the strip is in view. Shift from 212.5 = bottom / 2 - 402.5; at most 108.5 up. */
+@media (min-width: 768px) {
+  .app-hero-centre {
+    --app-view: min(calc(100vh * 1440 / var(--ds-w, 1440)), 776.5px);
+    translate: 0 clamp(-108.5px, calc(var(--app-view) / 2 - 402.5px), 0px);
+  }
+}
 /* Held at the start until HeroIntroStart.tsx adds .hero-go (when the loading screen fades). */
 .hero-intro:not(.hero-go) :is(.hero-rise, .hero-fade, .hero-stare, .hero-thud) {
   animation-play-state: paused;

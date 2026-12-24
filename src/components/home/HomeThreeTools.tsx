@@ -185,6 +185,8 @@ function EcosystemBadge({ className, sizes, imgClassName }: { className: string;
 
 export function HomeThreeTools() {
   const [mobileProduct, setMobileProduct] = useState(0);
+  // Phones clamp the intro to two lines; a tap shows the whole of it (and a second tap folds it back).
+  const [introOpen, setIntroOpen] = useState(false);
   const mobileTouchStart = useRef<number | null>(null);
   const moveMobileProduct = (step: number) => setMobileProduct((current) => (current + step + PRODUCTS.length) % PRODUCTS.length);
 
@@ -241,7 +243,8 @@ export function HomeThreeTools() {
         Safety, designed to go with you.
       </h2>
       <p
-        className={`${INTER} m-0 line-clamp-2 self-stretch text-center text-[16px] leading-[22px] text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[391px] md:top-[218px] md:w-[634px] md:text-center md:text-[16px] md:leading-[22px]`}
+        onClick={() => setIntroOpen((open) => !open)}
+        className={`${INTER} m-0 ${introOpen ? "" : "line-clamp-2"} cursor-pointer md:cursor-auto self-stretch text-center text-[16px] leading-[22px] text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[391px] md:top-[218px] md:w-[634px] md:text-center md:text-[16px] md:leading-[22px]`}
       >
         A growing range of smart safety products designed to work alongside the NAZR application, providing additional ways
         to stay prepared, connected, and supported.

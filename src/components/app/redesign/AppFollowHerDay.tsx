@@ -312,7 +312,7 @@ export function AppFollowHerDay() {
       }`}
     >
       <p
-        className={`translate-y-[0px] md:translate-y-[-6px] ${INTER} m-0 flex items-center justify-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase transition-colors duration-500 md:block md:font-bold md:leading-[24px] md:tracking-[0.04em] md:text-[#EC008C] md:absolute md:left-[89px] md:top-[40px] ${
+        className={`translate-y-[0px] md:translate-y-[-6px] ${INTER} m-0 flex items-center justify-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase transition-colors duration-500 md:block md:font-bold md:leading-[20px] md:tracking-[0.04em] md:text-[#EC008C] md:absolute md:left-[89px] md:top-[40px] ${
           dark ? "text-white" : "text-[#111111]"
         }`}
       >
@@ -321,7 +321,7 @@ export function AppFollowHerDay() {
       </p>
       <h2
         id="follow-her-day-heading"
-        className={`${ANTON} m-0 text-center text-[36px] leading-[1.08] transition-[color,text-shadow] duration-500 md:text-left md:absolute md:left-[89px] md:top-[74px] md:text-[64px] md:leading-[65px] md:whitespace-nowrap ${
+        className={`${ANTON} m-0 text-center text-[36px] leading-[1.08] transition-[color,text-shadow] duration-500 md:text-left md:absolute md:left-[89px] md:top-[54px] md:text-[64px] md:leading-[88px] md:whitespace-nowrap ${
           dark ? "text-white [text-shadow:0_0_24.7px_rgba(236,0,140,0.9),0_0_53px_rgba(236,0,140,0.5)]" : "text-[#111111] md:text-[#0D100E]"
         }`}
       >

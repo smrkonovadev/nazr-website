@@ -85,19 +85,19 @@ export function AppShieldMode() {
 
       <div className="relative flex flex-col items-center gap-4 text-center md:flex-1 md:items-start md:text-left">
         {/* One h2 holds the eyebrow and the heading, so the feature name is in the heading. */}
-        <h2 id="shield-mode-heading" className="m-0 flex flex-col items-center gap-4 md:items-start md:gap-3">
+        <h2 id="shield-mode-heading" className="m-0 flex flex-col items-center gap-4 md:items-start md:gap-0">
           <span
-            className={`translate-y-[0px] md:translate-y-[-4px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-normal md:leading-[24px] md:tracking-[0.8px] text-[#E6007E] md:block`}
+            className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-normal md:leading-[20px] md:tracking-[0.8px] text-[#E6007E] md:block`}
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
             SHIELD MODE
           </span>{" "}
-          <span className={`${ANTON} m-0 text-[40px] leading-[1.08] md:mb-[8.9px] md:w-[419px] md:text-[64px] md:leading-[88px]`}>
-            <span className="md:block md:mb-[8.9px] md:leading-[70.2px]">YOUR SAFETY NET</span>{" "}
+          <span className={`${ANTON} m-0 text-[40px] leading-[1.08] md:w-[419px] md:text-[64px] md:leading-[64px]`}>
+            <span className="md:block">YOUR SAFETY NET</span>{" "}
             <span className="md:block">FOR EVERY TRIP.</span>
           </span>
         </h2>
-        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/72 md:w-[520px] md:text-[#BDBDBD]`}>
+        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/72 md:-mt-2 md:w-[520px] md:text-[#BDBDBD]`}>
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
             Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.
