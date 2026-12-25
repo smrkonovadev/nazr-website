@@ -627,7 +627,7 @@ export function GirlsPoweredEvent() {
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://www.instagram.com/nazr.360/"
+                href="https://www.instagram.com/nazr_360/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

@@ -140,18 +140,18 @@ export function HomeDayTimeline() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#252525] text-white overflow-hidden px-4 pt-12 pb-9 md:px-[72px] md:pt-[91px] md:pb-0 md:h-[703px]"
+      className="relative w-full bg-[#252525] text-white overflow-hidden px-4 pt-12 pb-9 md:px-[72px] md:pt-[88px] md:pb-0 md:h-[687px]"
     >
       <div className="md:border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
-        <div className="flex flex-col gap-[16px]">
-          <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C]`}>
+        <div>
+          <p className="sec-eyebrow">
             A DAY WITH NAZR
           </p>
-          <h2 className={`${ANTON} m-0 md:ml-0 text-[36px] leading-[39.6px] md:mb-[26px] md:text-[64px] md:leading-[70px] text-white`}>
+          <h2 className="sec-title text-white md:mb-[29px]">
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
-        <p className={`${INTER} m-0 mt-[15px] -mb-[24.8px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[22px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
+        <p className={`${INTER} m-0 mt-2 -mb-[24.8px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[22px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
           One tool for every moment of your day.
         </p>
       </div>

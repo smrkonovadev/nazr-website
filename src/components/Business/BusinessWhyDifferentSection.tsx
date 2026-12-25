@@ -149,17 +149,14 @@ export function BusinessWhyDifferentSection() {
     >
       {/* ---------- Row 1: Header + Right Intro (986:45740 / 986:45379) ---------- */}
       <div className="flex flex-col gap-[16px] md:gap-[64px] md:w-[1200px] md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col items-center text-center md:items-start md:text-left gap-[16px] md:gap-0 md:flex-1">
-          <p
-            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+        <div className="flex flex-col items-center text-center md:items-start md:text-left md:flex-1">
+          <p className="sec-eyebrow sec-dash-mobile">
             WHAT MAKES NAZR DIFFERENT
           </p>
 
           <h2
             id="why-different-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+            className="sec-title text-[#111111]"
           >
             <span className="md:hidden">
               DESIGNED BY EXPERTS.
@@ -174,7 +171,7 @@ export function BusinessWhyDifferentSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
+            className="sec-sub md:hidden text-[#111111A3]"
           >
             India&apos;s first integrated women&apos;s safety ecosystem.
           </p>

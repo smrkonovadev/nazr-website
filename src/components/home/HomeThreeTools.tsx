@@ -238,13 +238,13 @@ export function HomeThreeTools() {
       `}</style>
       {/* Heading block */}
       <h2
-        className={`${ANTON} m-0 self-stretch uppercase text-center text-[36px] leading-[1.05] text-white md:absolute md:left-[457px] md:top-[74px] md:w-[528px] md:text-[64px] md:leading-[64px]`}
+        className="sec-title self-stretch text-center text-white md:absolute md:left-[457px] md:top-[74px] md:w-[528px]"
       >
         Safety, designed to go with you.
       </h2>
       <p
         onClick={() => setIntroOpen((open) => !open)}
-        className={`${INTER} m-0 ${introOpen ? "" : "line-clamp-2"} cursor-pointer md:cursor-auto self-stretch text-center text-[16px] leading-[22px] text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[391px] md:top-[218px] md:w-[634px] md:text-center md:text-[16px] md:leading-[22px]`}
+        className={`sec-sub max-md:-mt-2 ${introOpen ? "" : "line-clamp-2"} cursor-pointer md:cursor-auto self-stretch text-center text-[#BDBDBD] md:line-clamp-none md:text-white md:absolute md:left-[360px] md:top-[202px] md:w-[720px] md:text-balance`}
       >
         A growing range of smart safety products designed to work alongside the NAZR application, providing additional ways
         to stay prepared, connected, and supported.

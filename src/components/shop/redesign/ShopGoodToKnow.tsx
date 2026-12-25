@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ANTON, INTER } from "@/components/home/shared";
+import { INTER } from "@/components/home/shared";
 import { RETURNS_POLICY_HREF, SECTION } from "@/components/help/helpData";
 
 // Figma "ShopPage - mobile", "Good to know" (423:11168). Mobile only: the desktop shop page has no FAQ.
@@ -36,11 +36,11 @@ export function ShopGoodToKnow() {
     <section aria-labelledby="good-to-know" className={`${INTER} w-full bg-white text-[#111111] px-4 py-12`}>
       {/* Figma 393 frame: centred heading, 16px intro and an underlined Help Centre link, 12px apart. */}
       <div className="flex flex-col items-center gap-3 text-center">
-        <div className="flex flex-col items-center gap-3 self-stretch">
-          <h2 id="good-to-know" className={`${ANTON} m-0 text-[36px] leading-none`}>
+        <div className="flex flex-col items-center self-stretch">
+          <h2 id="good-to-know" className="sec-title">
             GOOD TO KNOW.
           </h2>
-          <p className="m-0 self-stretch text-[16px] leading-[22px] md:leading-[1.45] text-[#555555]">
+          <p className="sec-sub self-stretch text-[#555555]">
             Here are some common questions about our products, orders and more.
           </p>
         </div>

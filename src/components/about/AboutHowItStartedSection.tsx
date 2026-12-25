@@ -65,17 +65,14 @@ export function AboutHowItStartedSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
-      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-center text-center gap-[14px] md:gap-[20px] opacity-100">
-        <p
-          className={`translate-y-[-2px] md:translate-y-[4px] ${INTER} m-0 flex items-center justify-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
-        >
-          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-center text-center opacity-100">
+        <p className="sec-eyebrow sec-dash">
           HOW IT STARTED
         </p>
 
         <h2
           id="how-it-started-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-center uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className="sec-title text-center text-[#111111]"
         >
           A BRAND BUILT AROUND A BIGGER PURPOSE.
         </h2>

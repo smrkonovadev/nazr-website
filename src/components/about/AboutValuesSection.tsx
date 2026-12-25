@@ -102,17 +102,14 @@ export function AboutValuesSection() {
     >
       {/* ---------- Label & Header Row ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col gap-[14px] md:w-full md:flex-row md:items-end md:justify-between opacity-100">
-        <div className="w-full md:w-[640px] flex flex-col items-center text-center md:items-start md:text-left justify-center gap-[14px] md:gap-[20px] opacity-100">
-          <p
-            className={`translate-y-[-2px] md:translate-y-[4px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
+        <div className="w-full md:w-[640px] flex flex-col items-center text-center md:items-start md:text-left justify-center opacity-100">
+          <p className="sec-eyebrow sec-dash-mobile">
             WHAT WE BELIEVE IN
           </p>
 
           <h2
             id="about-values-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[70px]`}
+            className="sec-title text-white"
           >
             THE VALUES BEHIND
             <br />

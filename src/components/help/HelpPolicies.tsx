@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Lock, TriangleAlert } from "lucide-react";
-import { ANTON, INTER, Eyebrow, Icon, PRIMARY_BUTTON, scrollToId } from "./ui";
+import { ANTON, INTER, Icon, PRIMARY_BUTTON, scrollToId } from "./ui";
 import { RETURNS_POLICY_HREF, SECTION, SHIPPING_POLICY_HREF } from "./helpData";
 import { NazrLabel } from "@/components/home/shared";
 
@@ -57,15 +57,15 @@ export function HelpPolicies() {
 
       {/* Mobile */}
       <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#111111] px-4 py-14 text-center md:hidden`}>
-        <div className="flex flex-col items-center gap-4">
-          <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">We&apos;re just a message away</Eyebrow>
-          <h2 className={`${ANTON} m-0 text-[40px] leading-none text-white`}>
+        <div className="flex flex-col items-center">
+          <p className="sec-eyebrow sec-dash-mobile">We&apos;re just a message away</p>
+          <h2 className="sec-title text-white">
             STILL NEED <span className="text-[#E6007E]">HELP?</span>
           </h2>
-        </div>
-        <p className="m-0 text-[16px] leading-[22px] md:leading-[1.5] text-white/72">
+        <p className="sec-sub text-white/72">
           Our team is here to help you find the right answers, whenever you need it.
         </p>
+        </div>
         <button type="button" onClick={() => scrollToId(SECTION.contact)} className={`${PRIMARY_BUTTON} w-full`}>
           <NazrLabel text="Contact NAZR Support" />
         </button>

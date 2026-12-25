@@ -14,37 +14,37 @@ const FALLBACK_POSTS: InstagramPost[] = [
   {
     id: "1",
     media_url: "/images/1stfromleft.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Twitter Card - Nazr 360",
   },
   {
     id: "2",
     media_url: "/images/new26.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "On Me Safety Spray",
   },
   {
     id: "3",
     media_url: "/images/com.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Building India's safety ecosystem",
   },
   {
     id: "4",
     media_url: "/images/new27.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Nazr Safety Accessories",
   },
   {
     id: "5",
     media_url: "/images/new28.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Sip Check & Protection",
   },
   {
     id: "6",
     media_url: "/images/bottomleft3.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Nazr Community",
   },
 ];
@@ -79,7 +79,7 @@ export async function GET() {
     const posts: InstagramPost[] = data.data.map((item: any) => ({
       id: item.id,
       media_url: item.media_type === "VIDEO" ? item.thumbnail_url || item.media_url : item.media_url,
-      permalink: item.permalink || "https://www.instagram.com/nazr.360/",
+      permalink: item.permalink || "https://www.instagram.com/nazr_360/",
       caption: item.caption || "",
       media_type: item.media_type,
     }));

@@ -78,7 +78,7 @@ export function SafetyHabits() {
     {
       id: 3,
       title: "HELPLINE DIRECTORY",
-      before: ["“Searching for the right number when it matters", "most.”"],
+      before: ["Searching for the right number when it matters", "most."],
       withNazr: ["Verified helplines, from police to women's", "helplines, one tap away."],
       lottieSrc: "/lottie/homepage/sh_trigger.lottie",
       phoneAlt: "NAZR app Helpline Directory listing police and women's helplines",
@@ -110,11 +110,11 @@ export function SafetyHabits() {
       className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-12 md:p-0 md:h-[1119px]"
     >
       {/* Title Block (Figma frame 394, 80, 659 wide; texts are cap-trimmed, so tops are offset) */}
-      <div className="w-full flex flex-col items-center gap-6 text-center text-[#FFFFFF] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
-        <h2 className="font-[family-name:var(--font-anton)] font-normal uppercase m-0 text-[36px] leading-[37.8px] md:absolute md:left-0 md:top-[76.4px] md:w-[659px] md:text-[64px] md:leading-[64px]">
+      <div className="w-full flex flex-col items-center text-center text-[#FFFFFF] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
+        <h2 className="sec-title md:absolute md:left-0 md:top-[76.4px] md:w-[659px]">
           The Safety Habits You Already Have. <span className="text-[#E6007E]">Upgraded.</span>
         </h2>
-        <p className="-mb-[12.4px] md:mb-0 font-[family-name:var(--font-inter)] font-normal m-0 text-[16px] leading-[22px] md:absolute md:left-[29px] md:top-[220.4px] md:w-[601px]">
+        <p className="sec-sub -mb-[12.4px] md:mb-0 md:absolute md:left-[29px] md:top-[204.4px] md:w-[601px]">
           Designed around the routines women already rely on, with smarter tools to keep every journey connected, informed, and secure.
         </p>
       </div>

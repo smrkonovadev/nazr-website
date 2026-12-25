@@ -380,17 +380,14 @@ export function BusinessSafetyPartnerSection() {
     >
       {/* ---------- Row 1: Header + NAZR Partner Pill + Right Copy (986:46035 / 986:45258) ---------- */}
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px]">
-        <div className="flex flex-col items-center text-center md:text-left md:items-start gap-[16px] md:gap-0 md:flex-1">
-          <p
-            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 md:mb-5 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+        <div className="flex flex-col items-center text-center md:text-left md:items-start md:flex-1">
+          <p className="sec-eyebrow sec-dash-mobile">
             ONE PARTNER, EVERY STAKEHOLDER
           </p>
 
           <h2
             id="safety-partner-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[72px]`}
+            className="sec-title text-white"
           >
             <span className="md:hidden">
               MORE THAN A VENDOR.
@@ -405,7 +402,7 @@ export function BusinessSafetyPartnerSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#FFFFFFB8]`}
+            className="sec-sub md:hidden text-[#FFFFFFB8]"
           >
             One team to plan it, run it and prove it works, instead of scattered vendors.
           </p>

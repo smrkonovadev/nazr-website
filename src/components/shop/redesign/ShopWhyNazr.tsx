@@ -1,6 +1,6 @@
 import Image from "@/components/ui/ZoomImage";
 import type { ReactNode } from "react";
-import { ANTON, INTER } from "@/components/home/shared";
+import { INTER } from "@/components/home/shared";
 
 // Figma WebReDesign "05 Why NAZR" (node 260:1094), 1440 x 265.
 
@@ -67,7 +67,7 @@ export function ShopWhyNazr() {
           </div>
         </div>
 
-        <h2 className={`${ANTON} m-0 p-0 uppercase absolute left-[539.63px] top-[80px] text-[88px] leading-[132px] whitespace-nowrap`}>
+        <h2 className="sec-title absolute left-[539.63px] top-[80px] whitespace-nowrap max-md:text-[88px] max-md:leading-[132px] md:left-[620px] md:top-[100px]">
           Why NAZR?
         </h2>
 

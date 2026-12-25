@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Check, Package, TriangleAlert, Truck } from "lucide-react";
-import { ANTON, INTER, Eyebrow, Icon, PRIMARY_BUTTON, ButtonArrow, useIsDesktop } from "./ui";
+import { INTER, Icon, PRIMARY_BUTTON, ButtonArrow, useIsDesktop } from "./ui";
 import { SECTION, whatsappWith } from "./helpData";
 
 // Figma "Where's Your NAZR Order": desktop node 426:17752 (1440 x 645 on #F5F5F5), mobile node
@@ -11,7 +11,7 @@ import { SECTION, whatsappWith } from "./helpData";
 // "Track My Order" hands the details to support on WhatsApp.
 
 const NOTES: { title: string; text: string; icon: LucideIcon; color: string }[] = [
-  { title: "Order found", text: "[Status, courier and expected delivery date]", icon: Check, color: "text-[#E6007E]" },
+  { title: "Order found", text: "Status, courier and expected delivery date", icon: Check, color: "text-[#E6007E]" },
   { title: "Order not found", text: "Check your order ID and phone or email, then try again.", icon: TriangleAlert, color: "text-[#5C5C5C]" },
   {
     title: "Out for delivery?",
@@ -19,11 +19,11 @@ const NOTES: { title: string; text: string; icon: LucideIcon; color: string }[] 
     icon: Package,
     color: "text-[#E6007E]",
   },
-  { title: "Not moving for [X days]?", text: "Raise a request below and pick \"Delivery delayed\".", icon: Truck, color: "text-[#E6007E]" },
+  { title: "No tracking update in 3 days?", text: "Raise a request below and pick \"Delivery delayed\".", icon: Truck, color: "text-[#E6007E]" },
 ];
 
 const MOBILE_STATES: { title: string; text: string; icon: LucideIcon; color: string }[] = [
-  { title: "Order found", text: "[Status, courier and expected delivery date]", icon: Check, color: "text-[#E6007E]" },
+  { title: "Order found", text: "Status, courier and expected delivery date", icon: Check, color: "text-[#E6007E]" },
   { title: "Order not found", text: "Check your order ID and email or phone, then try again.", icon: TriangleAlert, color: "text-[#BDBDBD]" },
 ];
 
@@ -45,15 +45,15 @@ export function HelpTrackOrder() {
         <span className="icon-grad flex shrink-0 rounded-[12px] bg-[#E6007E] p-3 text-white md:p-4">
           <Icon icon={Package} size={32} className="md:size-7" />
         </span>
-        <div className="flex flex-col items-center gap-3 md:items-start md:gap-2">
-          <Eyebrow className="translate-y-[-4px] md:translate-y-[-8px] ">Order Support</Eyebrow>
-          <h2 id="track-heading" className={`${ANTON} m-0 text-[40px] leading-none md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
+        <div className="flex flex-col items-center md:items-start">
+          <p className="sec-eyebrow sec-dash-mobile">Order Support</p>
+          <h2 id="track-heading" className="sec-title md:whitespace-nowrap">
             WHERE&apos;S YOUR NAZR ORDER?
           </h2>
         </div>
       </div>
 
-      <p className="m-0 mt-6 text-center text-[16px] leading-[22px] md:leading-[1.5] text-white/72 md:hidden">
+      <p className="sec-sub text-center text-white/72 md:hidden">
         Enter your order details to check the latest delivery status.
       </p>
 

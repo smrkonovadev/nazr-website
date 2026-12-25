@@ -12,12 +12,12 @@ import { AppShieldLottie } from "./AppShieldLottie";
 export function AppCtaBand() {
   return (
     <section className="relative w-full bg-[#111111] text-white px-4 pt-6 pb-10 md:p-0 md:h-[206px] md:border-t-[94px] md:border-[#111111]">
-      <h2 className={`${ANTON} m-0 text-center text-balance text-[28px] leading-[1.08] md:text-left md:absolute md:left-[120px] md:top-[26px] md:text-[56px] md:leading-[60px] md:whitespace-nowrap`}>
+      <h2 className="sec-title text-center text-balance md:text-left md:absolute md:left-[120px] md:top-[24px] md:whitespace-nowrap">
         HELP THAT MOVES AS FAST AS YOU DO.
       </h2>
       <a
         href={GET_APP_HREF}
-        className={`${INTER} hidden md:inline-flex justify-center items-center gap-[10px] rounded-[4px] bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:left-[1040px] md:top-[27px]`}
+        className={`${INTER} hidden md:inline-flex justify-center items-center gap-[10px] rounded-[4px] bg-[#E6007E] px-9 py-[18px] text-[18px] leading-[22px] font-semibold whitespace-nowrap transition-colors hover:bg-[#cc0070] md:absolute md:right-[120px] md:top-[27px]`}
       >
         <NazrLabel text="Get the NAZR App" />
       </a>
@@ -85,19 +85,14 @@ export function AppShieldMode() {
 
       <div className="relative flex flex-col items-center gap-4 text-center md:flex-1 md:items-start md:text-left">
         {/* One h2 holds the eyebrow and the heading, so the feature name is in the heading. */}
-        <h2 id="shield-mode-heading" className="m-0 flex flex-col items-center gap-4 md:items-start md:gap-0">
-          <span
-            className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-normal md:leading-[20px] md:tracking-[0.8px] text-[#E6007E] md:block`}
-          >
-            <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
-            SHIELD MODE
-          </span>{" "}
-          <span className={`${ANTON} m-0 text-[40px] leading-[1.08] md:w-[419px] md:text-[64px] md:leading-[64px]`}>
+        <h2 id="shield-mode-heading" className="m-0 flex flex-col items-center md:items-start">
+          <span className="sec-eyebrow sec-dash-mobile">SHIELD MODE</span>{" "}
+          <span className="sec-title">
             <span className="md:block">YOUR SAFETY NET</span>{" "}
             <span className="md:block">FOR EVERY TRIP.</span>
           </span>
         </h2>
-        <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/72 md:-mt-2 md:w-[520px] md:text-[#BDBDBD]`}>
+        <p className="sec-sub -mt-2 text-white/72 md:w-[520px] md:text-[#BDBDBD]">
           <span className="md:hidden">Set a destination. Nazr checks in quietly until you arrive.</span>
           <span className="hidden md:inline">
             Set your destination and Nazr runs quietly in the background, checking in at the intervals you choose.

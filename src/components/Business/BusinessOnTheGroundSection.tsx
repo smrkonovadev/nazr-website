@@ -73,17 +73,14 @@ export function BusinessOnTheGroundSection() {
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
       <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px]">
-        <div className="flex flex-col items-center md:items-start gap-[16px] md:gap-[20px] md:flex-1">
-          <p
-            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+        <div className="flex flex-col items-center md:items-start md:flex-1">
+          <p className="sec-eyebrow sec-dash-mobile">
             ON THE GROUND
           </p>
 
           <h2
             id="on-the-ground-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] text-center md:text-left uppercase text-white md:text-[64px] md:leading-[72px]`}
+            className="sec-title text-center md:text-left text-white"
           >
             BUILDING CONFIDENCE, ONE{" "}
             <br className="hidden md:block"/>
@@ -91,7 +88,7 @@ export function BusinessOnTheGroundSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-center text-[#FFFFFFB8]`}
+            className="sec-sub md:hidden text-center text-[#FFFFFFB8]"
           >
             We go where people are: campuses, gyms and live events.
           </p>

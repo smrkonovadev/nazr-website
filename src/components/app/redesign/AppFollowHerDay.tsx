@@ -8,8 +8,8 @@ import { travelMs, useRouteTravel } from "./useRouteTravel";
 // Figma WebReDesign "AppPage - Desktop" (986:42822), Follow her day from y 2972, and its four timeline
 // states (nodes 295:3489 to 295:3492). The section runs from the end of Shield Mode (Figma y 2972.5) to the bottom of the tabs,
 // so desktop positions are the Figma y values minus 2972.5. Map: 1259.6 x 600.3 at (90.6, 208.1).
-// To fit the whole section in one screen (820px tall on the 1440 canvas), the heading sits 16px higher, the gaps are
-// tighter, and the map shows a 488px-high window of the Figma map (from map y MAP_CROP), at y 192; the tabs sit at y 698.
+// To fit the whole section in one screen (786px tall on the 1440 canvas), the heading sits 16px higher, the gaps are
+// tighter, and the map shows a 488px-high window of the Figma map (from map y MAP_CROP), at y 158; the tabs sit at y 664.
 //
 // Picking a time (or a stop on the map) moves Riya's avatar along the route to that stop and slides the
 // stop card next to her. Morning and afternoon use the light map; evening and night switch the whole
@@ -307,28 +307,23 @@ export function AppFollowHerDay() {
   return (
     <section
       aria-labelledby="follow-her-day-heading"
-      className={`relative mx-4 mb-4 flex flex-col gap-4 rounded-[20px] px-5 py-6 transition-[color,background-color,box-shadow] duration-500 md:block md:mx-0 md:mb-0 md:w-full md:rounded-none md:p-0 md:h-[820px] ${
+      className={`relative mx-4 mb-4 flex flex-col gap-4 rounded-[20px] px-5 py-6 transition-[color,background-color,box-shadow] duration-500 md:block md:mx-0 md:mb-0 md:w-full md:rounded-none md:p-0 md:h-[774px] ${
         dark ? "bg-[#111111] text-white max-md:ring-1 max-md:ring-white/12" : "bg-[#F5F5F5] text-[#111111]"
       }`}
     >
-      <p
-        className={`translate-y-[0px] md:translate-y-[-6px] ${INTER} m-0 flex items-center justify-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase transition-colors duration-500 md:block md:font-bold md:leading-[20px] md:tracking-[0.04em] md:text-[#EC008C] md:absolute md:left-[89px] md:top-[40px] ${
-          dark ? "text-white" : "text-[#111111]"
-        }`}
-      >
-        <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:hidden" />
-        USE IT YOUR WAY
-      </p>
+      <div className="md:absolute md:left-[89px] md:top-[34px]">
+      <p className="sec-eyebrow sec-dash-mobile">USE IT YOUR WAY</p>
       <h2
         id="follow-her-day-heading"
-        className={`${ANTON} m-0 text-center text-[36px] leading-[1.08] transition-[color,text-shadow] duration-500 md:text-left md:absolute md:left-[89px] md:top-[54px] md:text-[64px] md:leading-[88px] md:whitespace-nowrap ${
+        className={`sec-title text-center transition-[color,text-shadow] duration-500 md:text-left md:whitespace-nowrap ${
           dark ? "text-white [text-shadow:0_0_24.7px_rgba(236,0,140,0.9),0_0_53px_rgba(236,0,140,0.5)]" : "text-[#111111] md:text-[#0D100E]"
         }`}
       >
         FOLLOW HER DAY.
       </h2>
+      </div>
       <p
-        className={`${INTER} m-0 text-center text-[16px] leading-[22px] transition-colors duration-500 md:text-right md:absolute md:left-[809px] md:top-[150px] md:w-[541.2px] ${
+        className={`${INTER} m-0 max-md:-mt-2 text-center text-[16px] leading-[22px] transition-colors duration-500 md:text-right md:absolute md:left-[809px] md:top-[96px] md:w-[541.2px] ${
           dark ? "text-[#F5F5F5]" : "text-[#111111]/80 md:text-[#111111]"
         }`}
       >
@@ -340,7 +335,7 @@ export function AppFollowHerDay() {
 
       {/* ---------- Desktop map: the Figma map is 1259.6 x 600.3; the box shows 488px of it, from map y MAP_CROP. ---------- */}
       <div
-        className={`max-md:hidden overflow-hidden transition-colors duration-500 md:absolute md:left-[90.6px] md:top-[192px] md:w-[1259.6px] md:h-[488px] md:rounded-[18px] ${
+        className={`max-md:hidden overflow-hidden transition-colors duration-500 md:absolute md:left-[90.6px] md:top-[146px] md:w-[1259.6px] md:h-[488px] md:rounded-[18px] ${
           dark ? "bg-[#1E1E1E]" : "bg-[#E8E8E8]"
         }`}
       >
@@ -498,7 +493,7 @@ export function AppFollowHerDay() {
               role="tab"
               aria-selected={isActive}
               onClick={() => go(i)}
-              className={`relative flex flex-col items-center justify-center h-[64px] overflow-hidden rounded-[10px] border-[1.5px] px-[14px] text-center transition-colors duration-500 md:block md:h-[86px] md:rounded-[11.18px] md:border-[1.6px] md:px-0 md:text-left md:absolute md:left-(--x) md:top-[698px] md:w-[308.12px] ${look}`}
+              className={`relative flex flex-col items-center justify-center h-[64px] overflow-hidden rounded-[10px] border-[1.5px] px-[14px] text-center transition-colors duration-500 md:block md:h-[86px] md:rounded-[11.18px] md:border-[1.6px] md:px-0 md:text-left md:absolute md:left-(--x) md:top-[652px] md:w-[308.12px] ${look}`}
               style={{ "--x": `${TAB_X[i]}px` } as CSSProperties}
             >
               <span

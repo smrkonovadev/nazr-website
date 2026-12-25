@@ -73,7 +73,7 @@ export function AppPlanTonight() {
     >
       <h2
         id="plan-tonight-heading"
-        className={`${ANTON} m-0 text-center text-[40px] leading-[1.08] md:text-left md:absolute md:left-[114px] md:top-[92px] md:text-[80px] md:leading-[93.64px] md:whitespace-nowrap`}
+        className="sec-title text-center md:text-left md:absolute md:left-[114px] md:top-[130px] md:whitespace-nowrap"
       >
         WHAT&apos;S THE PLAN <br className="hidden md:block" />
         <span className="md:text-[#E6007E]">TONIGHT?</span>

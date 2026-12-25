@@ -50,6 +50,9 @@ function AppleLogo({ className }: { className?: string }) {
   );
 }
 
+// App Store and Google Play share one button: icon + two lines of text, centred with even padding.
+const STORE_BUTTON = `${INTER} inline-flex h-[49px] w-[170px] items-center justify-center gap-[9px] rounded-[4px] border border-[#A6A6A6] bg-black text-white transition-colors hover:bg-[#1f1f1f] md:absolute md:top-[0.5px] md:h-[52px] md:w-[180px]`;
+
 export function HomeSosThreeWays() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
@@ -89,17 +92,17 @@ export function HomeSosThreeWays() {
       aria-labelledby="sos-three-ways-heading"
       className="relative w-full bg-[#F5F5F5] text-[#161616] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[909px]"
     >
-      {/* ---------- Heading (Figma text boxes: heading 366, 75; subtitle 412, 168.7) ---------- */}
-      <div className="text-center md:text-left md:absolute md:left-[366px] md:top-[75px]">
+      {/* ---------- Heading (Figma text boxes: centred, 92 from the top) ---------- */}
+      <div className="text-center md:absolute md:inset-x-0 md:top-[92px]">
         <h2
           id="sos-three-ways-heading"
-          className={`${ANTON} m-0 uppercase text-[36px] leading-[1.05] md:text-[64px] md:leading-[96px] md:whitespace-nowrap text-[#161616]`}
+          className="sec-title md:whitespace-nowrap text-[#161616]"
         >
           Help<span className="md:hidden">.</span> without <br className="md:hidden" />
           the hold up.
         </h2>
         <p
-          className={`mb-[7.9px] md:mb-0 ${INTER} m-0 mt-4 md:mt-[-2.3px] md:ml-[46px] text-[16px] leading-[22.5px] md:leading-[19.4px] md:whitespace-nowrap font-normal text-[#161616]`}
+          className="sec-sub mb-[7.9px] md:mb-0 md:whitespace-nowrap text-[#161616]"
         >
           Three ways to activate SOS. For whichever you can reach the fastest.
         </p>
@@ -192,7 +195,7 @@ export function HomeSosThreeWays() {
         <Link
           href="/nazrapp"
           aria-label="Get the NAZR safety app"
-          className={`${INTER} inline-flex items-center justify-center gap-[6px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:h-[53px] md:w-[181px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-0`}
+          className={`${INTER} inline-flex items-center justify-center gap-[6px] h-[45px] w-full rounded-[4px] border border-[#E6007E] bg-[#111111] hover:bg-[#1f1f1f] text-white text-[16px] leading-[19px] font-medium transition-colors md:h-[52px] md:w-[180px] md:px-4 md:border-[#FF0E97] md:bg-black md:text-[#FFF1EB] md:font-[family-name:var(--font-roboto)] md:leading-[20px] md:font-normal md:absolute md:left-0 md:top-[0.5px]`}
         >
           <Image
             unoptimized
@@ -210,44 +213,27 @@ export function HomeSosThreeWays() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download on the App Store"
-          className={`${INTER} relative block h-[49px] w-[170px] transition-opacity hover:opacity-85 md:h-[52px] md:w-[180px] md:rounded-[9px] md:border md:border-[#A6A6A6] md:bg-black md:hover:bg-[#1f1f1f] md:hover:opacity-100 text-white md:transition-colors md:absolute md:left-[196.5px] md:top-[0.5px]`}
+          className={`${STORE_BUTTON} md:left-[195.5px]`}
         >
-          <Image unoptimized src="/images/home-mobile/badge-app-store.svg" alt="Download on the App Store" width={170} height={49} className="md:hidden w-[170px] h-[49px]" />
-          {/* Desktop positions are the Figma badge glyph boxes (logo 27.6 x 33 at 17,8) */}
-          <span aria-hidden="true" className="hidden md:block">
-            <AppleLogo className="absolute left-[10px] top-[1px] w-[43px] h-[43px]" />
-            <span className="absolute left-[55px] top-[6px] text-[12px] leading-[12px] tracking-[0.8px] font-normal whitespace-nowrap">
-              Download on the
-            </span>
-            <span className="absolute left-[55px] top-[19px] text-[24.5px] leading-[24.5px] tracking-[-0.04em] font-semibold whitespace-nowrap">
-              App Store
-            </span>
+          <AppleLogo className="shrink-0 w-[34px] h-[34px] -mx-[4px]" />
+          <span className="flex flex-col items-start gap-[3px] whitespace-nowrap">
+            <span className="text-[10px] leading-[10px] tracking-[0.3px] font-normal">Download on the</span>
+            <span className="text-[19px] leading-[19px] tracking-[-0.03em] font-semibold">App Store</span>
           </span>
         </a>
 
         <a
           href={PLAY_STORE_URL}
-          aria-label="Get it on Google Play"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-[49px] w-[170px] md:h-[52px] md:w-[180px] transition-opacity hover:opacity-85 md:absolute md:left-[390.5px] md:top-[0.5px]"
+          aria-label="Get it on Google Play"
+          className={`${STORE_BUTTON} md:left-[391px]`}
         >
-          <Image
-            unoptimized
-            src="/images/home-mobile/badge-google-play.svg"
-            alt="Get it on Google Play"
-            width={170}
-            height={49}
-            className="md:hidden w-[170px] h-[49px]"
-          />
-          <Image
-            unoptimized
-            src="/images/google-play-badge.png"
-            alt="Get it on Google Play"
-            width={201}
-            height={57}
-            className="hidden md:block w-full h-[52px] object-contain"
-          />
+          <Image unoptimized src="/images/home/google-play-icon.webp" alt="" width={327} height={350} className="shrink-0 w-[23px] h-auto" />
+          <span className="flex flex-col items-start gap-[3px] whitespace-nowrap">
+            <span className="text-[10px] leading-[10px] tracking-[0.3px] font-normal">GET IT ON</span>
+            <span className="text-[19px] leading-[19px] tracking-[-0.03em] font-semibold">Google Play</span>
+          </span>
         </a>
       </div>
     </section>

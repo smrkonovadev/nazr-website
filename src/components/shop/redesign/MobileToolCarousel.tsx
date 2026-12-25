@@ -35,7 +35,7 @@ export function MobileToolCarousel() {
     <section aria-label="Explore the three tools" className="relative overflow-hidden bg-[#111111] px-[clamp(16px,6vw,24px)] pt-8 pb-8 text-white md:hidden">
       <div className="mx-auto w-full max-w-[480px]">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className={`mb-[11.3px] md:mb-0 ${ANTON} m-0 uppercase text-[clamp(30px,9vw,40px)] leading-none tracking-tight`}>Three tools<span className="text-[#E6007E]">.</span></h2>
+          <h2 className="sec-title">Three tools<span className="text-[#E6007E]">.</span></h2>
           <div className="flex shrink-0 gap-2">
             {[-1, 1].map((direction) => <button key={direction} type="button" onClick={() => select(active + direction)} aria-label={direction < 0 ? "Previous product" : "Next product"} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#E6007E] hover:text-[#E6007E] focus-visible:outline-2 focus-visible:outline-[#E6007E]"><SmallArrow className={`h-3 w-4 ${direction < 0 ? "rotate-180" : ""}`} /></button>)}
           </div>

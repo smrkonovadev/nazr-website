@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ANTON, INTER, SmallArrow } from "./shared";
+import { INTER, SmallArrow } from "./shared";
 
 // Figma WebReDesign "NAZR_Final_CTA_01_Statement" (node 245:2084), 1440 x 350.
 // The Figma frame starts 13px left of the page, so its x values are shifted by -13 here.
@@ -17,21 +17,20 @@ function CtaArrow({ className }: { className: string }) {
 export function HomeFinalCta() {
   return (
     <section className="relative w-full bg-[#E6007E] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[350px]">
-      <p className={`translate-y-[0px] md:translate-y-[3px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none md:absolute md:left-[67.8px] md:top-[68px]`}>
-        NAZR / EVERYDAY SAFETY
-      </p>
-      <h2
-        className={`${ANTON} m-0 uppercase text-[48px] leading-[48.1px] md:absolute md:left-[68px] md:top-[101px] md:text-[80px] md:leading-[80px] md:whitespace-nowrap`}
-      >
-        Carry with
-        <br />
-        confidence.
-      </h2>
+      <div className="md:absolute md:left-[68px] md:top-[101px] md:whitespace-nowrap">
+        {/* #111 instead of the usual pink: this band is pink. */}
+        <p className="sec-eyebrow text-[#111111]">NAZR / EVERYDAY SAFETY</p>
+        <h2 className="sec-title">
+          Carry with
+          <br />
+          confidence.
+        </h2>
+      </div>
 
       <span aria-hidden="true" className="hidden md:block absolute left-[784.1px] top-[70px] w-px h-[210px] bg-[rgba(17,17,17,0.3)]" />
 
       <p
-        className={`${INTER} m-0 text-[16px] leading-[22px] text-[#111111] md:absolute md:left-[844.7px] md:top-[92px] md:leading-[22px] md:whitespace-nowrap`}
+        className={`${INTER} m-0 max-md:-mt-2 text-[16px] leading-[22px] text-[#111111] md:absolute md:left-[844.7px] md:top-[92px] md:leading-[22px] md:whitespace-nowrap`}
       >
         For your commute, your nights out,
         <br className="hidden md:block" /> and every move in between.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Check, FileText, Mail, MessageCircle } from "lucide-react";
-import { ANTON, INTER, Eyebrow, Icon, OUTLINE_BUTTON, PRIMARY_BUTTON, ButtonArrow, scrollToId } from "./ui";
+import { ANTON, INTER, Icon, OUTLINE_BUTTON, PRIMARY_BUTTON, ButtonArrow, scrollToId } from "./ui";
 import { RESPONSE_TIME, SECTION, SUPPORT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "./helpData";
 
 // Figma "Contact Us": desktop node 426:17894 (1440 x 767 on #F5F5F5), mobile node 426:18461.
@@ -122,10 +122,10 @@ export function HelpContact() {
     <section id={SECTION.contact} aria-labelledby="contact-heading" className={`${INTER} w-full scroll-mt-4 bg-[#F5F5F5] text-[#111111] px-4 py-14 md:px-[120px]`}>
       {/* Mobile: centred header and the three contact options */}
       <div className="flex flex-col gap-6 md:hidden">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Need Personal Assistance?</Eyebrow>
-          <h2 className={`${ANTON} m-0 text-[40px] leading-none`}>WE&apos;RE HERE TO HELP.</h2>
-          <p className="m-0 text-[16px] leading-[22px] md:leading-[1.5] text-[#111111]/64">
+        <div className="flex flex-col items-center text-center">
+          <p className="sec-eyebrow sec-dash-mobile">Need Personal Assistance?</p>
+          <h2 className="sec-title">WE&apos;RE HERE TO HELP.</h2>
+          <p className="sec-sub text-[#111111]/64">
             Can&apos;t find your answer? Get in touch with the NAZR support team.
           </p>
         </div>
@@ -161,15 +161,15 @@ export function HelpContact() {
       <div className="mt-6 flex flex-col md:mt-0 md:grid md:grid-cols-[440px_minmax(0,1fr)] md:items-stretch md:gap-16">
         {/* Desktop: heading and channels beside the form */}
         <div className="hidden flex-col items-stretch gap-5 md:flex md:w-[440px] md:shrink-0">
-          <div className="flex flex-col items-start gap-4">
-            <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Contact Us</Eyebrow>
-            <h2 id="contact-heading" className={`${ANTON} m-0 text-[64px] leading-[70px]`}>
+          <div className="flex flex-col items-start">
+            <p className="sec-eyebrow sec-dash-mobile">Contact Us</p>
+            <h2 id="contact-heading" className="sec-title">
               WE&apos;RE HERE TO HELP.
             </h2>
-          </div>
-          <p className="m-0 text-[16px] leading-[22px] text-[#5C5C5C]">
+          <p className="sec-sub text-[#5C5C5C]">
             For general questions. Order problems go to Raise a Request above, so we can sort them faster.
           </p>
+          </div>
           <p className="m-0 flex self-start items-center gap-2 rounded-full bg-white px-[14px] py-[10px] text-[12px] leading-[1.5]">
             <Icon icon={Check} size={16} className="text-[#E6007E]" />
             {RESPONSE_TIME}

@@ -26,7 +26,7 @@ const NAV_LINKS = ALL_NAV_LINKS.filter((l) => !isHiddenPage(l.href));
 // Tabs sit about 40px apart, centred where the Figma row was; "More" follows About with the same gap, and its dropdown holds the pages that aren't in the bar.
 const ALL_MORE_LINKS = [
   { label: "Help Centre", href: "/help", note: "Orders, returns and FAQs" },
-  { label: "Resources", href: "/resources", note: "Safety guides and downloads" },
+  { label: "Resources", href: "/resources", note: "Blogs and safety tips" },
   { label: "Blog", href: "/blog", note: "Stories, insights and safety tips" },
 ];
 const MORE_LINKS = ALL_MORE_LINKS.filter((l) => !isHiddenPage(l.href));

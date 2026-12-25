@@ -12,7 +12,6 @@ import {
   EYEBROW,
   INTER,
   PILL,
-  SECTION_TITLE,
   TAG_PILL,
   TEXT_LINK,
   TOPIC_PILL,
@@ -196,9 +195,9 @@ function KeyTakeaways({ items }: { items: string[] }) {
   return (
     <section aria-labelledby="takeaways-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
       <div className="flex flex-col gap-4 rounded-[16px] bg-[#111111] px-5 py-8 md:w-[960px] md:gap-7 md:rounded-[24px] md:px-14 md:py-12">
-        <div className="flex flex-col gap-4 md:gap-7">
-          <p className={`translate-y-[0px] md:translate-y-[12px] ${EYEBROW} text-[#E6007E]`}>Key takeaways</p>
-          <h2 id="takeaways-heading" className={`${SECTION_TITLE} text-white`}>
+        <div>
+          <p className="sec-eyebrow">Key takeaways</p>
+          <h2 id="takeaways-heading" className="sec-title text-white">
             The short version
           </h2>
         </div>
@@ -227,9 +226,9 @@ function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section aria-labelledby="faq-heading" className="w-full bg-white px-4 pb-12 md:flex md:justify-center md:px-[120px] md:pb-24">
       <div className="flex flex-col gap-4 md:w-[960px] md:gap-8">
-        <div className="flex flex-col gap-3 md:gap-4">
-          <p className={`${EYEBROW} text-[#E6007E]`}>FAQ</p>
-          <h2 id="faq-heading" className={`${SECTION_TITLE} text-[#111111]`}>
+        <div>
+          <p className="sec-eyebrow">FAQ</p>
+          <h2 id="faq-heading" className="sec-title text-[#111111]">
             Frequently asked questions
           </h2>
         </div>
@@ -289,9 +288,9 @@ function RelatedArticles({ posts, basePath = "/blog" }: { posts: Post[]; basePat
   return (
     <section aria-labelledby="related-heading" className="flex w-full flex-col gap-6 bg-white px-4 py-12 md:gap-12 md:bg-[#F5F5F5] md:px-[120px] md:py-24">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-3">
-          <p className={`translate-y-[-4px] md:translate-y-[-4px] ${EYEBROW} text-[#E6007E]`}>Related articles</p>
-          <h2 id="related-heading" className={`${SECTION_TITLE} text-[#111111]`}>
+        <div>
+          <p className="sec-eyebrow">Related articles</p>
+          <h2 id="related-heading" className="sec-title text-[#111111]">
             Keep reading
           </h2>
         </div>
@@ -340,9 +339,9 @@ const PRODUCTS = [
 function ExploreNazr() {
   return (
     <section aria-labelledby="explore-heading" className="flex w-full flex-col gap-6 bg-[#F5F5F5] px-4 py-12 md:gap-12 md:bg-white md:px-[120px] md:py-24">
-      <div className="flex flex-col gap-3 text-center md:text-left">
-        <p className={`translate-y-[-4px] md:translate-y-[-4px] ${EYEBROW} text-[#E6007E]`}>Explore NAZR</p>
-        <h2 id="explore-heading" className={`${SECTION_TITLE} text-[#111111]`}>
+      <div className="text-center md:text-left">
+        <p className="sec-eyebrow sec-dash-mobile">Explore NAZR</p>
+        <h2 id="explore-heading" className="sec-title text-[#111111]">
           Prepared never looked so good
         </h2>
       </div>
@@ -384,12 +383,14 @@ function ExploreNazr() {
 function FinalCta() {
   return (
     <section aria-labelledby="final-cta-heading" className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-14 text-center md:gap-6 md:p-[120px]">
-      <h2 id="final-cta-heading" className={`${ANTON} m-0 text-[40px] leading-none uppercase text-white md:text-[80px] md:leading-[0.92]`}>
+      <div>
+      <h2 id="final-cta-heading" className="sec-title text-white">
         Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
       </h2>
-      <p className={`${INTER} m-0 text-[16px] leading-[22px] text-[#ffffffb8] md:text-[#BDBDBD]`}>
+      <p className="sec-sub text-[#ffffffb8] md:text-[#BDBDBD]">
         Explore more guides, research and everyday safety insights from NAZR.
       </p>
+      </div>
       {/* mt-6: the mobile design's 8px spacer element, plus the extra 16px gap it brings */}
       <Link href="/resources" className={`${BUTTON_PRIMARY} ${PILL} group mt-6 max-md:!gap-[5px] md:mt-0`}>
         Explore More Resources

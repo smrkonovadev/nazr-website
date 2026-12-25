@@ -2,7 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, RotateCcw, Shield, Smartphone, Truck } from "lucide-react";
-import { ANTON, INTER, Eyebrow, Icon } from "./ui";
+import { ANTON, INTER, Icon } from "./ui";
 
 // Figma "02 What Do You Need Help With": desktop node 426:17719 (1440 x 525, four 285 x 194 tiles),
 // mobile node 426:18311 (a list of numbered cards with longer copy). Each one opens its FAQ tab.
@@ -37,9 +37,9 @@ const CATEGORIES: { title: string; text: string; mobileText: string; icon: Lucid
 export function HelpCategories({ onOpenTab }: { onOpenTab: (tab: number) => void }) {
   return (
     <section aria-labelledby="help-categories-heading" className={`${INTER} w-full bg-[#111111] px-4 py-14 md:px-[120px]`}>
-      <div className="flex flex-col items-center gap-3 text-center md:items-start md:gap-4 md:text-left">
-        <Eyebrow className="translate-y-[-4px] md:translate-y-[0px] ">Find what you need</Eyebrow>
-        <h2 id="help-categories-heading" className={`${ANTON} m-0 text-[40px] leading-none text-white md:text-[64px] md:leading-[0.95] md:whitespace-nowrap`}>
+      <div className="flex flex-col items-center text-center md:items-start md:text-left">
+        <p className="sec-eyebrow sec-dash-mobile">Find what you need</p>
+        <h2 id="help-categories-heading" className="sec-title text-white md:whitespace-nowrap">
           WHAT DO YOU NEED HELP WITH?
         </h2>
       </div>

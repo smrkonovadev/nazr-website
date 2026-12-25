@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ANTON, INTER, NazrLabel, SmallArrow } from "@/components/home/shared";
+import { INTER, NazrLabel, SmallArrow } from "@/components/home/shared";
 
 export function AboutCtaSection() {
   return (
@@ -16,30 +16,26 @@ export function AboutCtaSection() {
             "linear-gradient(180deg, rgba(17, 17, 17, 0.95) 0.48%, rgba(17, 17, 17, 0.2) 51.92%, #080808 100%), #252525",
         }}
       />
-      <div className="flex flex-col items-center gap-[24px] md:gap-[28px]">
-        <p
-          className={`translate-y-[8px] md:translate-y-[12px] ${INTER} m-0 flex items-center justify-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
-        >
-          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="flex flex-col items-center">
+        <p className="sec-eyebrow sec-dash">
           GET TO KNOW NAZR
         </p>
 
         <h2
           id="about-cta-heading"
-          className={`${ANTON} m-0 max-w-full font-normal text-[40px] leading-[1.05] tracking-[0] text-center uppercase text-white md:max-w-[1120px] md:text-[80px] md:leading-[90px]`}
+          className="sec-title max-w-full text-center text-white md:max-w-[1120px]"
         >
           BE PART OF A MORE SAFETY-
           <br className="hidden md:block"/>
           CONSCIOUS WORLD.
         </h2>
-      </div>
-
       <p
-        className={`${INTER} m-0 max-w-[361px] md:max-w-[620px] font-normal text-[16px] leading-[22px] tracking-[0] text-center text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+        className="sec-sub max-w-[361px] md:max-w-[620px] text-center text-[#FFFFFFB8] md:text-[#BDBDBD]"
       >
         Discover NAZR&apos;s products, explore the app and learn more about what we
         are building.
       </p>
+      </div>
 
       <div className="w-full max-w-[361px] flex flex-col md:flex-row md:flex-wrap items-center justify-center md:max-w-full md:w-auto md:min-h-[50px] gap-[12px] md:gap-[16px] opacity-100">
         <Link

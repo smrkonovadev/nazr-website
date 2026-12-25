@@ -37,19 +37,15 @@ function ReviewStars({ star, gap }: { star: string; gap: string }) {
 
 export function HomeReviews() {
   return (
-    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[717px]">
+    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[701px]">
       {/* Header */}
-      <p className={`translate-y-[0px] md:translate-y-[2px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[42px]`}>
-        CUSTOMER REVIEWS
-      </p>
-      <h2
-        className={`mb-[9.3px] md:mb-0 ${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[72px] md:top-[74px] md:text-[64px] md:leading-[69.8px]`}
-      >
-        WHAT WOMEN ARE SAYING.
-      </h2>
+      <div className="mb-[9.3px] md:mb-0 md:absolute md:left-[72px] md:top-[41px]">
+        <p className="sec-eyebrow">CUSTOMER REVIEWS</p>
+        <h2 className="sec-title text-[#111111]">WHAT WOMEN ARE SAYING.</h2>
+      </div>
       <Link
-        href="/shop"
-        className={`${INTER} relative order-last self-stretch w-full justify-center md:self-start md:w-auto inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[#161616] hover:bg-[#161616] hover:text-white text-[15px] leading-[18px] font-medium transition-colors md:border-0 md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-white md:gap-3 md:px-6 md:text-[16px] md:leading-[19px] md:absolute md:right-[72px] md:top-[87px]`}
+        href="/shop#reviews"
+        className={`${INTER} relative order-last self-stretch w-full justify-center md:self-start md:w-auto inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[#161616] hover:bg-[#161616] hover:text-white text-[15px] leading-[18px] font-medium transition-colors md:border-0 md:bg-[#E6007E] md:hover:bg-[#cc0070] md:text-white md:gap-3 md:px-6 md:text-[16px] md:leading-[19px] md:absolute md:right-[72px] md:top-[72px]`}
       >
         Read all reviews
         <svg viewBox="0 0 16.71 13.41" className="btn-arrow shrink-0 w-[12px] h-[10px] md:w-[16.71px] md:h-[13.41px]" aria-hidden="true">
@@ -58,7 +54,7 @@ export function HomeReviews() {
       </Link>
 
       {/* Featured quote: card 72, 184, 1296 x 200 with an 8px pink bar. Stars, quote and name share one left edge. */}
-      <figure className="relative overflow-hidden m-0 bg-white rounded-[10px] pl-[28px] pr-5 py-[22px] md:p-0 md:absolute md:left-[72px] md:top-[171px] md:w-[1296px] md:h-[200px]">
+      <figure className="relative overflow-hidden m-0 bg-white rounded-[10px] pl-[28px] pr-5 py-[22px] md:p-0 md:absolute md:left-[72px] md:top-[155px] md:w-[1296px] md:h-[200px]">
         <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-[8px] bg-[#E6007E]" />
         <span className="flex h-[19px] md:block md:h-auto md:absolute md:left-[34px] md:top-[34px]">
           <ReviewStars star="w-[13px] h-[12.4px]" gap="gap-[3.3px] md:gap-[7.78px]" />
@@ -77,7 +73,7 @@ export function HomeReviews() {
 
       {/* Review cards: 312 x 140, 16px apart and 16px under the featured card. In each card the stars,
           comment and name share one left edge, and the names sit on one line along the cards' bottom. */}
-      <ul className="list-none p-0 m-0 grid grid-cols-1 gap-4 md:absolute md:left-[72px] md:top-[387px] md:grid-cols-4 md:gap-[16px]">
+      <ul className="list-none p-0 m-0 grid grid-cols-1 gap-4 md:absolute md:left-[72px] md:top-[371px] md:grid-cols-4 md:gap-[16px]">
         {REVIEWS.map((review) => (
           <li key={review.author}>
             <figure className="relative m-0 h-full bg-white rounded-[8px] p-4 md:flex md:flex-col md:px-4 md:pt-[17px] md:pb-[17px] md:w-[312px] md:h-[140px]">
@@ -104,7 +100,7 @@ export function HomeReviews() {
       </ul>
 
       {/* Safety partner strip: 1296 x 116, 16px under the review cards */}
-      <div className="relative bg-[#111111] rounded-[10px] p-5 flex flex-col gap-[10px] md:p-0 md:block md:absolute md:left-[72px] md:top-[543px] md:w-[1296px] md:h-[116px]">
+      <div className="relative bg-[#111111] rounded-[10px] p-5 flex flex-col gap-[10px] md:p-0 md:block md:absolute md:left-[72px] md:top-[527px] md:w-[1296px] md:h-[116px]">
         <div className="md:absolute md:left-[28px] md:top-[30px]">
           <p className={`${INTER} m-0 text-[14px] leading-[16px] font-bold text-[#EC008C]`}>SAFETY PARTNER</p>
           <p className={`${INTER} m-0 mt-[8px] text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "@/components/ui/ZoomImage";
-import { ANTON, H2, INTER, Eyebrow } from "./ui";
+import { ANTON, INTER } from "./ui";
 import { INITIATIVES, SECTION } from "./communityData";
 
 // Figma "03 What We Stand For" mobile : a 2 x 2 grid of tab cards over the panel.
@@ -38,11 +38,11 @@ export function CommunityInitiatives() {
     <section
       id={SECTION.initiatives}
       aria-labelledby="community-initiatives-heading"
-      className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:min-h-[1056px] md:gap-12 md:p-[120px]"
+      className="flex w-full scroll-mt-4 flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:gap-12 md:p-[120px]"
     >
-      <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
-        <Eyebrow className="translate-y-[0px] md:translate-y-[4px] ">What We Stand For</Eyebrow>
-        <h2 id="community-initiatives-heading" className={`${H2} max-md:text-center md:w-[552px] md:leading-[70px]`}>
+      <div className="flex flex-col max-md:items-center">
+        <p className="sec-eyebrow sec-dash-mobile">What We Stand For</p>
+        <h2 id="community-initiatives-heading" className="sec-title max-md:text-center md:w-[552px]">
           <span className="block">CREATING AWARENESS.</span>
           <span className="block md:text-[#EC008C]">ENCOURAGING ACTION.</span>
         </h2>

@@ -5,22 +5,26 @@ import { ANTON, INTER } from "./shared";
 // Figma WebReDesign "NAZR_Community_01_Editorial" (node 245:2000), 1440 x 850.
 // Desktop values are row text positions are panel.
 // Mobile follows "Community" heading, copy, the events photo and three thumbnails,
-// each still linking where its desktop row goes.
+// each linking where its desktop row goes (if it has a link).
+
+// Hidden for now: the "Explore community" button and the row arrows. Set to true to bring them back.
+const SHOW_ACTIONS: boolean = false;
 
 const ROWS = [
   {
     title: "COMMUNITY STORIES.",
     body: "Meet the women behind NAZR",
     mobileLabel: "Stories",
-    href: "/blog",
-        image: "/images/home/community2-hd.webp",
-    imageAlt: "Group of young women from the NAZR community",
+    // Not clickable for now. Set back to "/blog" to restore the link.
+    href: null,
+        image: "/images/home/community-image.png",
+    imageAlt: "People talking together at a NAZR community event",
   },
   {
     title: "FIELD NOTES.",
     body: "Explore stories and perspectives",
     mobileLabel: "Field notes",
-    href: "/blog",
+    href: "/resources",
         image: "/images/home/community3.png",
     // Decorative: the row title already says what the card is.
     imageAlt: "",
@@ -29,7 +33,7 @@ const ROWS = [
     title: "JOIN THE COMMUNITY.",
     body: "Be part of what comes next",
     mobileLabel: "Join us",
-    href: "https://www.instagram.com/nazr.360/",
+    href: "https://www.instagram.com/nazr_360/",
         image: "/images/community/Image Placeholder.png",
     // Decorative: the row title already says what the card is.
     imageAlt: "",
@@ -45,7 +49,8 @@ function LongArrow({ className }: { className: string }) {
   );
 }
 
-function RowLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+function RowLink({ href, className, children }: { href: string | null; className: string; children: React.ReactNode }) {
+  if (!href) return <div className={className}>{children}</div>;
   return href.startsWith("http") ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
@@ -61,26 +66,21 @@ export function HomeCommunity() {
   return (
     <section
       id="community"
-      className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[823px] scroll-mt-4"
+      className="relative w-full bg-[#111111] text-white px-4 py-12 md:p-0 md:h-[795px] scroll-mt-4"
     >
-      <p className={`translate-y-[0px] md:translate-y-[2.1px] ${INTER} hidden md:block m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[72px] md:top-[72px]`}>
-        THE NAZR ECOSYSTEM
-      </p>
-      <h2
-        className={`${ANTON} m-0 text-[36px] leading-[1.05] md:absolute md:left-[72px] md:top-[104px] md:text-[70px] md:leading-[73.6px] md:whitespace-nowrap`}
-      >
-        <span className="block md:inline text-white">MORE THAN TOOLS.</span>
-        <span className="md:hidden"> </span>
-        <span className="block md:inline text-[#E6007E] whitespace-nowrap md:ml-[9px]">A COMMUNITY.</span>
-      </h2>
-      <p
-        className={`${INTER} m-0 mt-4 text-[16px] leading-[22px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[72px] md:top-[195.6px] md:whitespace-nowrap`}
-      >
-        NAZR is built with the women who use it. Come to an event, read their stories, or join us.
-      </p>
+      <div className="md:absolute md:left-[72px] md:top-[72px] md:whitespace-nowrap">
+        <p className="sec-eyebrow hidden md:block">THE NAZR ECOSYSTEM</p>
+        <h2 className="sec-title">
+          <span className="block md:inline text-white">MORE THAN TOOLS.</span>{" "}
+          <span className="block md:inline text-[#E6007E] whitespace-nowrap">A COMMUNITY.</span>
+        </h2>
+        <p className="sec-sub text-[#BDBDBD]">
+          NAZR is built with the women who use it. Come to an event, read their stories, or join us.
+        </p>
+      </div>
 
       {/* Featured: events (photo 72, 270, 720 x 390 + caption bar 720 x 116) */}
-      <article className="group mt-[24.2px] flex flex-col md:mt-0 md:absolute md:left-[72px] md:top-[243px] md:w-[720px] md:h-[506px]">
+      <article className="group mt-[24.2px] flex flex-col md:mt-0 md:absolute md:left-[72px] md:top-[215px] md:w-[720px] md:h-[506px]">
         <div className="relative w-full h-[196px] rounded-[14px] overflow-hidden md:rounded-none md:h-[390px] bg-[#252525]">
           <Image
             src="/images/home/community-events.png"
@@ -98,26 +98,28 @@ export function HomeCommunity() {
               SHOW UP. CONNECT.
             </h3>
           </div>
-          <Link
-            href="/community"
-            className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-auto md:right-[24px] md:top-[51px] md:w-auto md:max-w-none`}
-          >
-            Explore community
-            <LongArrow className="btn-arrow w-[24px] h-[18px] shrink-0" />
-          </Link>
+          {SHOW_ACTIONS && (
+            <Link
+              href="/community"
+              className={`${INTER} inline-flex h-[48px] w-full max-w-[230px] items-center justify-center gap-3 rounded-[4px] bg-[#E6007E] px-[18px] text-[16px] leading-[19px] font-semibold text-white transition-colors hover:bg-[#cc0070] md:absolute md:left-auto md:right-[24px] md:top-[51px] md:w-auto md:max-w-none`}
+            >
+              Explore community
+              <LongArrow className="btn-arrow w-[24px] h-[18px] shrink-0" />
+            </Link>
+          )}
         </div>
       </article>
 
       {/* Rows: three equal rows filling the events card's height (270 to 776), so both columns end on one line. */}
-      <ul className="list-none p-0 m-0 mt-3 grid grid-cols-3 gap-3 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[243px] md:w-[552px] md:h-[506px] md:gap-[20px]">
+      <ul className="list-none p-0 m-0 mt-3 grid grid-cols-3 gap-3 md:flex md:flex-col md:mt-0 md:absolute md:left-[816px] md:top-[215px] md:w-[552px] md:h-[506px] md:gap-[20px]">
         {ROWS.map((row) => (
           <li key={row.title} className="min-w-0 md:flex-1">
-            <RowLink href={row.href} className="group flex h-[84px] md:h-full">
+            <RowLink href={row.href} className={`${row.href ? "group " : ""}flex h-[84px] md:h-full`}>
               <h3 className="sr-only md:hidden">{row.title}</h3>
               <div className="relative shrink-0 w-full h-full rounded-[10px] overflow-hidden md:rounded-none md:w-[208px] bg-[#252525]">
                 <Image src={row.image} alt={row.imageAlt} fill sizes="208px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
                 <span className={`${INTER} absolute inset-x-0 bottom-0 bg-black/70 px-1 py-1 text-center text-[9px] font-semibold leading-3 text-white md:hidden`}>
-                  {row.mobileLabel} →
+                  {row.mobileLabel}{SHOW_ACTIONS && " →"}
                 </span>
               </div>
               <div className="hidden md:block relative flex-1 bg-[#252525] md:w-[344px]">
@@ -129,7 +131,9 @@ export function HomeCommunity() {
                 <p className={`${INTER} m-0 mt-1 text-[14px] leading-[19px] text-[#BDBDBD] md:mt-0 md:absolute md:left-[21px] md:text-[16px] md:whitespace-nowrap md:top-[94px]`}>
                   {row.body}
                 </p>
-                <LongArrow className="absolute right-[16px] bottom-[14px] w-[24px] h-[18px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:right-auto md:left-[299px] md:top-auto md:bottom-[20px]" />
+                {SHOW_ACTIONS && (
+                  <LongArrow className="absolute right-[16px] bottom-[14px] w-[24px] h-[18px] text-[#EC008C] transition-transform group-hover:translate-x-[3px] md:right-auto md:left-[299px] md:top-auto md:bottom-[20px]" />
+                )}
               </div>
             </RowLink>
           </li>

@@ -324,18 +324,15 @@ export function BusinessOffersSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:p-[120px] md:gap-[56px]"
     >
       {/* ---------- Row 1: Section Header & Right Intro Copy (Figma 986:45832 desktop / 986:45012 mobile) ---------- */}
-      <div className="flex flex-col items-center text-center gap-[16px] md:w-[1200px] md:h-[178px] md:text-left md:flex-row md:items-end md:justify-between md:gap-[64px]">
-        <div className="flex flex-col items-center gap-[16px] md:items-start md:gap-[20px] md:flex-1">
-          <p
-            className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="flex flex-col items-center text-center md:w-[1200px] md:text-left md:flex-row md:items-end md:justify-between md:gap-[64px]">
+        <div className="flex flex-col items-center md:items-start md:flex-1">
+          <p className="sec-eyebrow sec-dash-mobile">
             WHAT WE OFFER
           </p>
 
           <h2
             id="what-we-offer-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[72px]`}
+            className="sec-title text-[#111111]"
           >
             EVERYTHING WE BUILD FOR{" "}
             <br className="hidden md:block" />
@@ -344,7 +341,7 @@ export function BusinessOffersSection() {
         </div>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className="sec-sub md:hidden text-[#111111A3]"
         >
           Made to order. Pick one piece, combine a few, or plug in the whole ecosystem.
         </p>

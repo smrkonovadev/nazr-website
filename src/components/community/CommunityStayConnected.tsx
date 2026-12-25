@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "@/components/ui/ZoomImage";
 import type { InstagramPost } from "@/app/api/instagram/route";
-import { H2, INTER, ButtonLink, Eyebrow, PlaceholderGlyph } from "./ui";
+import { INTER, ButtonLink, PlaceholderGlyph } from "./ui";
 import { INSTAGRAM_URL } from "./communityData";
 
 const SLOTS = 6;
@@ -35,9 +35,9 @@ export function CommunityStayConnected() {
       aria-labelledby="community-stay-heading"
       className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-14 text-white md:h-[671px] md:gap-10 md:p-[120px]"
     >
-      <div className="flex flex-col items-center gap-[16px]">
-        <Eyebrow className="translate-y-[0px] md:translate-y-[0px] ">Stay in the Loop</Eyebrow>
-        <h2 id="community-stay-heading" className={`${H2} text-center md:leading-[0.95] md:whitespace-nowrap`}>
+      <div className="flex flex-col items-center">
+        <p className="sec-eyebrow sec-dash">Stay in the Loop</p>
+        <h2 id="community-stay-heading" className="sec-title text-center md:whitespace-nowrap">
           KEEP THE CONVERSATION GOING.
         </h2>
       </div>

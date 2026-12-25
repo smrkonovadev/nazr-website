@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
-import { ANTON, INTER } from "@/components/home/shared";
+import { INTER } from "@/components/home/shared";
 
 type FaqCategory =
   | "Getting Started"
@@ -142,29 +142,26 @@ export function BusinessFaqSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
-      <div className="w-full md:w-[880px] mx-auto flex flex-col items-center text-center gap-[16px] md:gap-[20px]">
-        <p
-          className={`translate-y-[0px] md:translate-y-[3.9px] ${INTER} m-0 flex items-center justify-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
-        >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="w-full md:w-[880px] mx-auto flex flex-col items-center text-center">
+        <p className="sec-eyebrow sec-dash">
           FAQS
         </p>
 
         <h2
           id="business-faq-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className="sec-title text-[#111111]"
         >
           QUESTIONS, ANSWERED.
         </h2>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className="sec-sub md:hidden text-[#111111A3]"
         >
           Can&apos;t find it? Talk to our team.
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C]`}
+          className="sec-sub hidden md:block text-[#5C5C5C]"
         >
           Can&apos;t find what you&apos;re looking for? Talk to our team.
         </p>

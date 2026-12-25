@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FileCheck, FileText } from "lucide-react";
 import { SmallArrow } from "@/components/home/shared";
-import { ANTON, INTER, Icon } from "./ui";
+import { INTER, Icon } from "./ui";
 import { CHECK_REQUEST_HREF, RAISE_REQUEST_HREF, SECTION } from "./helpData";
 
 // Figma "Uploaded Image" (node 426:17946): a flattened 1440 x 360 picture of the "Raise a request"
@@ -16,14 +16,13 @@ export function HelpRaiseRequest() {
       aria-labelledby="raise-request-heading"
       className={`${INTER} hidden w-full scroll-mt-4 bg-white text-[#111111] md:block md:px-[120px] md:py-10`}
     >
-      <p className="translate-y-[0px] md:translate-y-[0px] m-0 flex items-center gap-[12px] text-[14px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
-        <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E]" />
+      <p className="sec-eyebrow">
         Report a problem
       </p>
-      <h2 id="raise-request-heading" className={`${ANTON} m-0 mt-4 text-[40px] leading-[0.95] md:text-[64px]`}>
+      <h2 id="raise-request-heading" className="sec-title">
         RAISE A REQUEST.
       </h2>
-      <p className="m-0 mt-3 text-[16px] leading-[1.2] text-[#5C5C5C] md:mt-[6px]">
+      <p className="sec-sub text-[#5C5C5C]">
         Something not right with your order? We&apos;re here to help.
       </p>
 

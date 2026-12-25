@@ -151,24 +151,15 @@ export function AppHowSos() {
     <section
       ref={sectionRef}
       aria-labelledby="how-sos-heading"
-      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-5 md:px-0 md:pt-[34px] md:pb-0 md:h-[936px]"
+      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-5 md:px-0 md:pt-[34px] md:pb-0 md:h-[912px]"
     >
-      {/* Desktop heading block (Figma "Frame 1171277699": 982 x 144, column, centred, 8px gap): the eyebrow
-          (20px line, 24 x 2 bar, 10px gap) and the 64/88 heading share a 483px column, then the 18/28 intro. */}
-      <div className="flex flex-col items-center gap-4 text-center md:gap-[8px] md:w-[982px]">
-        <div className="flex flex-col items-center gap-4 md:gap-0 md:w-[483px]">
-          <p
-            className={`${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:leading-[20px] text-[#E6007E]`}
-          >
-            <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:h-[2px]" />
-            HOW SOS WORKS
-          </p>
-          <h2 id="how-sos-heading" className={`${ANTON} m-0 text-[40px] leading-[1.08] md:self-stretch md:text-[64px] md:leading-[88px] md:text-[#111111]`}>
+      <div className="flex flex-col items-center text-center md:w-[982px]">
+        <p className="sec-eyebrow sec-dash">HOW SOS WORKS</p>
+        <h2 id="how-sos-heading" className="sec-title md:text-[#111111]">
             ONE TAP. TWO SIDES.
           </h2>
-        </div>
         <p
-          className={`${INTER} m-0 text-[16px] leading-[22px] text-[#111111]/80 md:self-stretch md:text-center md:text-[18px] md:leading-[28px] md:text-[#3A3A3A]`}
+          className="sec-sub text-[#111111]/80 md:self-stretch md:text-center md:text-[#3A3A3A]"
         >
           <span className="md:hidden">What you see, and what your people see, in seconds.</span>
           <span className="hidden md:inline">What happens on your phone, and what your people see on theirs, the moment you need help.</span>

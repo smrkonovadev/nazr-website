@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Minus, Plus } from "lucide-react";
-import { ANTON, INTER, Eyebrow, Icon } from "./ui";
+import { INTER, Icon } from "./ui";
 import { FAQ_TABS, SECTION } from "./helpData";
 
 // Figma "06 FAQs" (desktop node 426:17856, 1440 x 1236; mobile node 426:18348): tabs over an accordion.
@@ -25,12 +25,10 @@ export function HelpFaqs({
 
   return (
     <section id={SECTION.faqs} aria-labelledby="faqs-heading" className={`${INTER} w-full scroll-mt-4 bg-white text-[#111111] px-4 py-14 md:px-[120px]`}>
-      <div className="flex flex-col items-center gap-3 text-center md:items-start md:gap-4 md:text-left">
-        <Eyebrow className="translate-y-[-4px] md:translate-y-[0px] ">Got Questions?</Eyebrow>
-        <h2 id="faqs-heading" className={`md:-mb-[19.1px] ${ANTON} m-0 text-[40px] leading-none md:w-[760px] md:text-[64px] md:leading-[72px]`}>
-          <span className="max-md:whitespace-nowrap">ANSWERS TO YOUR MOST</span>{" "}
-          <br className="md:hidden" />
-          <span className="max-md:whitespace-nowrap">COMMON QUESTIONS.</span>
+      <div className="flex flex-col items-center text-center md:items-start md:text-left">
+        <p className="sec-eyebrow sec-dash-mobile">Got Questions?</p>
+        <h2 id="faqs-heading" className="sec-title max-md:text-balance md:w-[760px]">
+          ANSWERS TO YOUR MOST COMMON QUESTIONS.
         </h2>
       </div>
 

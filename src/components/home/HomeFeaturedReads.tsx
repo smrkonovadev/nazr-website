@@ -1,6 +1,6 @@
 import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
-import { ANTON, INTER, SmallArrow } from "./shared";
+import { INTER, SmallArrow } from "./shared";
 
 // Figma WebReDesign "NAZR_Blog_01_Magazine" (node 245:2032), 1440 x 790.
 // Desktop values are Figma px; mobile follows "Blog" (node 168:824). Each card shows its article's
@@ -58,28 +58,24 @@ function ReadMore({ href, title, size, className }: { href: string; title: strin
 
 export function HomeFeaturedReads() {
   return (
-    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[789px]">
-      <p className={`translate-y-[0px] md:translate-y-[3px] ${INTER} m-0 text-[14px] font-bold tracking-normal leading-none text-[#EC008C] md:absolute md:left-[80px] md:top-[50px]`}>
-        THE NAZR BLOG
-      </p>
-      <h2
-        className={`mb-[9.3px] md:mb-0 ${ANTON} m-0 text-[36px] leading-[1.05] text-[#111111] md:absolute md:left-[80px] md:top-[83px] md:text-[85px] md:leading-[80px] md:whitespace-nowrap`}
-      >
-        FEATURED READS
-      </h2>
+    <section className="relative w-full bg-[#F5F5F5] text-[#111111] flex flex-col gap-4 px-4 py-12 md:block md:p-0 md:h-[760px]">
+      <div className="mb-[9.3px] md:mb-0 md:absolute md:left-[80px] md:top-[50px]">
+        <p className="sec-eyebrow">THE NAZR BLOG</p>
+        <h2 className="sec-title text-[#111111]">FEATURED READS</h2>
+      </div>
       <Link
         href="/resources"
-        className={`${INTER} order-last self-stretch w-full justify-center md:self-start md:w-auto md:justify-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-auto md:right-[80px] md:top-[107px] md:text-[18px] md:origin-right ba-slide [--slide:28px]`}
+        className={`${INTER} order-last self-stretch w-full justify-center md:self-start md:w-auto md:justify-start inline-flex items-center gap-2 h-[48px] px-5 rounded-[4px] border-[1.3px] border-[#161616] text-[16px] leading-[19px] font-bold text-[#161616] hover:bg-[#161616] hover:text-white transition-colors md:h-auto md:p-0 md:rounded-none md:border-0 md:gap-[12px] md:text-[#111111] md:hover:bg-transparent md:hover:text-[#E6007E] md:leading-[22px] md:absolute md:left-auto md:right-[80px] md:top-[89px] md:text-[18px] md:origin-right ba-slide [--slide:28px]`}
       >
         <span>View all articles</span>
         <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px]" />
         <ArrowUpRight className="btn-arrow hidden md:block w-[16px] h-[16px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
 
-      <div aria-hidden="true" className="hidden md:block h-px bg-[#C8C8C8] md:absolute md:left-[80px] md:top-[174px] md:w-[1280px]" />
+      <div aria-hidden="true" className="hidden md:block h-px bg-[#C8C8C8] md:absolute md:left-[80px] md:top-[145px] md:w-[1280px]" />
 
       {/* Cards grid: 1280px wide on desktop (730px feature + 32px gap + 518px side stack) */}
-      <div className="flex flex-col gap-4 md:grid md:grid-cols-[730px_1fr] md:gap-[32px] md:items-stretch md:absolute md:left-[80px] md:top-[189px] md:w-[1280px]">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-[730px_1fr] md:gap-[32px] md:items-stretch md:absolute md:left-[80px] md:top-[160px] md:w-[1280px]">
         {/* Feature article card */}
         <article className="flex flex-col rounded-[12px] border border-[#C8C8C8] bg-white p-4 md:p-[24px] transition-colors hover:border-[#999999]">
           <Link

@@ -60,9 +60,9 @@ const COLUMNS: { title: string; x: string; links: FooterLink[] }[] = [
 ];
 
 const SOCIALS = [
-  { label: "YouTube", href: "https://www.youtube.com/@nazr" },
+  { label: "YouTube", href: "https://www.youtube.com/@NAZR.360" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/nazrco/" },
-  { label: "Instagram", href: "https://www.instagram.com/nazr.360/" },
+  { label: "Instagram", href: "https://www.instagram.com/nazr_360/" },
 ];
 
 function FooterAnchor({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {

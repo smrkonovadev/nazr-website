@@ -23,13 +23,15 @@ import {
 // (1022:48315, the base classes), between the site header and footer: 01 hero, 02 featured blog, 03 latest blogs,
 // 04 explore by category, 05 safety guides and downloads, 06 resources for organisations, 07 final call to action.
 
-const H2 = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:leading-[0.95]`;
-
 /** Anton on mobile, Bebas Neue on desktop (the desktop design's category, guide cover and closing headings). */
 const DISPLAY = `${ANTON} md:font-[family-name:var(--font-bebas)]`;
 
 /** "View All" (mobile 426:19771): a 44px outline sized to its label; md: is BUTTON_OUTLINE's desktop pill. */
 const VIEW_ALL = `${INTER} inline-flex h-[44px] items-center justify-center gap-[10px] rounded-[4px] border-[1.5px] border-[#111111] px-6 text-[15px] leading-none font-semibold whitespace-nowrap text-[#111111] transition-colors hover:bg-[#111111] hover:text-white md:h-auto md:pl-7 md:pr-6 md:py-4 md:leading-[1.2]`;
+
+// 05 Safety Guides & Downloads is hidden for now. Set to true to bring it back (and mention the guides in the hero
+// copy and the header's More menu again).
+const SHOW_GUIDES: boolean = false;
 
 /* ---------- 01 Hero (426:18744) ---------- */
 
@@ -45,8 +47,7 @@ function Hero() {
             </h1>
           </div>
           <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/[0.72] md:leading-[22px] md:text-[#BDBDBD]`}>
-            Blogs, safety guides and downloadable resources on personal safety, drink safety and everyday awareness, all in one
-            place.
+            Blogs and safety tips on personal safety, drink safety and everyday awareness, all in one place.
           </p>
           <Link href="#latest" className={`${BUTTON_PRIMARY_FIT} group`}>
             Explore Resources
@@ -74,7 +75,7 @@ function Hero() {
 function FeaturedBlog({ post }: { post: Post }) {
   return (
     <section aria-label="Featured blog" className="flex w-full flex-col items-center gap-5 bg-white px-4 py-12 md:items-start md:gap-5 md:px-[120px] md:pt-[134px] md:pb-[129px]">
-      <Eyebrow className={`${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Featured Blog</Eyebrow>
+      <p className="sec-eyebrow sec-dash-mobile">Featured Blog</p>
       {/* Figma's card is 1220 wide (527 image + 693 copy), 20px past the right margin. */}
       <Link
         href={`/resources/${post.slug}`}
@@ -85,7 +86,8 @@ function FeaturedBlog({ post }: { post: Post }) {
             src={post.thumb ?? post.image}
             alt={post.imageAlt}
             fill
-            sizes="(min-width: 768px) 527px, 100vw"
+            // The 16:9 photo fills a 527 x 534 box, so it is drawn about 950px wide.
+            sizes="(min-width: 768px) 950px, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </div>
@@ -135,9 +137,9 @@ function LatestSection({ category }: { category: string }) {
   return (
     <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-14 md:gap-12 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:gap-6 md:text-left">
-        <div className="flex flex-col items-center gap-4 md:items-start">
-          <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Latest Blogs</Eyebrow>
-          <h2 id="latest-heading" className={`${H2} text-[#111111]`}>
+        <div className="flex flex-col items-center md:items-start">
+          <p className="sec-eyebrow sec-dash-mobile">Latest Blogs</p>
+          <h2 id="latest-heading" className="sec-title text-[#111111]">
             Fresh from the NAZR blog.
           </h2>
         </div>
@@ -157,10 +159,14 @@ function LatestSection({ category }: { category: string }) {
 function ExploreByCategory() {
   const cards = CATEGORIES.filter((c) => c.image);
   return (
-    <section aria-labelledby="category-heading" className="flex w-full flex-col gap-5 bg-[#111111] px-4 py-14 md:gap-12 md:px-[120px] md:pt-[120px] md:pb-[115px]">
-      <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
-        <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} ${EYEBROW_LG} md:font-bold`}>Explore by Category</Eyebrow>
-        <h2 id="category-heading" className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[64px] md:leading-[0.95]`}>
+    <section aria-labelledby="category-heading" className={`flex w-full flex-col gap-5 bg-[#111111] px-4 pt-14 md:gap-12 md:px-[120px] md:pt-[120px] ${
+        // Without the white guides section, the closing section (also black) follows and brings its own top padding.
+        SHOW_GUIDES ? "pb-14 md:pb-[115px]" : ""
+      }`}
+    >
+      <div className="flex flex-col items-center text-center md:items-start md:text-left">
+        <p className="sec-eyebrow sec-dash-mobile">Explore by Category</p>
+        <h2 id="category-heading" className="sec-title text-white">
           Find what matters to you.
         </h2>
       </div>
@@ -270,9 +276,9 @@ function GuidesSection() {
   return (
     <section id="guides" aria-labelledby="guides-heading" className="flex w-full flex-col gap-5 bg-white px-4 py-14 md:gap-10 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
-          <Eyebrow className={`translate-y-[0px] md:translate-y-[0px] ${EYEBROW_MOBILE} `}>Safety Guides &amp; Downloads</Eyebrow>
-          <h2 id="guides-heading" className={`${H2} text-[#111111]`}>
+        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+          <p className="sec-eyebrow sec-dash-mobile">Safety Guides &amp; Downloads</p>
+          <h2 id="guides-heading" className="sec-title text-[#111111]">
             Guides, checklists and PDFs.
           </h2>
         </div>
@@ -297,11 +303,11 @@ function FinalCta() {
       aria-labelledby="resources-cta-heading"
       className="flex w-full flex-col items-center gap-4 bg-[#111111] px-4 py-16 text-center md:gap-7 md:px-[120px] md:py-[120px]"
     >
-      <div className="flex flex-col items-center gap-4 md:gap-7">
-        <Eyebrow className={`translate-y-[0px] md:translate-y-[12px] ${EYEBROW_MOBILE} `}>Keep Learning</Eyebrow>
+      <div className="flex flex-col items-center">
+        <p className="sec-eyebrow sec-dash">Keep Learning</p>
         <h2
           id="resources-cta-heading"
-          className={`${DISPLAY} m-0 text-[40px] leading-none uppercase text-white md:text-[112px] md:leading-[0.92] md:whitespace-nowrap`}
+          className="sec-title text-white md:whitespace-nowrap"
         >
           Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
         </h2>
@@ -326,7 +332,7 @@ export function ResourcesPage({ category }: { category: string }) {
       {featured && <FeaturedBlog post={featured} />}
       <LatestSection category={category} />
       <ExploreByCategory />
-      <GuidesSection />
+      {SHOW_GUIDES && <GuidesSection />}
       <FinalCta />
     </div>
   );

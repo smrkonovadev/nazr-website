@@ -246,12 +246,12 @@ export function NazrMilaoSection() {
                 INSTAGRAM
               </span>
               <a
-                href="https://www.instagram.com/nazr.360/"
+                href="https://www.instagram.com/nazr_360/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-right md:text-left text-white/75 hover:text-white transition-colors"
               >
-                @nazr.360
+                @nazr_360
               </a>
             </div>
           </div>

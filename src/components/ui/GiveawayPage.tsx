@@ -525,11 +525,11 @@ export function GiveawayPage() {
                 FOLLOW NAZR ON INSTAGRAM
               </h3>
               <p className="font-sans text-[12.5px] leading-[18.75px] text-[#525252] mb-3.5">
-                Follow @nazr.360 from your own account.
+                Follow @nazr_360 from your own account.
               </p>
 
               <a
-                href="https://www.instagram.com/nazr.360/"
+                href="https://www.instagram.com/nazr_360/"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setStep1Checked(true)}
@@ -1385,12 +1385,12 @@ export function GiveawayPage() {
                 INSTAGRAM
               </span>
               <a
-                href="https://www.instagram.com/nazr.360/"
+                href="https://www.instagram.com/nazr_360/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/80 hover:text-white transition-colors"
               >
-                @nazr.360
+                @nazr_360
               </a>
             </div>
           </div>

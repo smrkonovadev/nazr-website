@@ -15,37 +15,37 @@ const DEFAULT_POSTS: InstagramPost[] = [
   {
     id: "1",
     media_url: "/images/1stfromleft.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Nazr 360",
   },
   {
     id: "2",
     media_url: "/images/new26.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "On Me Safety Spray",
   },
   {
     id: "3",
     media_url: "/images/com.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Building India's safety ecosystem",
   },
   {
     id: "4",
     media_url: "/images/new27.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Nazr Safety Accessories",
   },
   {
     id: "5",
     media_url: "/images/new28.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Sip Check & Protection",
   },
   {
     id: "6",
     media_url: "/images/bottomleft3.webp",
-    permalink: "https://www.instagram.com/nazr.360/",
+    permalink: "https://www.instagram.com/nazr_360/",
     caption: "Nazr Community",
   },
 ];
@@ -78,7 +78,7 @@ export function SocialMediaSection() {
         <div className="w-[1220px] md:contents origin-top-left flex flex-col scale-[0.27705]" style={{ padding: "45px 50px 0 50px" }}>
           {/* Profile Header */}
           <a
-            href="https://www.instagram.com/nazr.360/"
+            href="https://www.instagram.com/nazr_360/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-6 mb-8 md:mb-8 shrink-0 relative -top-[20px] hover:opacity-80 transition-opacity"
@@ -111,7 +111,7 @@ export function SocialMediaSection() {
               className="flex flex-col justify-center"
             >
               <h3 className="m-0 font-[family-name:var(--font-anton)] text-black max-[380px]:text-[32px] text-[38px] leading-[90%] tracking-tight">
-                @NAZR.360
+                @NAZR_360
               </h3>
               <p className="m-0 text-[#161616] text-[17px] font-sans mt-0 tracking-tight">
                 Building India&apos;s first women&apos;s safety ecosystem

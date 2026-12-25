@@ -381,8 +381,8 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
         </div>
 
         {/* ---------- Details ----------
-            Desktop rhythm (line boxes): 12px label to content, 16px between text blocks, 24px between groups
-            (divider, details, colours / how it works, buttons), 16px between buttons, pair box and note. */}
+            Desktop rows are packed so everything, including "View details", fits beside the 724px image card:
+            about 20 to 24px between groups, 12px between the two button rows, 18px to the pair box. */}
         <div className="mt-[18px] flex flex-col gap-3 md:mt-0 md:block md:absolute md:left-[calc(758px*var(--s))] md:top-0 md:w-[calc(634px*var(--s))] md:h-[820px]">
           {/* One heading holds the label and the name (as the specs ask), without moving either: the h2 is
               display:contents, so on mobile its two spans sit in this grid (label across the top, then the
@@ -390,18 +390,18 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div className="grid grid-cols-[auto_auto] items-end justify-between gap-3 md:contents">
             <h2 id={headingId} className="contents">
               <span
-                className={`translate-y-[-4px] md:translate-y-[14px] ${INTER} col-span-2 m-0 text-[14px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:leading-none md:tracking-normal md:absolute md:left-0 md:top-[74px] md:whitespace-nowrap`}
+                className={`translate-y-[-4px] md:translate-y-[14px] ${INTER} col-span-2 m-0 text-[14px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:leading-none md:tracking-normal md:absolute md:left-0 md:top-[44px] md:whitespace-nowrap`}
               >
                 {config.eyebrow}
               </span>{" "}
               <span
-                className={`${ANTON} m-0 leading-none whitespace-nowrap md:absolute md:left-(--tx) md:top-[118px] md:text-[64px] md:leading-[64px] ${mobile.title}`}
+                className={`${ANTON} m-0 leading-none whitespace-nowrap md:absolute md:left-(--tx) md:top-[84px] md:text-[64px] md:leading-[64px] ${mobile.title}`}
               >
                 {product.name}
               </span>
             </h2>
             {/* Price and the was-price share a baseline, the was-price 24px after the price on every product. */}
-            <p className={`${INTER} m-0 flex flex-row-reverse items-baseline gap-2 md:absolute md:left-0 md:top-[283px] md:flex-row md:gap-[24px]`}>
+            <p className={`${INTER} m-0 flex flex-row-reverse items-baseline gap-2 md:absolute md:left-0 md:top-[224px] md:flex-row md:gap-[24px]`}>
               <span className="text-[28px] leading-none font-bold md:text-[54px] md:leading-[65px]">
                 {formatPrice(product.price)}
               </span>
@@ -414,19 +414,19 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           <div className="flex flex-col gap-1 md:contents">
             {/* 22px leading, 3px lower than the 28px line it replaces, so the text sits where it did. */}
-            <p className={`${INTER} m-0 text-[16px] leading-[22px] font-bold md:absolute md:left-0 md:top-[212px] md:text-[18px] md:whitespace-nowrap`}>
+            <p className={`${INTER} m-0 text-[16px] leading-[22px] font-bold md:absolute md:left-0 md:top-[166px] md:text-[18px] md:whitespace-nowrap`}>
 
               {config.tagline}
             </p>
-            <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[248px] md:text-[16px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
+            <p className={`${INTER} m-0 leading-[1.4] text-[#555555] md:absolute md:left-0 md:top-[196px] md:text-[16px] md:leading-[22px] md:whitespace-nowrap ${mobile.body}`}>
               {config.body}
             </p>
           </div>
 
-          <span aria-hidden="true" className="block h-px bg-[#E0E0E0] md:bg-[#D8D8D8] md:absolute md:left-0 md:top-[362px] md:w-full" />
+          <span aria-hidden="true" className="block h-px bg-[#E0E0E0] md:bg-[#D8D8D8] md:absolute md:left-0 md:top-[300px] md:w-full" />
 
-          <h3 className={`${label} md:absolute md:left-0 md:top-[384px]`}>THE DETAILS</h3>
-          <ul className="list-none m-0 p-0 flex flex-wrap gap-2 md:absolute md:left-0 md:top-[414px] md:flex-nowrap md:gap-[calc(10px*var(--s))]">
+          <h3 className={`${label} md:absolute md:left-0 md:top-[320px]`}>THE DETAILS</h3>
+          <ul className="list-none m-0 p-0 flex flex-wrap gap-2 md:absolute md:left-0 md:top-[346px] md:flex-nowrap md:gap-[calc(10px*var(--s))]">
             {config.chips.map((chip) => (
               <li
                 key={chip.label}
@@ -440,11 +440,11 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           {config.colours && (
             <>
-              <h3 className={`${label} uppercase md:absolute md:left-0 md:top-[477px]`}>{config.colours.label}</h3>
+              <h3 className={`${label} uppercase md:absolute md:left-0 md:top-[406px]`}>{config.colours.label}</h3>
               <div
                 role="group"
                 aria-label={config.colours.label}
-                className="flex gap-2 md:absolute md:left-0 md:top-[507px] md:gap-[calc(10px*var(--s))]"
+                className="flex gap-2 md:absolute md:left-0 md:top-[432px] md:gap-[calc(10px*var(--s))]"
               >
                 {config.colours.options.map((c) => {
                   const selected = c.id === colourId;
@@ -480,8 +480,8 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
           {config.steps && (
             <>
-              <h3 className={`${label} md:absolute md:left-0 md:top-[479px]`}>HOW IT WORKS</h3>
-              <ol className="list-none m-0 p-0 flex gap-2 md:absolute md:left-0 md:top-[507px] md:gap-[calc(11px*var(--s))]">
+              <h3 className={`${label} md:absolute md:left-0 md:top-[406px]`}>HOW IT WORKS</h3>
+              <ol className="list-none m-0 p-0 flex gap-2 md:absolute md:left-0 md:top-[432px] md:gap-[calc(11px*var(--s))]">
                 {config.steps.map((step) => (
                   <li
                     key={step}
@@ -501,7 +501,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Add ${config.cartName} to cart`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[579px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[500px] md:w-[calc(394px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               {/* Same as the home page: the cart pops in before the label on hover (global .btn-arrow rule). */}
               <span className="btn-arrow md:mt-[2.8px]">
@@ -515,16 +515,31 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
               rel="noopener noreferrer"
               aria-label={`Buy ${config.cartName} now`}
               onClick={track}
-              className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[579px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
+              className={`${INTER} flex flex-1 items-center justify-center gap-[10px] h-[52px] px-5 rounded-[4px] bg-[#111111] hover:bg-black text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-[calc(408px*var(--s))] md:top-[500px] md:w-[calc(226px*var(--s))] md:h-[58px] md:pb-[2px] md:text-[20px] md:leading-[24px]`}
             >
               Buy now
               <SmallArrow className="btn-arrow w-[13px] h-[11px] md:w-[14px] md:h-[12px]" />
             </a>
           </div>
 
+          <a
+            href={product.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View details of ${config.cartName}`}
+            onClick={track}
+            className={`${INTER} flex items-center justify-center h-[52px] px-5 rounded-[4px] border-[1.5px] border-[#111111] bg-white hover:bg-[#111111] text-[#111111] hover:text-white text-[16px] leading-[19px] font-bold transition-colors md:absolute md:left-0 md:top-[570px] md:w-full md:h-[58px] md:text-[20px] md:leading-[24px]`}
+          >
+            {/* One span, so ButtonArrows doesn't hide this arrow until hover: it is always shown here. */}
+            <span className="inline-flex items-center gap-[10px]">
+              View details
+              <SmallArrow className="w-[13px] h-[11px] md:w-[14px] md:h-[12px]" />
+            </span>
+          </a>
+
           <PairBox pair={config.pair} />
 
-          <p className={`${INTER} m-0 text-[12px] leading-[15px] text-[#666666] md:absolute md:left-0 md:top-[751px] md:text-[14px] md:leading-[17px]`}>
+          <p className={`${INTER} m-0 text-[12px] leading-[15px] text-[#666666] md:absolute md:left-0 md:top-[738px] md:text-[14px] md:leading-[17px]`}>
             {config.footnote}
           </p>
         </div>
@@ -535,7 +550,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
 
 function PairBox({ pair }: { pair: ProductDetailConfig["pair"] }) {
   const className =
-    "relative flex items-center justify-between gap-3 px-4 py-[14px] rounded-[10px] border border-[#E0E0E0] bg-white md:block md:p-0 md:h-[78px] md:rounded-[12px] md:absolute md:left-0 md:top-[655px] md:w-full";
+    "relative flex items-center justify-between gap-3 px-4 py-[14px] rounded-[10px] border border-[#E0E0E0] bg-white md:block md:p-0 md:h-[78px] md:rounded-[12px] md:absolute md:left-0 md:top-[646px] md:w-full";
   const content = (
     <>
       <span className="flex flex-col gap-[3px] min-w-0 md:contents">

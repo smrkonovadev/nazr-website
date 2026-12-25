@@ -96,29 +96,26 @@ export function BusinessHowItWorksSection() {
       className="w-full bg-white text-[#111111] opacity-100 px-[16px] py-12 flex flex-col items-stretch md:items-center gap-6 md:w-[1440px] md:px-[120px] md:pt-[120px] md:pb-[152px] md:gap-14"
     >
       {/* ---------- Header (986:46080 / 986:45324) ---------- */}
-      <div className="flex flex-col items-center text-center gap-[16px] md:gap-5 md:w-[1200px]">
-        <p
-          className={`translate-y-[0px] md:translate-y-[4px] ${INTER} m-0 flex items-center justify-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
-        >
-          <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="flex flex-col items-center text-center md:w-[1200px]">
+        <p className="sec-eyebrow sec-dash">
           HOW IT WORKS
         </p>
 
         <h2
           id="how-it-works-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] md:text-[64px] md:leading-[0.95]`}
+          className="sec-title text-[#111111]"
         >
           YOUR PLAN, BUILT WITH YOU.
         </h2>
 
         <p
-          className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3]`}
+          className="sec-sub md:hidden text-[#111111A3]"
         >
           We listen first, then build a plan around you.
         </p>
 
         <p
-          className={`${INTER} hidden md:block m-0 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#5C5C5C] whitespace-nowrap`}
+          className="sec-sub hidden md:block text-[#5C5C5C] whitespace-nowrap"
         >
           Every partnership starts with a conversation. We listen first, then build a
           plan around you.

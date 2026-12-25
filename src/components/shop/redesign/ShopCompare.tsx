@@ -159,16 +159,13 @@ const BARS: { label: string; height: string; gaps: [string, string]; cell: (i: n
 function CompareMobile() {
   return (
     <div className="px-4 pt-[18px] pb-[26px] md:hidden">
-      <p className={`translate-y-[-10px] md:translate-y-[0px] ${INTER} m-0 flex items-center justify-center gap-2 text-[14px] font-bold tracking-normal leading-[13px] text-[#E6007E]`}>
-        <span aria-hidden="true" className="w-[22px] h-[3px] bg-[#E6007E]" />
-        COMPARE THE TOOLS
-      </p>
-      <h2 className={`${ANTON} m-0 mt-[6px] text-center uppercase text-[36px] leading-[43px]`}>
+      <p className="sec-eyebrow sec-dash">COMPARE THE TOOLS</p>
+      <h2 className="sec-title text-center">
         Choose your
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-[10px] text-center text-[16px] leading-[18px] text-[#5C5C5C]`}>
+      <p className="sec-sub text-center text-[#5C5C5C]">
         Compare the tools, explore their features and
         <br />
         find what suits your everyday needs.
@@ -239,12 +236,12 @@ export function ShopCompare() {
     <section id="compare" className="relative w-full bg-[#F5F5F5] text-[#111111] md:h-[451px]">
       <CompareMobile />
 
-      <h2 className={`${ANTON} m-0 uppercase text-[44px] leading-[48px] max-md:hidden md:absolute md:left-[40px] md:top-[93.5px] md:text-[64px] md:leading-[65px] md:whitespace-nowrap`}>
+      <h2 className="sec-title max-md:hidden md:absolute md:left-[40px] md:top-[93.5px] md:whitespace-nowrap">
         Choose your
         <br />
         safety tool.
       </h2>
-      <p className={`${INTER} m-0 mt-4 text-[16px] leading-[23px] text-[#252525] max-md:hidden md:mt-0 md:absolute md:left-[40px] md:top-[235.5px] md:leading-[22px] md:whitespace-nowrap`}>
+      <p className="sec-sub text-[#252525] max-md:hidden md:absolute md:left-[40px] md:top-[221.5px] md:whitespace-nowrap">
         Compare the tools, explore their <br className="hidden md:block" />
         features and find what suits <br className="hidden md:block" />
         your everyday needs.

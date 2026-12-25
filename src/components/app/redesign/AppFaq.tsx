@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ANTON, INTER } from "@/components/home/shared";
+import { INTER } from "@/components/home/shared";
 import { WHATSAPP_URL } from "./links";
 
 // Figma WebReDesign "Section - 05 FAQ" (node 32:685). The Figma section starts 23px above the bottom
@@ -51,21 +51,18 @@ export function AppFaq() {
       {/* Mobile: the left column's items join the outer column (contents) so the list can sit between them. */}
       <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-20">
         <div className="max-md:contents flex flex-col items-start md:gap-6 md:w-[400px] md:shrink-0">
-          <p
-            className={`translate-y-[0px] md:translate-y-[0px] ${INTER} order-1 m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-[#111111] md:gap-3 md:text-[#252525]`}
-          >
-            <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
-            NEED TO KNOW?
-          </p>
+          <div className="order-1 text-center md:text-left">
+          <p className="sec-eyebrow sec-dash-mobile">NEED TO KNOW?</p>
           <h2
             id="app-faq-heading"
-            className={`${ANTON} order-2 m-0 text-center md:text-left uppercase text-[40px] leading-[1.08] md:-mt-6 md:text-[64px] md:leading-[64px] md:tracking-[-0.72px] md:whitespace-nowrap`}
+            className="sec-title md:whitespace-nowrap"
           >
             Got questions? <br className="hidden md:block" />
             We&apos;ve got <br className="hidden md:block" />
             answers.
           </h2>
-          <p className={`${INTER} order-4 m-0 md:-mt-4 text-center md:text-left text-[16px] leading-[22px] text-[#111111]/80 md:text-[#252525]`}>
+          </div>
+          <p className="sec-sub order-4 mt-0 md:-mt-4 text-center md:text-left text-[#111111]/80 md:text-[#252525]">
             Still stuck? Message the NAZR team on <br className="hidden md:block" />
             WhatsApp.
           </p>

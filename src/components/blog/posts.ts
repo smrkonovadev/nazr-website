@@ -80,12 +80,9 @@ export const POSTS: Post[] = [
     category: "Psychology",
     topic: "Women's safety",
     readTime: "6 min read",
-    // Listing and "Keep reading" cards keep their original pictures; the doc's photo is the article cover.
-    image: "/images/new52.webp",
-    imageAlt: "A woman on a phone call walking alone down a street at night",
-    thumb: "/images/resources/featured-cover.png",
-    cover: "/images/blog/women-pretend-phone-cover.webp",
-    coverAlt: "Woman walking alone at night holding a phone to her ear",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/women-pretend-phone-cover.webp",
+    imageAlt: "Woman walking alone at night holding a phone to her ear",
     featured: true,
     seo: {
       title: "Why Women Fake Phone Calls Walking Alone | NAZR",
@@ -291,14 +288,9 @@ export const POSTS: Post[] = [
     category: "Safety",
     topic: "Drink safety",
     readTime: "5 min read",
-    // Listing and "Keep reading" cards keep their original pictures; the doc's photo is the article cover.
-    image: "/images/new53.webp",
-    imageAlt: "A drink sealed with a Sip Check anti-spiking sticker on a bar table",
-    thumb: "/images/blog/related-friends-drinks.webp",
-    card: "/images/resources/card-drink-spiking.webp",
-    cardPosition: "md:object-[50%_7%]",
-    cover: "/images/blog/drink-spiking-cover.webp",
-    coverAlt: "A woman placing a purple Sip Check seal over a cocktail glass at a bar",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/drink-spiking-cover.webp",
+    imageAlt: "A woman placing a purple Sip Check seal over a cocktail glass at a bar",
     featured: false,
     seo: {
       title: "Drink Spiking in India: How to Prevent It | NAZR",
@@ -456,12 +448,9 @@ export const POSTS: Post[] = [
     category: "Culture",
     topic: "Everyday awareness",
     readTime: "4 min read",
-    // Listing and "Keep reading" cards keep their original pictures; the doc's photo is the article cover.
-    image: "/images/new54.webp",
-    card: "/images/resources/card-soft-girl.png",
-    imageAlt: "Flat lay of makeup, keys, a scrunchie and the On Me safety spray",
-    cover: "/images/blog/soft-girl-cover.webp",
-    coverAlt: "A pink bag with the On Me safety spray clipped on, beside perfume, lip balm, keys on a ribbon and a phone open on the NAZR app",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/soft-girl-cover.webp",
+    imageAlt: "A pink bag with the On Me safety spray clipped on, beside perfume, lip balm, keys on a ribbon and a phone open on the NAZR app",
     featured: false,
     seo: {
       title: "Cute Safety Products Women Actually Carry | NAZR",
@@ -587,12 +576,9 @@ export const POSTS: Post[] = [
     category: "Product",
     topic: "Personal safety",
     readTime: "4 min read",
-    // Listing and "Keep reading" cards keep their original pictures; the doc's photo is the article cover.
-    image: "/images/new55.webp",
-    card: "/images/resources/card-share-your-location.webp",
-    imageAlt: "A hand holding a phone showing a shared live location on a map",
-    cover: "/images/blog/share-your-location-cover.webp",
-    coverAlt: "A woman in the back of a cab at night holding a phone with Shield Mode switched on in the NAZR app",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/share-your-location-cover.webp",
+    imageAlt: "A woman in the back of a cab at night holding a phone with Shield Mode switched on in the NAZR app",
     featured: false,
     seo: {
       title: "Is Sharing Your Live Location Safe? Care vs Control | NAZR",
@@ -738,12 +724,9 @@ export const POSTS: Post[] = [
     category: "Community",
     topic: "Everyday awareness",
     readTime: "5 min read",
-    // Listing and "Keep reading" cards keep their original pictures; the doc's photo is the article cover.
-    image: "/images/new56.webp",
-    imageAlt: "Hands packing a bag with a water bottle and essentials",
-    thumb: "/images/resources/card-preparedness.png",
-    cover: "/images/blog/preparedness-becomes-instinct-cover.webp",
-    coverAlt: "A hand slipping a holographic box of Sip Check anti drink spike stickers into a black handbag",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/preparedness-becomes-instinct-cover.webp",
+    imageAlt: "A hand slipping a holographic box of Sip Check anti drink spike stickers into a black handbag",
     featured: false,
     seo: {
       title: "How to Build Safety Habits That Become Instinct | NAZR",
@@ -892,11 +875,12 @@ export const POSTS: Post[] = [
     category: "Safety",
     topic: "Women's safety",
     readTime: "4 min read",
-    // Listing and "Keep reading" cards keep their original picture; the doc's illustration is the article cover.
-    image: "/images/resources/card-commute-home.png",
-    imageAlt: "A woman sitting inside a train checking her phone",
-    cover: "/images/blog/mental-safety-map-cover.webp",
-    coverAlt: "Illustration of a woman's profile with a city map inside her head, marking the longer route she takes, safe havens like a chai stall and pharmacy, and risk zones like an underpass",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/mental-safety-map-cover.webp",
+    // Same picture, cropped from the left on the cards so the map legend stays whole.
+    card: "/images/blog/mental-safety-map-cover.webp",
+    cardPosition: "object-right",
+    imageAlt: "Illustration of a woman's profile with a city map inside her head, marking the longer route she takes, safe havens like a chai stall and pharmacy, and risk zones like an underpass",
     featured: false,
     body: [
       {
@@ -1021,11 +1005,9 @@ export const POSTS: Post[] = [
     category: "Safety",
     topic: "Personal safety",
     readTime: "4 min read",
-    // Listing and "Keep reading" cards keep their original picture; the doc's illustration is the article cover.
-    image: "/images/resources/card-trusted-circle.png",
-    imageAlt: "Two friends smiling and looking at a phone together at a cafe",
-    cover: "/images/blog/trusted-circle-cover.webp",
-    coverAlt: "Illustration of a young woman looking at her phone, surrounded by a circle of caring hands",
+    // The doc's picture: article cover, listing cards and "Keep reading" cards.
+    image: "/images/blog/trusted-circle-cover.webp",
+    imageAlt: "Illustration of a young woman looking at her phone, surrounded by a circle of caring hands",
     featured: false,
     seo: {
       title: "Who Should Be Your Emergency Contacts? Trusted Circle | NAZR",

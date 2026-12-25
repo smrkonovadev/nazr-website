@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ANTON, INTER, NazrLabel } from "@/components/home/shared";
+import { INTER, NazrLabel } from "@/components/home/shared";
 import { REVIEW_SUMMARY } from "./products";
 
 // Figma WebReDesign "Women who stare back reviews" (node 260:1003), 599px tall. The Figma frame is
@@ -82,7 +82,7 @@ function ReviewRow({
 
 export function ShopReviews() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#E6007E] py-12 md:pt-[60px] md:pb-[38px]">
+    <section id="reviews" className="relative w-full overflow-hidden bg-[#E6007E] py-12 md:pt-[60px] md:pb-[38px]">
       <div className={`${INTER} font-medium w-full flex flex-col items-center gap-6 md:gap-[40px]`}>
         <div className="flex flex-col items-center gap-2 text-center md:w-[650px] md:gap-[8px] md:-translate-x-[5.5px]">
           <p className="m-0 text-[18px] leading-[22px] tracking-[1.44px] text-[#FFF8F2] md:text-[20px] md:leading-[23px] md:tracking-[3.4px] md:-mr-[3.4px]">
@@ -92,9 +92,9 @@ export function ShopReviews() {
           <p className="m-0 text-[14px] leading-[16px] tracking-[0.02em] uppercase text-[#FFF8F2] md:leading-[22px] md:tracking-normal md:whitespace-nowrap md:relative md:top-[2px]">
             {REVIEW_SUMMARY.average} / 5 from {REVIEW_SUMMARY.total} verified reviews
           </p>
-          <h2 className={`${ANTON} m-0 mt-[8px] uppercase text-[46px] leading-[0.98] md:mt-[10px] md:text-[78px]`}>
+          <h2 className="sec-title">
             <span className="block text-white md:text-[#FFF8F2] md:whitespace-nowrap">Women who</span>
-            <span className="block mt-[2px] text-[#090909] md:mt-[8px] md:h-[84px] md:whitespace-nowrap">Stare back.</span>
+            <span className="block text-[#090909] md:whitespace-nowrap">Stare back.</span>
           </h2>
         </div>
 

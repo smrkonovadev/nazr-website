@@ -189,6 +189,71 @@ html[data-bm] :is(a, button):not(:hover, :focus-visible),
 html[data-bm] :is(a, button):not(:hover, :focus-visible) * {
   transition: none !important;
 }
+/* Section headers. Every section below a hero uses these three, so they match on all pages (Figma):
+   the heading sits directly under the eyebrow (0 gap) and the subtext 8px under the heading.
+   Centred headers have the short dash before the eyebrow; left-aligned ones do not. Use sec-dash when the
+   header is centred at every size, sec-dash-mobile when it is centred on phones only. */
+@layer components {
+  .sec-eyebrow {
+    margin: 0;
+    font-family: var(--font-inter);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 1.44px;
+    text-transform: uppercase;
+    color: #e6007e;
+  }
+  .sec-dash,
+  .sec-dash-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .sec-dash::before,
+  .sec-dash-mobile::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    flex-shrink: 0;
+    background: currentColor;
+  }
+  .sec-title {
+    margin: 0;
+    font-family: var(--font-anton);
+    font-size: 40px;
+    line-height: 40px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+  .sec-sub {
+    margin: 8px 0 0;
+    font-family: var(--font-inter);
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  @media (min-width: 768px) {
+    .sec-dash-mobile {
+      display: block;
+    }
+    .sec-dash-mobile::before {
+      content: none;
+    }
+    .sec-title {
+      font-size: 64px;
+      line-height: 64px;
+    }
+    .sec-sub {
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+}
+
 @layer base {
   /* In a layer so it outranks padding a button sets with Tailwind's important (!) utilities. */
   :is(a, button)[data-bs]:is(:hover, :focus-visible) {
@@ -446,3 +511,4 @@ html[data-bm] :is(a, button):not(:hover, :focus-visible) * {
     scale: none;
   }
 }
+

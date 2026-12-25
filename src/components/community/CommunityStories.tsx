@@ -1,4 +1,4 @@
-import { INTER, Eyebrow } from "./ui";
+import { INTER } from "./ui";
 import { arrowMark, quoteMark } from "./fonts";
 import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Voice } from "./communityData";
 
@@ -89,9 +89,9 @@ export function CommunityStories() {
       aria-labelledby="community-stories-heading"
       className="flex w-full flex-col gap-4 bg-[#111111] px-4 py-14 text-white md:gap-[48px] md:p-[120px]"
     >
-      <header className="flex flex-col gap-4 max-md:items-center">
-        <Eyebrow tone="voices" size="lg">Voices of the Community</Eyebrow>
-        <h2 id="community-stories-heading" className={`${ANTON} m-0 text-center text-[40px] leading-none text-white md:text-left md:text-[64px] md:leading-[70px]`}>
+      <header className="flex flex-col max-md:items-center">
+        <p className="sec-eyebrow sec-dash-mobile">Voices of the Community</p>
+        <h2 id="community-stories-heading" className="sec-title text-center text-white md:text-left">
           EVERY VOICE HAS A STORY.
         </h2>
       </header>

@@ -11,7 +11,7 @@ const cardsData = [
     badge: "/images/1.svg",
     bgImage: "/images/COMMUNITYIMG1.webp",
     topic: "EVENTS",
-    handle: "@NAZR.360",
+    handle: "@NAZR_360",
     description:
       "Workshops, campus sessions, sparring nights and meetups.\nNext up: Delhi, 26 and 27 September.",
     link: "/events",
@@ -23,7 +23,7 @@ const cardsData = [
     badge: "/images/2.svg",
     bgImage: "/images/COMMUNITYIMG2.webp",
     topic: "COMMUNITY STORIES",
-    handle: "@NAZR.360",
+    handle: "@NAZR_360",
     description:
       "Real women on how they move through their cities, and what helps.",
     link: "/blog",
@@ -35,7 +35,7 @@ const cardsData = [
     badge: "/images/3.svg",
     bgImage: "/images/FIELD%20NOTES.svg",
     topic: "FIELD NOTES",
-    handle: "@NAZR.360",
+    handle: "@NAZR_360",
     description:
       "Our notes on moving through the city: tips, conversations, and what we're learning.",
     link: "/blog",
@@ -47,7 +47,7 @@ const cardsData = [
     badge: "/images/4.svg",
     bgImage: "/images/COMMUNITYIMG3.webp",
     topic: "JOIN THE COMMUNITY",
-    handle: "@NAZR.360",
+    handle: "@NAZR_360",
     description:
       "Events, drops and stories, straight to you. No spam.",
     link: "/blog",

@@ -64,9 +64,6 @@ export function Eyebrow({
   );
 }
 
-// Section headings: Anton caps, 40px on mobile and 64px on desktop.
-export const H2 = `${ANTON} m-0 uppercase text-[40px] leading-none md:text-[64px]`;
-
 // Mobile buttons are 52px tall with 4px corners and 18px labels. Desktop follows Figma "Button/Primary"
 // and "Button/Outline Light": pill, 16px 24px 16px 28px padding, Inter Semi Bold 15 / 1.2, 10px gap and an
 // always-visible 16px arrow.

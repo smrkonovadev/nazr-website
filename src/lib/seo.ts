@@ -8,9 +8,9 @@ export const STORE_LINKS = {
 };
 
 export const SOCIAL_LINKS = {
-  instagram: "https://www.instagram.com/nazr.360/",
+  instagram: "https://www.instagram.com/nazr_360/",
   linkedin: "https://www.linkedin.com/company/nazrco/",
-  youtube: "https://www.youtube.com/@nazr",
+  youtube: "https://www.youtube.com/@NAZR.360",
 };
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;

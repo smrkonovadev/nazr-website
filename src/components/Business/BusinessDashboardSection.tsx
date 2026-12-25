@@ -134,14 +134,11 @@ export function BusinessDashboardSection() {
       className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 px-[16px] py-12 flex flex-col gap-6 md:w-[1440px] md:mx-auto md:px-[120px] md:py-[120px] md:gap-[40px]"
     >
       {/* ---------- Row 1: Header + Right Intro ---------- */}
-      <div className="flex flex-col gap-[16px] md:w-[1200px] md:min-h-[192px] md:flex-row md:items-end md:justify-between md:gap-[64px] opacity-100">
-        <div className="flex flex-col items-center gap-[16px] md:items-start md:gap-0 md:flex-1">
-          {/* The 28px "Pilots open" pill sets this row's height; the heading sits 20px under the row. */}
-          <div className="md:translate-y-[9.7px] flex flex-wrap items-center gap-3 md:mb-[20px]">
-            <p
-              className={`translate-y-[0px] md:translate-y-[-0.1px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
-            >
-              <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="flex flex-col gap-[16px] md:w-[1200px] md:flex-row md:items-end md:justify-between md:gap-[64px] opacity-100">
+        <div className="flex flex-col items-center md:items-start md:flex-1">
+          {/* The 28px "Pilots open" pill sets this row's height; the heading sits right under the row. */}
+          <div className="flex flex-wrap items-center gap-3 md:items-end">
+            <p className="sec-eyebrow sec-dash-mobile">
               PARTNER DASHBOARD
             </p>
             <span
@@ -153,7 +150,7 @@ export function BusinessDashboardSection() {
 
           <h2
             id="partner-dashboard-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-[#111111] text-center md:text-left md:text-[64px] md:leading-[72px]`}
+            className="sec-title text-[#111111] text-center md:text-left"
           >
             EVERY ALERT, REPORT AND{" "}
             <br className="hidden md:block" />
@@ -161,14 +158,14 @@ export function BusinessDashboardSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#111111A3] text-center`}
+            className="sec-sub md:hidden text-[#111111A3] text-center"
           >
             Swap scattered calls, WhatsApp groups and spreadsheets for one system built
             around your team.
           </p>
 
           <span
-            className={`${INTER} md:hidden inline-flex items-center justify-center w-[121px] h-[28px] px-[12px] py-[6px] rounded-[999px] border border-[#E6007E] font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] whitespace-nowrap`}
+            className={`${INTER} md:hidden mt-4 inline-flex items-center justify-center w-[121px] h-[28px] px-[12px] py-[6px] rounded-[999px] border border-[#E6007E] font-medium text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] whitespace-nowrap`}
           >
             PILOTS OPEN
           </span>

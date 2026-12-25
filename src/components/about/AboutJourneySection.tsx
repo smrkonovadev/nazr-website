@@ -90,17 +90,14 @@ export function AboutJourneySection() {
       className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:min-h-[874px] md:pt-[100px] md:pb-[60px] md:gap-0"
     >
       {/* ---------- Label & Header Container ---------- */}
-      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-center text-center md:items-start md:text-left gap-[14px] md:gap-[13px] opacity-100">
-        <p
-          className={`translate-y-[-2px] md:translate-y-[-3px] ${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
-        >
-          <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
+      <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-center text-center md:items-start md:text-left opacity-100">
+        <p className="sec-eyebrow sec-dash-mobile">
           THE NAZR JOURNEY
         </p>
 
         <h2
           id="nazr-journey-heading"
-          className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white md:text-[64px] md:leading-[0.95]`}
+          className="sec-title text-white"
         >
           EVERY STEP MOVES US
           <br />

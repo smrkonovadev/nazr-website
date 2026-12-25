@@ -257,17 +257,14 @@ export function BusinessSafetyPlanSection() {
       {/* ---------- Row 1: Intro Left + Interactive Quiz Card Right ---------- */}
       <div className="flex flex-col gap-[24px] md:w-[1200px] md:h-[647px] md:flex-row md:items-start md:gap-[64px]">
         {/* Left Column */}
-        <div className="flex flex-col items-center gap-[16px] md:items-start md:gap-0 md:flex-1 md:min-w-0">
-          <p
-            className={`translate-y-[0px] md:translate-y-[8px] ${INTER} m-0 md:mb-6 flex items-center gap-[12px] opacity-100 text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C] whitespace-nowrap`}
-          >
-            <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C] shrink-0" />
+        <div className="flex flex-col items-center md:items-start md:flex-1 md:min-w-0">
+          <p className="sec-eyebrow sec-dash-mobile">
             BUILD YOUR SAFETY PLAN
           </p>
 
           <h2
             id="safety-plan-heading"
-            className={`${ANTON} m-0 font-normal text-[40px] leading-[1.05] tracking-[0] uppercase text-white text-center md:text-left md:text-[64px] md:leading-[72px]`}
+            className="sec-title text-white text-center md:text-left"
           >
             <span className="md:hidden">
               SEE WHAT NAZR COULD
@@ -284,13 +281,13 @@ export function BusinessSafetyPlanSection() {
           </h2>
 
           <p
-            className={`${INTER} md:hidden m-0 font-normal text-[16px] leading-[22px] md:leading-[1.55] tracking-[0] text-[#FFFFFFB8] text-center`}
+            className="sec-sub md:hidden text-[#FFFFFFB8] text-center"
           >
             Three quick questions, a starting plan in 20 seconds.
           </p>
 
           <p
-            className={`${INTER} hidden md:block m-0 mt-6 font-normal text-[16px] leading-[1.6] md:leading-[22px] tracking-[0] text-[#BDBDBD]`}
+            className="sec-sub hidden md:block text-[#BDBDBD]"
           >
             Answer three quick questions and get a starting plan made for your
             organisation. It takes 20 seconds.

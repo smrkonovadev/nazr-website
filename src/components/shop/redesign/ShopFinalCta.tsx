@@ -23,7 +23,7 @@ export function ShopFinalCta() {
         <Image src="/images/shop-new/on-me-silver-pedestal.webp" alt="Silver NAZR On Me safety spray" fill sizes="133px" className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.08]" />
       </div>
 
-      <h2 className={`${ANTON} m-0 w-[236px] uppercase text-[40px] leading-none md:w-auto md:absolute md:left-[72px] md:top-[24px] md:text-[60px] md:leading-[64px] md:whitespace-nowrap`}>
+      <h2 className="sec-title w-[236px] md:w-auto md:absolute md:left-[72px] md:top-[24px] md:whitespace-nowrap">
         Make safety part{" "}
         <br className="hidden md:block" />
         of your everyday.
@@ -31,7 +31,7 @@ export function ShopFinalCta() {
 
       <span aria-hidden="true" className="hidden md:block absolute left-[558px] top-[28px] w-px h-[120px] bg-white/45" />
 
-      <p className={`${INTER} m-0 w-[226px] text-[16px] leading-[22px] md:w-auto md:absolute md:left-[608px] md:top-[31px] md:leading-[22px] md:whitespace-nowrap`}>
+      <p className={`${INTER} m-0 max-md:-mt-2 w-[226px] text-[16px] leading-[22px] md:w-auto md:absolute md:left-[608px] md:top-[31px] md:leading-[22px] md:whitespace-nowrap`}>
         Explore the NAZR collection and <br className="hidden md:block" />
         find the right safety tool for you.
       </p>

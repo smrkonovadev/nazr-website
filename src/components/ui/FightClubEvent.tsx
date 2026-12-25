@@ -858,7 +858,7 @@ export function FightClubEvent() {
                   <LinkedinIcon className="w-3.5 h-3.5" />
                 </a>
                 <a
-                  href="https://www.instagram.com/nazr.360?stkn=emhsaHE3MGNvbmxx"
+                  href="https://www.instagram.com/nazr_360/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -892,7 +892,7 @@ export function FightClubEvent() {
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://www.instagram.com/nazr.360?stkn=emhsaHE3MGNvbmxx"
+                  href="https://www.instagram.com/nazr_360/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"

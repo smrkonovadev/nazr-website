@@ -15,8 +15,6 @@ export const TAG_PILL = `${PILL_BASE} px-[14px] tracking-[1.68px] bg-[#F5F5F5] t
 /** Share controls: 46px icon circles on mobile, label and icon pills on desktop. */
 export const SHARE_PILL = `${PILL_BASE} size-[46px] justify-center gap-2 border border-[#E2E2E2] bg-white tracking-[1.68px] text-[#111111] transition-colors hover:border-[#111111] md:size-auto md:px-[14px] md:rounded-[4px]`;
 
-/** Section titles: Anton 40 / 1 on mobile, 64 / 0.95 on desktop. */
-export const SECTION_TITLE = `${ANTON} m-0 text-[40px] leading-none uppercase md:text-[64px] md:leading-[0.95]`;
 
 /** Full-width 50px buttons on mobile; auto-width on desktop. 4px radius throughout (CTA/Primary). */
 const BUTTON_BASE = `${INTER} inline-flex h-[50px] w-full items-center justify-center gap-[10px] rounded-[4px] px-6 text-[18px] leading-none font-semibold whitespace-nowrap transition-colors md:h-auto md:w-auto md:pl-7 md:pr-6 md:py-4 md:text-[15px] md:leading-[1.2]`;

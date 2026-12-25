@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "@/components/ui/ZoomImage";
-import { H2, INTER, Eyebrow } from "./ui";
+import { INTER } from "./ui";
 import { CAMPAIGNS, type Campaign } from "./communityData";
 
 // Figma "03 Campaigns (video-first)" (Nazr 2:4731), 1440 x 809: two equal video tiles, 24px apart.
@@ -15,11 +15,11 @@ export function CommunityCampaigns() {
   return (
     <section
       aria-labelledby="community-campaigns-heading"
-      className="flex w-full flex-col gap-4 bg-[#1F1F1F] px-4 py-14 text-white md:bg-[#252525] md:min-h-[809px] md:gap-12 md:p-[120px]"
+      className="flex w-full flex-col gap-4 bg-[#1F1F1F] px-4 py-14 text-white md:bg-[#252525] md:gap-12 md:p-[120px]"
     >
-      <div className="flex flex-col gap-[16px] max-md:items-center md:gap-5">
-        <Eyebrow className="translate-y-[0px] md:translate-y-[4px] ">Our Campaigns</Eyebrow>
-        <h2 id="community-campaigns-heading" className={`${H2} max-md:text-center md:w-[1000px] md:leading-[61px]`}>
+      <div className="flex flex-col max-md:items-center">
+        <p className="sec-eyebrow sec-dash-mobile">Our Campaigns</p>
+        <h2 id="community-campaigns-heading" className="sec-title max-md:text-center md:w-[1000px]">
           TURNING CONVERSATIONS INTO ACTION.
         </h2>
       </div>
