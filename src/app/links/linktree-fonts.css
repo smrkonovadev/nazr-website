@@ -1,0 +1,45 @@
+/*
+ * Fonts for the link-in-bio page only. Imported from ./page.tsx, so Next bundles this CSS
+ * into the /links route and no other page is affected.
+ *
+ * Why this exists: the site-wide Inter (src/app/fonts/inter.woff2) is Google's variable Inter
+ * *latin* subset. That subset's unicode-range stops at U+20AC, so it has no ₹ (U+20B9) — the
+ * rupee in the ₹777 / ₹444 / ₹999 prices falls back to a system font and does not match the
+ * Figma design. Registering the latin-ext subset alongside latin, each with its real
+ * unicode-range, keeps every glyph on this page in actual Inter.
+ *
+ * Both files are the variable font (wght 100-900), so the design's Regular 400, Semi Bold 600
+ * and Bold 700 are true instances rather than synthesized ones.
+ *
+ * Anton is deliberately NOT redeclared here: src/app/fonts/anton.woff2 is byte-identical to
+ * Google's Anton latin subset, Anton ships only weight 400, and the one non-ASCII glyph this
+ * page sets in Anton — the degree sign in "NAZR 360°" (U+00B0) — is inside the latin range.
+ */
+
+/* latin-ext — carries U+20B9 ₹ */
+@font-face {
+  font-family: "Inter Linktree";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/linktree/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Inter Linktree";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/linktree/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Used in place of Tailwind's `font-inter` on this page only. */
+.font-inter-linktree {
+  font-family: "Inter Linktree", var(--font-inter), system-ui, sans-serif;
+}

@@ -16,6 +16,8 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: "/faq", priority: 0.5, changeFrequency: "monthly" },
   { path: "/helpline", priority: 0.5, changeFrequency: "monthly" },
   { path: "/support", priority: 0.5, changeFrequency: "monthly" },
+  // Link-in-bio hub for the social profiles.
+  { path: "/links", priority: 0.4, changeFrequency: "monthly" },
   { path: "/shipping", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },

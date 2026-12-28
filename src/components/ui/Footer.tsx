@@ -140,7 +140,9 @@ export function Footer() {
     pathname === "/event" ||
     pathname === "/events" ||
     pathname?.startsWith("/fight-club") ||
-    pathname?.startsWith("/fight-social")
+    pathname?.startsWith("/fight-social") ||
+    // The link-in-bio page carries its own compact footer.
+    pathname === "/links"
   ) {
     return null;
   }
