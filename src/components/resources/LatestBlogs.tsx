@@ -86,7 +86,7 @@ export function LatestBlogs({ posts, filters, initial }: { posts: CardPost[]; fi
   const openPost = (post: CardPost) => {
     let unlocked = post.category !== "business";
     try {
-      unlocked = sessionStorage.getItem(unlockKey(post.slug)) === "unlocked";
+      unlocked ||= sessionStorage.getItem(unlockKey(post.slug)) === "unlocked";
     } catch {
       // Storage blocked: ask for access as usual.
     }
