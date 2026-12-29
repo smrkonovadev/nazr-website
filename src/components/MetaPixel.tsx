@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, Suspense } from "react";
+import { useCookieChoice } from "@/lib/cookieConsent";
 
 const PIXEL_ID = "27600956556193436";
 
@@ -38,7 +39,8 @@ function MetaPixelTracker() {
 }
 
 export default function MetaPixel() {
-    if (process.env.NODE_ENV !== "production") {
+    const cookies = useCookieChoice();
+    if (process.env.NODE_ENV !== "production" || cookies !== "accepted") {
         return null;
     }
 
@@ -58,6 +60,8 @@ export default function MetaPixel() {
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
 
+            // Without this the pixel reads the name, email and phone typed into our forms and sends them, hashed, to Meta.
+            fbq('set', 'autoConfig', false, '${PIXEL_ID}');
             fbq('init', '${PIXEL_ID}');
             fbq('track', 'PageView');
           `,
@@ -66,12 +70,6 @@ export default function MetaPixel() {
             <Suspense fallback={null}>
                 <MetaPixelTracker />
             </Suspense>
-            <noscript
-                suppressHydrationWarning
-                dangerouslySetInnerHTML={{
-                    __html: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1" alt="" />`,
-                }}
-            />
         </>
     );
 }

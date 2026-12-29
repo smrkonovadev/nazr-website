@@ -14,6 +14,7 @@ import { SectionReveal } from "@/components/home/SectionReveal";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import MetaPixel from "@/components/MetaPixel";
 import { CampaignMemory } from "@/components/CampaignMemory";
+import { CookieBanner } from "@/components/CookieBanner";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { MobileImageZoomProvider } from "@/components/ui/MobileImageZoom";
@@ -105,6 +106,7 @@ export default function RootLayout({
             <SmoothScroll>
               <NavigationProvider>
                 <NavigationMenu />
+                <CookieBanner />
                 <ScaleWrapper>
                   {children}
                   <DesktopScaler bgColor="#0B0B0B">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, ShieldCheck, Gift, Clock, CheckCircle2, AlertCircle } from "lucide-react";
+import { giveawayEnded } from "@/lib/giveaway";
 
 export const metadata: Metadata = {
   title: "Giveaway Terms & Important Information | NAZR",
@@ -99,6 +100,8 @@ const TERMS_SECTIONS = [
 ];
 
 export default function GiveawayTermsPage() {
+  const ended = giveawayEnded();
+
   return (
     <main className="min-h-screen bg-[#0C0B0E] text-white selection:bg-[#E6007E] selection:text-white flex flex-col items-center px-4 py-8 md:py-14">
       {/* Container */}
@@ -179,21 +182,23 @@ export default function GiveawayTermsPage() {
         <section className="w-full p-6 sm:p-8 rounded-[24px] bg-gradient-to-br from-[#1C0F1E] to-[#0E0610] border border-[#E6007E]/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="flex flex-col gap-1 text-center sm:text-left">
             <span className="translate-y-[0px] md:translate-y-[0px] mb-3 font-[family-name:var(--font-inter)] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]">
-              READY TO PARTICIPATE?
+              {ended ? "ENTRIES ARE CLOSED" : "READY TO PARTICIPATE?"}
             </span>
             <h3 className="font-[family-name:var(--font-anton)] text-[32px] sm:text-[36px] leading-[34px] uppercase text-white m-0">
-              SUBMIT YOUR ENTRY
+              {ended ? "THIS GIVEAWAY HAS ENDED" : "SUBMIT YOUR ENTRY"}
             </h3>
             <p className="font-sans text-[12.5px] text-white/70 max-w-[380px]">
-              Complete the 3 quick steps on Instagram, LinkedIn, and the NAZR app to secure your ticket.
+              {ended
+                ? "Entries closed at 6 PM on 31 October 2026. Thank you to everyone who entered."
+                : "Complete the 3 quick steps on Instagram, LinkedIn, and the NAZR app to secure your ticket."}
             </p>
           </div>
 
           <Link
-            href="/giveaway#entry-form"
+            href={ended ? "/shop" : "/giveaway#entry-form"}
             className="w-full sm:w-auto px-6 py-3.5 bg-[#E6007E] hover:bg-[#c4006c] text-white font-sans font-bold text-[13px] tracking-[0.08em] uppercase rounded-[4px] text-center transition-all shadow-lg shadow-[#E6007E]/25 shrink-0"
           >
-            ENTER THE GIVEAWAY NOW
+            {ended ? "SHOP THE TOOLS" : "ENTER THE GIVEAWAY NOW"}
           </Link>
         </section>
 

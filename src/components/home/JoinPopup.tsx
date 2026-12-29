@@ -10,6 +10,7 @@ import { useMobileImageZoom } from "@/components/ui/MobileImageZoom";
 import { useNavigation } from "@/context/NavigationContext";
 import { NOTICES } from "@/lib/consentNotices";
 import { popupAllowed, rememberDismissed, rememberShown } from "@/lib/popupMemory";
+import { trackEvent } from "@/lib/tracking";
 import { useJoinForm } from "@/lib/useJoinForm";
 
 // The NAZR community pop-up, on the homepage only. It opens after 20 seconds on the page or 40% of the way down,
@@ -46,6 +47,7 @@ export function JoinPopup() {
       // Asked again here, as they may have joined from the footer or closed it in another tab since.
       if (!popupAllowed()) return;
       rememberShown();
+      trackEvent("popup_shown");
       setOpen(true);
     }, TICK_MS);
     return () => window.clearInterval(timer);

@@ -5,6 +5,7 @@ import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { useNavigation } from "@/context/NavigationContext";
 import { NazrLabel } from "@/components/home/shared";
+import { GIVEAWAY_ENDS_AT } from "@/lib/giveaway";
 import {
   Check,
   Smartphone,
@@ -144,11 +145,9 @@ export function GiveawayPage() {
   });
 
   useEffect(() => {
-    const target = new Date("2026-10-31T18:00:00+05:30").getTime();
-
     const updateTimer = () => {
       const now = new Date().getTime();
-      const diff = target - now;
+      const diff = GIVEAWAY_ENDS_AT - now;
 
       if (diff > 0) {
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));

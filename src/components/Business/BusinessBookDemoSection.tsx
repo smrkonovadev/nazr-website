@@ -7,6 +7,7 @@ import { ANTON, INTER } from "@/components/home/shared";
 import { NOTICES } from "@/lib/consentNotices";
 import { leadSource, newSubmissionId } from "@/lib/leadSource";
 import { submitForm } from "@/lib/submitForm";
+import { trackLead } from "@/lib/tracking";
 import {
   INTEREST_OPTIONS,
   MAX_FIELD,
@@ -123,6 +124,7 @@ export function BusinessBookDemoSection() {
         "We couldn't send your request. Please try again.",
       );
       submissionId.current = null;
+      trackLead("business", "b2b");
       setStatus("success");
     } catch (err) {
       setStatus("error");
@@ -249,7 +251,7 @@ export function BusinessBookDemoSection() {
                 WE&apos;LL BE IN TOUCH SOON.
               </h4>
               <p className={`${INTER} m-0 text-[15px] leading-[1.6] text-[#333333]`}>
-                Thank you, {fullName}. Our partnerships team will review your details
+                Thank you, <span data-private>{fullName}</span>. Our partnerships team will review your details
                 and reach out within 2 to 5 working days.
               </p>
               <button

@@ -7,6 +7,7 @@ import { ORG_RESOURCES, ORG_TYPES } from "./resourcesData";
 import { Arrow, INTER } from "./ui";
 import { leadSource, newSubmissionId } from "@/lib/leadSource";
 import { submitForm } from "@/lib/submitForm";
+import { trackLead } from "@/lib/tracking";
 
 // The "Get your safety resources" card from "06 Resources for Organisations" (Figma desktop 1022:48857, the md:
 // classes; mobile 1022:48884, the base classes), shown inside ResourceAccessPanel. Sending it unlocks that
@@ -128,6 +129,7 @@ export function ResourceAccessForm({
       } catch {
         // Private mode can block storage; the article still opens for this visit.
       }
+      trackLead("resources", "b2b", { resource: slug });
       setStatus("sent");
       onSuccess();
     } catch (err) {

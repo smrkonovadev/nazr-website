@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { leadSource, newSubmissionId } from "@/lib/leadSource";
 import { rememberJoined } from "@/lib/popupMemory";
 import { submitForm } from "@/lib/submitForm";
+import { trackLead } from "@/lib/tracking";
 import { contactKind, validateContact } from "@/lib/validateContact";
 
 /** Where someone joined from, as saved in the leads Sheet's form_id column. */
@@ -61,6 +62,7 @@ export function useJoinForm(form: JoinForm) {
         "We couldn't add you right now. Please try again in a few minutes.",
       );
       rememberJoined();
+      trackLead(form, "b2c", { channel: contactKind(contact) });
       submissionId.current = null;
       setContact("");
       setConsent(false);

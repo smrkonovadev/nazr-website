@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "@/components/ui/ZoomImage";
 import { usePathname } from "next/navigation";
 import { NOTICES } from "@/lib/consentNotices";
+import { openCookieSettings } from "@/lib/cookieConsent";
 import { useJoinForm } from "@/lib/useJoinForm";
 import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "@/components/home/shared";
 import { FooterSequence } from "./FooterSequence";
@@ -17,6 +18,9 @@ import { FooterSequence } from "./FooterSequence";
 const CREAM = "text-[#F7F1E8]";
 
 type FooterLink = { label: string; href: string };
+
+// Opens the cookie banner instead of a page.
+const COOKIE_SETTINGS = "#cookie-settings";
 
 const COLUMNS: { title: string; x: string; links: FooterLink[] }[] = [
   {
@@ -56,6 +60,7 @@ const COLUMNS: { title: string; x: string; links: FooterLink[] }[] = [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Use", href: "/terms" },
       { label: "Grievance Officer", href: "/privacy-policy#grievance-officer" },
+      { label: "Cookie settings", href: COOKIE_SETTINGS },
     ],
   },
 ];
@@ -67,6 +72,13 @@ const SOCIALS = [
 ];
 
 function FooterAnchor({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  if (href === COOKIE_SETTINGS) {
+    return (
+      <button type="button" onClick={openCookieSettings} className={`${className} cursor-pointer text-left`}>
+        {children}
+      </button>
+    );
+  }
   return href.startsWith("http") ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}

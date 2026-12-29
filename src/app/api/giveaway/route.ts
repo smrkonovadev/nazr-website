@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { countSubmission, guardForm } from "@/lib/formGuard";
+import { giveawayEnded } from "@/lib/giveaway";
 
 // Giveaway entries are saved to a private Google Sheet through an Apps Script web app, whose address
 // comes only from GIVEAWAY_SHEET_WEBHOOK_URL. Entries are never written to a file, and no route returns
@@ -42,6 +43,7 @@ async function saveToSheet(webhookUrl: string, entry: Record<string, string>) {
 export async function POST(req: Request) {
   const refused = guardForm(req, FORM, MAX_PER_WINDOW);
   if (refused) return refused;
+  if (giveawayEnded()) return NextResponse.json({ error: "This giveaway has ended." }, { status: 410 });
 
   let body: Record<string, unknown> | null;
   try {

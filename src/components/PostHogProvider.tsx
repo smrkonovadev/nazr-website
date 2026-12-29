@@ -4,6 +4,8 @@ import posthog from "posthog-js";
 import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { useEffect, Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useCookieChoice } from "@/lib/cookieConsent";
+import { resumeTracking, stopTracking } from "@/lib/tracking";
 
 // One $pageview per URL. The landing page is captured from init's `loaded` callback: this tracker's
 // effect runs before the provider's (children first), so on the first page PostHog isn't loaded yet
@@ -33,7 +35,16 @@ function PostHogPageView() {
 }
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  const cookies = useCookieChoice();
+
   useEffect(() => {
+    // Nothing is loaded or stored until the visitor accepts cookies.
+    if (cookies !== "accepted") {
+      // They changed their mind in another tab.
+      if (cookies === "rejected") stopTracking();
+      return;
+    }
+    resumeTracking();
     const posthogKey =
       process.env.NEXT_PUBLIC_POSTHOG_KEY ||
       "phc_uHkYCp7Kgw8qQpeUGJomPov8o96jxAaycwvJrxvQ29Bi";
@@ -49,7 +60,12 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
         capture_pageview: false, // captured manually: landing page in `loaded`, route changes in PostHogPageView
         capture_pageleave: true,
         autocapture: true,
-        loaded: () => capturePageview(window.location.origin + window.location.pathname + window.location.search),
+        // Hides everything typed into forms, and any element marked data-private, from session recordings.
+        session_recording: { maskAllInputs: true, maskTextSelector: "[data-private]" },
+        loaded: () => {
+          resumeTracking();
+          capturePageview(window.location.origin + window.location.pathname + window.location.search);
+        },
       });
     };
     // Start once the browser is idle, so analytics (and the session recorder it pulls in) don't compete
@@ -64,7 +80,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     }
     const t = window.setTimeout(start, 1500);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [cookies]);
 
   return (
     <PHProvider client={posthog}>
@@ -74,13 +90,6 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       {children}
     </PHProvider>
   );
-}
-
-// Utility function to easily track custom events across the app
-export function trackEvent(eventName: string, properties?: Record<string, any>) {
-  if (typeof window !== "undefined" && posthog.__loaded) {
-    posthog.capture(eventName, properties);
-  }
 }
 
 export default posthog;
