@@ -5,9 +5,7 @@ import Link from "next/link";
 import Image from "@/components/ui/ZoomImage";
 import { usePathname } from "next/navigation";
 import { NOTICES } from "@/lib/consentNotices";
-import { leadSource, newSubmissionId } from "@/lib/leadSource";
-import { submitForm } from "@/lib/submitForm";
-import { contactKind, validateContact } from "@/lib/validateContact";
+import { useJoinForm } from "@/lib/useJoinForm";
 import { ANTON, INTER, SHOP_LINKS, SmallArrow } from "@/components/home/shared";
 import { FooterSequence } from "./FooterSequence";
 
@@ -103,15 +101,7 @@ export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
   const [footerVisible, setFooterVisible] = useState(false);
   const pathname = usePathname();
-  const [contactInput, setContactInput] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [joinStatus, setJoinStatus] = useState<"idle" | "sending" | "joined">("idle");
-  const [contactError, setContactError] = useState<string | null>(null);
-  // Set at once, unlike `joinStatus`, so two quick taps can't join twice.
-  const joining = useRef(false);
-  // Kept for a retry, and renewed when the email or number changes.
-  const submissionId = useRef<string | null>(null);
-  const kind = contactInput.trim() ? contactKind(contactInput) : null;
+  const join = useJoinForm("footer");
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -130,47 +120,6 @@ export function Footer() {
     observer.observe(footer);
     return () => observer.disconnect();
   }, []);
-
-  const handleContactChange = (value: string) => {
-    // Permission is for one channel, so it is asked again if an email becomes a number or the other way round.
-    if (contactKind(value) !== kind) setConsent(false);
-    setContactInput(value);
-    setContactError(null);
-    setJoinStatus("idle");
-    submissionId.current = null;
-  };
-
-  const handleJoin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (joining.current || joinStatus === "joined") return;
-    const error = validateContact(contactInput) ?? (consent ? null : "Please tick the box so we can message you.");
-    setContactError(error);
-    if (error) return;
-
-    joining.current = true;
-    setJoinStatus("sending");
-    try {
-      await submitForm(
-        "/api/join",
-        {
-          contact: contactInput.trim(),
-          consent,
-          submissionId: (submissionId.current ??= newSubmissionId()),
-          source: leadSource(),
-        },
-        "We couldn't add you right now. Please try again in a few minutes.",
-      );
-      submissionId.current = null;
-      setContactInput("");
-      setConsent(false);
-      setJoinStatus("joined");
-    } catch (err) {
-      setJoinStatus("idle");
-      setContactError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
-    } finally {
-      joining.current = false;
-    }
-  };
 
   if (
     pathname === "/girls-powered" ||
@@ -277,16 +226,16 @@ export function Footer() {
             GET DROPS AND EVENTS
           </p>
         </div>
-        {contactError && (
+        {join.error && (
           <p
             role="alert"
             className={`${INTER} m-0 mt-2 text-[12px] leading-[16px] text-[#FF5FB2]`}
           >
-            {contactError}
+            {join.error}
           </p>
         )}
         <form
-          onSubmit={handleJoin}
+          onSubmit={join.join}
           noValidate
           className="relative mt-[10px] w-full max-w-[428px] h-[50px] md:mt-[12px] rounded-[4px] border border-[rgba(247,241,232,0.25)] bg-[#1B1B1B] md:h-[52px] md:border-[rgba(247,241,232,0.35)] md:bg-[rgba(247,241,232,0.08)] focus-within:border-[rgba(247,241,232,0.7)] transition-colors"
         >
@@ -296,44 +245,41 @@ export function Footer() {
           <input
             id="footer-contact"
             type="text"
-            value={contactInput}
-            onChange={(e) => handleContactChange(e.target.value)}
-            placeholder={joinStatus === "joined" ? "Thanks, you're on the list." : "Email or WhatsApp number"}
-            readOnly={joinStatus === "sending"}
-            aria-invalid={!!contactError}
+            value={join.contact}
+            onChange={(e) => join.changeContact(e.target.value)}
+            placeholder={join.status === "joined" ? "Thanks, you're on the list." : "Email or WhatsApp number"}
+            readOnly={join.status === "sending"}
+            aria-invalid={!!join.error}
             maxLength={100}
             required
             className={`${INTER} absolute inset-y-0 left-[18px] right-[88px] md:left-[23.5px] md:right-[100px] bg-transparent text-[16px] md:text-[14px] text-[#F7F1E8] placeholder:text-[14px] placeholder:text-[rgba(247,241,232,0.55)] focus:outline-none`}
           />
           <button
             type="submit"
-            disabled={joinStatus === "sending"}
-            aria-label={joinStatus === "joined" ? "Joined NAZR drops and events" : "Join NAZR drops and events"}
+            disabled={join.status === "sending"}
+            aria-label={join.status === "joined" ? "Joined NAZR drops and events" : "Join NAZR drops and events"}
             className={`${INTER} absolute right-[4px] top-[4px] px-[22px] md:px-0 md:right-[4.5px] md:top-[4.5px] md:w-[87px] h-[40px] md:h-[41px] rounded-[4px] bg-[#E6007E] hover:bg-[#cc0070] text-[14px] leading-[normal] font-bold text-white cursor-pointer disabled:cursor-default disabled:opacity-70 transition-colors`}
           >
-            {joinStatus === "joined" ? "Joined ✓" : joinStatus === "sending" ? "Joining…" : "Join"}
+            {join.status === "joined" ? "Joined ✓" : join.status === "sending" ? "Joining…" : "Join"}
           </button>
         </form>
         <p role="status" className="sr-only">
-          {joinStatus === "joined" ? "Thanks, you're on the list." : ""}
+          {join.status === "joined" ? "Thanks, you're on the list." : ""}
         </p>
         {/* Permission for the channel being typed. On desktop it takes the badges' place, as the footer's height is fixed. */}
-        {kind && (
+        {join.channel && (
           <label
             className={`${INTER} mt-3 flex w-full max-w-[428px] cursor-pointer items-start gap-[10px] text-[12px] leading-[17px] text-[rgba(247,241,232,0.85)]`}
           >
             <input
               id="footer-consent"
               type="checkbox"
-              checked={consent}
-              onChange={(e) => {
-                setConsent(e.target.checked);
-                setContactError(null);
-              }}
+              checked={join.consent}
+              onChange={(e) => join.changeConsent(e.target.checked)}
               className="mt-[1px] size-4 shrink-0 cursor-pointer accent-[#E6007E]"
             />
             <span>
-              {kind === "email" ? NOTICES.emailMarketing : NOTICES.whatsappMarketing}{" "}
+              {join.channel === "email" ? NOTICES.emailMarketing : NOTICES.whatsappMarketing}{" "}
               <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-[#EC008C]">
                 Privacy Policy
               </Link>
@@ -342,7 +288,7 @@ export function Footer() {
         )}
 
         {/* Badges */}
-        <div className={`mt-6 flex w-full max-w-[428px] items-center gap-3 md:mt-[17px] md:gap-[15px] ${kind ? "md:hidden" : ""}`}>
+        <div className={`mt-6 flex w-full max-w-[428px] items-center gap-3 md:mt-[17px] md:gap-[15px] ${join.channel ? "md:hidden" : ""}`}>
           <div className="relative shrink-0 w-[86px] h-[44px] rounded-[6px] bg-white md:w-[113px] md:h-[61px] md:bg-[#F5F5F5]">
             <Image
               src="/images/footer/make-in-india.png"

@@ -4,7 +4,7 @@ import { sendConfirmation } from "@/lib/leadEmails";
 import { readSource, readSubmissionId, saveLead } from "@/lib/leadSheet";
 import { contactKind, normaliseEmail, normalisePhone, validateContact } from "@/lib/validateContact";
 
-// "Get drops and events" in the footer: one email or WhatsApp number, with permission for that channel.
+// The footer sign-up and the homepage pop-up: one email or WhatsApp number, with permission for that channel.
 
 const FORM = "join";
 // Room for several people on one campus or office network.
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const saved = await saveLead({
     kind: "b2c",
     submissionId: readSubmissionId(body?.submissionId),
-    formId: "footer",
+    formId: body?.form === "homepage-popup" ? "homepage-popup" : "footer",
     source: readSource(body?.source),
     interest: "Drops and events",
     contact: isEmail ? { email: address } : { phone: address },

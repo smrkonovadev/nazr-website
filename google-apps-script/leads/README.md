@@ -1,6 +1,6 @@
 # NAZR leads Sheet: setup and daily use
 
-The website saves footer sign-ups, business enquiries and resource requests into a private Google Sheet.
+The website saves footer and homepage pop-up sign-ups, business enquiries and resource requests into a private Google Sheet.
 This folder holds the script that runs inside that Sheet ([Code.gs](Code.gs)).
 
 ## Set it up (once)

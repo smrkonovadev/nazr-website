@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeThreeTools } from "@/components/home/HomeThreeTools";
+import { JoinPopup } from "@/components/home/JoinPopup";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, SITE_URL, SOCIAL_LINKS, STORE_LINKS } from "@/lib/seo";
 
@@ -147,6 +148,7 @@ export default function Home() {
           <HomeFinalCta />
         </DesktopScaler>
       </main>
+      <JoinPopup />
     </>
   );
 }
