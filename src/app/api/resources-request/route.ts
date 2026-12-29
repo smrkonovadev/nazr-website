@@ -1,4 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { countSubmission, guardForm } from "@/lib/formGuard";
+import { sendConfirmation } from "@/lib/leadEmails";
+import { flagAlertFailed, readSource, readSubmissionId, saveLead } from "@/lib/leadSheet";
+import { normaliseEmail } from "@/lib/validateContact";
 import { escapeHtml, sendZeptoMail, SUPPORT_SENDER } from "@/lib/zeptomail";
 
 // "Get Business Resources" requests from the Resources pop-up. Sent through ZeptoMail like the other site forms
@@ -13,11 +17,13 @@ type Payload = {
   resource?: unknown;
   articleSlug?: unknown;
   category?: unknown;
+  submissionId?: unknown;
+  source?: unknown;
 };
 
-const attempts = new Map<string, { count: number; until: number }>();
-const WINDOW_MS = 10 * 60 * 1000;
+const FORM = "resources-request";
 const MAX_PER_WINDOW = 5;
+export const maxDuration = 45;
 
 function clean(value: unknown, max = 200) {
   return typeof value === "string" ? value.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, max) : "";
@@ -28,12 +34,8 @@ function row(label: string, value: string) {
 }
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const current = attempts.get(ip);
-  if (current && current.until > now && current.count >= MAX_PER_WINDOW) {
-    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
-  }
+  const refused = guardForm(req, FORM, MAX_PER_WINDOW);
+  if (refused) return refused;
 
   let body: Payload;
   try {
@@ -43,7 +45,7 @@ export async function POST(req: Request) {
   }
 
   const name = clean(body.name, 100);
-  const email = clean(body.email, 254);
+  const email = normaliseEmail(clean(body.email, 254));
   const org = clean(body.org, 150);
   const orgType = clean(body.orgType, 80);
   const resource = clean(body.resource, 200) || "Not specified";
@@ -63,8 +65,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid article selection." }, { status: 400 });
   }
 
-  // Only valid requests count toward the rate limit, so a typo doesn't lock someone out.
-  attempts.set(ip, current && current.until > now ? { count: current.count + 1, until: current.until } : { count: 1, until: now + WINDOW_MS });
+  countSubmission(req, FORM);
+
+  // Saved first: the article only opens once the lead is in the Sheet.
+  const submissionId = readSubmissionId(body.submissionId);
+  const saved = await saveLead({
+    kind: "b2b",
+    submissionId,
+    formId: FORM,
+    source: readSource(body.source),
+    contact: { name, email },
+    // Asking for a resource isn't permission for marketing, so none is recorded.
+    consents: [],
+    lead: { priority: "Normal", name, organisation: org, category: orgType, email, interests: resource, case_study_id: articleSlug },
+  });
+  if (!saved) return NextResponse.json({ error: "We couldn't save your request. Please try again in a few minutes." }, { status: 503 });
+  if (saved.duplicate) return NextResponse.json({ success: true });
 
   const receiver = (process.env.RESOURCES_REQUEST_TO || "").trim() || "admin@nazrco.in";
   const rows = [
@@ -75,9 +91,10 @@ export async function POST(req: Request) {
     row("Resource of interest", resource),
     articleSlug ? row("Article", `https://www.nazrco.in/resources/${articleSlug}`) : "",
     category ? row("Category", category) : "",
+    row("Lead ID (B2B Leads tab)", submissionId),
   ].join("");
 
-  const result = await sendZeptoMail({
+  const payload = {
     from: { address: SUPPORT_SENDER, name: "NAZR Website Resources" },
     to: [{ email_address: { address: receiver, name: "NAZR Resources" } }],
     reply_to: [{ address: email, name }],
@@ -90,9 +107,12 @@ export async function POST(req: Request) {
         <p style="font-size: 12px; color: #888;">Sent from NAZR Resources (/resources)</p>
       </div>
     `,
-  });
+  };
 
-  if (result.ok) return NextResponse.json({ success: true }, { status: 200 });
-  console.error("Resources request email failed", result.status, result.details);
-  return NextResponse.json({ error: "Unable to send your request right now. Please try again." }, { status: 502 });
+  // Emails go out after the visitor has their answer. The lead is already safe if they fail.
+  after(async () => {
+    const [alert] = await Promise.all([sendZeptoMail(payload), sendConfirmation(email, "resources")]);
+    if (!alert.ok) await flagAlertFailed(submissionId);
+  });
+  return NextResponse.json({ success: true });
 }

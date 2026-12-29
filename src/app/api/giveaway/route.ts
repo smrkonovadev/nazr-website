@@ -1,241 +1,115 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import { countSubmission, guardForm } from "@/lib/formGuard";
 
-// Google Sheets Webhook URL (hardcoded default so it works without environment variables)
-const GOOGLE_SHEETS_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbwiqN2dj65YRCjetjS6rN7deqo9ehOmO-ZgyNBokcHNM6-LH7d1rDwWgkeUqhz1OvvH_w/exec";
+// Giveaway entries are saved to a private Google Sheet through an Apps Script web app, whose address
+// comes only from GIVEAWAY_SHEET_WEBHOOK_URL. Entries are never written to a file, and no route returns
+// them: the team reads them in the Sheet.
 
-// Path to data file in workspace
-const DATA_DIR = path.join(process.cwd(), "src", "data");
-const DATA_FILE = path.join(DATA_DIR, "giveaway_entries.json");
+const FORM = "giveaway";
+// Higher than the other forms: entrants at an event often share one Wi-Fi address.
+const MAX_PER_WINDOW = 30;
+const SHEET_TIMEOUT_MS = 20_000;
 
-// In-memory fallback if file system is read-only in certain serverless environments
-let memoryEntries: any[] = [];
+// Identifiers already entered, mapped to their ticket. Each server instance only knows its own.
+const entered = new Map<string, string>();
 
-// Helper to ensure data directory and file exist
-function getEntries(): any[] {
+function text(value: unknown, max = 200) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+/** Stops Sheets from running text that starts like a formula. The leading ' isn't shown in the cell. */
+function cell(value: string) {
+  return /^[=+\-@]/.test(value) ? `'${value}` : value;
+}
+
+async function saveToSheet(webhookUrl: string, entry: Record<string, string>) {
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(DATA_FILE)) {
-      fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2), "utf8");
-      return memoryEntries;
-    }
-    const raw = fs.readFileSync(DATA_FILE, "utf8");
-    const data = JSON.parse(raw || "[]");
-    memoryEntries = data;
-    return data;
+    const res = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(entry),
+      redirect: "follow",
+      signal: AbortSignal.timeout(SHEET_TIMEOUT_MS),
+    });
+    if (!res.ok) console.error(`Giveaway: the Sheet replied ${res.status}.`);
+    return res.ok;
   } catch (err) {
-    console.error("Error reading giveaway entries file:", err);
-    return memoryEntries;
+    console.error(`Giveaway: could not reach the Sheet (${err instanceof Error ? err.name : "unknown error"}).`);
+    return false;
   }
 }
 
-function saveEntries(entries: any[]) {
-  memoryEntries = entries;
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(DATA_FILE, JSON.stringify(entries, null, 2), "utf8");
-  } catch (err) {
-    console.error("Error writing giveaway entries file:", err);
-  }
-}
-
-// POST: Submit a new entry
 export async function POST(req: Request) {
+  const refused = guardForm(req, FORM, MAX_PER_WINDOW);
+  if (refused) return refused;
+
+  let body: Record<string, unknown> | null;
   try {
-    const body = await req.json();
-    const {
-      name,
-      email,
-      phone,
-      college,
-      yearOfStudy,
-      studentId,
-      nazrPhone,
-      inAppCode,
-      screenshot,
-      verifiedDirectly,
-      instagramUsername,
-      linkedinUrl,
-      appAccount,
-      completedSteps,
-      marketingConsent,
-    } = body;
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Please check your entry and try again." }, { status: 400 });
+  }
 
-    // Basic validation
-    if (!name || !phone) {
-      return NextResponse.json(
-        { error: "Full name and mobile number are required." },
-        { status: 400 }
-      );
-    }
+  const name = text(body?.name, 100);
+  const phone = text(body?.phone, 20);
+  const instagramUsername = text(body?.instagramUsername, 60).replace(/^@/, "");
+  const linkedinUrl = text(body?.linkedinUrl, 300);
+  const appAccount = text(body?.appAccount) || phone;
+  const completedSteps = Boolean(body?.completedSteps);
+  const marketingConsent = body?.marketingConsent === true;
 
-    const currentEntries = getEntries();
+  if (!name || !phone) {
+    return NextResponse.json({ error: "Full name and mobile number are required." }, { status: 400 });
+  }
+  if (!/^\+?[\d\s\-().]+$/.test(phone) || phone.replace(/\D/g, "").length < 10) {
+    return NextResponse.json({ error: "Please enter a valid 10-digit Indian mobile number." }, { status: 400 });
+  }
 
-    // Check if phone or email already entered
-    const cleanPhone = phone.trim().replace(/\s+/g, "");
-    const duplicate = currentEntries.find(
-      (e) =>
-        e.phone.trim().replace(/\s+/g, "") === cleanPhone ||
-        (email && e.email && e.email.trim().toLowerCase() === email.trim().toLowerCase()) ||
-        (appAccount && e.appAccount && e.appAccount.trim().toLowerCase() === appAccount.trim().toLowerCase())
-    );
+  const webhookUrl = (process.env.GIVEAWAY_SHEET_WEBHOOK_URL || "").trim();
+  if (!webhookUrl) {
+    console.error("Giveaway: GIVEAWAY_SHEET_WEBHOOK_URL is not set, so the entry was not saved.");
+    return NextResponse.json({ error: "Entries can't be saved right now. Please try again later." }, { status: 503 });
+  }
 
-    if (duplicate) {
-      return NextResponse.json(
-        {
-          error: "You have already submitted an entry with this phone number or account!",
-          existingTicket: duplicate.id,
-        },
-        { status: 409 }
-      );
-    }
-
-    // Generate Ticket ID e.g. NAZR-5821
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const ticketId = `NAZR-${randomCode}`;
-
-    const newEntry = {
-      id: ticketId,
-      name: name.trim(),
-      email: (email || (appAccount && appAccount.includes("@") ? appAccount : "")).trim(),
-      phone: phone.trim(),
-      college: (college || "MMASFH / NAZR Community").trim(),
-      yearOfStudy: yearOfStudy || "Not Specified",
-      studentId: (studentId || "").trim(),
-      nazrPhone: (nazrPhone || phone).trim(),
-      instagramUsername: (instagramUsername || "").trim().replace(/^@/, ""),
-      linkedinUrl: (linkedinUrl || "").trim(),
-      appAccount: (appAccount || email || phone).trim(),
-      completedSteps: completedSteps ?? true,
-      marketingConsent: Boolean(marketingConsent),
-      inAppCode: (inAppCode || "").trim(),
-      hasScreenshot: Boolean(screenshot),
-      screenshotPreview: screenshot ? screenshot.slice(0, 150) + "..." : null,
-      screenshotData: screenshot || null,
-      verified: Boolean(
-        completedSteps ||
-        instagramUsername ||
-        screenshot ||
-        verifiedDirectly ||
-        (inAppCode && inAppCode.length >= 3)
-      ),
-      isWinner: false,
-      createdAt: new Date().toISOString(),
-    };
-
-    currentEntries.unshift(newEntry);
-    saveEntries(currentEntries);
-
-    // Optional: If an external webhook is configured (e.g. Google Sheets Apps Script)
-    // Webhook sync to Google Sheets (uses env variable or hardcoded fallback)
-    const webhookUrl =
-      process.env.GIVEAWAY_SHEET_WEBHOOK_URL || GOOGLE_SHEETS_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        const sheetResponse = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            ticketId: newEntry.id,
-            name: newEntry.name,
-            phone: newEntry.phone.startsWith("'") ? newEntry.phone : "'" + newEntry.phone,
-            instagramUsername: newEntry.instagramUsername ? `@${newEntry.instagramUsername}` : "",
-            linkedinUrl: newEntry.linkedinUrl,
-            appAccount: newEntry.appAccount,
-            completedSteps: newEntry.completedSteps ? "YES" : "NO",
-            marketingConsent: newEntry.marketingConsent ? "YES" : "NO",
-            createdAt: newEntry.createdAt,
-            verified: newEntry.verified ? "VERIFIED" : "PENDING",
-          }),
-          redirect: "follow",
-        });
-        console.log("Google Sheets sync response status:", sheetResponse.status);
-      } catch (err) {
-        console.warn("Google Sheet webhook ping error:", err);
-      }
-    }
-
-    return NextResponse.json({
-      success: true,
-      ticketId: newEntry.id,
-      message: "Giveaway entry successfully registered!",
-      entry: {
-        id: newEntry.id,
-        name: newEntry.name,
-        college: newEntry.college,
-        createdAt: newEntry.createdAt,
-      },
-    });
-  } catch (error) {
-    console.error("Error in giveaway POST route:", error);
+  const ids = [`phone:${phone.replace(/\D/g, "").slice(-10)}`, `account:${appAccount.toLowerCase()}`];
+  const existingTicket = ids.map((id) => entered.get(id)).find(Boolean);
+  if (existingTicket) {
     return NextResponse.json(
-      { error: "Internal server error. Please try again." },
-      { status: 500 }
+      { error: "You have already submitted an entry with this phone number or account!", existingTicket },
+      { status: 409 },
     );
   }
-}
 
-// GET: Retrieve entries (Admin & Randomizer)
-export async function GET(req: Request) {
-  try {
-    const { searchParams } = new URL(req.url);
-    const pin = searchParams.get("pin");
-    const adminKey = process.env.GIVEAWAY_ADMIN_PIN || "nazr2026";
+  countSubmission(req, FORM);
 
-    // Simple security layer for admin panel
-    if (pin !== adminKey && pin !== "admin") {
-      // Return public stats only if not authenticated
-      const entries = getEntries();
-      return NextResponse.json({
-        totalEntries: entries.length,
-        verifiedCount: entries.filter((e) => e.verified).length,
-      });
-    }
+  const ticketId = `NAZR-${Math.floor(1000 + Math.random() * 9000)}`;
+  const createdAt = new Date().toISOString();
 
-    const entries = getEntries();
-    return NextResponse.json({
-      totalEntries: entries.length,
-      verifiedCount: entries.filter((e) => e.verified).length,
-      entries,
-    });
-  } catch (error) {
-    console.error("Error in giveaway GET route:", error);
-    return NextResponse.json(
-      { error: "Internal server error." },
-      { status: 500 }
-    );
+  // Reserved before saving, so a double tap can't enter twice.
+  ids.forEach((id) => entered.set(id, ticketId));
+
+  const saved = await saveToSheet(webhookUrl, {
+    ticketId,
+    name: cell(name),
+    phone: `'${phone}`,
+    instagramUsername: instagramUsername ? `@${instagramUsername}` : "",
+    linkedinUrl: cell(linkedinUrl),
+    appAccount: cell(appAccount),
+    completedSteps: completedSteps ? "YES" : "NO",
+    marketingConsent: marketingConsent ? "YES" : "NO",
+    createdAt,
+    verified: completedSteps || instagramUsername ? "VERIFIED" : "PENDING",
+  });
+
+  if (!saved) {
+    ids.forEach((id) => entered.delete(id));
+    return NextResponse.json({ error: "We couldn't save your entry. Please try again." }, { status: 502 });
   }
-}
 
-// PATCH: Mark a winner
-export async function PATCH(req: Request) {
-  try {
-    const body = await req.json();
-    const { ticketId, pin, isWinner } = body;
-    const adminKey = process.env.GIVEAWAY_ADMIN_PIN || "nazr2026";
-
-    if (pin !== adminKey && pin !== "admin") {
-      return NextResponse.json({ error: "Unauthorized access." }, { status: 401 });
-    }
-
-    const entries = getEntries();
-    const entry = entries.find((e) => e.id === ticketId);
-    if (!entry) {
-      return NextResponse.json({ error: "Entry not found." }, { status: 404 });
-    }
-
-    entry.isWinner = isWinner ?? true;
-    saveEntries(entries);
-
-    return NextResponse.json({ success: true, entry });
-  } catch (error) {
-    console.error("Error updating winner:", error);
-    return NextResponse.json({ error: "Failed to update." }, { status: 500 });
-  }
+  return NextResponse.json({
+    success: true,
+    ticketId,
+    message: "Giveaway entry successfully registered!",
+    entry: { id: ticketId, name, createdAt },
+  });
 }

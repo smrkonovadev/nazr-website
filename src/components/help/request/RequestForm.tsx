@@ -35,6 +35,7 @@ import {
   StepHeader,
   tileClass,
 } from "./requestUi";
+import { submitForm } from "@/lib/submitForm";
 
 // Figma "Request - 01 Default" (494:7420; mobile "Request - 01 Default - Mobile" 494:8208). Picking Amazon or Blinkit swaps steps 3 and 4 for the
 // marketplace card ("02 Marketplace", 494:7756); delivery problems get the screenshot upload and
@@ -273,9 +274,8 @@ export function RequestForm({ onSubmitted }: { onSubmitted: (request: SavedReque
     if (attachedVideo) body.append("video", attachedVideo);
 
     try {
-      const res = await fetch("/api/request", { method: "POST", body });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || typeof data.ticket !== "string") throw new Error(typeof data.error === "string" ? data.error : "");
+      const data = await submitForm("/api/request", body, "We couldn't send your request. Please try again.");
+      if (typeof data.ticket !== "string") throw new Error("");
       const saved: SavedRequest = {
         ticket: data.ticket,
         issue: issue!,

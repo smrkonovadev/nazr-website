@@ -5,6 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { Check, FileText, Mail, MessageCircle } from "lucide-react";
 import { ANTON, INTER, Icon, OUTLINE_BUTTON, PRIMARY_BUTTON, ButtonArrow, scrollToId } from "./ui";
 import { RESPONSE_TIME, SECTION, SUPPORT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "./helpData";
+import { submitForm } from "@/lib/submitForm";
 
 // Figma "Contact Us": desktop node 426:17894 (1440 x 767 on #F5F5F5), mobile node 426:18461.
 // The form posts to the existing /api/support route, which takes name, email and message.
@@ -93,6 +94,7 @@ function MobileOption({
 export function HelpContact() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -101,19 +103,19 @@ export function HelpContact() {
     setStatus("sending");
     const orderLine = form.orderId.trim() ? `\nOrder ID: ${form.orderId.trim()}` : "";
     try {
-      const res = await fetch("/api/support", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await submitForm(
+        "/api/support",
+        {
           name: form.name.trim(),
           email: form.email.trim(),
           message: `Subject: ${form.subject.trim()}${orderLine}\n\n${form.message.trim()}`,
-        }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+        },
+        "Your message didn't send.",
+      );
       setStatus("sent");
       setForm(EMPTY);
-    } catch {
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Your message didn't send.");
       setStatus("error");
     }
   };
@@ -189,6 +191,7 @@ export function HelpContact() {
               <input
                 id="contact-name"
                 required
+                maxLength={100}
                 value={form.name}
                 onChange={set("name")}
                 placeholder="Your full name"
@@ -210,15 +213,16 @@ export function HelpContact() {
           </div>
           <div className="md:hidden">
             <Field label="Order ID (optional)">
-              <input value={form.orderId} onChange={set("orderId")} placeholder="If about an order" className={`${INPUT} h-12`} />
+              <input maxLength={64} value={form.orderId} onChange={set("orderId")} placeholder="If about an order" className={`${INPUT} h-12`} />
             </Field>
           </div>
           <Field label="Subject *">
-            <input required value={form.subject} onChange={set("subject")} placeholder="What is this about?" className={`${INPUT} h-12`} />
+            <input required maxLength={150} value={form.subject} onChange={set("subject")} placeholder="What is this about?" className={`${INPUT} h-12`} />
           </Field>
           <Field label="Message *">
             <textarea
               required
+              maxLength={4500}
               value={form.message}
               onChange={set("message")}
               placeholder="Tell us how we can help."
@@ -243,7 +247,7 @@ export function HelpContact() {
                   Thanks, your message has been sent.
                 </>
               )}
-              {status === "error" && "Your message didn't send. Please try again, or reach us on WhatsApp."}
+              {status === "error" && `${error} You can also reach us on WhatsApp.`}
             </p>
           </div>
         </form>

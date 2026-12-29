@@ -12,11 +12,6 @@ import {
   Share2,
   Copy,
   Download,
-  Lock,
-  X,
-  Search,
-  Shuffle,
-  Trophy,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
@@ -129,17 +124,6 @@ export function GiveawayPage() {
 
   // Accordion state (Item 1 expanded by default as in Figma)
   const [expandedAccordion, setExpandedAccordion] = useState<number | null>(1);
-
-  // Admin / Randomizer state
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
-  const [adminPin, setAdminPin] = useState("");
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
-  const [adminEntries, setAdminEntries] = useState<any[]>([]);
-  const [adminLoading, setAdminLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isShuffling, setIsShuffling] = useState(false);
-  const [shufflingName, setShufflingName] = useState("");
-  const [winner, setWinner] = useState<any | null>(null);
 
   const ticketRef = useRef<HTMLDivElement>(null);
   const formSectionRef = useRef<HTMLDivElement>(null);
@@ -301,44 +285,6 @@ export function GiveawayPage() {
 
   const scrollToEntry = () => {
     formSectionRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  // Admin authentication and data fetch
-  const handleAdminAuth = async () => {
-    setAdminLoading(true);
-    try {
-      const res = await fetch(`/api/giveaway?pin=${encodeURIComponent(adminPin)}`);
-      const data = await res.json();
-      if (res.ok && data.entries) {
-        setIsAdminAuthenticated(true);
-        setAdminEntries(data.entries);
-      } else {
-        alert("Invalid Admin PIN");
-      }
-    } catch (err) {
-      alert("Error loading admin data");
-    } finally {
-      setAdminLoading(false);
-    }
-  };
-
-  const runRandomizer = () => {
-    if (adminEntries.length === 0) return;
-    setIsShuffling(true);
-    setWinner(null);
-
-    let count = 0;
-    const interval = setInterval(() => {
-      const rand = adminEntries[Math.floor(Math.random() * adminEntries.length)];
-      setShufflingName(rand.name);
-      count++;
-      if (count > 25) {
-        clearInterval(interval);
-        const finalWinner = adminEntries[Math.floor(Math.random() * adminEntries.length)];
-        setWinner(finalWinner);
-        setIsShuffling(false);
-      }
-    }, 90);
   };
 
   return (
@@ -1397,149 +1343,6 @@ export function GiveawayPage() {
         </div>
 
       </div>
-
-      {/* =========================================================================
-          ADMIN / LIVE RANDOMIZER MODAL
-      ========================================================================= */}
-      {isAdminOpen && (
-        <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#18181B] border border-neutral-700 w-full max-w-xl rounded-2xl p-6 text-white shadow-2xl relative max-h-[90vh] flex flex-col">
-            <button
-              onClick={() => setIsAdminOpen(false)}
-              className="absolute top-4 right-4 text-neutral-400 hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {!isAdminAuthenticated ? (
-              <div className="flex flex-col items-center py-6">
-                <Lock className="w-10 h-10 text-[#E6007E] mb-3" />
-                <h3 className="font-[family-name:var(--font-anton)] text-2xl mb-1">
-                  NAZR ADMIN VERIFICATION
-                </h3>
-                <p className="text-neutral-400 text-xs text-center mb-4">
-                  Enter PIN to view entries and trigger the 3 Mystery Box randomizer draw.
-                </p>
-                <div className="flex gap-2 w-full max-w-xs">
-                  <input
-                    type="password"
-                    placeholder="Enter PIN (e.g. nazr2026)"
-                    value={adminPin}
-                    onChange={(e) => setAdminPin(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleAdminAuth()}
-                    className="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#E6007E]"
-                  />
-                  <button
-                    onClick={handleAdminAuth}
-                    disabled={adminLoading}
-                    className="bg-[#E6007E] hover:bg-[#d00072] text-white px-4 py-2 rounded-lg text-sm font-bold"
-                  >
-                    {adminLoading ? "..." : "Unlock"}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="flex flex-col flex-1 overflow-hidden">
-                <div className="flex justify-between items-center pb-3 border-b border-neutral-800">
-                  <div>
-                    <h3 className="font-[family-name:var(--font-anton)] text-2xl">
-                      MYSTERY BOX ENTRIES ({adminEntries.length})
-                    </h3>
-                    <p className="text-xs text-neutral-400">
-                      Live database of verified entrants
-                    </p>
-                  </div>
-                  <button
-                    onClick={runRandomizer}
-                    disabled={isShuffling}
-                    className="bg-[#E6007E] hover:bg-[#d00072] text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center gap-1.5 shadow-lg shadow-[#E6007E]/30"
-                  >
-                    <Shuffle className="w-3.5 h-3.5" />
-                    {isShuffling ? "Drawing..." : "Pick 1 of 3 Winners"}
-                  </button>
-                </div>
-
-                {/* Shuffling / Winner Card */}
-                {isShuffling && (
-                  <div className="my-3 p-4 bg-neutral-900 border border-[#E6007E]/50 rounded-xl text-center">
-                    <span className="text-xs text-neutral-400">Randomizing Entrants...</span>
-                    <h4 className="text-xl font-bold text-[#E6007E] animate-pulse">
-                      {shufflingName}
-                    </h4>
-                  </div>
-                )}
-
-                {winner && (
-                  <div className="my-3 p-4 bg-[#E6007E]/20 border border-[#E6007E] rounded-xl flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-1 text-[#E6007E] text-xs font-bold uppercase">
-                        <Trophy className="w-4 h-4" /> Selected Winner!
-                      </div>
-                      <h4 className="text-lg font-bold text-white mt-0.5">{winner.name}</h4>
-                      <p className="text-xs text-neutral-300">
-                        {winner.phone} • @{winner.instagramUsername || "N/A"}
-                      </p>
-                    </div>
-                    <span className="font-[family-name:var(--font-anton)] text-2xl text-[#E6007E]">
-                      {winner.id}
-                    </span>
-                  </div>
-                )}
-
-                {/* Search */}
-                <div className="my-3">
-                  <div className="relative">
-                    <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-2.5" />
-                    <input
-                      type="text"
-                      placeholder="Search by name, phone, or Instagram..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full bg-neutral-900 border border-neutral-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white outline-none"
-                    />
-                  </div>
-                </div>
-
-                {/* Entrants List */}
-                <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-                  {adminEntries
-                    .filter((e) => {
-                      if (!searchQuery) return true;
-                      const q = searchQuery.toLowerCase();
-                      return (
-                        e.name?.toLowerCase().includes(q) ||
-                        e.phone?.includes(q) ||
-                        e.instagramUsername?.toLowerCase().includes(q) ||
-                        e.id?.toLowerCase().includes(q)
-                      );
-                    })
-                    .map((entry) => (
-                      <div
-                        key={entry.id}
-                        className="bg-neutral-900 p-3 rounded-lg border border-neutral-800 text-xs flex justify-between items-center"
-                      >
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-white">{entry.name}</span>
-                            <span className="font-mono text-[10px] text-[#E6007E]">
-                              {entry.id}
-                            </span>
-                          </div>
-                          <p className="text-neutral-400 mt-0.5">
-                            {entry.phone} • @{entry.instagramUsername || "not provided"}
-                          </p>
-                        </div>
-                        <span className="text-[10px] text-green-400 bg-green-950/60 border border-green-800 px-2 py-0.5 rounded-full">
-                          Verified
-                        </span>
-                      </div>
-                    ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

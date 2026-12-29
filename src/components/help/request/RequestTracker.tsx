@@ -13,6 +13,7 @@ import {
 } from "./requestData";
 import { shrinkImage } from "./shrinkImage";
 import { ANTON, Arrow, BUTTON_PRIMARY, CAPS, FieldError, INPUT, INTER, Icon, LABEL } from "./requestUi";
+import { submitForm } from "@/lib/submitForm";
 
 // Figma "Request - 04 Tracking" (494:8057). Only what we know is shown: the request was received at
 // the time the server gave back. Later stages are what happens next, not a live status.
@@ -71,9 +72,7 @@ function UpdateForm({ request }: { request: SavedRequest }) {
     body.set("message", message.trim());
     photos.forEach((file) => body.append("photos", file));
     try {
-      const res = await fetch("/api/request", { method: "POST", body });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "");
+      await submitForm("/api/request", body, "We couldn't send your update. Please try again.");
       setMessage("");
       setPhotos([]);
       setState("sent");

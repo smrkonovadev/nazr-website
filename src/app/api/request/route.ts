@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { countSubmission, guardForm } from "@/lib/formGuard";
 import { escapeHtml, sendZeptoMail, supportReceiver, SUPPORT_SENDER } from "@/lib/zeptomail";
 import { validateContact } from "@/lib/validateContact";
 import {
@@ -18,6 +19,8 @@ import {
 // update, is emailed to the support inbox with its ticket ID and attachments, and the team
 // replies to the customer from there.
 
+const FORM = "request";
+const MAX_PER_WINDOW = 10;
 const MAX_TEXT = 2000;
 // Multipart overhead on top of the files themselves.
 const MAX_BODY_BYTES = MAX_UPLOAD_BYTES + 256 * 1024;
@@ -66,6 +69,9 @@ function bad(message: string, status = 400) {
 }
 
 export async function POST(req: Request) {
+  const refused = guardForm(req, FORM, MAX_PER_WINDOW);
+  if (refused) return refused;
+
   const length = Number(req.headers.get("content-length") || 0);
   if (length > MAX_BODY_BYTES) return bad("Files are too large. Please keep uploads under 4 MB in total.", 413);
 
@@ -77,10 +83,10 @@ export async function POST(req: Request) {
   }
 
   const kind = text(fd, "kind");
-  return kind === "update" ? handleUpdate(fd) : handleNew(fd);
+  return kind === "update" ? handleUpdate(req, fd) : handleNew(req, fd);
 }
 
-async function handleNew(fd: FormData) {
+async function handleNew(req: Request, fd: FormData) {
   const issue = text(fd, "issue") as IssueId;
   const platform = text(fd, "platform");
   const orderId = text(fd, "orderId");
@@ -108,6 +114,8 @@ async function handleNew(fd: FormData) {
   if (PHOTO_ISSUES.includes(issue) && photos.length === 0) return bad("Please add at least one photo.");
   const total = photos.reduce((sum, f) => sum + f.size, 0) + (video?.size ?? 0);
   if (total > MAX_UPLOAD_BYTES) return bad("Files are too large. Please keep uploads under 4 MB in total.", 413);
+
+  countSubmission(req, FORM);
 
   const ticket = `NZR-${randomInt(10000, 100000)}`;
   const raisedAt = new Date();
@@ -147,7 +155,7 @@ async function handleNew(fd: FormData) {
   return NextResponse.json({ ticket, raisedAt: raisedAt.toISOString() });
 }
 
-async function handleUpdate(fd: FormData) {
+async function handleUpdate(req: Request, fd: FormData) {
   const ticket = text(fd, "ticket").toUpperCase();
   const contact = text(fd, "contact");
   const message = text(fd, "message");
@@ -161,6 +169,8 @@ async function handleUpdate(fd: FormData) {
   if (photos.length > MAX_PHOTOS) return bad(`Please attach up to ${MAX_PHOTOS} photos.`);
   if (photos.some((f) => !f.type.startsWith("image/"))) return bad("Photos must be JPG or PNG images.");
   if (photos.reduce((sum, f) => sum + f.size, 0) > MAX_UPLOAD_BYTES) return bad("Photos are too large. Please keep them under 4 MB in total.", 413);
+
+  countSubmission(req, FORM);
 
   const attachments = await Promise.all(photos.map((f, i) => toAttachment(f, `${ticket}-update-${i + 1}.${extension(f)}`)));
   const rows = [

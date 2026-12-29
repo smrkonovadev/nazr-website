@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "@/components/ui/ZoomImage";
+import { submitForm } from "@/lib/submitForm";
 
 export function SupportSection() {
   const [formData, setFormData] = useState({
@@ -22,26 +23,15 @@ export function SupportSection() {
     setErrorMsg("");
 
     try {
-      const res = await fetch("/api/support", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (res.ok) {
-        setSubmitted(true);
-        setFormData({ name: "", email: "", message: "" });
-        setAgreeTerms(false);
-        setTimeout(() => {
-          setSubmitted(false);
-        }, 5000);
-      } else {
-        const data = await res.json().catch(() => ({}));
-        setErrorMsg(data.error || "Failed to send message. Please try again.");
-      }
+      await submitForm("/api/support", formData, "We couldn't send your message. Please try again.");
+      setSubmitted(true);
+      setFormData({ name: "", email: "", message: "" });
+      setAgreeTerms(false);
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 5000);
     } catch (err) {
-      console.error(err);
-      setErrorMsg("An error occurred. Please try again.");
+      setErrorMsg(err instanceof Error ? err.message : "We couldn't send your message. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -93,6 +83,7 @@ export function SupportSection() {
                   id="support-name"
                   type="text"
                   required
+                  maxLength={100}
                   placeholder="John Doe"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -134,6 +125,7 @@ export function SupportSection() {
                 <textarea
                   id="support-message"
                   required
+                  maxLength={5000}
                   rows={3}
                   placeholder="Type your message..."
                   value={formData.message}
@@ -195,6 +187,7 @@ export function SupportSection() {
                 )}
                 {errorMsg && (
                   <span
+                    role="alert"
                     className="text-[14px] text-[#DC2626] font-medium"
                     style={{ fontFamily: "Switzer, var(--font-geist-sans), sans-serif" }}
                   >

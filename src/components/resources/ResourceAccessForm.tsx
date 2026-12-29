@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { ORG_RESOURCES, ORG_TYPES } from "./resourcesData";
 import { Arrow, INTER } from "./ui";
+import { leadSource, newSubmissionId } from "@/lib/leadSource";
+import { submitForm } from "@/lib/submitForm";
 
 // The "Get your safety resources" card from "06 Resources for Organisations" (Figma desktop 1022:48857, the md:
 // classes; mobile 1022:48884, the base classes), shown inside ResourceAccessPanel. Sending it unlocks that
@@ -95,6 +98,8 @@ export function ResourceAccessForm({
   const [resource, setResource] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  // Kept for a retry, and renewed when anything in the form changes.
+  const submissionId = useRef<string | null>(null);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -102,10 +107,9 @@ export function ResourceAccessForm({
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/resources-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await submitForm(
+        "/api/resources-request",
+        {
           name: name.trim(),
           email: email.trim(),
           org: org.trim(),
@@ -114,12 +118,11 @@ export function ResourceAccessForm({
           resource: resource || `${topic.toUpperCase()}: ${title}`,
           articleSlug: slug,
           category: topic,
-        }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Unable to send your request right now.");
-      }
+          submissionId: (submissionId.current ??= newSubmissionId()),
+          source: leadSource(),
+        },
+        "We couldn't send your request. Please try again.",
+      );
       try {
         sessionStorage.setItem(unlockKey(slug), "unlocked");
       } catch {
@@ -143,7 +146,13 @@ export function ResourceAccessForm({
           Thank you. We have your request and will reply to {email.trim()}. Opening your article…
         </p>
       ) : (
-        <form onSubmit={submit} className="flex flex-col gap-[14px] md:gap-4">
+        <form
+          onSubmit={submit}
+          onChange={() => {
+            submissionId.current = null;
+          }}
+          className="flex flex-col gap-[14px] md:gap-4"
+        >
           <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2 md:gap-4">
             <Field label="Full name *">
               <input
@@ -204,6 +213,12 @@ export function ResourceAccessForm({
             {status === "sending" ? "Sending…" : "Get Resources"}
             <Arrow className="max-md:-mx-1 max-md:size-[22px] transition-transform group-hover:translate-x-0.5" />
           </button>
+          <p className={`${INTER} m-0 text-center text-[12px] leading-[1.5] text-[#5C5C5C]`}>
+            We&apos;ll only use these details to reply to your request.{" "}
+            <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-[#E6007E]">
+              Privacy Policy
+            </Link>
+          </p>
         </form>
       )}
     </div>
