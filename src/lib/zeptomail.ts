@@ -1,8 +1,8 @@
-// Shared ZeptoMail sender for the support routes (/api/support and /api/request).
-// The token comes from ZEPTOMAIL_TOKEN, with the key the support form has always used as a fallback.
-
-const FALLBACK_TOKEN =
-  "Zoho-enczapikey PHtE6r0FQb/tj2V78BBVs/LrH8X2N4x49O0xLARH5oYQCvcAGU1T+YwqkmWxrR0uUPgUFPfIzIpr47zOt+mHJjvuZG4ZVWqyqK3sx/VYSPOZsbq6x00aslkadkLdV4DscNJr0SPes97TNA==";
+// Shared ZeptoMail sender for the form routes (support, request, business-demo and resources-request).
+// The key comes only from ZEPTOMAIL_TOKEN (Vercel, or .env.local). Never put it in the code.
+//
+// Real inboxes only get email from the live site. On localhost and Vercel Preview, everything goes to
+// EMAIL_TEST_RECIPIENT, and nothing is sent if that is empty.
 
 // India endpoint first, then the global one.
 const ENDPOINTS = ["https://api.zeptomail.in/v1.1/email", "https://api.zeptomail.com/v1.1/email"];
@@ -22,33 +22,66 @@ export function originReceiver() {
 }
 
 function authToken() {
-  const raw = (process.env.ZEPTOMAIL_TOKEN || "").trim() || FALLBACK_TOKEN;
+  const raw = (process.env.ZEPTOMAIL_TOKEN || "").trim();
+  if (!raw) return null;
   return raw.startsWith("Zoho-enczapikey") ? raw : `Zoho-enczapikey ${raw}`;
 }
 
-export type ZeptoResult = { ok: true } | { ok: false; status: number; details: unknown };
+/** Points an email at the test inbox outside production. Null means it must not be sent. */
+function routeForEnvironment(payload: Record<string, unknown>): Record<string, unknown> | null {
+  const vercelEnv = process.env.VERCEL_ENV;
+  if (vercelEnv === "production") return payload;
+
+  const testRecipient = (process.env.EMAIL_TEST_RECIPIENT || "").trim();
+  if (testRecipient) {
+    const routed: Record<string, unknown> = {
+      ...payload,
+      to: [{ email_address: { address: testRecipient, name: "NAZR test inbox" } }],
+      subject: `[TEST] ${String(payload.subject ?? "")}`,
+    };
+    delete routed.cc;
+    delete routed.bcc;
+    return routed;
+  }
+
+  const isTestEnvironment = process.env.NODE_ENV !== "production" || Boolean(vercelEnv);
+  return isTestEnvironment ? null : payload;
+}
+
+export type ZeptoResult = { ok: true } | { ok: false; status: number };
 
 export async function sendZeptoMail(payload: Record<string, unknown>): Promise<ZeptoResult> {
-  let status = 401;
-  let details: unknown = null;
+  const token = authToken();
+  if (!token) {
+    console.error("ZeptoMail: ZEPTOMAIL_TOKEN is not set, so the email was not sent.");
+    return { ok: false, status: 503 };
+  }
 
+  const routed = routeForEnvironment(payload);
+  if (!routed) {
+    console.warn("ZeptoMail: test environment without EMAIL_TEST_RECIPIENT, so the email was not sent.");
+    return { ok: false, status: 503 };
+  }
+
+  let status = 502;
   for (const url of ENDPOINTS) {
     try {
       const res = await fetch(url, {
         method: "POST",
-        headers: { Authorization: authToken(), "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { Authorization: token, "Content-Type": "application/json" },
+        body: JSON.stringify(routed),
       });
       if (res.ok) return { ok: true };
-      details = await res.json().catch(() => ({}));
       status = res.status;
-      console.error(`ZeptoMail error from ${url}:`, details);
+      // Only the error code is logged: the full reply can repeat the customer's details.
+      const reply = await res.json().catch(() => null);
+      console.error(`ZeptoMail error from ${url}: ${res.status} ${reply?.error?.code ?? ""}`.trim());
     } catch (err) {
-      console.error(`Fetch error for ${url}:`, err);
+      console.error(`ZeptoMail could not reach ${url}: ${err instanceof Error ? err.name : "unknown error"}`);
     }
   }
 
-  return { ok: false, status, details };
+  return { ok: false, status };
 }
 
 /** Escapes user text for the HTML body of an email. */

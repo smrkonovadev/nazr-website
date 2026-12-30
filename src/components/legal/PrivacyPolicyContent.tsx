@@ -2,6 +2,7 @@
 
 import { Header } from "@/components/ui/Header";
 import { DesktopScaler } from "@/components/ui/DesktopScaler";
+import { openCookieSettings } from "@/lib/cookieConsent";
 
 export function PrivacyPolicyContent() {
   const tableOfContents = [
@@ -17,6 +18,7 @@ export function PrivacyPolicyContent() {
     { name: "Vehicle & Trip Information", id: "vehicle-trip" },
     { name: "Usage & Diagnostic Information", id: "usage-diagnostic" },
     { name: "Notification Information", id: "notification-info" },
+    { name: "Website Sign-ups, Enquiries & Cookies", id: "website-visitors" },
     { name: "How We Use Information", id: "use-information" },
     { name: "Emergency Safety Features", id: "emergency-features" },
     { name: "App Permissions", id: "app-permissions" },
@@ -313,9 +315,57 @@ export function PrivacyPolicyContent() {
               </div>
 
               {/* Section 13 */}
+              <div id="website-visitors" className="flex flex-col gap-4 pt-4 border-t border-black/10">
+                <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
+                  13. Website Sign-ups, Enquiries &amp; Cookies
+                </h3>
+                <div className="flex flex-col gap-4 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
+                  <p>
+                    This section covers our website, nazrco.in, which anyone can visit without an account, and the sign-up
+                    forms on our shop, shop.nazrco.in.
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-[#161616]">Joining our list.</strong>{" "}When a visitor signs up for news, we collect the email address or WhatsApp number they enter, the permission they give, the exact wording they agreed to, the date, the page they signed up on, and the campaign link that brought them to us, if there was one. We use this to send news about NAZR drops, events and offers, only on the channel they agreed to. Email and WhatsApp are separate permissions, and neither is ticked in advance.
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-[#161616]">Business enquiries and resource requests.</strong>{" "}We collect the visitor&rsquo;s name, work email address, organisation and organisation type and, for a demo request, their phone number, city, timeframe and what they need. We use this to reply to the request. It does not add them to our marketing list.
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-[#161616]">Help requests.</strong>{" "}We collect the contact details, order details, message, photos and videos the visitor sends us, and use them to resolve the request.
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-[#161616]">Opting out.</strong>{" "}To stop marketing messages, reply to any email from us or write to support@nazrco.in. We will stop using that channel and keep a record of the opt-out, so that we do not contact the person again by mistake.
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-[#161616]">Optional cookies.</strong>{" "}With the visitor&rsquo;s permission, we use two tools that store cookies or similar data in their browser. Neither loads before they accept.
+                  </p>
+                  <ul className="list-disc pl-6 flex flex-col gap-2">
+                    <li>PostHog shows us how the website is used: pages visited, clicks, device and browser type, and approximate location. It may record how a page is used, with everything typed into forms hidden.</li>
+                    <li>Meta Pixel tells us whether our Facebook and Instagram ads work, and lets us show NAZR ads to people who have visited the website.</li>
+                  </ul>
+                  <p>
+                    We do not send either tool the names, email addresses, phone numbers or messages entered in our forms. We only tell them which form was sent and, for sign-ups, whether it was by email or WhatsApp.
+                  </p>
+                  <p>
+                    A visitor can change their answer at any time here, or from &ldquo;Cookie settings&rdquo; at the bottom of our pages.
+                    <button
+                      type="button"
+                      onClick={openCookieSettings}
+                      className="mt-3 block rounded-[4px] bg-[#161616] px-5 py-3 text-[15px] font-semibold text-[#f4f4f4] transition-opacity hover:opacity-90"
+                    >
+                      Cookie settings
+                    </button>
+                  </p>
+                  <p>
+                    <strong className="font-semibold text-[#161616]">Storage the website needs.</strong>{" "}The visitor&rsquo;s browser also remembers a few things that are not used to track them, such as their cookie choice, whether they closed our sign-up pop-up, and the campaign link they arrived from. Our hosting provider, Vercel, counts visits and measures page speed without cookies.
+                  </p>
+                </div>
+              </div>
+
+              {/* Section 14 */}
               <div id="use-information" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  13. How We Use Information
+                  14. How We Use Information
                 </h3>
                 <div className="flex flex-col gap-4 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   <p>We may use the user&rsquo;s information to:</p>
@@ -332,10 +382,10 @@ export function PrivacyPolicyContent() {
                 </div>
               </div>
 
-              {/* Section 14 */}
+              {/* Section 15 */}
               <div id="emergency-features" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  14. Emergency Safety Features
+                  15. Emergency Safety Features
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   When the user activates an SOS alert, the application may access their current location, continuously update location information during the emergency, notify their designated guardians, share emergency-related information with them, record and share audio evidence where enabled, and deliver alerts through applicable communication channels. Such processing is undertaken solely for safety and emergency response purposes.
@@ -346,10 +396,10 @@ export function PrivacyPolicyContent() {
                 </p>
               </div>
 
-              {/* Section 15 */}
+              {/* Section 16 */}
               <div id="app-permissions" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  15. App Permissions
+                  16. App Permissions
                 </h3>
                 <div className="flex flex-col gap-4 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   <ul className="list-disc pl-6 flex flex-col gap-3">
@@ -365,10 +415,10 @@ export function PrivacyPolicyContent() {
                 </div>
               </div>
 
-              {/* Section 16 */}
+              {/* Section 17 */}
               <div id="share-information" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  16. How We Share Information
+                  17. How We Share Information
                 </h3>
                 <div className="flex flex-col gap-4 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   <p>We do not sell the user&rsquo;s personal information. We may share information:</p>
@@ -384,30 +434,30 @@ export function PrivacyPolicyContent() {
                 </div>
               </div>
 
-              {/* Section 17 */}
+              {/* Section 18 */}
               <div id="third-party" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  17. Third-Party Service Providers
+                  18. Third-Party Service Providers
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
-                  We engage third-party providers to support the Services, including Google Maps Platform, Google Play Services, Firebase (Authentication, Cloud Messaging, Analytics, Crashlytics, Performance Monitoring), ZeptoMail (Zoho), Airtel SMS Platform, MarketBuzzer Teleservices, Cashfree Payments, Shopify, and cloud storage providers, covering cloud hosting, analytics, mapping and location services, push notifications, payments, and communication and security services. Such providers process information solely to support and enable the Services, subject to appropriate confidentiality and security obligations.
-                </p>
-              </div>
-
-              {/* Section 18 */}
-              <div id="international-transfers" className="flex flex-col gap-4 pt-4 border-t border-black/10">
-                <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  18. International Data Transfers
-                </h3>
-                <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
-                  Our core infrastructure (including account data, location data, and KYC documents) is hosted in India. One exception: purchases of On Me and Sip Check are processed through Shopify, a platform based outside India, meaning order information for physical product purchases may be processed outside the country. We implement appropriate technical and organizational measures to protect information against unauthorized access, misuse, alteration, or destruction, including encryption in transit, encryption at rest, role-based access controls, authentication safeguards, and audit logging where applicable. Where any information is processed outside India, we take appropriate contractual and technical safeguards to ensure it receives an appropriate level of protection.
+                  We engage third-party providers to support the Services, including Google Maps Platform, Google Play Services, Firebase (Authentication, Cloud Messaging, Analytics, Crashlytics, Performance Monitoring), ZeptoMail (Zoho), Airtel SMS Platform, MarketBuzzer Teleservices, Cashfree Payments, Shopify, and cloud storage providers, covering cloud hosting, analytics, mapping and location services, push notifications, payments, and communication and security services. On our website, we also use Google Sheets (records of sign-ups and enquiries), Vercel (hosting and visit counts) and, where the visitor accepts cookies, PostHog and Meta. Such providers process information solely to support and enable the Services, subject to appropriate confidentiality and security obligations.
                 </p>
               </div>
 
               {/* Section 19 */}
+              <div id="international-transfers" className="flex flex-col gap-4 pt-4 border-t border-black/10">
+                <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
+                  19. International Data Transfers
+                </h3>
+                <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
+                  Our core infrastructure (including account data, location data, and KYC documents) is hosted in India. There are two exceptions. First, purchases of On Me and Sip Check are processed through Shopify, a platform based outside India, meaning order information for physical product purchases may be processed outside the country. Second, information collected through our website is handled by Google, Vercel and, where the visitor accepts cookies, PostHog and Meta, which may process it outside India, including in the United States. We implement appropriate technical and organizational measures to protect information against unauthorized access, misuse, alteration, or destruction, including encryption in transit, encryption at rest, role-based access controls, authentication safeguards, and audit logging where applicable. Where any information is processed outside India, we take appropriate contractual and technical safeguards to ensure it receives an appropriate level of protection.
+                </p>
+              </div>
+
+              {/* Section 20 */}
               <div id="data-retention" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  19. Data Retention
+                  20. Data Retention
                 </h3>
                 <div className="flex flex-col gap-4 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   <p>
@@ -419,14 +469,16 @@ export function PrivacyPolicyContent() {
                     <li>SOS incident records (location trail, guardian delivery log, nearest-help data): approximately 2 years from the incident</li>
                     <li>Routine location history and check-in logs where no SOS occurred: 90 days</li>
                     <li>Guardian contact details: until removed by the user, or by the guardian&rsquo;s own request</li>
+                    <li>Website sign-ups: until the person opts out or asks us to delete their details. We then keep only the record of the opt-out</li>
+                    <li>Business enquiries and resource requests: up to 24 months after our last contact</li>
                   </ul>
                 </div>
               </div>
 
-              {/* Section 20 */}
+              {/* Section 21 */}
               <div id="account-deletion" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  20. Account Deletion
+                  21. Account Deletion
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   The user may request account deletion directly through Profile &rarr; Settings &rarr; Delete Account, or by emailing support@nazrco.in.
@@ -435,10 +487,10 @@ export function PrivacyPolicyContent() {
                 </p>
               </div>
 
-              {/* Section 21 */}
+              {/* Section 22 */}
               <div id="user-rights" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  21. User Rights
+                  22. User Rights
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   Subject to applicable law, the user has the right to access personal information, correct inaccurate information, request deletion of information, withdraw consent where applicable, and request information regarding how their data is processed.
@@ -447,52 +499,52 @@ export function PrivacyPolicyContent() {
                 </p>
               </div>
 
-              {/* Section 22 */}
+              {/* Section 23 */}
               <div id="data-security" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  22. Data Security
+                  23. Data Security
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   We implement appropriate technical and organizational measures to protect information against unauthorized access, misuse, alteration, or destruction, including encryption in transit, encryption at rest, role-based access controls, authentication safeguards, and audit logging where applicable.
                 </p>
               </div>
 
-              {/* Section 23 */}
+              {/* Section 24 */}
               <div id="children-privacy" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  23. Children&rsquo;s Privacy
+                  24. Children&rsquo;s Privacy
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   NAZR is not intended for individuals under 18 years of age. We verify age as part of our mandatory identity verification (KYC) process before any account is approved for use, and we do not knowingly approve accounts for individuals under 18.
                 </p>
               </div>
 
-              {/* Section 24 */}
+              {/* Section 25 */}
               <div id="consent" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  24. Consent
+                  25. Consent
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
-                  Where we rely on the user&rsquo;s consent &mdash; for example, location, microphone, or notification permissions, or identity verification during onboarding &mdash; we ask for it clearly and specifically at the relevant point in the app. The user may withdraw consent at any time through their device&rsquo;s permission settings or by deleting their account; withdrawing consent for a permission will deactivate the feature that depends on it. Where the user opts in to promotional communications, they may withdraw this consent at any time without affecting their access to safety-related features.
+                  Where we rely on the user&rsquo;s consent &mdash; for example, location, microphone, or notification permissions, or identity verification during onboarding &mdash; we ask for it clearly and specifically at the relevant point in the app. The user may withdraw consent at any time through their device&rsquo;s permission settings or by deleting their account; withdrawing consent for a permission will deactivate the feature that depends on it. On our website, we ask through tick boxes that start empty and through the cookie choice shown on the first visit. Where the user opts in to promotional communications, they may withdraw this consent at any time without affecting their access to safety-related features.
                   <br /><br />
                   Where the user withdraws consent, this may prevent us from providing safety features that depend on the relevant data, such as SOS or Shield Mode. Withdrawing consent does not affect the lawfulness of any processing carried out before the withdrawal.
                 </p>
               </div>
 
-              {/* Section 25 */}
+              {/* Section 26 */}
               <div id="data-breach" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  25. Data Breach Notification
+                  26. Data Breach Notification
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   In the event of a personal data breach affecting the user&rsquo;s information, we will notify affected users and the Data Protection Board of India without undue delay, as required by applicable law.
                 </p>
               </div>
 
-              {/* Section 26 */}
+              {/* Section 27 */}
               <div id="grievance-officer" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  26. Grievance Officer
+                  27. Grievance Officer
                 </h3>
                 <div className="flex flex-col gap-2 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   <p><strong className="font-semibold text-[#161616]">Name:</strong> Atul</p>
@@ -502,20 +554,20 @@ export function PrivacyPolicyContent() {
                 </div>
               </div>
 
-              {/* Section 27 */}
+              {/* Section 28 */}
               <div id="policy-changes" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  27. Changes to this Policy
+                  28. Changes to this Policy
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   We may update this Privacy Policy from time to time. Updated versions will be posted on the application and website.
                 </p>
               </div>
 
-              {/* Section 28 */}
+              {/* Section 29 */}
               <div id="contact-us" className="flex flex-col gap-4 pt-4 border-t border-black/10">
                 <h3 className="text-[24px] md:text-[28px] font-bold tracking-tight text-[#161616]">
-                  28. Contact Us
+                  29. Contact Us
                 </h3>
                 <p className="text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   For privacy-related questions or concerns, please contact:
@@ -528,7 +580,7 @@ export function PrivacyPolicyContent() {
 
               {/* Updated Date */}
               <div className="pt-8 border-t border-black/10 text-[16px] md:text-[18px] font-medium text-[#161616] pb-12">
-                Updated On: 15 July, 2026
+                Updated On: 29 December, 2026
               </div>
 
             </div>

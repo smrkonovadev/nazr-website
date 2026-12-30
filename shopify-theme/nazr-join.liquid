@@ -1,0 +1,335 @@
+{% comment %}
+  NAZR: makes the shop's footer sign-up work like the one on nazrco.in, and adds the same sign-up pop-up.
+
+  It adds the permission tick box, then sends the email or WhatsApp number to the website, which saves it in the
+  NAZR Leads Sheet and sends the confirmation email. Emails are then passed on to Shopify's own form, so the
+  person is also subscribed in Shopify. There are no keys or secrets in this file.
+
+  The pop-up opens on the home, collection and product pages after 20 seconds or 40% of the way down, once per
+  visit. It stays away for 7 days after it is closed, and for good once someone has joined in that browser.
+  To switch off only the pop-up, change POPUP = true to POPUP = false.
+
+  Install: save this as snippets/nazr-join.liquid in the theme, then add a render tag for 'nazr-join' to
+  layout/theme.liquid, just before the last closing body tag.
+  Undo: delete that render tag.
+
+  The two permission lines must stay the same as src/lib/consentNotices.ts in the website code.
+{% endcomment %}
+<style>
+  .nazr-join-ok { display: flex; align-items: flex-start; gap: 10px; max-width: 421px; margin: 10px 0 0; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 19px; letter-spacing: normal; color: rgba(247, 241, 232, 0.85); }
+  .nazr-join-ok input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; cursor: pointer; accent-color: #e6007e; }
+  .nazr-join-ok input:focus-visible, .nazr-join-policy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .nazr-join-policy { display: inline-block; margin: 4px 0 0 28px; padding: 4px 0; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 18px; letter-spacing: normal; color: rgba(247, 241, 232, 0.75); text-decoration: underline; text-underline-offset: 2px; }
+  .nazr-pop { position: fixed; inset: auto 0 0; box-sizing: border-box; width: 100%; max-width: none; max-height: 92vh; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgba(247, 241, 232, 0.2); border-bottom: 0; border-radius: 16px 16px 0 0; outline: none; background: #0b0b0b; color: #f7f1e8; font-family: 'Inter', sans-serif; letter-spacing: normal; }
+  .nazr-pop::backdrop { background: rgba(0, 0, 0, 0.7); }
+  /* The theme hides empty blocks (div:empty), so this needs the longer selector. */
+  .nazr-pop .nazr-pop-photo { display: block; height: 150px; background: linear-gradient(180deg, transparent 55%, #0b0b0b), url('https://www.nazrco.in/images/footer/sequence/wide/053.webp') top / cover; }
+  .nazr-pop-body { padding: 12px 20px 20px; }
+  .nazr-pop-body p { margin: 0; font-size: 15px; line-height: 22px; color: rgba(247, 241, 232, 0.85); }
+  .nazr-pop-body .nazr-pop-tag { font-size: 12px; line-height: 16px; font-weight: 700; color: #ff5fb2; }
+  .nazr-pop-title { margin: 8px 0; font-family: 'Anton', sans-serif; font-size: 40px; font-weight: 400; line-height: 44px; letter-spacing: normal; text-transform: uppercase; color: #f7f1e8; }
+  .nazr-pop-title span { color: #e6007e; }
+  .nazr-pop-field { display: block; margin-top: 18px; font-size: 14px; line-height: 20px; color: #f7f1e8; }
+  .nazr-pop-field input { display: block; box-sizing: border-box; width: 100%; height: 48px; margin-top: 8px; padding: 0 16px; border: 1px solid rgba(247, 241, 232, 0.45); border-radius: 4px; background: #1b1b1b; color: #f7f1e8; font: 16px 'Inter', sans-serif; }
+  .nazr-pop-main { width: 100%; height: 48px; margin-top: 14px; border: 0; border-radius: 4px; background: #e6007e; color: #fff; font: 700 16px 'Inter', sans-serif; cursor: pointer; }
+  .nazr-pop-main:disabled { opacity: 0.7; }
+  .nazr-pop-body .nazr-pop-error { margin-top: 8px; font-size: 13px; line-height: 18px; color: #ff5fb2; }
+  .nazr-pop-later { margin: 6px 0 0 -8px; padding: 12px 8px; border: 0; background: none; color: rgba(247, 241, 232, 0.75); font: 13px 'Inter', sans-serif; cursor: pointer; }
+  .nazr-pop-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #f7f1e8; font: 24px/44px 'Inter', sans-serif; cursor: pointer; }
+  .nazr-pop button:focus-visible, .nazr-pop-field input:focus-visible { outline: 2px solid #f7f1e8; outline-offset: 2px; }
+  @media (min-width: 768px) {
+    .nazr-pop { inset: 0; width: min(880px, calc(100vw - 48px)); height: fit-content; margin: auto; border-bottom: 1px solid rgba(247, 241, 232, 0.2); border-radius: 16px; }
+    .nazr-pop-grid { display: grid; grid-template-columns: 5fr 6fr; }
+    .nazr-pop .nazr-pop-photo { height: auto; min-height: 480px; background: linear-gradient(90deg, transparent 75%, #0b0b0b), url('https://www.nazrco.in/images/footer/sequence/wide/053.webp') 55% 50% / cover; }
+    .nazr-pop-body { align-self: center; padding: 48px 40px; }
+    .nazr-pop-title { font-size: 56px; line-height: 60px; }
+  }
+</style>
+<script>
+  (function () {
+    if (window.nazrJoin) return;
+    window.nazrJoin = true;
+
+    var POPUP = true;
+    var API = 'https://www.nazrco.in/api/join';
+    var POLICY = 'https://www.nazrco.in/privacy-policy#website-visitors';
+    var FORM = 'form[id^="NazrFooterNewsletter-"]';
+    var PERMISSION = {
+      email: 'Yes, email me about NAZR drops, events and offers. I can unsubscribe any time.',
+      whatsapp: 'Yes, message me on WhatsApp about NAZR drops, events and offers. I can opt out any time.'
+    };
+
+    // The same test as the website: a letter or @ means it is an email. An empty box counts as email.
+    function channelOf(value) {
+      return !value.trim() || /[a-zA-Z@]/.test(value) ? 'email' : 'whatsapp';
+    }
+
+    // Sent again unchanged on a retry, so the same sign-up can't be saved twice.
+    function newId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () {
+        return Math.floor(Math.random() * 16).toString(16);
+      });
+    }
+
+    function source() {
+      var found = { page: location.pathname };
+      var params = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (key) {
+        if (params.get(key)) found[key] = params.get(key);
+      });
+      return found;
+    }
+
+    function remember(storage, key, value) {
+      try { window[storage].setItem(key, value); } catch (e) { /* storage is blocked */ }
+    }
+
+    // `popupDone` is only given for the pop-up: it is called with the email or number once that is saved.
+    function setUp(form, popupDone) {
+      var input = form.querySelector('input[type="text"]');
+      var button = form.querySelector('button[type="submit"]');
+      var message = form.querySelector('[data-nazr-footer-msg]');
+      if (form.nazrJoin || !input || !button || !message) return;
+
+      var label = document.createElement('label');
+      var tick = document.createElement('input');
+      var words = document.createElement('span');
+      var policy = document.createElement('a');
+      label.className = 'nazr-join-ok';
+      tick.type = 'checkbox'; // never ticked in advance
+      words.textContent = PERMISSION.email;
+      label.append(tick, words);
+      policy.className = 'nazr-join-policy';
+      policy.href = POLICY;
+      policy.target = '_blank';
+      policy.rel = 'noopener';
+      policy.textContent = 'Privacy Policy';
+      input.parentNode.after(label, policy);
+
+      var channel = 'email';
+      var id = null;
+      input.addEventListener('input', function () {
+        var next = channelOf(input.value);
+        // Permission is for one channel, so it is asked again when an email becomes a number, or the reverse.
+        if (next !== channel) tick.checked = false;
+        channel = next;
+        words.textContent = PERMISSION[channel];
+        id = null;
+        message.textContent = '';
+        if (!form.nazrJoin.busy) button.textContent = 'Join';
+      });
+      tick.addEventListener('change', function () {
+        message.textContent = '';
+      });
+
+      form.nazrJoin = {
+        busy: false,
+        toShopify: false,
+        send: function () {
+          var state = form.nazrJoin;
+          var value = input.value.trim();
+          if (state.busy) return;
+          if (!value) {
+            message.textContent = 'Please enter your email or WhatsApp number.';
+            input.focus();
+            return;
+          }
+          if (!tick.checked) {
+            message.textContent = 'Please tick the box so we can message you.';
+            tick.focus();
+            return;
+          }
+          state.busy = true;
+          input.readOnly = true;
+          button.disabled = true;
+          button.textContent = 'Joining…';
+          message.textContent = '';
+          id = id || newId();
+          // Sent as plain text on purpose: a JSON content type would make the browser ask for permission first.
+          fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify({ contact: value, consent: true, submissionId: id, form: popupDone ? 'shop-popup' : 'shop-footer', source: source() })
+          })
+            .then(
+              function (res) {
+                return res.json().catch(function () { return null; }).then(function (data) {
+                  if (!res.ok) throw new Error((data && data.error) || "We couldn't add you right now. Please try again in a few minutes.");
+                });
+              },
+              function () {
+                throw new Error("We couldn't connect. Please check your internet and try again.");
+              }
+            )
+            .then(function () {
+              id = null;
+              remember('localStorage', 'nazr-joined', '1');
+              if (popupDone) return popupDone(value, channel);
+              button.textContent = 'Joined ✓';
+              message.textContent = "You're in.";
+              if (channel === 'email') {
+                // Now Shopify's own form, exactly as before. It reloads the page.
+                state.toShopify = true;
+                button.disabled = false;
+                if (form.requestSubmit) form.requestSubmit();
+                else form.submit();
+              } else {
+                input.value = '';
+                channel = 'email';
+                words.textContent = PERMISSION.email;
+              }
+              tick.checked = false;
+            })
+            .catch(function (error) {
+              button.textContent = 'Join';
+              message.textContent = error.message;
+            })
+            .then(function () {
+              state.busy = false;
+              input.readOnly = false;
+              button.disabled = false;
+            });
+        }
+      };
+    }
+
+    function setUpAll() {
+      document.querySelectorAll(FORM).forEach(function (form) { setUp(form); });
+    }
+
+    // Subscribes a pop-up email in Shopify through the footer's form, inside a hidden frame so the page stays put.
+    function wakeShopifyForm() {
+      var form = document.querySelector(FORM);
+      // Shopify loads its captcha when a form is first used.
+      if (form) form.dispatchEvent(new Event('focusin', { bubbles: true }));
+    }
+    function passToShopify(email) {
+      var form = document.querySelector(FORM);
+      if (!form || !form.nazrJoin || !form.requestSubmit) return;
+      var input = form.querySelector('input[type="text"]');
+      var frame = document.createElement('iframe');
+      frame.name = 'nazr-join-frame';
+      frame.hidden = true;
+      document.body.append(frame);
+      wakeShopifyForm();
+      var hasCaptcha = !!document.getElementById('captcha-bootstrap');
+      var tries = 0;
+      var timer = setInterval(function () {
+        var ready = !hasCaptcha || form.hasAttribute('data-hcaptcha-bound');
+        if (!ready && ++tries < 60) return;
+        clearInterval(timer);
+        // The captcha is blocked, so Shopify would refuse it. The sign-up is already saved in the Sheet.
+        if (!ready) return frame.remove();
+        input.value = email;
+        form.target = frame.name;
+        form.nazrJoin.toShopify = true;
+        frame.addEventListener('load', function () {
+          form.removeAttribute('target');
+          input.value = '';
+        });
+        form.requestSubmit();
+      }, 250);
+    }
+
+    function popupAllowed() {
+      if (!POPUP || !window.HTMLDialogElement || (window.Shopify && Shopify.designMode)) return false;
+      if (!/^\/($|products\/|collections(\/|$))/.test(location.pathname)) return false;
+      try {
+        if (sessionStorage.getItem('nazr-popup-shown') || localStorage.getItem('nazr-joined')) return false;
+        return Date.now() - Number(localStorage.getItem('nazr-popup-dismissed') || 0) >= 7 * 24 * 60 * 60 * 1000;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openPopup() {
+      var dialog = document.createElement('dialog');
+      dialog.className = 'nazr-pop';
+      dialog.tabIndex = -1;
+      dialog.setAttribute('aria-labelledby', 'nazr-pop-title');
+      dialog.innerHTML =
+        '<div class="nazr-pop-grid"><div class="nazr-pop-photo"></div><div class="nazr-pop-body">' +
+        '<p class="nazr-pop-tag">THE NAZR COMMUNITY</p>' +
+        '<h2 class="nazr-pop-title" id="nazr-pop-title">Stare back, <span>together.</span></h2>' +
+        '<p role="status" data-line>Be the first to hear about new drops, events and offers.</p>' +
+        '<form novalidate><label class="nazr-pop-field">Email or WhatsApp number<input type="text" maxlength="100" autocapitalize="off" spellcheck="false"></label>' +
+        '<p class="nazr-pop-error" role="alert" data-nazr-footer-msg></p>' +
+        '<button type="submit" class="nazr-pop-main">Join</button>' +
+        '<button type="button" class="nazr-pop-later" data-close>Not now</button></form></div></div>' +
+        '<button type="button" class="nazr-pop-x" aria-label="Close" data-close>&times;</button>';
+      document.body.append(dialog);
+      var form = dialog.querySelector('form');
+      var overflow = document.body.style.overflow;
+      var joined = false;
+      var pressedOutside = false;
+
+      setUp(form, function (value, channel) {
+        joined = true;
+        dialog.querySelector('.nazr-pop-title').innerHTML = "You're <span>in.</span>";
+        dialog.querySelector('[data-line]').textContent = "Thanks for joining NAZR. You'll hear from us about drops, events and offers.";
+        var done = document.createElement('button');
+        done.type = 'button';
+        done.className = 'nazr-pop-main';
+        done.textContent = 'Keep exploring';
+        done.setAttribute('data-close', '');
+        form.replaceWith(done);
+        done.focus();
+        if (channel === 'email') passToShopify(value);
+      });
+      form.addEventListener('focusin', wakeShopifyForm, { once: true });
+      dialog.addEventListener('mousedown', function (event) { pressedOutside = event.target === dialog; });
+      dialog.addEventListener('click', function (event) {
+        if (event.target.closest('[data-close]') || (pressedOutside && event.target === dialog)) dialog.close();
+      });
+      dialog.addEventListener('close', function () {
+        if (!joined) remember('localStorage', 'nazr-popup-dismissed', String(Date.now()));
+        document.body.style.overflow = overflow;
+        dialog.remove();
+      });
+      remember('sessionStorage', 'nazr-popup-shown', '1');
+      document.body.style.overflow = 'hidden';
+      dialog.showModal();
+      dialog.focus();
+    }
+
+    function startPopup() {
+      if (!popupAllowed()) return;
+      var seconds = 0;
+      var timer = setInterval(function () {
+        if (document.hidden) return;
+        seconds += 0.5;
+        var room = document.documentElement.scrollHeight - innerHeight;
+        if (seconds < 20 && (room <= 0 || scrollY / room < 0.4)) return;
+        // Wait while someone is typing, or has a menu, cart or another pop-up open.
+        if (document.activeElement && document.activeElement.matches('input, textarea, select')) return;
+        if (document.querySelector('dialog[open]')) return;
+        if ([document.documentElement, document.body].some(function (el) { return getComputedStyle(el).overflowY === 'hidden'; })) return;
+        clearInterval(timer);
+        if (popupAllowed()) openPopup();
+      }, 500);
+    }
+
+    function start() {
+      setUpAll();
+      startPopup();
+    }
+
+    // On the way down (capture), so it runs before the form's own code, which opens WhatsApp for numbers.
+    document.addEventListener('submit', function (event) {
+      var form = event.target;
+      if (!form.nazrJoin) return;
+      if (form.nazrJoin.toShopify) {
+        form.nazrJoin.toShopify = false;
+        return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      form.nazrJoin.send();
+    }, true);
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+    document.addEventListener('shopify:section:load', setUpAll);
+  })();
+</script>

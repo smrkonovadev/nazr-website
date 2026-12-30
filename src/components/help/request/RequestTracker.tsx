@@ -13,6 +13,7 @@ import {
 } from "./requestData";
 import { shrinkImage } from "./shrinkImage";
 import { ANTON, Arrow, BUTTON_PRIMARY, CAPS, FieldError, INPUT, INTER, Icon, LABEL } from "./requestUi";
+import { submitForm } from "@/lib/submitForm";
 
 // Figma "Request - 04 Tracking" (494:8057). Only what we know is shown: the request was received at
 // the time the server gave back. Later stages are what happens next, not a live status.
@@ -71,9 +72,7 @@ function UpdateForm({ request }: { request: SavedRequest }) {
     body.set("message", message.trim());
     photos.forEach((file) => body.append("photos", file));
     try {
-      const res = await fetch("/api/request", { method: "POST", body });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "");
+      await submitForm("/api/request", body, "We couldn't send your update. Please try again.");
       setMessage("");
       setPhotos([]);
       setState("sent");
@@ -148,7 +147,6 @@ function UpdateForm({ request }: { request: SavedRequest }) {
 export function RequestTracker({ request }: { request: SavedRequest }) {
   const label = issueLabel(request.issue);
   const notes = stageNotes(request);
-  const contactNote = request.contact ? ` on ${request.contact}` : "";
 
   return (
     <div className="flex min-w-0 flex-col gap-5 px-4 md:w-[788px] md:shrink-0 md:px-0">
@@ -165,7 +163,14 @@ export function RequestTracker({ request }: { request: SavedRequest }) {
           <p className={`${ANTON} m-0 text-[48px] leading-none md:text-[64px]`}>{request.ticket}</p>
         </div>
         <p className={`${INTER} m-0 text-[16px] leading-[22px] md:leading-[1.5] text-white/72`}>
-          We&apos;ll reply within 24 hours{contactNote}. Keep this ticket ID to check on your request.
+          We&apos;ll reply within 24 hours
+          {request.contact && (
+            <>
+              {" "}
+              on <span data-private>{request.contact}</span>
+            </>
+          )}
+          . Keep this ticket ID to check on your request.
         </p>
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {[label, platformLabel(request.platform), request.outcome].map((chip) => (

@@ -1,46 +1,25 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useRef, useState, FormEvent } from "react";
 import Image from "@/components/ui/ZoomImage";
 import Link from "next/link";
 import { ANTON, INTER } from "@/components/home/shared";
-import { validateContact, validateName } from "@/lib/validateContact";
+import { NOTICES } from "@/lib/consentNotices";
+import { leadSource, newSubmissionId } from "@/lib/leadSource";
+import { submitForm } from "@/lib/submitForm";
+import { trackLead } from "@/lib/tracking";
+import {
+  INTEREST_OPTIONS,
+  MAX_FIELD,
+  MAX_NOTES,
+  ORG_TYPES,
+  PEOPLE_RANGES,
+  TIMEFRAMES,
+  validateBookDemo,
+  type BookDemoDetails,
+} from "./bookDemoData";
 
-const ORG_TYPES = [
-  "Colleges & Universities",
-  "Corporates & Offices",
-  "Hotels, Hostels & Resorts",
-  "Bars, Clubs & Restaurants",
-  "Events, Festivals & Concerts",
-  "Gyms & Fitness Studios",
-  "Brands, Clubs & Communities",
-  "Something else",
-] as const;
-
-const PEOPLE_RANGES = [
-  "Under 100",
-  "100 – 500",
-  "500 – 2,000",
-  "2,000 – 10,000",
-  "10,000+",
-] as const;
-
-const TIMEFRAMES = [
-  "Immediately",
-  "Within 1 month",
-  "Within 3 months",
-  "Next semester / quarter",
-  "Just exploring",
-] as const;
-
-const INTEREST_OPTIONS = [
-  { label: "Safety Products", mobileLabel: "Safety Products" },
-  { label: "The NAZR App", mobileLabel: "The NAZR App" },
-  { label: "Partner Dashboard", mobileLabel: "Partner Dashboard" },
-  { label: "Safety Programmes", mobileLabel: "Programmes" },
-  { label: "Workshops and Sessions", mobileLabel: "Workshops" },
-  { label: "Not sure yet", mobileLabel: "Not sure yet" },
-] as const;
+type ErrorField = keyof BookDemoDetails | "privacy" | "form";
 
 const CHECKBOX =
   "appearance-none border-[1.5px] border-[#1111113D] bg-white bg-center bg-no-repeat bg-contain checked:border-[#EC008C] checked:bg-[#EC008C] checked:bg-[url(/images/Business/check-white.svg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC008C] cursor-pointer shrink-0";
@@ -90,6 +69,11 @@ export function BusinessBookDemoSection() {
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [errorField, setErrorField] = useState<ErrorField>("form");
+  // Set at once, unlike `status`, so two quick taps can't send the request twice.
+  const sending = useRef(false);
+  // Kept for a retry, and renewed when anything in the form changes.
+  const submissionId = useRef<string | null>(null);
 
   const toggleInterest = (item: string) => {
     setInterests((prev) =>
@@ -97,78 +81,72 @@ export function BusinessBookDemoSection() {
     );
   };
 
+  const fail = (field: ErrorField, message: string) => {
+    setStatus("error");
+    setErrorField(field);
+    setErrorMsg(message);
+    const el = document.getElementById(`demo-${field}`);
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    el?.focus({ preventScroll: true });
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setErrorMsg("");
+    if (sending.current) return;
 
-    const nameErr = validateName(fullName);
-    if (nameErr) {
-      setStatus("error");
-      setErrorMsg(nameErr);
-      return;
-    }
+    const details = {
+      name: fullName.trim(),
+      email: workEmail.trim(),
+      phone: phone.trim(),
+      orgName: orgName.trim(),
+      orgType,
+      city: city.trim(),
+      peopleCount,
+      timeframe,
+    };
+    const problem = validateBookDemo(details);
+    if (problem) return fail(problem.field, problem.message);
+    if (!privacyAgreed) return fail("privacy", "Please agree to the Privacy Policy before submitting.");
 
-    const emailErr = validateContact(workEmail);
-    if (emailErr || !workEmail.includes("@")) {
-      setStatus("error");
-      setErrorMsg("Please enter a valid work email address.");
-      return;
-    }
-
-    const phoneErr = validateContact(phone);
-    if (phoneErr) {
-      setStatus("error");
-      setErrorMsg(phoneErr);
-      return;
-    }
-
-    const isDesktop = typeof window === "undefined" || window.innerWidth >= 768;
-    if (!orgName.trim() || !orgType || (isDesktop && !city.trim())) {
-      setStatus("error");
-      setErrorMsg("Please complete all required fields marked with *.");
-      return;
-    }
-
-    if (!privacyAgreed) {
-      setStatus("error");
-      setErrorMsg("Please agree to the Privacy Policy before submitting.");
-      return;
-    }
-
+    sending.current = true;
     setStatus("submitting");
-
     try {
-      const res = await fetch("/api/business-demo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fullName.trim(),
-          email: workEmail.trim(),
-          phone: phone.trim(),
+      await submitForm(
+        "/api/business-demo",
+        {
+          ...details,
           whatsappOptIn,
-          orgName: orgName.trim(),
-          orgType,
-          city: city.trim(),
-          peopleCount,
-          timeframe,
           interests,
           message: message.trim(),
-        }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Unable to submit request right now.");
-      }
-
+          submissionId: (submissionId.current ??= newSubmissionId()),
+          source: leadSource(),
+        },
+        "We couldn't send your request. Please try again.",
+      );
+      submissionId.current = null;
+      trackLead("business", "b2b");
       setStatus("success");
     } catch (err) {
       setStatus("error");
-      setErrorMsg(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
-      );
+      setErrorField("form");
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      sending.current = false;
     }
   };
+
+  // The error shows under the field it is about, so it is in view on a phone.
+  const errorFor = (field: ErrorField) =>
+    status === "error" && errorField === field ? (
+      <span id="demo-error" role="alert" className="text-[13px] font-medium leading-[1.4] text-[#D90429]">
+        {errorMsg}
+      </span>
+    ) : null;
+  const errorProps = (field: ErrorField) => ({
+    id: `demo-${field}`,
+    "aria-invalid": status === "error" && errorField === field ? true : undefined,
+    "aria-describedby": status === "error" && errorField === field ? "demo-error" : undefined,
+  });
 
   return (
     <section
@@ -273,7 +251,7 @@ export function BusinessBookDemoSection() {
                 WE&apos;LL BE IN TOUCH SOON.
               </h4>
               <p className={`${INTER} m-0 text-[15px] leading-[1.6] text-[#333333]`}>
-                Thank you, {fullName}. Our partnerships team will review your details
+                Thank you, <span data-private>{fullName}</span>. Our partnerships team will review your details
                 and reach out within 2 to 5 working days.
               </p>
               <button
@@ -281,6 +259,9 @@ export function BusinessBookDemoSection() {
                 onClick={() => {
                   setStatus("idle");
                   setMessage("");
+                  // Permissions are asked again for each enquiry.
+                  setWhatsappOptIn(false);
+                  setPrivacyAgreed(false);
                 }}
                 className={`${INTER} mt-2 text-[14px] font-semibold text-[#EC008C] hover:underline cursor-pointer`}
               >
@@ -288,7 +269,15 @@ export function BusinessBookDemoSection() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className={`${INTER} flex flex-col gap-[16px] md:gap-[18px]`} noValidate>
+            <form
+              onSubmit={handleSubmit}
+              onChange={() => {
+                submissionId.current = null;
+                if (status === "error") setStatus("idle");
+              }}
+              className={`${INTER} flex flex-col gap-[16px] md:gap-[18px]`}
+              noValidate
+            >
               {/* Row 1: Full name & Work email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] md:gap-4">
                 <label className="flex flex-col gap-[8px]">
@@ -296,13 +285,17 @@ export function BusinessBookDemoSection() {
                     Full name *
                   </span>
                   <input
+                    {...errorProps("name")}
                     type="text"
                     required
+                    maxLength={MAX_FIELD}
+                    autoComplete="name"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your full name"
                     className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
+                  {errorFor("name")}
                 </label>
 
                 <label className="flex flex-col gap-[8px]">
@@ -310,13 +303,17 @@ export function BusinessBookDemoSection() {
                     Work email *
                   </span>
                   <input
+                    {...errorProps("email")}
                     type="email"
                     required
+                    maxLength={MAX_FIELD}
+                    autoComplete="email"
                     value={workEmail}
                     onChange={(e) => setWorkEmail(e.target.value)}
                     placeholder="name@organisation.com"
                     className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
+                  {errorFor("email")}
                 </label>
               </div>
 
@@ -327,13 +324,17 @@ export function BusinessBookDemoSection() {
                     Phone *
                   </span>
                   <input
+                    {...errorProps("phone")}
                     type="tel"
                     required
+                    maxLength={MAX_FIELD}
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 00000 00000"
                     className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
+                  {errorFor("phone")}
                 </label>
 
                 <label className="flex flex-col gap-[8px]">
@@ -342,25 +343,29 @@ export function BusinessBookDemoSection() {
                     <span className="hidden md:inline">Organisation name *</span>
                   </span>
                   <input
+                    {...errorProps("orgName")}
                     type="text"
                     required
+                    maxLength={MAX_FIELD}
+                    autoComplete="organization"
                     value={orgName}
                     onChange={(e) => setOrgName(e.target.value)}
                     placeholder="Your organisation"
                     className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
+                  {errorFor("orgName")}
                 </label>
               </div>
 
-              {/* WhatsApp Opt-in (Desktop only) */}
-              <label className="hidden md:inline-flex items-center gap-2.5 cursor-pointer w-fit">
+              {/* WhatsApp permission: optional, never pre-ticked */}
+              <label className="inline-flex items-center gap-2.5 cursor-pointer w-fit">
                 <input
                   type="checkbox"
                   checked={whatsappOptIn}
                   onChange={(e) => setWhatsappOptIn(e.target.checked)}
                   className={`${CHECKBOX} w-[18px] h-[18px] rounded-[4px]`}
                 />
-                <span className="text-[14px] leading-[1.55] text-[#111111]">Contact me on WhatsApp</span>
+                <span className="text-[14px] leading-[1.55] text-[#111111]">{NOTICES.enquiryWhatsapp}</span>
               </label>
 
               {/* Row 3: Organisation type & City */}
@@ -371,6 +376,7 @@ export function BusinessBookDemoSection() {
                   </span>
                   <div className="relative">
                     <select
+                      {...errorProps("orgType")}
                       required
                       value={orgType}
                       onChange={(e) => setOrgType(e.target.value)}
@@ -389,23 +395,28 @@ export function BusinessBookDemoSection() {
                       <ChevronDownIcon />
                     </span>
                   </div>
+                  {errorFor("orgType")}
                 </label>
 
-                <label className="hidden md:flex flex-col gap-2">
+                <label className="flex flex-col gap-[8px]">
                   <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">City *</span>
                   <input
+                    {...errorProps("city")}
                     type="text"
                     required
+                    maxLength={MAX_FIELD}
+                    autoComplete="address-level2"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Your city"
-                    className="h-[48px] rounded-[10px] border border-[#E2E2E2] pl-4 pr-3.5 text-[14px] text-[#111111] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
+                    className="h-[48px] rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] px-[14px] md:pl-[16px] text-[14px] text-[#111111] placeholder:text-[#1111117A] md:placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#EC008C]"
                   />
+                  {errorFor("city")}
                 </label>
               </div>
 
               {/* Row 4: Headcount / Number of people & Timeframe */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] md:gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 items-end gap-[16px] md:gap-4">
                 <label className="flex flex-col gap-[8px]">
                   <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     <span className="md:hidden">Headcount</span>
@@ -432,7 +443,7 @@ export function BusinessBookDemoSection() {
                   </div>
                 </label>
 
-                <label className="hidden md:flex flex-col gap-2">
+                <label className="flex flex-col gap-[8px]">
                   <span className="text-[14px] font-medium leading-[1.4] text-[#111111]">
                     When are you looking to start?
                   </span>
@@ -440,8 +451,8 @@ export function BusinessBookDemoSection() {
                     <select
                       value={timeframe}
                       onChange={(e) => setTimeframe(e.target.value)}
-                      className={`w-full h-[48px] appearance-none rounded-[10px] border border-[#E2E2E2] bg-white pl-4 pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
-                        timeframe ? "text-[#111111]" : "text-[#8A8A8A]"
+                      className={`w-full h-[48px] appearance-none rounded-[12px] md:rounded-[10px] border border-[#1111111F] md:border-[#E2E2E2] bg-white pl-[14px] md:pl-[16px] pr-9 text-[14px] focus:outline-none focus:border-[#EC008C] ${
+                        timeframe ? "text-[#111111]" : "text-[#1111117A] md:text-[#8A8A8A]"
                       }`}
                     >
                       <option value="">Select a timeframe</option>
@@ -498,6 +509,7 @@ export function BusinessBookDemoSection() {
                 </span>
                 <textarea
                   rows={4}
+                  maxLength={MAX_NOTES}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us what you're looking for."
@@ -514,13 +526,14 @@ export function BusinessBookDemoSection() {
               {/* Privacy Consent */}
               <label className="inline-flex items-center gap-[10px] cursor-pointer">
                 <input
+                  {...errorProps("privacy")}
                   type="checkbox"
                   checked={privacyAgreed}
                   onChange={(e) => setPrivacyAgreed(e.target.checked)}
                   className={`${CHECKBOX} w-[18px] h-[18px] rounded-[4px]`}
                 />
                 <span className="text-[12px] md:text-[14px] leading-[1.5] md:leading-[1.55] text-[#111111]">
-                  I agree to NAZR contacting me about my enquiry.{" "}
+                  {NOTICES.enquiryContact}{" "}
                   <Link href="/privacy-policy" className="text-[#111111] md:text-[#EC008C] hover:underline underline-offset-2">
                     Privacy Policy
                   </Link>{" "}
@@ -528,11 +541,8 @@ export function BusinessBookDemoSection() {
                 </span>
               </label>
 
-              {status === "error" && errorMsg && (
-                <p role="alert" className="m-0 text-[13px] font-medium text-[#D90429]">
-                  {errorMsg}
-                </p>
-              )}
+              {errorFor("privacy")}
+              {errorFor("form")}
 
               {/* Submit Button */}
               <button

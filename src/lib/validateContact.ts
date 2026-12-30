@@ -48,3 +48,20 @@ export function validateName(raw: string): string | null {
   if (!/^[\p{L}][\p{L}\s.'-]*$/u.test(value)) return "Name can only contain letters.";
   return null;
 }
+
+/** Which channel an "Email or WhatsApp" value is for. Works while the visitor is still typing. */
+export function contactKind(raw: string): "email" | "whatsapp" {
+  return /[a-zA-Z@]/.test(raw) ? "email" : "whatsapp";
+}
+
+export function normaliseEmail(raw: string) {
+  return raw.trim().toLowerCase();
+}
+
+/** A number that passed validateContact, in the +<country code><number> form the Sheet, WhatsApp and Shopify use. */
+export function normalisePhone(raw: string) {
+  const digits = raw.replace(/\D/g, "");
+  // Written with + and another country's code, such as +65 9123 4567, which is also 10 digits long.
+  if (raw.trim().startsWith("+") && !digits.startsWith("91")) return `+${digits}`;
+  return `+91${digits.replace(/^(91|0)(?=\d{10}$)/, "")}`;
+}
