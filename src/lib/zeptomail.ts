@@ -37,8 +37,9 @@ function routeForEnvironment(payload: Record<string, unknown>): Record<string, u
     const routed: Record<string, unknown> = {
       ...payload,
       to: [{ email_address: { address: testRecipient, name: "NAZR test inbox" } }],
-      subject: `[TEST] ${String(payload.subject ?? "")}`,
     };
+    // A template's subject is set in Zoho, so only our own emails can be marked.
+    if (!payload.template_key) routed.subject = `[TEST] ${String(payload.subject ?? "")}`;
     delete routed.cc;
     delete routed.bcc;
     return routed;
@@ -50,6 +51,7 @@ function routeForEnvironment(payload: Record<string, unknown>): Record<string, u
 
 export type ZeptoResult = { ok: true } | { ok: false; status: number };
 
+/** Sends an email. With a template_key, the subject and body come from that Zoho template. */
 export async function sendZeptoMail(payload: Record<string, unknown>): Promise<ZeptoResult> {
   const token = authToken();
   if (!token) {
@@ -64,7 +66,8 @@ export async function sendZeptoMail(payload: Record<string, unknown>): Promise<Z
   }
 
   let status = 502;
-  for (const url of ENDPOINTS) {
+  for (const endpoint of ENDPOINTS) {
+    const url = routed.template_key ? `${endpoint}/template` : endpoint;
     try {
       const res = await fetch(url, {
         method: "POST",
