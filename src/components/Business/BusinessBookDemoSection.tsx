@@ -195,7 +195,7 @@ export function BusinessBookDemoSection() {
 
             <div className="mt-4 md:mt-0 w-full flex flex-col gap-[10px] md:gap-0">
               <p
-                className={`${INTER} m-0 md:mt-[36px] md:mb-4 font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-white`}
+                className="sec-eyebrow md:mt-[36px] md:mb-4 text-white"
               >
                 WHAT HAPPENS NEXT
               </p>
@@ -244,7 +244,7 @@ export function BusinessBookDemoSection() {
 
           {status === "success" ? (
             <div className="my-auto rounded-[16px] border border-[#EC008C]/40 bg-[#FFEDF7] p-8 flex flex-col items-start gap-3">
-              <span className={`${INTER} text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}>
+              <span className="sec-eyebrow">
                 REQUEST RECEIVED
               </span>
               <h4 className={`${ANTON} m-0 text-[32px] leading-[1.1] uppercase text-[#111111]`}>

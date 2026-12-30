@@ -53,10 +53,12 @@ async function join(req: Request, fromShop: boolean) {
   const address = isEmail ? normaliseEmail(contact) : normalisePhone(contact);
   const source = readSource(body?.source);
   if (fromShop) source.page = `${SHOP_HOST}${source.page ?? ""}`;
+  const form = readForm(body?.form, fromShop);
+  const channelNotice = isEmail ? "emailMarketing" : "whatsappMarketing";
   const saved = await saveLead({
     kind: "b2c",
     submissionId: readSubmissionId(body?.submissionId),
-    formId: readForm(body?.form, fromShop),
+    formId: form,
     source,
     interest: "Drops and events",
     contact: isEmail ? { email: address } : { phone: address },
@@ -65,7 +67,8 @@ async function join(req: Request, fromShop: boolean) {
         channel: isEmail ? "email" : "whatsapp",
         address,
         purpose: "marketing",
-        notice: isEmail ? "emailMarketing" : "whatsappMarketing",
+        // The wording they saw: the pop-up has one line for both channels.
+        notice: form === "homepage-popup" ? "joinMarketing" : channelNotice,
       },
     ],
   });

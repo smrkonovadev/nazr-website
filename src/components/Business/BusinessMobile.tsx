@@ -23,7 +23,7 @@ export function MobileEyebrow({
 }) {
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] uppercase ${
+      className={`sec-eyebrow flex items-center gap-[12px] ${
         center ? "w-fit mx-auto" : ""
       } ${light ? "text-white" : "text-[#E6007E]"}`}
     >

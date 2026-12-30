@@ -92,9 +92,9 @@ export function HomeCommunity() {
           <Link href="/events" aria-label="See upcoming events" className="md:hidden absolute inset-0" />
         </div>
         <div className="relative mt-3 flex justify-center md:mt-0 md:block md:bg-[#252525] md:h-[116px]">
-          <div className="hidden md:block md:absolute md:left-[25px] md:top-[32px]">
-            <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] leading-[20px] font-bold text-[#EC008C]`}>01 / EVENTS</p>
-            <h3 className={`${ANTON} m-0 mt-[6px] text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[46px] md:whitespace-nowrap`}>
+          <div className="hidden md:block md:absolute md:left-[25px] md:top-[35px]">
+            <p className="sec-eyebrow">01 / EVENTS</p>
+            <h3 className={`${ANTON} m-0 text-[32px] leading-[44px] text-white md:text-[40px] md:leading-[46px] md:whitespace-nowrap`}>
               SHOW UP. CONNECT.
             </h3>
           </div>

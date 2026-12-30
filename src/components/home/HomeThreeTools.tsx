@@ -104,8 +104,8 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-col flex-1 gap-[6px] px-1 md:gap-0 md:px-3 md:pt-6">
-        <p className={`translate-y-[0px] md:translate-y-[0px] ${INTER} m-0 text-[14px] leading-[20px] font-bold tracking-normal text-[#EC008C]`}>{product.eyebrow}</p>
-        <h3 className={`${ANTON} m-0 mt-[10px] text-[28px] leading-[1.1] text-white md:mt-[16px] md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>
+        <p className="sec-eyebrow">{product.eyebrow}</p>
+        <h3 className={`${ANTON} m-0 -mt-[6px] text-[28px] leading-[1.1] text-white md:mt-0 md:-ml-[2px] md:text-[36px] md:leading-[44px]`}>
           <a href={product.href} onClick={trackView}>
             {product.title}
           </a>

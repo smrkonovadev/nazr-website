@@ -17,13 +17,13 @@ const FEATURE = {
 const SIDE_READS = [
   {
     eyebrow: "DRINK SAFETY",
-    lines: ["India's Drink-Spiking", "Conversation Is Changing"],
+    title: "India's Drink-Spiking Conversation Is Changing",
     href: "/blog/drink-spiking",
     image: "/images/home/featured-drink-spiking.webp",
   },
   {
     eyebrow: "PERSONAL SAFETY",
-    lines: ["“Share Your Location” Replaced", "“Text Me When You're Home”"],
+    title: "“Share Your Location” Replaced “Text Me When You're Home”",
     href: "/blog/share-your-location",
     image: "/images/home/featured-share-location.webp",
   },
@@ -92,15 +92,15 @@ export function HomeFeaturedReads() {
             <span className="sr-only">{FEATURE.title}</span>
           </Link>
           <div className="mt-4 md:mt-[20px] flex flex-col flex-1">
-            <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] font-bold tracking-normal text-[#EC008C]`}>
+            <p className="sec-eyebrow">
               {FEATURE.eyebrow}
             </p>
-            <h3 className={`${INTER} m-0 mt-[16px] text-[24px] leading-[30px] md:text-[26px] md:leading-[32px] font-bold text-[#111111]`}>
+            <h3 className={`${INTER} m-0 text-[24px] leading-[30px] md:text-[26px] md:leading-[32px] font-bold text-[#111111]`}>
               <Link href={FEATURE.href} className="hover:text-[#E6007E] transition-colors">
                 {FEATURE.title}
               </Link>
             </h3>
-            <p className={`${INTER} m-0 mt-[8px] text-[15px] leading-[22px] md:text-[17px] md:leading-[22px] text-[#555555]`}>
+            <p className={`${INTER} m-0 mt-[8px] text-[16px] leading-[22px] md:text-[18px] md:leading-[28px] text-[#555555]`}>
               {FEATURE.excerpt}
             </p>
             <div className="mt-auto pt-[16px] flex items-center">
@@ -121,28 +121,24 @@ export function HomeFeaturedReads() {
                 className={`relative shrink-0 block w-[130px] h-[95px] rounded-[8px] overflow-hidden md:w-[230px] md:h-[168px] md:self-center bg-[#252525]`}
               >
                 <Image src={read.image} alt="" fill sizes="(min-width: 768px) 230px, 130px" className="object-cover" />
-                <span className="sr-only">{read.lines.join(" ")}</span>
+                <span className="sr-only">{read.title}</span>
               </Link>
               {/* Desktop: the text column is the art's height plus the label's cap offset (4.2px) and Read more's
                   descent (3.5px), centred like the art, so the label's capitals start at the art's top edge
                   and Read more's baseline sits on its bottom edge. */}
               <div className="flex flex-1 min-w-0 flex-col justify-between py-[2px] md:py-0 md:self-center md:h-[175.7px]">
-                <div className="flex flex-col gap-[16px]">
-                  <p className={`${INTER} m-0 text-[16px] leading-[20px] md:text-[16px] md:leading-[20px] font-bold tracking-normal text-[#E6007E]`}>
+                <div>
+                  <p className="sec-eyebrow">
                     {read.eyebrow}
                   </p>
-                  <h3 className={`${INTER} m-0 text-[18px] leading-[23px] md:text-[20px] md:leading-[26px] font-bold text-[#111111]`}>
+                  <h3 className={`${INTER} m-0 text-[18px] leading-[23px] md:text-[20px] md:leading-[28px] font-bold text-[#111111]`}>
                     <Link href={read.href} className="hover:text-[#E6007E] transition-colors">
-                      {read.lines.map((line) => (
-                        <span key={line} className="md:block">
-                          {line}{" "}
-                        </span>
-                      ))}
+                      {read.title}
                     </Link>
                   </h3>
                 </div>
                 <div className="pt-[12px] flex items-center">
-                  <ReadMore href={read.href} title={read.lines.join(" ")} size={15} />
+                  <ReadMore href={read.href} title={read.title} size={15} />
                 </div>
               </div>
             </article>

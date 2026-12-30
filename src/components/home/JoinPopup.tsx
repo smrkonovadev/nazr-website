@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
-import { ANTON, INTER } from "@/components/home/shared";
+import { INTER } from "@/components/home/shared";
 import { useMobileImageZoom } from "@/components/ui/MobileImageZoom";
 import { useNavigation } from "@/context/NavigationContext";
 import { NOTICES } from "@/lib/consentNotices";
@@ -21,7 +21,7 @@ const OPEN_AFTER_SECONDS = 20;
 const OPEN_AFTER_SCROLL = 0.4;
 const TICK_MS = 500;
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F1E8]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]";
 
 function scrolledFraction() {
   const room = document.documentElement.scrollHeight - window.innerHeight;
@@ -104,26 +104,30 @@ function JoinDialog({ onClose }: { onClose: () => void }) {
       onClick={(e) => {
         if (pressedOutside.current && e.target === e.currentTarget) close();
       }}
-      className={`${INTER} fixed inset-x-0 top-auto bottom-0 m-0 w-full max-w-none overflow-hidden rounded-t-[16px] border border-b-0 border-[rgba(247,241,232,0.2)] bg-[#0B0B0B] p-0 text-[#F7F1E8] outline-none backdrop:bg-black/70 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:translate-y-6 motion-safe:starting:opacity-0 md:inset-0 md:m-auto md:h-fit md:w-[min(880px,calc(100vw-48px))] md:rounded-[16px] md:border-b`}
+      className={`${INTER} fixed inset-x-0 top-auto bottom-0 m-0 w-full max-w-none overflow-hidden rounded-t-[16px] border border-b-0 border-[rgba(255,255,255,0.2)] bg-[#0B0B0B] p-0 text-white outline-none backdrop:bg-black/70 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:ease-out motion-safe:starting:translate-y-6 motion-safe:starting:opacity-0 md:inset-0 md:m-auto md:h-fit md:w-[min(880px,calc(100vw-48px))] md:rounded-[16px] md:border-b`}
     >
       <div className="grid max-h-[92dvh] overflow-y-auto overscroll-contain md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="relative h-[168px] [@media(max-height:640px)]:h-[96px] md:h-auto md:min-h-[500px]">
-          <Image
-            src="/images/footer/sequence/wide/053.webp"
-            alt=""
-            fill
-            sizes="(max-width: 767px) 100vw, 900px"
-            className="object-cover object-top md:object-[55%_50%]"
-          />
+        <div className="relative h-[calc(100vw*9/16)] max-md:[@media(max-height:640px)]:h-[96px] max-md:[@media(min-height:641px)_and_(max-height:760px)]:h-[132px] md:h-auto md:min-h-[500px]">
+          {/* The women sit right of centre in the photo, so on phones it is 8% wider than the frame and pinned to the
+              right: that trims the empty left edge and centres them. */}
+          <div className="absolute inset-y-0 right-0 w-[108%] md:w-full">
+            <Image
+              src="/images/footer/sequence/wide/053.webp"
+              alt=""
+              fill
+              sizes="(max-width: 767px) 100vw, 900px"
+              className="object-cover object-[50%_0%] max-md:[@media(min-height:641px)_and_(max-height:760px)]:object-[50%_68%] max-md:[@media(max-height:640px)]:object-[50%_48%] md:object-[55%_50%]"
+            />
+          </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#0B0B0B_100%)] md:bg-[linear-gradient(90deg,transparent_75%,#0B0B0B_100%)]"
+            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_75%,#0B0B0B_100%)] md:bg-[linear-gradient(90deg,transparent_75%,#0B0B0B_100%)]"
           />
         </div>
 
         <div className="flex flex-col justify-center px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] md:px-10 md:py-12">
-          <p className="m-0 text-[12px] leading-[16px] font-bold tracking-[0.66px] text-[#FF5FB2]">THE NAZR COMMUNITY</p>
-          <h2 id="join-popup-title" className={`${ANTON} m-0 mt-2 text-[40px] leading-[44px] uppercase md:mt-3 md:text-[56px] md:leading-[60px]`}>
+          <p className="sec-eyebrow">THE NAZR COMMUNITY</p>
+          <h2 id="join-popup-title" className="sec-title">
             {joined ? (
               <>
                 You&apos;re <span className="text-[#E6007E]">in.</span>
@@ -134,7 +138,7 @@ function JoinDialog({ onClose }: { onClose: () => void }) {
               </>
             )}
           </h2>
-          <p role="status" className="m-0 mt-2 text-[15px] text-balance leading-[22px] text-[rgba(247,241,232,0.85)] md:mt-3 md:text-[16px] md:leading-[24px]">
+          <p role="status" className="sec-sub text-pretty text-[#BDBDBD]">
             {joined
               ? "Thanks for joining NAZR. You'll hear from us about drops, events and offers."
               : "Be the first to hear about new drops, events and offers."}
@@ -145,7 +149,7 @@ function JoinDialog({ onClose }: { onClose: () => void }) {
               ref={doneRef}
               type="button"
               onClick={close}
-              className={`mt-6 h-[48px] w-full cursor-pointer rounded-[4px] bg-[#E6007E] text-[16px] font-bold text-white transition-colors hover:bg-[#cc0070] ${FOCUS}`}
+              className={`mt-6 h-[44px] w-full cursor-pointer rounded-[4px] bg-[#E6007E] text-[16px] font-bold text-white transition-colors hover:bg-[#cc0070] ${FOCUS}`}
             >
               Keep exploring
             </button>
@@ -162,42 +166,42 @@ function JoinDialog({ onClose }: { onClose: () => void }) {
                 readOnly={join.status === "sending"}
                 aria-invalid={!!join.error}
                 aria-describedby={join.error ? "popup-error" : undefined}
+                placeholder="you@email.com or 98765 43210"
                 maxLength={100}
                 required
-                className="mt-2 h-[48px] w-full rounded-[4px] border border-[rgba(247,241,232,0.45)] bg-[#1B1B1B] px-4 text-[16px] text-[#F7F1E8] transition-colors outline-none focus:border-[#F7F1E8]"
+                className="mt-2 h-[44px] w-full rounded-[4px] border border-[rgba(255,255,255,0.45)] bg-[#1B1B1B] px-4 text-[16px] text-white transition-colors outline-none placeholder:text-[rgba(255,255,255,0.55)] focus:border-[#FFFFFF]"
               />
-              <label className="mt-3 flex cursor-pointer items-start gap-[10px] py-1 text-[13px] leading-[19px] text-[rgba(247,241,232,0.85)]">
+              <label className="mt-3 flex cursor-pointer items-start gap-[10px] py-1 text-[14px] leading-[20px] text-[rgba(255,255,255,0.85)]">
                 <input
                   id="popup-consent"
                   type="checkbox"
                   checked={join.consent}
                   onChange={(e) => join.changeConsent(e.target.checked)}
-                  className={`mt-[1px] size-[18px] shrink-0 cursor-pointer accent-[#E6007E] ${FOCUS}`}
+                  className={`m-0 mt-[1px] size-[18px] shrink-0 cursor-pointer accent-[#E6007E] ${FOCUS}`}
                 />
-                {/* Email until a number is typed. Changing between them clears the tick (useJoinForm). */}
-                <span>{join.channel === "whatsapp" ? NOTICES.whatsappMarketing : NOTICES.emailMarketing}</span>
+                <span>{NOTICES.joinMarketing}</span>
               </label>
               {join.error && (
-                <p id="popup-error" role="alert" className="m-0 mt-2 text-[13px] leading-[18px] text-[#FF5FB2]">
+                <p id="popup-error" role="alert" className="m-0 mt-2 text-[14px] leading-[20px] text-[#FF5FB2]">
                   {join.error}
                 </p>
               )}
               <button
                 type="submit"
                 disabled={join.status === "sending"}
-                className={`mt-4 h-[48px] w-full cursor-pointer rounded-[4px] bg-[#E6007E] text-[16px] font-bold text-white transition-colors hover:bg-[#cc0070] disabled:cursor-default disabled:opacity-70 ${FOCUS}`}
+                className={`mt-4 h-[44px] w-full cursor-pointer rounded-[4px] bg-[#E6007E] text-[16px] font-bold text-white transition-colors hover:bg-[#cc0070] disabled:cursor-default disabled:opacity-70 ${FOCUS}`}
               >
                 {join.status === "sending" ? "Joining…" : "Join"}
               </button>
-              <div className="mt-2 flex items-center justify-between text-[13px] leading-[18px] text-[rgba(247,241,232,0.75)]">
-                <button type="button" onClick={close} className={`-ml-2 cursor-pointer rounded-[4px] px-2 py-3 hover:text-[#F7F1E8] ${FOCUS}`}>
+              <div className="mt-2 flex items-center justify-between text-[14px] leading-[20px] text-[rgba(255,255,255,0.75)]">
+                <button type="button" onClick={close} className={`-ml-2 cursor-pointer rounded-[4px] px-2 py-3 hover:text-white ${FOCUS}`}>
                   Not now
                 </button>
                 {/* A new tab, so reading it doesn't lose what they typed. */}
                 <Link
                   href="/privacy-policy"
                   target="_blank"
-                  className={`-mr-2 rounded-[4px] px-2 py-3 underline underline-offset-2 hover:text-[#F7F1E8] ${FOCUS}`}
+                  className={`-mr-2 rounded-[4px] px-2 py-3 underline underline-offset-2 hover:text-white ${FOCUS}`}
                 >
                   Privacy Policy
                 </Link>
@@ -212,7 +216,7 @@ function JoinDialog({ onClose }: { onClose: () => void }) {
         type="button"
         aria-label="Close"
         onClick={close}
-        className={`absolute top-3 right-3 flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[#F7F1E8] transition-colors hover:bg-black ${FOCUS}`}
+        className={`absolute top-3 right-3 flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black ${FOCUS}`}
       >
         <X aria-hidden="true" size={20} />
       </button>

@@ -26,9 +26,8 @@ export function useJoinForm(form: JoinForm) {
 
   const changeContact = (value: string) => {
     // Permission is for one channel, so it is asked again if an email becomes a number or the other way round,
-    // or if the box is emptied. An empty box counts as email, which is the permission the pop-up shows first.
-    const next = channelOf(value);
-    if (next === null ? channel !== null : next !== (channel ?? "email")) setConsent(false);
+    // or if the box is emptied. The pop-up's wording covers both, so its tick stays.
+    if (form !== "homepage-popup" && channelOf(value) !== channel) setConsent(false);
     setContact(value);
     setError(null);
     setStatus("idle");

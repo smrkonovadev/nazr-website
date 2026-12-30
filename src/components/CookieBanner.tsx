@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { INTER } from "@/components/home/shared";
 import { useNavigation } from "@/context/NavigationContext";
 import { saveCookieChoice, useCookieBanner, useCookieChoice } from "@/lib/cookieConsent";
 
 // Asks before PostHog and the Meta Pixel load. It never blocks the page, and both answers look the same on purpose.
 // "Cookie settings" in the footer and the privacy policy bring it back.
+
+// Lets people see the page first.
+const ASK_AFTER_MS = 3000;
 
 const BUTTON =
   "h-[44px] flex-1 cursor-pointer rounded-[4px] bg-[#F7F1E8] text-[15px] font-medium text-[#111111] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5FB2]";
@@ -18,12 +21,19 @@ export function CookieBanner() {
   const { isMenuOpen } = useNavigation();
   const ref = useRef<HTMLElement>(null);
 
+  const [canAsk, setCanAsk] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setCanAsk(true), ASK_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Only when they asked for it. On a first visit it must not pull people away from the page.
   useEffect(() => {
     if (banner === "settings") ref.current?.focus();
   }, [banner]);
 
-  if (!banner || isMenuOpen) return null;
+  if (!banner || isMenuOpen || (banner === "ask" && !canAsk)) return null;
 
   return (
     <section

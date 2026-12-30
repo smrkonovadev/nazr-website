@@ -116,7 +116,7 @@ export function HomeHero() {
         {/* ---------- Copy (desktop: every child is placed at its Figma position) ---------- */}
         <div className="hero-centre relative z-10 flex flex-col gap-4 md:block md:absolute md:inset-0 md:pointer-events-none">
           <p
-            className={`translate-y-[0px] md:translate-y-[1px] hero-rise [--d:0ms] ${INTER} m-0 text-center md:text-left text-[14px] font-bold leading-none tracking-normal text-white md:absolute md:left-[78px] md:top-[212px]`}
+            className="sec-eyebrow md:translate-y-[1px] hero-rise [--d:0ms] text-center md:text-left text-white md:absolute md:left-[78px] md:top-[209px]"
           >
             SHOP • STYLE • STAY SAFE
           </p>
@@ -128,7 +128,7 @@ export function HomeHero() {
             <span className="hero-stare [--d:600ms] block w-fit mx-auto text-[#E6007E] md:mx-0 md:ml-[1px]">Stare back.</span>
           </h1>
           <p
-            className={`hero-rise [--d:0ms] ${INTER} m-0 text-center md:text-left text-[16px] leading-[21px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`hero-rise [--d:0ms] ${INTER} m-0 text-center md:text-left text-[16px] leading-[22px] text-[#E5E5E5] md:text-white/85 md:absolute md:left-[78px] md:top-[460px] md:leading-[22px] md:whitespace-nowrap`}
           >
             India&apos;s first safety ecosystem for the modern woman.
             <br className="hidden md:block" /> Designed for your commute, your nights out, and every move in between.

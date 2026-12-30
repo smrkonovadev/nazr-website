@@ -126,7 +126,7 @@ export function BusinessOnTheGroundSection() {
 
             <div className="flex-1 p-[16px] md:px-[24px] md:pt-[24px] md:pb-[32px] flex flex-col gap-[6px] md:gap-3">
               <span
-                className={`${INTER} inline-flex items-center w-fit font-medium md:font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C] md:px-[12px] md:py-[6px] md:rounded-[999px] md:border md:border-[#EC008C]`}
+                className={`sec-eyebrow inline-flex items-center w-fit md:px-[12px] md:py-[4px] md:rounded-[999px] md:border md:border-[#EC008C]`}
               >
                 {card.badge}
               </span>

@@ -323,7 +323,7 @@ export function BusinessSafetyPlanSection() {
             {/* Step Progress */}
             <div className="flex flex-col gap-[8px]">
               <span
-                className={`${INTER} text-[12px] font-medium leading-[1.2] tracking-[0.14em] uppercase text-center text-[#E6007E]`}
+                className="sec-eyebrow text-center"
               >
                 STEP 1 OF 3
               </span>
@@ -414,7 +414,7 @@ export function BusinessSafetyPlanSection() {
             {/* Step Progress */}
             <div className="flex flex-col gap-[8px]">
               <span
-                className={`${INTER} text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+                className="sec-eyebrow"
               >
                 STEP {currentStep} OF 3
               </span>
@@ -513,7 +513,7 @@ export function BusinessSafetyPlanSection() {
               <span className="font-semibold text-[15px] leading-[1.2] text-[#E6007E]">
                 01
               </span>
-              <span className="text-[12px] font-medium leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+              <span className="sec-eyebrow">
                 RECOMMENDED FOR YOU
               </span>
             </div>
@@ -529,7 +529,7 @@ export function BusinessSafetyPlanSection() {
               <span className="font-semibold text-[15px] leading-[1.2] text-[#E6007E]">
                 02
               </span>
-              <span className="text-[12px] font-medium leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+              <span className="sec-eyebrow">
                 WHAT YOU GET
               </span>
             </div>
@@ -545,7 +545,7 @@ export function BusinessSafetyPlanSection() {
               <span className="font-semibold text-[15px] leading-[1.2] text-[#E6007E]">
                 03
               </span>
-              <span className="text-[12px] font-medium leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">
+              <span className="sec-eyebrow">
                 BEST WAY TO START
               </span>
             </div>
@@ -591,7 +591,7 @@ export function BusinessSafetyPlanSection() {
           {/* Card 1 */}
           <div className="w-full rounded-[16px] bg-[#111111] p-[24px] flex flex-col gap-[12px] opacity-100 md:w-[351px] md:min-h-[250px]">
             <h4
-              className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+              className="sec-eyebrow"
             >
               RECOMMENDED FOR YOU
             </h4>
@@ -619,7 +619,7 @@ export function BusinessSafetyPlanSection() {
           {/* Card 2 */}
           <div className="w-full rounded-[16px] bg-[#111111] p-[24px] flex flex-col gap-[12px] opacity-100 md:w-[351px] md:min-h-[250px]">
             <h4
-              className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+              className="sec-eyebrow"
             >
               WHAT YOU GET
             </h4>
@@ -634,7 +634,7 @@ export function BusinessSafetyPlanSection() {
           {/* Card 3 */}
           <div className="w-full rounded-[16px] bg-[#111111] p-[24px] flex flex-col gap-[12px] opacity-100 md:w-[351px] md:min-h-[250px]">
             <h4
-              className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+              className="sec-eyebrow"
             >
               BEST WAY TO START
             </h4>

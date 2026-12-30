@@ -12,8 +12,6 @@ import {
   BUTTON_PRIMARY,
   BUTTON_PRIMARY_FIT,
   Eyebrow,
-  EYEBROW_LG,
-  EYEBROW_MOBILE,
   INTER,
   OUTLINE_TAG,
   PageArrow,
@@ -41,7 +39,7 @@ function Hero() {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-center gap-4 text-center md:w-[596px] md:shrink-0 md:items-start md:gap-6 md:text-left">
           <div className="flex flex-col items-center gap-4 md:items-start md:gap-6">
-            <Eyebrow className={`translate-y-[0px] md:translate-y-[8px] ${EYEBROW_MOBILE} ${EYEBROW_LG}`}>Resources &amp; Insights</Eyebrow>
+            <Eyebrow className="md:translate-y-[8px]">Resources &amp; Insights</Eyebrow>
             <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
               Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
             </h1>

@@ -390,7 +390,7 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           <div className="grid grid-cols-[auto_auto] items-end justify-between gap-3 md:contents">
             <h2 id={headingId} className="contents">
               <span
-                className={`translate-y-[-4px] md:translate-y-[14px] ${INTER} col-span-2 m-0 text-[14px] font-bold leading-[15px] tracking-[0.04em] text-[#E6007E] md:leading-none md:tracking-normal md:absolute md:left-0 md:top-[44px] md:whitespace-nowrap`}
+                className="sec-eyebrow translate-y-[-4px] md:translate-y-[14px] col-span-2 md:absolute md:left-0 md:top-[44px] md:whitespace-nowrap"
               >
                 {config.eyebrow}
               </span>{" "}

@@ -104,7 +104,7 @@ export function AboutHowItStartedSection() {
               }`}
             >
               <span
-                className={`${INTER} text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
+                className="sec-eyebrow"
               >
                 {item.chapter}
               </span>

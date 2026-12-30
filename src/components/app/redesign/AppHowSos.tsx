@@ -222,7 +222,7 @@ export function AppHowSos() {
                     }`}
                   >
                     <span
-                      className={`${INTER} text-[14px] leading-[1.45] font-semibold tracking-[1.2px] uppercase md:leading-[15px] ${
+                      className={`sec-eyebrow ${
                         pink ? "text-[#E6007E]" : "text-[#111111] md:text-[#252525]"
                       }`}
                     >

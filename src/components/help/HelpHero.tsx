@@ -212,7 +212,7 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
         </div>
 
         <div className="flex w-full flex-col gap-3 rounded-[16px] bg-[#111111] p-5 md:w-[500px] md:shrink-0 md:gap-[10px] md:rounded-[24px] md:p-6">
-          <p className="m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E]">Quick actions</p>
+          <p className="sec-eyebrow">Quick actions</p>
           {ACTIONS.map((action) => (
             <QuickAction key={action.title} action={action} />
           ))}

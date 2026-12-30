@@ -315,7 +315,7 @@ export function BusinessDashboardSection() {
       {/* ---------- Row 5 & Row 6: WHAT IT CAN DO ---------- */}
       <div className="flex flex-col gap-[24px] md:gap-4 md:w-[1200px] md:mt-[16px] group/caps">
         <p
-          className={`${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className="sec-eyebrow flex items-center gap-[12px]"
         >
           <span aria-hidden="true" className="block md:hidden w-7 h-[2px] bg-[#E6007E]" />
           WHAT IT CAN DO
@@ -486,7 +486,7 @@ export function BusinessDashboardSection() {
       {/* ---------- AND WHEN YOU NEED Pill Chips (Desktop only) ---------- */}
       <div className="hidden md:flex flex-col gap-2 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#5C5C5C]`}
+          className="sec-eyebrow text-[#5C5C5C]"
         >
           ADD WHAT YOU NEED
         </p>

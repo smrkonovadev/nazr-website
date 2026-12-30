@@ -70,7 +70,7 @@ export function CommunityEvents() {
                   {event.monthYear}
                 </span>
               </p>
-              <p className={`${INTER} m-0 text-[12px] font-semibold leading-[14px] tracking-[0.14em] uppercase text-[#EC008C]`}>
+              <p className="sec-eyebrow">
                 {event.kind}
               </p>
               <h3 className={`${INTER} m-0 text-[22px] leading-[29px] font-bold text-white`}>{event.name}</h3>
