@@ -321,7 +321,8 @@ export function PrivacyPolicyContent() {
                 </h3>
                 <div className="flex flex-col gap-4 text-[16px] md:text-[18px] leading-[160%] text-[#161616]/80">
                   <p>
-                    This section covers our website, nazrco.in, which anyone can visit without an account.
+                    This section covers our website, nazrco.in, which anyone can visit without an account, and the sign-up
+                    forms on our shop, shop.nazrco.in.
                   </p>
                   <p>
                     <strong className="font-semibold text-[#161616]">Joining our list.</strong>{" "}When a visitor signs up for news, we collect the email address or WhatsApp number they enter, the permission they give, the exact wording they agreed to, the date, the page they signed up on, and the campaign link that brought them to us, if there was one. We use this to send news about NAZR drops, events and offers, only on the channel they agreed to. Email and WhatsApp are separate permissions, and neither is ticked in advance.

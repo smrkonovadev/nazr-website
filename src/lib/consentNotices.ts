@@ -1,5 +1,6 @@
 // The exact permission wording visitors agree to. The version and text are saved with every permission in
-// the leads Sheet, so change NOTICE_VERSION whenever any text here changes.
+// the leads Sheet, so change NOTICE_VERSION whenever any text here changes. The shop shows the two marketing
+// lines as well: keep shopify-theme/nazr-join.liquid, and the copy of it in the Shopify theme, the same.
 
 export const NOTICE_VERSION = "2026-12-29";
 

@@ -4,9 +4,12 @@ import { sendConfirmation } from "@/lib/leadEmails";
 import { readSource, readSubmissionId, saveLead } from "@/lib/leadSheet";
 import { contactKind, normaliseEmail, normalisePhone, validateContact } from "@/lib/validateContact";
 
-// The footer sign-up and the homepage pop-up: one email or WhatsApp number, with permission for that channel.
+// The footer sign-up, the homepage pop-up and the shop's own two (shopify-theme/nazr-join.liquid):
+// one email or WhatsApp number, with permission for that channel.
 
 const FORM = "join";
+const SHOP_HOST = "shop.nazrco.in";
+const SHOP_ORIGIN = `https://${SHOP_HOST}`;
 // Room for several people on one campus or office network.
 const MAX_PER_WINDOW = 20;
 export const maxDuration = 45;
@@ -16,7 +19,20 @@ function bad(message: string, status = 400) {
 }
 
 export async function POST(req: Request) {
-  const refused = guardForm(req, FORM, MAX_PER_WINDOW);
+  const fromShop = req.headers.get("origin") === SHOP_ORIGIN;
+  const res = await join(req, fromShop);
+  // Lets the shop's page read the reply. It posts text/plain, so browsers send no preflight (OPTIONS) request.
+  if (fromShop) res.headers.set("Access-Control-Allow-Origin", SHOP_ORIGIN);
+  return res;
+}
+
+function readForm(form: unknown, fromShop: boolean) {
+  if (fromShop) return form === "shop-popup" ? "shop-popup" : "shop-footer";
+  return form === "homepage-popup" ? "homepage-popup" : "footer";
+}
+
+async function join(req: Request, fromShop: boolean) {
+  const refused = guardForm(req, FORM, MAX_PER_WINDOW, SHOP_ORIGIN);
   if (refused) return refused;
 
   let body: Record<string, unknown> | null;
@@ -35,11 +51,13 @@ export async function POST(req: Request) {
 
   const isEmail = contactKind(contact) === "email";
   const address = isEmail ? normaliseEmail(contact) : normalisePhone(contact);
+  const source = readSource(body?.source);
+  if (fromShop) source.page = `${SHOP_HOST}${source.page ?? ""}`;
   const saved = await saveLead({
     kind: "b2c",
     submissionId: readSubmissionId(body?.submissionId),
-    formId: body?.form === "homepage-popup" ? "homepage-popup" : "footer",
-    source: readSource(body?.source),
+    formId: readForm(body?.form, fromShop),
+    source,
     interest: "Drops and events",
     contact: isEmail ? { email: address } : { phone: address },
     consents: [

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-// Spam protection shared by the form routes: only this website's own pages may post, and each visitor
-// gets a limited number of submissions per window.
+// Spam protection shared by the form routes: only this website's own pages may post (plus the shop, for the
+// sign-up form), and each visitor gets a limited number of submissions per window.
 // The counts live in memory, so each Vercel instance keeps its own: this slows abuse down, it is not a
 // hard global limit.
 
@@ -29,9 +29,13 @@ function isOwnSite(req: Request) {
   }
 }
 
-/** Call first in a form route. Returns the response to send back if the request must be refused. */
-export function guardForm(req: Request, form: string, maxPerWindow: number): NextResponse | null {
-  if (!isOwnSite(req)) {
+/**
+ * Call first in a form route. Returns the response to send back if the request must be refused.
+ * `alsoFrom` is one other site, such as "https://shop.nazrco.in", whose pages may use this form too.
+ */
+export function guardForm(req: Request, form: string, maxPerWindow: number, alsoFrom?: string): NextResponse | null {
+  const allowed = isOwnSite(req) || (!!alsoFrom && req.headers.get("origin") === alsoFrom);
+  if (!allowed) {
     return NextResponse.json({ error: "Please submit this form from the NAZR website." }, { status: 403 });
   }
   const current = hits.get(hitKey(req, form));
