@@ -62,7 +62,7 @@ function Toast({ icon, title, text, className, delay }: { icon: ReactNode; title
   return (
     <div
       style={{ animationDelay: `${delay}ms` }}
-      className={`${INTER} absolute z-10 flex items-center gap-[10px] rounded-[14px] bg-white py-[10px] pl-[10px] pr-[14px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] transition-[scale,box-shadow] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.08] hover:shadow-[0_18px_30px_rgba(0,0,0,0.45)] animate-toast-pop motion-reduce:animate-none motion-reduce:hover:scale-100 md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
+      className={`${INTER} absolute z-10 flex items-center gap-[8px] rounded-[14px] bg-white py-[6px] pl-[8px] pr-[10px] shadow-[0_12px_16px_rgba(0,0,0,0.35)] transition-[scale,box-shadow] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.08] hover:shadow-[0_18px_30px_rgba(0,0,0,0.45)] animate-toast-pop motion-reduce:animate-none motion-reduce:hover:scale-100 md:gap-3 md:rounded-[16px] md:py-[14px] md:pl-[14px] md:pr-5 ${className}`}
     >
       <span className="icon-grad flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-[#E6007E] md:w-10 md:h-10">{icon}</span>
       <span className="flex flex-col gap-[2px] whitespace-nowrap md:gap-0">
@@ -177,7 +177,7 @@ export function AppHero() {
           title="Live location shared"
           text="Updating every few seconds"
           delay={900}
-          className="left-0 top-[110px] md:left-[711px] md:top-[137.5px]"
+          className="left-0 top-[154px] md:left-[711px] md:top-[137.5px]"
         />
         <Toast
           icon={<PeopleIcon />}
@@ -189,9 +189,8 @@ export function AppHero() {
       </div>
 
       {/* ---------- Helplines strip (Figma 32:183: x 106, y 776.5, 1191 x 64; row, space-between, padding 28 40,
-          gap 40, #252525; all four corners 16). Each helpline hugs its number and label; the dividers sit in the
-          middle of the gaps (--hg is half a gap). ---------- */}
-      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:flex-row md:justify-between md:items-center md:gap-10 md:rounded-[16px] md:bg-[#252525] md:px-10 md:py-[28px] md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px] [--hg:39px]">
+          gap 40, #252525; all four corners 16). Each helpline hugs its number and label. ---------- */}
+      <div className="max-md:order-3 grid grid-cols-2 gap-2 md:flex md:flex-row md:justify-between md:items-center md:gap-10 md:rounded-[16px] md:bg-[#252525] md:px-10 md:py-[28px] md:absolute md:left-[106px] md:top-[676.5px] md:w-[1191px] md:h-[64px]">
         <h2 className={`${ANTON} col-span-2 m-0 uppercase max-md:text-center md:w-[294px] md:shrink-0 text-[24px] leading-[1.08] md:text-[28px] md:leading-[32px] md:whitespace-nowrap`}>
           Verified helplines, built in
         </h2>
@@ -199,7 +198,7 @@ export function AppHero() {
           {HELPLINES.map((h) => (
             <li
               key={h.number}
-              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:relative md:flex-row md:justify-between md:items-baseline md:gap-[10px] md:flex-none md:rounded-none md:bg-transparent md:p-0 md:not-first:before:absolute md:not-first:before:left-[calc(-1*var(--hg,20px)-0.5px)] md:not-first:before:top-1/2 md:not-first:before:-translate-y-1/2 md:not-first:before:h-[32px] md:not-first:before:w-px md:not-first:before:bg-white/15"
+              className="flex flex-col gap-[2px] rounded-[12px] bg-white/6 px-[14px] py-3 max-md:text-center md:relative md:flex-row md:justify-between md:items-baseline md:gap-[10px] md:flex-none md:rounded-none md:bg-transparent md:p-0"
             >
               <a href={`tel:${h.number}`} className={`${ANTON} text-[28px] leading-[1.08] md:leading-[32px] hover:text-[#EC008C] transition-colors`}>
                 {h.number}

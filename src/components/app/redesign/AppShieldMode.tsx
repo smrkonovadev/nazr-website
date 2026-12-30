@@ -47,7 +47,7 @@ function ShieldVisual() {
       </div>
 
       <span
-        className={`${INTER} absolute left-0 top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[-40px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
+        className={`${INTER} absolute left-[30px] top-[90px] rounded-full bg-white px-4 py-[10px] text-[14px] leading-[1.45] font-semibold text-[#111111] md:left-[40px] md:top-[150px] md:px-[18px] md:leading-[17px]`}
       >
         GPS live
       </span>
