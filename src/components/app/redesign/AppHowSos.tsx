@@ -91,8 +91,8 @@ function PhoneLottie({
   return (
     <figure className={`m-0 flex min-w-0 flex-1 flex-col items-center gap-4 md:flex-none md:gap-5 md:w-[324px] md:shrink-0 ${className}`}>
       <figcaption className={`${ANTON} text-[28px] leading-[1.08] md:leading-[42px] text-[#111111]`}>{label}</figcaption>
-      {/* Mobile: 233 x 464 (Figma 986:43643). */}
-      <div role="img" aria-label={alt} className="w-full h-[464px] md:w-[318px] md:h-[644px]">
+      {/* Mobile: 233 x 464 (Figma 986:43643). Desktop: sized so the phones end level with the last step's text. */}
+      <div role="img" aria-label={alt} className="w-full h-[464px] md:w-[291px] md:h-[590px]">
         {data ? (
           <div aria-hidden="true" className="w-full h-full">
             <Lottie lottieRef={lottie} animationData={data} loop autoplay={false} rendererSettings={RENDERER} className="w-full h-full drop-shadow-2xl" />
@@ -151,7 +151,7 @@ export function AppHowSos() {
     <section
       ref={sectionRef}
       aria-labelledby="how-sos-heading"
-      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-5 md:px-0 md:pt-[34px] md:pb-0 md:h-[912px]"
+      className="mx-4 mb-4 rounded-[20px] bg-[#F5F5F5] text-[#111111] flex flex-col items-center gap-4 px-5 py-6 md:mx-0 md:mb-0 md:w-full md:rounded-none md:gap-5 md:px-0 md:pt-[34px] md:pb-0 md:h-[858px]"
     >
       <div className="flex flex-col items-center text-center md:w-[982px]">
         <p className="sec-eyebrow sec-dash">HOW SOS WORKS</p>
@@ -166,7 +166,7 @@ export function AppHowSos() {
         </p>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-4 md:flex-row md:w-[1192px] md:gap-16">
+      <div className="flex w-full flex-col items-center gap-4 md:flex-row md:items-end md:w-[1192px] md:gap-16">
         {/* Mobile: your phone only, the steps below. Desktop: the wrapper dissolves (md:contents) and order
             puts the steps between the phones. */}
         <div className="flex w-[233px] justify-center md:contents">
