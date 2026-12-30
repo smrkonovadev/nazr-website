@@ -154,7 +154,7 @@ function JoinDialog({ onClose }: { onClose: () => void }) {
               Keep exploring
             </button>
           ) : (
-            <form onSubmit={join.join} noValidate className="mt-5 flex flex-col md:mt-6">
+            <form onSubmit={join.join} noValidate className="mt-3 flex flex-col md:mt-4">
               <label htmlFor="popup-contact" className="text-[14px] leading-[20px] font-medium">
                 Email or WhatsApp number
               </label>
