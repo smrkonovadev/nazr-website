@@ -192,14 +192,15 @@ html[data-bm] :is(a, button):not(:hover, :focus-visible) * {
 /* Section headers. Every section below a hero uses these three, so they match on all pages (Figma):
    the heading sits directly under the eyebrow (0 gap) and the subtext 8px under the heading.
    Centred headers have the short dash before the eyebrow; left-aligned ones do not. Use sec-dash when the
-   header is centred at every size, sec-dash-mobile when it is centred on phones only. */
+   header is centred at every size, sec-dash-mobile when it is centred on phones only.
+   Card and hero eyebrows use sec-eyebrow too, so all of them share one weight and spacing. */
 @layer components {
   .sec-eyebrow {
     margin: 0;
     font-family: var(--font-inter);
     font-size: 14px;
     line-height: 20px;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 1.44px;
     text-transform: uppercase;
     color: #e6007e;

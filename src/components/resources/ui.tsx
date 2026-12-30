@@ -17,19 +17,13 @@ export {
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <p
-      className={`${INTER} m-0 flex items-center gap-[12px] text-[14px] font-semibold leading-[1.2] tracking-[0.14em] text-[#E6007E] uppercase ${className}`}
+      className={`sec-eyebrow flex items-center gap-[12px] ${className}`}
     >
       <span aria-hidden="true" className="block h-[2px] w-7 shrink-0 bg-[#E6007E]" />
       {children}
     </p>
   );
 }
-
-/** Mobile eyebrow on the page itself: medium weight, 24% letter-spacing (the access panel sets its own). */
-export const EYEBROW_MOBILE = "max-md:font-medium max-md:leading-[15px] max-md:tracking-[0.24em]";
-
-/** Every eyebrow on the site is 14px, so this no longer changes the size; kept for the call sites. */
-export const EYEBROW_LG = "";
 
 const MOBILE_ARROWS = {
   "14": "h-3 w-[14px] [mask-image:url(/images/resources/arrow-14x12.svg)]",

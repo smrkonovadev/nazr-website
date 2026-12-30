@@ -36,16 +36,16 @@ export function HomeTwoPaths() {
       <div className="pt-2 flex flex-col gap-4 md:pt-0 group/paths">
         {/* For you: 69, 236, 650 x 419. In both cards the label, heading, text and button share a 32px left edge. */}
         <div className="relative flex flex-col gap-[16px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#E6007E] transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:bg-[#252525] px-5 py-6 md:block md:p-0 md:absolute md:left-[69px] md:top-[195px] md:w-[650px] md:h-[419px]">
-          <p className={`translate-y-[0px] md:translate-y-[-4px] ${INTER} m-0 text-[14px] leading-[20px] font-bold text-white transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-[#EC008C] md:absolute md:left-[32px] md:top-[31px]`}>
+          <p className="sec-eyebrow md:translate-y-[-4px] text-white transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-[#EC008C] md:absolute md:left-[32px] md:top-[31px]">
             01 / SHOP
           </p>
           <h3
-            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[63px] md:text-[96px] md:leading-[96px] md:whitespace-nowrap`}
+            className={`${ANTON} m-0 -mt-[16px] md:mt-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[47px] md:text-[96px] md:leading-[96px] md:whitespace-nowrap`}
           >
             FOR YOU
           </h3>
           <p
-            className={`${INTER} m-0 text-[16px] leading-[22px] text-white transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-[#BDBDBD] md:absolute md:left-[32px] md:top-[172px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`${INTER} m-0 text-[16px] leading-[22px] text-white transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-[#BDBDBD] md:absolute md:left-[32px] md:top-[156px] md:leading-[22px] md:whitespace-nowrap`}
           >
             Safety tools you&apos;ll actually want to carry,
             <br className="hidden md:block" /> plus an SOS app for the moments in between.
@@ -63,18 +63,18 @@ export function HomeTwoPaths() {
 
         {/* For your organisation: 734, 236, 645 x 419 */}
         <div data-biz-card="" className="relative flex flex-col gap-[16px] rounded-[14px] md:rounded-[14px/16.4px] bg-[#252525] transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:bg-[#E6007E] px-5 py-6 md:block md:p-0 md:absolute md:left-[734px] md:top-[195px] md:w-[645px] md:h-[419px]">
-          <p className={`translate-y-[0px] md:translate-y-[-4px] ${INTER} m-0 text-[14px] leading-[20px] font-bold text-[#EC008C] transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-white md:absolute md:left-[32px] md:top-[31px]`}>
+          <p className="sec-eyebrow md:translate-y-[-4px] text-[#EC008C] transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-white md:absolute md:left-[32px] md:top-[31px]">
             02 / FOR BUSINESSES
           </p>
           <h3
-            className={`${ANTON} m-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[63px] md:text-[64px] md:leading-[73px] md:whitespace-nowrap`}
+            className={`${ANTON} m-0 -mt-[16px] md:mt-0 text-[36px] leading-[36px] text-white md:absolute md:left-[32px] md:top-[47px] md:text-[64px] md:leading-[73px] md:whitespace-nowrap`}
           >
             FOR YOUR
             <br />
             <span className="md:-ml-[2px]">ORGANISATION</span>
           </h3>
           <p
-            className={`${INTER} m-0 text-[16px] leading-[22px] text-[#BDBDBD] transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-white md:absolute md:left-[32px] md:top-[214px] md:leading-[22px] md:whitespace-nowrap`}
+            className={`${INTER} m-0 text-[16px] leading-[22px] text-[#BDBDBD] transition-colors duration-300 md:group-has-[[data-biz-card]:hover]/paths:text-white md:absolute md:left-[32px] md:top-[198px] md:leading-[22px] md:whitespace-nowrap`}
           >
             Campus safety programmes, custom-branded Sip Check
             <br className="hidden md:block" /> for venues and events, and the NAZR app as an API

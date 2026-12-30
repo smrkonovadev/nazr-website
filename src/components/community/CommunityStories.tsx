@@ -10,7 +10,7 @@ import { FEATURED_VOICE, VOICE_QUOTES, VOICE_MILESTONE, VOICE_FOLLOW_UP, type Vo
 
 const ANTON = "font-[family-name:var(--font-anton)] font-normal";
 /** Card labels: 16px caps, pink; on desktop 1.2 line height with 14% tracking (Figma). Bold unless semibold. */
-const LABEL = `${INTER} m-0 text-[14px] font-bold leading-none tracking-normal uppercase text-[#E6007E] md:leading-[19px] md:tracking-[0.14em]`;
+const LABEL = "sec-eyebrow";
 const CAPTION = `${INTER} m-0 text-[12px] leading-[1.5]`;
 
 type Review = { quote: string; name: string; bg?: string };
@@ -122,7 +122,7 @@ export function CommunityStories() {
         </figure>
 
         <div className="flex flex-col justify-between gap-4 rounded-[20px] bg-[#252525] p-6 md:flex-[1_1_0%] md:gap-0 md:p-10">
-          <p className={`${LABEL} md:font-semibold`}>{VOICE_MILESTONE.label}</p>
+          <p className={LABEL}>{VOICE_MILESTONE.label}</p>
           <p className={`${ANTON} m-0 text-[96px] leading-[1.1] text-white md:text-[128px] md:leading-[141px]`}>{VOICE_MILESTONE.figure}</p>
           <p className={`${INTER} m-0 text-[16px] leading-[1.6] text-[#BDBDBD] md:leading-[22px]`}>{VOICE_MILESTONE.text}</p>
           <p className={`${CAPTION} text-[#8A8A8A]`}>{VOICE_MILESTONE.context}</p>

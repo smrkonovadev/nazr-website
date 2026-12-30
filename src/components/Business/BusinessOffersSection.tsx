@@ -287,7 +287,7 @@ function OfferCard({
         <span aria-hidden="true" className="hidden md:block w-full h-px bg-[#E2E2E2]" />
 
         <p
-          className={`${INTER} hidden md:block m-0 font-semibold text-[12px] leading-[1.2] tracking-[0.14em] uppercase text-[#111111]`}
+          className="sec-eyebrow hidden md:block text-[#111111]"
         >
           INCLUDES
         </p>

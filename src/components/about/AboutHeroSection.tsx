@@ -28,7 +28,7 @@ export function AboutHeroSection() {
         {/* ---------- Right Contents Container ---------- */}
         <div className="flex flex-col items-center text-center md:items-start md:text-left justify-center gap-[16px] md:gap-[24px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:flex-1 md:min-w-0 opacity-100">
           <p
-            className={`${INTER} m-0 flex items-center gap-[12px] text-[14px] font-medium leading-[14px] tracking-[0.14em] md:font-semibold md:leading-[15px] uppercase text-[#E6007E] md:text-[#EC008C]`}
+            className="sec-eyebrow flex items-center gap-[12px]"
           >
             <span aria-hidden="true" className="block w-7 h-[2px] shrink-0 bg-[#E6007E] md:bg-[#EC008C]" />
             ABOUT NAZR

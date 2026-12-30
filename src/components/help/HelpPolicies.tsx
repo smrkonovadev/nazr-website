@@ -36,7 +36,7 @@ export function HelpPolicies() {
         aria-label="Policies"
         className={`${INTER} hidden min-h-[158px] w-full items-center gap-4 border-y border-[#E2E2E2] bg-white px-[120px] py-[28px] md:flex`}
       >
-        <p className="m-0 flex items-center gap-[16px] text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#5C5C5C]">
+        <p className="sec-eyebrow flex items-center gap-[16px] text-[#5C5C5C]">
           <Icon icon={Lock} size={18} className="text-[#E6007E]" />
           Policies
         </p>

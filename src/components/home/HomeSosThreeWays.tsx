@@ -154,22 +154,22 @@ export function HomeSosThreeWays() {
               onMouseEnter={() => setHoveredCard(way.id)}
               onMouseLeave={() => setHoveredCard(null)}
               onClick={() => setActiveCard((cur) => (cur === way.id ? null : way.id))}
-              className={`relative overflow-hidden grid grid-cols-[auto_1fr] items-center gap-x-[14px] rounded-[14px] bg-white pl-[23px] pr-[18px] py-5 cursor-pointer select-none transition-shadow duration-300 md:block md:p-0 md:h-[153px] ${
+              className={`relative overflow-hidden grid grid-cols-[30px_1fr] content-center items-start gap-x-[12px] rounded-[14px] bg-white pl-[23px] pr-[18px] py-5 cursor-pointer select-none transition-shadow duration-300 md:grid-cols-[38px_1fr] md:gap-x-[16px] md:py-0 md:pl-[38.8px] md:pr-[32px] md:h-[153px] ${
                 isActive ? "shadow-[0_12px_30px_rgba(22,22,22,0.13),0_4px_10px_rgba(22,22,22,0.07),0_8px_24px_rgba(230,0,126,0.09)]" : ""
               }`}
             >
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-[#E6007E]" />
 
-              {/* Figma: number 38.8, 32.8 / title 92.5, 31 / copy 93, 80 inside the 736 x 153 card.
-                  On desktop each description stays on one line: the longest is ~615px of the ~640px available. */}
+              {/* The number has its own column and shares the title's first line, so it stays level with the title even
+                  when a note sits below it. Phones run the text full width under both (md:block keeps it indented). */}
               <span
                 aria-hidden="true"
-                className={`${ANTON} text-[26px] leading-[39px] md:absolute md:left-[38.8px] md:top-[43.8px] text-[#E6007E]`}
+                className={`${ANTON} text-[24px] leading-[36px] md:text-[26px] md:leading-[45px] text-[#E6007E]`}
               >
                 {way.num}
               </span>
 
-              <div className="contents md:block md:absolute md:left-[92.5px] md:top-[42px]">
+              <div className="contents md:block md:min-w-0">
                 <h3 className={`${ANTON} m-0 text-[24px] leading-[36px] md:text-[30px] md:leading-[45px] text-[#161616]`}>
                   <span className="sr-only">{way.num}. </span>
                   {way.title}
@@ -180,7 +180,7 @@ export function HomeSosThreeWays() {
                   )}
                 </h3>
                 <p
-                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] md:ml-[0.5px] md:pr-6 text-[16px] leading-[22px] font-normal md:font-medium md:tracking-[-0.02em] text-[#333333]`}
+                  className={`${INTER} col-span-2 m-0 mt-[6px] md:mt-[4px] text-[16px] leading-[22px] text-pretty font-normal text-[#333333]`}
                 >
                   {way.description}
                 </p>

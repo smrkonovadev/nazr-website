@@ -417,7 +417,7 @@ export function BusinessSafetyPartnerSection() {
               }}
             />
             <span
-              className={`${INTER} text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C] whitespace-nowrap`}
+              className="sec-eyebrow whitespace-nowrap"
             >
               YOUR SAFETY PARTNER
             </span>
@@ -462,7 +462,7 @@ export function BusinessSafetyPartnerSection() {
       {/* ---------- Row 3: WHAT YOU GAIN (986:46870 / 986:45293) ---------- */}
       <div className="flex flex-col gap-6 md:gap-4 md:w-[1200px]">
         <p
-          className={`${INTER} m-0 flex items-center justify-center md:justify-start gap-[12px] text-[12px] font-medium leading-[1.2] tracking-[0.14em] md:font-semibold uppercase text-[#E6007E] md:text-[#EC008C]`}
+          className="sec-eyebrow flex items-center justify-center md:justify-start gap-[12px]"
         >
           <span aria-hidden="true" className="block md:hidden w-7 h-[2px] bg-[#E6007E]" />
           WHAT YOU GAIN

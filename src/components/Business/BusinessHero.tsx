@@ -39,7 +39,7 @@ export function BusinessHero() {
             className="m-0 flex flex-col items-center md:items-start gap-[20px] md:gap-0"
           >
             <span
-              className={`translate-y-[4px] md:translate-y-[8px] ${INTER} m-0 md:mb-6 flex items-center gap-[12px] text-[14px] font-medium md:font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#E6007E] md:text-[#EC008C]`}
+              className="sec-eyebrow translate-y-[4px] md:translate-y-[8px] md:mb-6 flex items-center gap-[12px]"
             >
               <span aria-hidden="true" className="block w-7 h-[2px] bg-[#E6007E] md:bg-[#EC008C]" />
               <span>

@@ -158,7 +158,7 @@ export function BusinessHowItWorksSection() {
 
                 <div className="flex flex-col gap-[2px] md:gap-0 md:items-center min-w-0">
                   <span
-                    className={`${INTER} hidden md:inline mt-7 text-[12px] font-semibold leading-[1.2] tracking-[0.14em] uppercase text-[#EC008C]`}
+                    className="sec-eyebrow hidden md:inline mt-7"
                   >
                     {step.label}
                   </span>

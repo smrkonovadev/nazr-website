@@ -81,7 +81,7 @@ export function HomeReviews() {
                 <ReviewStars star="w-[11.4px] h-[10.8px]" gap="gap-[2.8px] md:gap-[7.78px]" />
               </span>
               <blockquote
-                className={`${INTER} m-0 mt-2 text-[16px] leading-[20.5px] md:mt-[6px] md:leading-[22px] text-[#111111] md:whitespace-nowrap`}
+                className={`${INTER} m-0 mt-2 text-[16px] leading-[22px] md:mt-[6px] text-[#111111] md:whitespace-nowrap`}
               >
                 {review.lines.map((line) => (
                   <span key={line} className="md:block">
@@ -101,9 +101,9 @@ export function HomeReviews() {
 
       {/* Safety partner strip: 1296 x 116, 16px under the review cards */}
       <div className="relative bg-[#111111] rounded-[10px] p-5 flex flex-col gap-[10px] md:p-0 md:block md:absolute md:left-[72px] md:top-[527px] md:w-[1296px] md:h-[116px]">
-        <div className="md:absolute md:left-[28px] md:top-[30px]">
-          <p className={`${INTER} m-0 text-[14px] leading-[16px] font-bold text-[#EC008C]`}>SAFETY PARTNER</p>
-          <p className={`${INTER} m-0 mt-[8px] text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>
+        <div className="md:absolute md:left-[28px] md:top-[32px]">
+          <p className="sec-eyebrow">SAFETY PARTNER</p>
+          <p className={`${INTER} m-0 text-[24px] leading-[29px] font-bold text-white md:text-[26px] md:leading-[31px]`}>
             Jai Hind College, Mumbai
           </p>
         </div>
@@ -116,7 +116,7 @@ export function HomeReviews() {
             4.95/5
           </p>
           <p
-            className={`${INTER} m-0 w-[170px] text-[16px] leading-[19.4px] text-[#BDBDBD] md:w-auto md:leading-[23px] md:absolute md:left-[988px] md:top-[35px] md:whitespace-nowrap`}
+            className={`${INTER} m-0 w-[170px] text-[16px] leading-[22px] text-[#BDBDBD] md:w-auto md:leading-[23px] md:absolute md:left-[988px] md:top-[35px] md:whitespace-nowrap`}
           >
             From our first <br className="hidden md:block" />
             college workshop

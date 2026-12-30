@@ -32,13 +32,11 @@ export function PlaceholderGlyph() {
 export function Eyebrow({
   children,
   tone = "pink",
-  size = "sm",
   className = "",
   as: Tag = "p",
 }: {
   children: React.ReactNode;
   tone?: "pink" | "voices" | "join";
-  size?: "sm" | "lg";
   className?: string;
   // The element to render, e.g. "h2" when the eyebrow is the section's heading. Defaults to <p>.
   as?: "p" | "span" | "div" | "h2" | "h3";
@@ -53,10 +51,9 @@ export function Eyebrow({
     voices: "bg-[#E6007E]",
     join: "bg-[#111111] md:bg-white",
   }[tone];
-  const desktop = size === "sm" ? "md:leading-[17px] md:font-semibold" : "md:leading-[17px] md:font-bold";
   return (
     <Tag
-      className={`${INTER} m-0 flex items-center gap-3 text-[14px] font-medium leading-[15px] tracking-[0.24em] uppercase whitespace-nowrap md:tracking-[0.14em] ${desktop} ${color} ${className}`}
+      className={`sec-eyebrow flex items-center gap-3 whitespace-nowrap ${color} ${className}`}
     >
       <span aria-hidden="true" className={`block w-7 h-[2px] shrink-0 ${rule}`} />
       {children}

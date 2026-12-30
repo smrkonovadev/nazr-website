@@ -92,7 +92,7 @@ export function AppHero() {
             keep their place. */}
         <h1 id="app-hero-heading" className="m-0 flex flex-col items-center gap-4 md:items-stretch md:gap-[28px]">
           <span
-            className={`translate-y-[0px] md:translate-y-[12px] ${INTER} m-0 flex items-center gap-[10px] text-[14px] font-medium leading-[1.45] tracking-[1.44px] uppercase md:font-semibold md:leading-[20px] md:tracking-[1.68px] text-white md:gap-3 md:text-[#BDBDBD]`}
+            className="sec-eyebrow md:translate-y-[12px] flex items-center gap-[10px] text-white md:gap-3 md:text-[#BDBDBD]"
           >
             <span aria-hidden="true" className="block w-6 h-[3px] bg-[#E6007E] md:w-8 md:h-1 md:bg-[#EC008C]" />
             THE FREE NAZR APP

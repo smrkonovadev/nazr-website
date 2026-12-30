@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ANTON, INTER, ArrowRight, SHOP_LINKS, SmallArrow } from "./shared";
+import { ANTON, INTER, ArrowRight, SHOP_LINKS } from "./shared";
 
 type Moment = {
   time: string;
@@ -72,15 +72,16 @@ const MOMENTS: Moment[] = [
   },
 ];
 
-// Underlined label; the arrow only appears on hover/focus (global .btn-arrow rule), and hovering the link
+// Desktop: underlined label; the arrow only appears on hover/focus (global .btn-arrow rule), and hovering the link
 // lights up its card (onActivate).
 function MomentLink({ moment, onActivate }: { moment: Moment; onActivate: () => void }) {
-  const className = `${INTER} inline-flex items-center gap-[8px] text-[14px] leading-[17px] font-bold text-white hover:text-[#EC008C] transition-colors`;
+  const className = `${INTER} inline-flex items-center gap-[6px] md:gap-[8px] whitespace-nowrap md:whitespace-normal text-[14px] leading-[17px] font-bold text-white hover:text-[#EC008C] transition-colors`;
   const content = (
     <>
-      <span className="underline decoration-1 underline-offset-[4px]">{moment.cta}</span>
-      <SmallArrow strokeWidth={1.8} className="btn-arrow md:hidden w-[12px] h-[10px] text-[#E6007E]" />
+      <span className="md:underline decoration-1 underline-offset-[4px]">{moment.cta}</span>
       <ArrowRight className="btn-arrow hidden md:block w-[12px] h-[12px] text-[#EC008C]" />
+      {/* Phones cannot hover, so their design shows the arrow all the time. */}
+      <ArrowRight className="md:hidden shrink-0 w-[13px] h-[13px] text-[#E6007E]" />
     </>
   );
   return moment.href.startsWith("http") ? (
@@ -106,8 +107,8 @@ const RAIL_WIDTH = RAIL_END - RAIL_START;
 const STEP_MS = 1700;
 const TRAVEL_MS = 900;
 
-// Mobile uses a dedicated 48px track gutter beside cards with a 140px minimum height.
-// Each rail segment joins adjacent nodes, including when a card grows to fit its copy.
+// Mobile (Figma "21D_Day with NAZR – Mobile V4", node 1339:9348): a 16px rail, a 14px gap, then the time with its
+// card below. Each rail segment joins adjacent nodes, including when a card grows to fit its copy.
 //
 // The pink fill travels along the rail from dot to dot while the section is on screen; when it reaches a
 // dot, that moment's tag glows. Hovering or focusing a card jumps the fill there and pauses the tour.
@@ -140,9 +141,9 @@ export function HomeDayTimeline() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#252525] text-white overflow-hidden px-4 pt-12 pb-9 md:px-[72px] md:pt-[88px] md:pb-0 md:h-[687px]"
+      className="relative w-full bg-[#262626] md:bg-[#252525] text-white overflow-hidden px-4 py-12 md:px-[72px] md:pt-[88px] md:pb-0 md:h-[687px]"
     >
-      <div className="md:border-b border-white/10 pb-6 md:flex md:items-end md:justify-between">
+      <div className="md:border-b border-white/10 md:pb-6 md:flex md:items-end md:justify-between">
         <div>
           <p className="sec-eyebrow">
             A DAY WITH NAZR
@@ -151,13 +152,13 @@ export function HomeDayTimeline() {
             8 AM TO 1 AM. COVERED.
           </h2>
         </div>
-        <p className={`${INTER} m-0 mt-2 -mb-[24.8px] md:mt-0 md:mb-[34px] text-[16px] md:text-[17px] leading-[22px] md:leading-[21px] text-[#BDBDBD] md:text-right`}>
+        <p className={`${INTER} m-0 mt-2 md:mt-0 md:mb-[31px] text-[16px] md:text-[18px] leading-[22px] md:leading-[28px] text-[#BDBDBD] md:text-right`}>
           One tool for every moment of your day.
         </p>
       </div>
 
       {/* Timeline */}
-      <div className="relative mt-6">
+      <div className="relative mt-8 md:mt-6">
         {/* Desktop rail: bounded from 8 AM node center to 1 AM node center. */}
         <div
           aria-hidden="true"
@@ -176,7 +177,7 @@ export function HomeDayTimeline() {
           />
         </div>
         <ol
-          className="relative list-none p-0 m-0 flex flex-col gap-4 pl-12 md:pl-0 md:flex-row md:gap-3"
+          className="relative list-none p-0 m-0 flex flex-col gap-5 pl-[30px] md:pl-0 md:flex-row md:gap-3"
           onMouseLeave={() => setPaused(false)}
         >
           {MOMENTS.map((moment, i) => {
@@ -195,47 +196,42 @@ export function HomeDayTimeline() {
                 onBlur={() => setPaused(false)}
               >
                 <p
-                  className={`${ANTON} hidden md:block m-0 text-[40px] leading-[60px] text-center transition-[color,text-shadow] duration-500 ${
-                    isActive ? "text-white [text-shadow:0_0_18px_rgba(236,0,140,0.85)]" : passed ? "text-white" : "text-white/55"
+                  className={`${ANTON} m-0 text-[28px] leading-[28px] md:text-[40px] md:leading-[60px] md:text-center transition-[color,text-shadow] duration-500 ${
+                    isActive ? "text-white [text-shadow:0_0_18px_rgba(236,0,140,0.85)]" : passed ? "text-white" : "text-white md:text-white/55"
                   }`}
                 >
                   {moment.time}
                 </p>
 
                 {i < MOMENTS.length - 1 && (
-                  <span aria-hidden="true" className="absolute left-[-29.5px] top-[26px] bottom-[-42px] w-[3px] bg-[#EC008C]/40 md:hidden" />
+                  <span aria-hidden="true" className="absolute left-[-23px] top-[14px] bottom-[-34px] w-[2px] bg-[#E6007E] md:hidden" />
                 )}
                 {/* dot */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[39px] top-[15px] md:static md:mx-auto md:mt-[-5px] flex items-center justify-center w-[22px] h-[22px] rounded-full border-2 border-[#EC008C] transition-[background-color,box-shadow,transform] duration-500 ${
+                  className={`absolute -left-[30px] top-[6px] md:static md:mx-auto md:mt-[-5px] flex items-center justify-center w-[16px] h-[16px] md:w-[22px] md:h-[22px] rounded-full border-4 md:border-2 border-[#E6007E] md:border-[#EC008C] transition-[background-color,box-shadow,transform] duration-500 ${
                     isActive
                       ? "bg-[#EC008C] scale-125 shadow-[0_0_0_6px_rgba(236,0,140,0.25),0_0_22px_rgba(236,0,140,0.9)]"
-                      : "bg-[#252525]"
+                      : "bg-[#262626] md:bg-[#252525]"
                   }`}
                 >
-                  <span className={`w-[10px] h-[10px] rounded-full transition-colors duration-500 ${isActive ? "bg-white" : "bg-[#EC008C]"}`} />
+                  <span className={`w-[8px] h-[8px] shrink-0 md:w-[10px] md:h-[10px] rounded-full transition-colors duration-500 ${isActive ? "bg-white" : "md:bg-[#EC008C]"}`} />
                 </span>
 
                 <div
-                  className={`md:mt-[23px] flex flex-col min-h-[140px] bg-[#111111] rounded-[8px] border px-4 pt-3 pb-4 md:min-h-0 md:px-[18px] md:pt-[23px] md:pb-[36px] md:h-[300px] transition-[border-color,box-shadow,transform] duration-500 ${
+                  className={`mt-[10px] md:mt-[23px] flex flex-col bg-[#111111] rounded-[14px] md:rounded-[8px] border p-[15px] md:px-[18px] md:pt-[23px] md:pb-[36px] md:h-[300px] transition-[border-color,box-shadow,transform] duration-500 ${
                     isActive
                       ? "border-[#EC008C]/60 shadow-[0_0_30px_rgba(236,0,140,0.22)] md:-translate-y-[6px]"
                       : "border-transparent"
                   }`}
                 >
-                  <div className="flex items-baseline justify-between gap-[10px] md:block">
-                    <span className={`${ANTON} md:hidden text-[28px] leading-[28px] text-white`}>
-                      {moment.time}
-                    </span>
-                    <h3 className={`${INTER} m-0 text-right md:text-left text-[16px] leading-[20px] md:text-[17px] md:leading-[21px] font-bold text-white`}>
-                      {moment.title}
-                    </h3>
-                  </div>
-                  <p className={`${INTER} m-0 mt-[6px] text-[16px] leading-[20.3px] md:leading-[21px] text-[#BDBDBD]`}>{moment.body}</p>
-                  <div className="mt-3 flex items-center justify-between md:block md:mt-auto">
+                  <h3 className="m-0 font-[family-name:var(--font-anton)] font-normal uppercase text-[20px] leading-[22px] md:font-[family-name:var(--font-inter)] md:font-bold md:normal-case md:text-[17px] md:leading-[21px] text-white">
+                    {moment.title}
+                  </h3>
+                  <p className={`${INTER} m-0 mt-[12px] md:mt-[6px] text-[16px] leading-[22px] text-[#BDBDBD]`}>{moment.body}</p>
+                  <div className="mt-3 flex items-center justify-between gap-3 md:block md:mt-auto">
                     <span
-                      className={`${INTER} inline-block rounded-full px-[12px] py-[5px] md:py-[5.5px] text-[12px] leading-[15px] font-bold transition-[background-color,color,box-shadow] duration-500 ${
+                      className={`${INTER} inline-block shrink-0 rounded-full px-[10px] md:px-[12px] py-[5px] md:py-[5.5px] text-[12px] leading-[15px] tracking-[0.72px] md:tracking-normal font-bold transition-[background-color,color,box-shadow] duration-500 ${
                         isActive
                           ? "bg-[#EC008C] text-white shadow-[0_0_12px_rgba(236,0,140,0.9),0_0_28px_rgba(236,0,140,0.55)]"
                           : "bg-[rgba(236,0,140,0.15)] text-[#EC008C]"

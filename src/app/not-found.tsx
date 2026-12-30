@@ -26,7 +26,7 @@ export default function NotFound() {
       <DesktopScaler bgColor="#111111">
         <section className="flex w-full flex-col items-start gap-6 bg-[#111111] px-4 py-16 text-white md:px-[120px] md:py-[120px]">
           <p
-            className={`${INTER} m-0 flex items-center gap-[16px] text-[16px] font-bold leading-none tracking-normal uppercase text-[#E6007E]`}
+            className="sec-eyebrow flex items-center gap-[16px]"
           >
             <span aria-hidden="true" className="block h-[2px] w-7 bg-[#E6007E]" />
             Error 404

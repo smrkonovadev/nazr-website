@@ -449,7 +449,7 @@ export function SosPhoneMockup({
             isActive={!effectiveCard}
             fallbackImage=""
             onReady={() => setDefaultReady(true)}
-            maxDpr={1}
+            maxDpr={2}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}
@@ -466,7 +466,7 @@ export function SosPhoneMockup({
             src="/lottie/homepage/sos2.lottie"
             fallbackClassName={PHONE_FALLBACK_CLASS}
             isActive={effectiveCard === 1}
-            maxDpr={1}
+            maxDpr={2}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}
@@ -483,7 +483,7 @@ export function SosPhoneMockup({
             src="/lottie/homepage/sos_hand.lottie"
             fallbackClassName={PHONE_FALLBACK_CLASS}
             isActive={effectiveCard === 2}
-            maxDpr={1}
+            maxDpr={2}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}
@@ -500,7 +500,7 @@ export function SosPhoneMockup({
             src="/lottie/homepage/sos3.lottie"
             fallbackClassName={PHONE_FALLBACK_CLASS}
             isActive={effectiveCard === 3}
-            maxDpr={1}
+            maxDpr={2}
             className="w-full h-full object-contain scale-[2.05] transform-gpu"
           />
         )}

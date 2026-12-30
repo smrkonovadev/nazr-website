@@ -7,7 +7,7 @@ import { ANTON, INTER } from "@/components/home/shared";
 export { ANTON, INTER };
 
 /** Eyebrow: Inter semibold 12px caps, 1.68px letter-spacing. */
-export const EYEBROW = `${INTER} m-0 text-[14px] font-semibold leading-[1.2] tracking-[1.68px] uppercase`;
+export const EYEBROW = "sec-eyebrow";
 
 const PILL_BASE = `${INTER} inline-flex items-center rounded-full py-[6px] text-[12px] leading-[1.2] font-semibold uppercase whitespace-nowrap`;
 export const TOPIC_PILL = `${PILL_BASE} px-[14px] tracking-[1.68px] bg-[#E6007E] text-white`;

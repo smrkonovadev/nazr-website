@@ -63,26 +63,25 @@ export function SafetyHabits() {
         "Set a check-in for your trip. If you miss it, your Trusted Circle is alerted within minutes, and SOS triggers on its own.",
       lottieSrc: "/lottie/homepage/sh_sm_arm.lottie",
       phoneAlt: "NAZR app Shield Mode screen for check-ins during a trip",
-      lottieScale: "scale-[0.96]",
+      lottieScale: "scale-[0.92] md:scale-[0.96]",
     },
     {
       id: 2,
       title: "TRUSTED CIRCLE",
-      // Desktop line breaks follow the Figma text.
-      before: ["Sharing your location with whoever you", "remember."],
-      withNazr: ["Choose up to five people once. They get", "your alerts and live location by SMS, and", "they don't need the app."],
+      before: "Sharing your location with whoever you remember.",
+      withNazr: "Choose up to five people once. They get your alerts and live location by SMS, and they don't need the app.",
       lottieSrc: "/lottie/homepage/sh_trusted_circle.lottie",
       phoneAlt: "NAZR app Trusted Circle screen with up to five emergency contacts",
-      lottieScale: "scale-[0.96]",
+      lottieScale: "scale-[0.92] md:scale-[0.96]",
     },
     {
       id: 3,
       title: "HELPLINE DIRECTORY",
-      before: ["Searching for the right number when it matters", "most."],
-      withNazr: ["Verified helplines, from police to women's", "helplines, one tap away."],
+      before: "Searching for the right number when it matters most.",
+      withNazr: "Verified helplines, from police to women's helplines, one tap away.",
       lottieSrc: "/lottie/homepage/sh_trigger.lottie",
       phoneAlt: "NAZR app Helpline Directory listing police and women's helplines",
-      lottieScale: "scale-[0.96]",
+      lottieScale: "scale-[0.92] md:scale-[0.96]",
     },
   ];
 
@@ -107,7 +106,7 @@ export function SafetyHabits() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 pt-[77.7px] pb-12 md:p-0 md:h-[1119px]"
+      className="w-full bg-[#171717] relative z-20 overflow-x-hidden px-4 py-12 md:p-0 md:h-[1119px]"
     >
       {/* Title Block (Figma frame 394, 80, 659 wide; texts are cap-trimmed, so tops are offset) */}
       <div className="w-full flex flex-col items-center text-center text-[#FFFFFF] md:block md:absolute md:left-[394px] md:top-0 md:w-[659px]">
@@ -212,27 +211,13 @@ export function SafetyHabits() {
 type HabitCard = {
   id: number;
   title: string;
-  before: string | string[];
-  withNazr: string | string[];
+  before: string;
+  withNazr: string;
   lottieSrc: string;
   /** Alt text for the phone animation (it is a canvas, so the wrapper carries it). */
   phoneAlt: string;
   lottieScale: string;
 };
-
-/** A string, or lines that break on desktop and flow together on mobile. */
-function CardLines({ text }: { text: string | string[] }) {
-  if (typeof text === "string") return <>{text}</>;
-  return (
-    <>
-      {text.map((line) => (
-        <span key={line} className="md:block">
-          {line}{" "}
-        </span>
-      ))}
-    </>
-  );
-}
 
 function HabitCardItem({
   card,
@@ -275,7 +260,7 @@ function HabitCardItem({
         <div
           role="img"
           aria-label={card.phoneAlt}
-          className="absolute left-0 top-0 w-full h-[335px] flex items-center justify-center overflow-hidden md:w-[330px]"
+          className="absolute left-0 top-[6px] md:top-0 w-full h-[335px] flex items-center justify-center overflow-hidden md:w-[330px]"
         >
           {isInView && (
             <DynamicDotLottie
@@ -283,6 +268,7 @@ function HabitCardItem({
               loop={true}
               isActive={isCardPlaying}
               onDurationMeasured={onDurationMeasured}
+              maxDpr={2}
               fallbackAlt={card.phoneAlt}
               className={`w-full h-full object-contain ${card.lottieScale} transform-gpu z-10`}
             />
@@ -308,21 +294,21 @@ function HabitCardItem({
         </h3>
 
         {/* One rhythm for every card: 12px under the title, 16px before each label, 4px label to text.
-            Both labels share a size; both texts use 1.35 line height. */}
+            Both labels share a size; both texts are 16/22. */}
         <div className="w-full h-px bg-[#555555] mt-3" />
 
-        <span className="mt-4 font-[family-name:var(--font-inter)] text-[11px] leading-[14px] md:text-[12px] md:leading-[16px] font-semibold uppercase tracking-[0.02em] text-[#B4B4B9]">
+        <span className="mt-4 font-[family-name:var(--font-inter)] text-[12px] leading-[16px] font-semibold uppercase tracking-[0.02em] text-[#B4B4B9]">
           Before
         </span>
-        <p className="m-0 mt-1 font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19px] tracking-[-0.02em] text-[#B4B4B9]">
-          <CardLines text={card.before} />
+        <p className="m-0 mt-1 font-[family-name:var(--font-inter)] text-[16px] leading-[22px] text-pretty text-[#B4B4B9]">
+          {card.before}
         </p>
 
-        <span className="mt-4 font-[family-name:var(--font-inter)] text-[11px] leading-[14px] md:text-[12px] md:leading-[16px] font-semibold uppercase tracking-[0.02em] text-[#F80090]">
+        <span className="mt-4 font-[family-name:var(--font-inter)] text-[12px] leading-[16px] font-semibold uppercase tracking-[0.02em] text-[#F80090]">
           With NAZR
         </span>
-        <p className="m-0 mt-1 font-[family-name:var(--font-inter)] font-medium text-[14px] leading-[19px] md:text-[16px] md:leading-[21.6px] tracking-[-0.02em] text-white">
-          <CardLines text={card.withNazr} />
+        <p className="m-0 mt-1 font-[family-name:var(--font-inter)] text-[16px] leading-[22px] text-pretty text-white">
+          {card.withNazr}
         </p>
       </div>
     </div>
