@@ -3,6 +3,10 @@ import { partnersReceiver, sendZeptoMail, supportReceiver, SUPPORT_SENDER } from
 // Confirmations to the person who filled in a form. They never repeat what was typed in: anyone can enter
 // someone else's address, and must not be able to send them a message through us.
 
+// "NAZR Welcome" in Zoho CPaaS (agent_1). It identifies the template and is not a secret: sending still needs
+// ZEPTOMAIL_TOKEN. Its pictures are in public/images/email, so keep those files and their names.
+const WELCOME_TEMPLATE_KEY = "2518b.65ceb1d2a5b79f4d.k1.930aeb40-0439-11f2-bcb9-62df313bf14d.1a2c67037f4";
+
 const CONFIRMATIONS = {
   join: {
     subject: "You're on the NAZR list",
@@ -32,10 +36,19 @@ const CONFIRMATIONS = {
 
 export async function sendConfirmation(email: string, kind: keyof typeof CONFIRMATIONS) {
   const { subject, title, lines } = CONFIRMATIONS[kind];
-  const result = await sendZeptoMail({
+  const envelope = {
     from: { address: SUPPORT_SENDER, name: "NAZR" },
     to: [{ email_address: { address: email } }],
     reply_to: [{ address: kind === "business" ? partnersReceiver() : supportReceiver(), name: "NAZR" }],
+  };
+  if (kind === "join") {
+    const welcome = await sendZeptoMail({ ...envelope, template_key: WELCOME_TEMPLATE_KEY });
+    if (welcome.ok) return;
+    console.error("The welcome template was not sent, so the plain email is used instead.");
+  }
+
+  const result = await sendZeptoMail({
+    ...envelope,
     subject,
     htmlbody: `
       <div style="font-family: Arial, sans-serif; max-width: 560px; padding: 24px; color: #111;">
