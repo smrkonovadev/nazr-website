@@ -27,7 +27,7 @@ function ReviewPill({ review, dark }: { review: Review; dark?: boolean }) {
   return (
     <li
       style={{ "--pw": `${review.width}px` } as CSSProperties}
-      className={`flex items-center shrink-0 gap-[10.168px] h-[40.672px] px-[16.947px] rounded-full md:justify-between md:h-[62px] md:w-(--pw) md:px-[24px] md:gap-0 ${
+      className={`flex items-center shrink-0 gap-[8px] h-[32px] px-[12px] rounded-full md:justify-between md:h-[62px] md:w-(--pw) md:px-[24px] md:gap-0 ${
         dark ? "bg-[#090909] text-[#FFF8F2]" : "bg-[#FFF8F2] text-[#090909]"
       }`}
     >

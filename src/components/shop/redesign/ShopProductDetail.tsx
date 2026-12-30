@@ -27,6 +27,8 @@ type View = ViewImage & {
   /** fill: a square photo stretched edge to edge over the card (above the tabs on desktop), no shade. */
   kind: "product" | "cutout" | "photo" | "fill";
   imagesByColour?: Record<string, ViewImage>;
+  /** A "fill" view that runs behind the desktop tabs to the card's bottom edge, anchored there. */
+  fullCard?: boolean;
   /** Not in the desktop Figma: the tab shows on phones only. */
   mobileOnly?: boolean;
 };
@@ -64,7 +66,7 @@ const ON_ME_DETAIL: ProductDetailConfig = {
   cartName: "On Me safety spray",
   eyebrow: "01 / PERSONAL SAFETY SPRAY",
   tagline: "Everyday safety, designed to go with you.",
-  body: "A compact safety spray that clips onto your bag or keys.",
+  body: "A compact Safety Spray that clips onto your bag or keys.",
   chips: [
     { label: "45 ml", width: 105 },
     { label: "Clip-on access", width: 144 },
@@ -96,12 +98,12 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     {
       label: "In hand",
       kind: "photo",
-      src: "/onme/on-me-silver-in-hand.webp",
+      src: "/onme/on-me-silver-in-hand-v2.webp",
       alt: "Hand holding the silver On Me safety spray",
       position: "50% 40%",
       imagesByColour: {
         pink: {
-          src: "/onme/on-me-pink-in-hand.webp",
+          src: "/onme/on-me-pink-in-hand-v2.webp",
           alt: "Hand holding the pink On Me safety spray",
           position: "50% 40%",
         },
@@ -122,11 +124,12 @@ const ON_ME_DETAIL: ProductDetailConfig = {
     {
       label: "Details",
       kind: "fill",
-      src: "/onme/on-me-silver-features.webp",
+      fullCard: true,
+      src: "/onme/on-me-silver-features-v4.webp",
       alt: "Silver On Me safety spray key features: clip-on access, 11 ft range and a precision spray nozzle",
       imagesByColour: {
         pink: {
-          src: "/onme/on-me-pink-features.webp",
+          src: "/onme/on-me-pink-features-v4.webp",
           alt: "Pink On Me safety spray key features: clip-on access, 11 ft range and a precision spray nozzle",
         },
       },
@@ -338,8 +341,8 @@ function ProductDetail({ config }: { config: ProductDetailConfig }) {
           )}
 
           {view.kind === "fill" && (
-            <div className="absolute inset-0 md:bottom-[92px]">
-              {imageStack("(max-width: 767px) 360px, 654px", "object-cover")}
+            <div className={`absolute inset-0 ${view.fullCard ? "" : "md:bottom-[92px]"}`}>
+              {imageStack("(max-width: 767px) 360px, 654px", view.fullCard ? "object-cover md:object-bottom" : "object-cover")}
             </div>
           )}
 
