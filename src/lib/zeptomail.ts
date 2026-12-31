@@ -9,6 +9,10 @@ const ENDPOINTS = ["https://api.zeptomail.in/v1.1/email", "https://api.zeptomail
 
 export const SUPPORT_SENDER = "support@nazrco.in";
 
+// For emails to customers. support@ is an alias on a team member's Google account, so Gmail shows that person's
+// address on it. Never add noreply@ as an alias on anyone's account.
+export const NOREPLY_SENDER = "noreply@nazrco.in";
+
 export function supportReceiver() {
   return process.env.SUPPORT_RECEIVER_EMAIL || "support@nazrco.in";
 }
