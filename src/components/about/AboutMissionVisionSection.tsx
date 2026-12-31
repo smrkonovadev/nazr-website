@@ -3,7 +3,7 @@ export function AboutMissionVisionSection() {
   return (
     <section
       aria-label="Our Mission and Vision"
-      className="group relative isolate w-full overflow-hidden bg-white py-[48px] px-[16px] flex flex-col items-center gap-[12px] md:bg-transparent md:p-0 md:gap-0 md:grid md:grid-cols-2 md:min-h-[448px] md:has-[>div:nth-child(3):hover]:[&>span]:translate-x-full opacity-100"
+      className="group relative isolate w-full overflow-hidden bg-white py-[40px] px-[16px] flex flex-col items-center gap-[12px] md:bg-transparent md:p-0 md:gap-0 md:grid md:grid-cols-2 md:min-h-[448px] md:has-[>div:nth-child(3):hover]:[&>span]:translate-x-full opacity-100"
     >
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-1/2 bg-[#E6007E] transition-transform duration-500 ease-out md:block" />
       {/* ---------- Left Container: OUR MISSION ---------- */}
@@ -39,7 +39,7 @@ export function AboutMissionVisionSection() {
         </h2>
 
         <p
-          className="sec-sub text-[#FFFFFFB8] md:text-[#BDBDBD]"
+          className="sec-sub text-white"
         >
           Build a world where personal safety is an everyday priority and people
           feel more informed, prepared and confident.

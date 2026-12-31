@@ -123,8 +123,8 @@ export function ShippingContent() {
                   <p>Orders are shipped through registered courier partners and/or speed post.</p>
                   <p>Estimated delivery timelines:</p>
                   <ul className="list-disc pl-6 flex flex-col gap-2">
-                    <li><strong className="font-semibold text-[#161616]">Metro cities:</strong> 3&ndash;5 business days</li>
-                    <li><strong className="font-semibold text-[#161616]">Non-metro locations:</strong> 5&ndash;10 business days</li>
+                    <li><strong className="font-semibold text-[#161616]">Metro cities:</strong> 5&ndash;7 days</li>
+                    <li><strong className="font-semibold text-[#161616]">Other areas:</strong> 7&ndash;9 days</li>
                   </ul>
                   <p>Delivery timelines are estimates and may vary depending on location, logistics, and external factors.</p>
                 </div>
@@ -261,7 +261,7 @@ export function ShippingContent() {
 
               {/* Updated Date */}
               <div className="pt-8 border-t border-black/10 text-[16px] md:text-[18px] font-medium text-[#161616] pb-12">
-                Updated On: 15 July, 2026
+                Updated On: 31 December, 2026
               </div>
 
             </div>

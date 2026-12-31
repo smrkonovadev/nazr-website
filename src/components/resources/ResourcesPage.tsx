@@ -1,3 +1,4 @@
+import { HeroIntroStart } from "@/components/home/HeroIntroStart";
 import Image from "@/components/ui/ZoomImage";
 import { NazrLabel } from "@/components/home/shared";
 import Link from "next/link";
@@ -35,19 +36,31 @@ const SHOW_GUIDES: boolean = false;
 
 function Hero() {
   return (
-    <section aria-labelledby="resources-heading" className="w-full bg-[#111111] px-4 pt-6 pb-12 md:px-[120px] md:py-[100px]">
+    <section aria-labelledby="resources-heading" className="hero-intro w-full bg-[#111111] px-4 pt-6 pb-12 md:px-[120px] md:py-[100px]">
+      <HeroIntroStart />
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
         <div className="flex flex-col items-center gap-4 text-center md:w-[596px] md:shrink-0 md:items-start md:gap-6 md:text-left">
           <div className="flex flex-col items-center gap-4 md:items-start md:gap-6">
-            <Eyebrow className="md:translate-y-[8px]">Resources &amp; Insights</Eyebrow>
-            <h1 id="resources-heading" className={`${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
-              Knowledge is power. Stay informed. <span className="text-[#E6007E]">Stay prepared.</span>
+            <Eyebrow className="hero-rise [--d:0ms] md:translate-y-[8px]">Resources &amp; Insights</Eyebrow>
+            {/* The homepage hero intro (globals.css): "Knowledge is power." rises, then "Stay informed." and
+                "Stay prepared." stomp down one after the other. Each word is its own box, because only boxes can
+                move and the phrases wrap across lines. The headline jolts as each lands: the h1 for the first, the span inside for the second. */}
+            <h1 id="resources-heading" className={`hero-thud [--d:930ms] ${ANTON} m-0 text-[48px] leading-none uppercase text-white md:text-[90px] md:leading-[0.92]`}>
+              <span className="hero-thud [--d:1680ms] block">
+                <span className="hero-rise [--d:0ms] inline-block">Knowledge</span>{" "}
+                <span className="hero-rise [--d:0ms] inline-block">is</span>{" "}
+                <span className="hero-rise [--d:0ms] inline-block">power.</span>{" "}
+                <span className="hero-stare [--d:600ms] inline-block">Stay</span>{" "}
+                <span className="hero-stare [--d:600ms] inline-block">informed.</span>{" "}
+                <span className="hero-stare [--d:1350ms] inline-block text-[#E6007E]">Stay</span>{" "}
+                <span className="hero-stare [--d:1350ms] inline-block text-[#E6007E]">prepared.</span>
+              </span>
             </h1>
           </div>
-          <p className={`${INTER} m-0 text-[16px] leading-[22px] text-white/[0.72] md:leading-[22px] md:text-[#BDBDBD]`}>
+          <p className={`hero-rise [--d:0ms] ${INTER} m-0 text-[16px] leading-[22px] text-white/[0.72] md:leading-[22px] md:text-[#BDBDBD]`}>
             Blogs and safety tips on personal safety, drink safety and everyday awareness, all in one place.
           </p>
-          <Link href="#latest" className={`${BUTTON_PRIMARY_FIT} group`}>
+          <Link href="#latest" className={`hero-fade [--d:0ms] ${BUTTON_PRIMARY_FIT} group`}>
             Explore Resources
             <PageArrow />
           </Link>
@@ -136,7 +149,7 @@ function LatestSection({ category }: { category: string }) {
     <section id="latest" aria-labelledby="latest-heading" className="flex w-full scroll-mt-4 flex-col gap-5 bg-[#F5F5F5] px-4 py-14 md:gap-12 md:px-[120px] md:py-[120px]">
       <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:gap-6 md:text-left">
         <div className="flex flex-col items-center md:items-start">
-          <p className="sec-eyebrow sec-dash-mobile">Latest Blogs</p>
+          <p className="sec-eyebrow sec-dash-mobile">Latest Articles</p>
           <h2 id="latest-heading" className="sec-title text-[#111111]">
             Fresh from the NAZR blog.
           </h2>

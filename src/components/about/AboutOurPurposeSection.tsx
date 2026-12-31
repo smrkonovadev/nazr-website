@@ -31,7 +31,7 @@ export function AboutOurPurposeSection() {
   return (
     <section
       aria-labelledby="our-purpose-heading"
-      className="w-full bg-[#E6007E] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:pt-[120px] md:pb-[106px] md:gap-[40px]"
+      className="w-full bg-[#E6007E] text-white opacity-100 py-[40px] px-[16px] flex flex-col gap-6 md:w-[1440px] md:px-[120px] md:pt-[120px] md:pb-[106px] md:gap-[40px]"
     >
       {/* ---------- Header Block ---------- */}
       <div className="flex flex-col items-center text-center md:items-start md:text-left w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-[1200px]">
