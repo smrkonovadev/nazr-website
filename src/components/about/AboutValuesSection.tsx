@@ -46,9 +46,9 @@ const ROW_2: ValueItem[] = [
 function ValueCard({ item }: { item: ValueItem }) {
   return (
     <article className="w-full min-h-[118px] p-[20px] rounded-[16px] bg-[#FFFFFF0F] flex items-center md:min-h-[164px] md:rounded-[20px] md:p-[36px] md:bg-[#252525] opacity-100">
-      {/* Number + text move as one block, centred vertically so the space
+      {/* The number is centred against the text, and both sit centred so the space
           above and below is equal however tall the card is stretched. */}
-      <div className="w-full flex items-start gap-[16px] md:gap-[28px]">
+      <div className="w-full flex items-center gap-[16px] md:gap-[28px]">
       <span
         className={`${ANTON} font-normal text-[40px] leading-[1] md:text-[72px] md:leading-[0.92] tracking-[0] text-[#E6007E] md:text-[#EC008C] shrink-0 max-md:w-[44px]`}
       >
@@ -98,7 +98,7 @@ export function AboutValuesSection() {
   return (
     <section
       aria-labelledby="about-values-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:pt-[120px] md:pb-[101px] md:gap-[48px]"
+      className="w-full bg-[#111111] text-white opacity-100 py-[40px] px-[16px] flex flex-col gap-6 md:px-[120px] md:pt-[120px] md:pb-[101px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Row ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col gap-[14px] md:w-full md:flex-row md:items-end md:justify-between opacity-100">
@@ -120,7 +120,7 @@ export function AboutValuesSection() {
       </div>
 
       {/* ---------- Cards Container ---------- */}
-      <div className="flex flex-col gap-[12px] md:gap-[48px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full">
+      <div className="flex flex-col gap-[12px] md:gap-[24px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full">
         {/* ---------- Row 1 ---------- */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full md:min-h-[164px] md:gap-[24px] opacity-100">
           {ROW_1.map((item) => (

@@ -64,7 +64,7 @@ export function AboutApproachSection() {
   return (
     <section
       aria-labelledby="nazr-approach-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:pt-[120px] md:pb-[173px] md:gap-[48px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[40px] px-[16px] flex flex-col gap-6 md:px-[120px] md:pt-[120px] md:pb-[173px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Container ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none flex flex-col items-center text-center md:items-start md:text-left opacity-100">

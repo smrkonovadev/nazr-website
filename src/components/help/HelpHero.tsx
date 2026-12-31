@@ -137,7 +137,7 @@ export function HelpHero({ onOpenFaq }: { onOpenFaq: (tab: number, index: number
             </h1>
           </div>
           <p className="m-0 text-center text-[16px] leading-[22px] text-[#111111]/64 md:text-left md:leading-[22px] md:text-[#5C5C5C]">
-            <span className="md:hidden">Answers about our products, app or your order — or reach our support team.</span>
+            <span className="md:hidden">Answers about our products, app or your order or reach our support team.</span>
             <span className="hidden md:inline">
               Looking for answers about our products, app or your order? Find the information you need or connect with our
               support team.

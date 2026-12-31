@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "@/components/ui/ZoomImage";
 import { ANTON, INTER } from "@/components/home/shared";
@@ -74,8 +74,35 @@ const MILESTONES: JourneyMilestone[] = [
   },
 ];
 
+// Phones: the same tour as the homepage's "A day with NAZR" (HomeDayTimeline), with the same timings.
+const FIRST_STEP_MS = 300;
+const STEP_MS = 1700;
+
 export function AboutJourneySection() {
   const [opened, setOpened] = useState<number[]>([]);
+  const railRef = useRef<HTMLSpanElement>(null);
+  const [active, setActive] = useState(-1);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  // The rail is hidden on desktop, so it never comes into view there and the tour never runs. The cards are
+  // taller than the screen, so "in view" means the rail crosses the middle of the screen, not a share of it.
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "-35% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    const timer = setTimeout(
+      () => setActive((a) => (a + 1) % MILESTONES.length),
+      active === -1 ? FIRST_STEP_MS : STEP_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [inView, paused, active]);
 
   // The copy is cut short (four lines on desktop) until "Read more" is clicked, which opens it in full.
   const readMore = (index: number) => {
@@ -87,7 +114,7 @@ export function AboutJourneySection() {
   return (
     <section
       aria-labelledby="nazr-journey-heading"
-      className="w-full bg-[#111111] text-white opacity-100 py-12 px-[16px] flex flex-col gap-6 md:px-[120px] md:min-h-[874px] md:pt-[100px] md:pb-[60px] md:gap-0"
+      className="w-full bg-[#111111] text-white opacity-100 py-[40px] px-[16px] flex flex-col gap-6 md:px-[120px] md:min-h-[874px] md:pt-[100px] md:pb-[60px] md:gap-0"
     >
       {/* ---------- Label & Header Container ---------- */}
       <div className="w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full flex flex-col items-center text-center md:items-start md:text-left opacity-100">
@@ -120,20 +147,43 @@ export function AboutJourneySection() {
       </div>
 
       {/* ---------- 5 Milestone Cards ---------- */}
-      <div className="relative grid grid-cols-1 pl-[19px] md:pl-0 md:grid-cols-5 gap-[14px] md:mt-[28px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:justify-between md:gap-4 opacity-100">
-        {/* Phone timeline: the line runs beside the cards, with a dot at the top of each */}
-        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] rounded-full bg-[#E6007E] md:hidden" />
+      <div
+        onMouseLeave={() => setPaused(false)}
+        className="relative grid grid-cols-1 pl-[30px] md:pl-0 md:grid-cols-5 gap-[14px] md:mt-[28px] w-full max-w-[361px] mx-auto md:mx-0 md:max-w-none md:w-full md:justify-between md:gap-4 opacity-100"
+      >
+        {/* Phone timeline: a 16px rail beside the cards, with a dot at the top of each that lights up in turn */}
+        <span ref={railRef} aria-hidden="true" className="absolute inset-y-0 left-0 w-[16px] md:hidden" />
         {MILESTONES.map((item, index) => {
           const open = opened.includes(index);
+          const isActive = index === active;
+          const pick = () => {
+            setPaused(true);
+            setActive(index);
+          };
           return (
           <article
             key={item.title}
-            className={`group relative w-full rounded-[14px] bg-[#FFFFFF0F] md:rounded-[16px] md:bg-[#252525] flex flex-col`}
+            onClick={pick}
+            onFocus={pick}
+            onBlur={() => setPaused(false)}
+            className={`group relative w-full rounded-[14px] bg-[#FFFFFF0F] md:rounded-[16px] md:bg-[#252525] flex flex-col max-md:transition-shadow max-md:duration-500 ${
+              isActive ? "max-md:shadow-[0_0_0_1px_rgba(236,0,140,0.6),0_0_30px_rgba(236,0,140,0.22)]" : ""
+            }`}
           >
+            {/* The line from this dot to the next one */}
+            {index < MILESTONES.length - 1 && (
+              <span aria-hidden="true" className="absolute left-[-23px] top-[8px] bottom-[-22px] w-[2px] bg-[#E6007E] md:hidden" />
+            )}
             <span
               aria-hidden="true"
-              className={`absolute -left-[24px] top-0 h-[14px] w-[14px] rounded-full md:hidden ${index === MILESTONES.length - 1 ? "bg-[#E6007E]" : "bg-[#252525]"}`}
-            />
+              className={`absolute left-[-30px] top-0 flex h-[16px] w-[16px] items-center justify-center rounded-full border-4 border-[#E6007E] transition-[background-color,box-shadow,transform] duration-500 md:hidden ${
+                isActive
+                  ? "bg-[#EC008C] scale-125 shadow-[0_0_0_6px_rgba(236,0,140,0.25),0_0_22px_rgba(236,0,140,0.9)]"
+                  : "bg-[#111111]"
+              }`}
+            >
+              <span className={`h-[8px] w-[8px] shrink-0 rounded-full transition-colors duration-500 ${isActive ? "bg-white" : ""}`} />
+            </span>
 
             {/* Card Image */}
             <div
@@ -149,7 +199,9 @@ export function AboutJourneySection() {
             <div className={`px-[16px] pt-[16px] pb-[20px] flex-1 flex flex-col gap-[10px] md:gap-0 md:px-5 md:pt-5 md:pb-[18px]`}>
               <div className="flex items-center md:items-baseline justify-start md:justify-between gap-[10px] md:gap-2">
                 <span
-                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[45px] tracking-[0] md:text-[#EC008C]`}
+                  className={`${ANTON} inline-flex items-center justify-center min-w-[101px] h-[34px] py-[4px] px-[10px] rounded-[4px] bg-[#E6007E] text-white font-normal text-[24px] leading-[1.1] md:min-w-0 md:h-auto md:p-0 md:rounded-none md:bg-transparent md:text-[30px] md:leading-[45px] tracking-[0] md:text-[#EC008C] max-md:transition-shadow max-md:duration-500 ${
+                    isActive ? "max-md:shadow-[0_0_12px_rgba(236,0,140,0.9),0_0_28px_rgba(236,0,140,0.55)]" : ""
+                  }`}
                 >
                   {item.date}
                 </span>

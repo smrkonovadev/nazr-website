@@ -36,7 +36,8 @@ export const CATEGORIES: Category[] = [
     image: "/images/resources/card-preparedness.png",
     imageAlt: "Packing a tote bag with everyday essentials",
   },
-  { slug: "business", label: "Business" },
+  // Articles still use the topic "Business": the slug, not this label, puts them here and behind the form.
+  { slug: "business", label: "For Businesses" },
 ];
 
 /** "Women's safety" -> "womens-safety". */

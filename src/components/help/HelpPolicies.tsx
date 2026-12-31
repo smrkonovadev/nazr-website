@@ -10,13 +10,13 @@ import { NazrLabel } from "@/components/home/shared";
 // Desktop only: the mobile design (node 426:18265) starts with the navbar.
 export function HelpSafetyStrip() {
   return (
-    <a
-      href="tel:112"
+    <Link
+      href="/nazrapp"
       className={`${INTER} hidden w-full items-center justify-center gap-[10px] bg-[#E6007E] py-[10px] text-[15px] leading-[1.2] font-semibold text-white md:flex`}
     >
       <Icon icon={TriangleAlert} size={16} />
-      In danger right now? Call 112.
-    </a>
+      In danger right now? Get NAZR APP.
+    </Link>
   );
 }
 
@@ -55,8 +55,9 @@ export function HelpPolicies() {
         </ul>
       </nav>
 
+      {/* Both strips use the colour at the top edge of the footer video below, so they run into it without a line. */}
       {/* Mobile */}
-      <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#111111] px-4 py-14 text-center md:hidden`}>
+      <div className={`${INTER} flex w-full flex-col items-center gap-6 bg-[#060508] px-4 py-14 text-center md:hidden`}>
         <div className="flex flex-col items-center">
           <p className="sec-eyebrow sec-dash-mobile">We&apos;re just a message away</p>
           <h2 className="sec-title text-white">
@@ -72,7 +73,7 @@ export function HelpPolicies() {
       </div>
 
       {/* Desktop */}
-      <div className={`${INTER} hidden w-full items-center justify-between bg-[#111111] px-[120px] py-[36px] md:flex`}>
+      <div className={`${INTER} hidden w-full items-center justify-between bg-[#090909] px-[120px] py-[36px] md:flex`}>
         <p className="m-0 flex items-center gap-4">
           <span className={`${ANTON} text-[30px] leading-none text-white`}>STILL NEED HELP?</span>
           <span className="text-[16px] leading-[1.6] md:leading-[22px] text-[#BDBDBD]">We&apos;re just a message away.</span>

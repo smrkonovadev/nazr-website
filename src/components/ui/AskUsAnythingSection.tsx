@@ -145,7 +145,7 @@ const FAQ_DATA: FaqItem[] = [
     category: "ORDERS",
     question: "How fast is delivery?",
     answer:
-      "Orders typically arrive within 2–4 business days across major Indian metros, and 3–6 business days for the rest of India with live courier tracking provided via SMS and WhatsApp.",
+      "Orders typically arrive within 5–7 days in metro cities and 7–9 days in other areas, with live courier tracking provided via SMS and WhatsApp.",
   },
   {
     id: "do-you-offer-cod",

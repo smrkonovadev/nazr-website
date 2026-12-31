@@ -62,7 +62,7 @@ export function AboutHowItStartedSection() {
   return (
     <section
       aria-labelledby="how-it-started-heading"
-      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
+      className="w-full bg-[#F5F5F5] text-[#111111] opacity-100 py-[40px] px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Header ---------- */}
       <div className="w-full max-w-[361px] md:max-w-none md:w-[1006px] flex flex-col items-center text-center opacity-100">
