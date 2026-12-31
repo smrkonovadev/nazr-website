@@ -876,11 +876,8 @@ export const POSTS: Post[] = [
     topic: "Women's safety",
     readTime: "4 min read",
     // The doc's picture: article cover, listing cards and "Keep reading" cards.
-    image: "/images/blog/mental-safety-map-cover.webp",
-    // Same picture, cropped from the left on the cards so the map legend stays whole.
-    card: "/images/blog/mental-safety-map-cover.webp",
-    cardPosition: "object-right",
-    imageAlt: "Illustration of a woman's profile with a city map inside her head, marking the longer route she takes, safe havens like a chai stall and pharmacy, and risk zones like an underpass",
+    image: "/images/blog/mental-safety-map-street.webp",
+    imageAlt: "A woman in a pink shirt between two routes home: a dark, empty alley on one side and a lit, busy street with a chai stall on the other",
     featured: false,
     body: [
       {
@@ -1006,8 +1003,8 @@ export const POSTS: Post[] = [
     topic: "Personal safety",
     readTime: "4 min read",
     // The doc's picture: article cover, listing cards and "Keep reading" cards.
-    image: "/images/blog/trusted-circle-cover.webp",
-    imageAlt: "Illustration of a young woman looking at her phone, surrounded by a circle of caring hands",
+    image: "/images/blog/trusted-circle-chairs.webp",
+    imageAlt: "A woman in a pink shirt sitting in a circle of empty chairs, each marked with a question mark",
     featured: false,
     seo: {
       title: "Who Should Be Your Emergency Contacts? Trusted Circle | NAZR",

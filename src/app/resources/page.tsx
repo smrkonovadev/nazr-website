@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "NAZR",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/resources/hero-editorial.webp" }],
+    images: [{ url: "/images/resources/hero-safety-guide.webp" }],
   },
   twitter: {
     card: "summary_large_image",

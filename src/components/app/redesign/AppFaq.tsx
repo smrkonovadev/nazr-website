@@ -62,7 +62,7 @@ export function AppFaq() {
             answers.
           </h2>
           </div>
-          <p className="sec-sub order-4 mt-0 md:-mt-4 text-center md:text-left text-[#111111]/80 md:text-[#252525]">
+          <p className="sec-sub order-4 mt-0 md:-mt-4 md:leading-[22px] text-center md:text-left text-[#111111]/80 md:text-[#252525]">
             Still stuck? Message the NAZR team on <br className="hidden md:block" />
             WhatsApp.
           </p>

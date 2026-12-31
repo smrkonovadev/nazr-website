@@ -68,8 +68,8 @@ function Hero() {
         {/* The photo leads on mobile. */}
         <div className="group relative order-first h-[300px] w-full overflow-hidden rounded-[12px] md:order-none md:h-[560px] md:w-[540px] md:shrink-0 md:rounded-[24px]">
           <Image
-            src="/images/resources/hero-editorial.png"
-            alt="A woman in black walking past a stone wall"
+            src="/images/resources/hero-safety-guide.webp"
+            alt="A woman ticking off a safety guide at a café table, beside the NAZR app on a phone and an ON ME spray"
             fill
             priority
             sizes="(min-width: 768px) 540px, 100vw"
