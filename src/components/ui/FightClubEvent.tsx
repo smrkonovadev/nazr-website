@@ -387,7 +387,7 @@ export function FightClubEvent() {
                   <div className="w-full h-px bg-[#323438] my-4" />
 
                   <p className="font-[family-name:var(--font-inter)] text-sm sm:text-[14.5px] text-[#F1E4DE] leading-[160%] font-normal">
-                    Experience MMA up close with stimulated fights, fighter interactions, creator moments and more - all coming together for a day of action and entertainment. Register and be part of the experience.
+                    Experience MMA up close with stimulated fights, fighter interactions, creator moments and more, all coming together for a day of action and entertainment. Register and be part of the experience.
                   </p>
                   <div className="w-full h-px bg-[#323438] my-4" />
 

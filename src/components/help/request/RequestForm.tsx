@@ -120,7 +120,7 @@ function MarketplaceCard({ platform }: { platform: Exclude<Platform, "website"> 
         <p className={CAPS}>Bought on {shop.name}</p>
         <h2 className={`${ANTON} m-0 text-[26px] leading-none text-[#111111] uppercase md:text-[30px]`}>Raise it on {shop.name}</h2>
         <p className={`${INTER} m-0 text-[16px] leading-[22px] md:leading-[1.5] text-[#111111]/64`}>
-          Orders from Amazon and Blinkit are handled by the platform you bought from. Raise your return or replacement there — it is the
+          Orders from Amazon and Blinkit are handled by the platform you bought from. Raise your return or replacement there. It is the
           fastest route to a fix.
         </p>
       </div>
