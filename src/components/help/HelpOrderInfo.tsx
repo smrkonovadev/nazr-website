@@ -16,7 +16,7 @@ const COLUMNS: { title: string; icon: LucideIcon; rows: [string, string][] }[] =
       ["Delivery areas", "We deliver to most pin codes across India. Enter yours at checkout to confirm."],
       ["Shipping charges", "Any shipping charge is shown at checkout before you pay."],
       ["Processing time", "Orders are packed and dispatched within 1 to 2 working days. No dispatch on Sundays."],
-      ["Delivery time", "Metro cities 3 to 5 working days, other areas 5 to 8 working days after dispatch."],
+      ["Delivery time", "Metro cities 5 to 7 days, other areas 7 to 9 days after dispatch."],
       ["Tracking", "You get a tracking link by SMS and email once your order ships."],
     ],
   },
@@ -38,12 +38,14 @@ const COLUMNS: { title: string; icon: LucideIcon; rows: [string, string][] }[] =
     icon: Package,
     rows: [
       ["Refunds", "Approved refunds go back to the original payment method within 5 to 7 working days."],
-      ["COD orders", "Refunded by UPI or bank transfer within 5 to 7 working days of approval. We'll ask for your details."],
       ["Damaged on arrival", "If the outer box looks damaged, take a photo before opening. Record a video while unboxing."],
       ["Raise it fast", "Report damage within 48 hours of delivery, with photos or your unboxing video."],
     ],
   },
 ];
+
+/** The mobile numbers run on from one card to the next: how many rows come before card `index`. */
+const rowsBefore = (index: number) => COLUMNS.slice(0, index).reduce((sum, card) => sum + card.rows.length, 0);
 
 export function HelpOrderInfo() {
   return (
@@ -75,7 +77,7 @@ export function HelpOrderInfo() {
         </div>
 
         <div className="mt-6 flex flex-col gap-4">
-          {COLUMNS.map((card) => (
+          {COLUMNS.map((card, cardIndex) => (
             <div key={card.title} className="flex flex-col rounded-[16px] bg-white p-5">
               <h3 className={`${ANTON} m-0 flex items-center gap-[14px] pb-5 text-[24px] leading-none`}>
                 <span className="flex shrink-0 rounded-[12px] bg-[#111111] p-[10px] text-white">
@@ -83,10 +85,10 @@ export function HelpOrderInfo() {
                 </span>
                 {card.title.toUpperCase()}
               </h3>
-              <ol className="m-0 list-none p-0">
+              <ol start={rowsBefore(cardIndex) + 1} className="m-0 list-none p-0">
                 {card.rows.map(([term, text], i) => (
                   <li key={term} className="flex items-start gap-5 border-t border-[#E2E2E2] py-[18px]">
-                    <span className="w-5 shrink-0 text-[15px] leading-[1.2] font-semibold tabular-nums text-[#E6007E]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="w-5 shrink-0 text-[15px] leading-[1.2] font-semibold tabular-nums text-[#E6007E]">{String(rowsBefore(cardIndex) + i + 1).padStart(2, "0")}</span>
                     <span className="flex min-w-0 flex-col gap-1">
                       <span className="text-[16px] leading-[1.4] font-semibold">{term}</span>
                       <span className="text-[14px] leading-[1.55] text-[#5C5C5C]">{text}</span>

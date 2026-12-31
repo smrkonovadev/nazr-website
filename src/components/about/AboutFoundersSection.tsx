@@ -32,7 +32,7 @@ export function AboutFoundersSection() {
   return (
     <section
       aria-labelledby="about-founders-heading"
-      className="w-full bg-white md:bg-[#F5F5F5] text-[#111111] opacity-100 py-12 px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
+      className="w-full bg-white md:bg-[#F5F5F5] text-[#111111] opacity-100 py-[40px] px-[16px] flex flex-col items-center gap-6 md:w-[1440px] md:px-[120px] md:py-[120px] md:gap-[48px]"
     >
       {/* ---------- Label & Header Container ---------- */}
       <div className="w-full max-w-[361px] md:max-w-none md:w-[1100px] flex flex-col items-center text-center opacity-100">

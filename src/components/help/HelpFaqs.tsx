@@ -46,12 +46,12 @@ export function HelpFaqs({
                 aria-selected={active}
                 aria-controls="faq-panel"
                 onClick={() => onTab(i)}
-                className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-[4px] px-4 py-3 text-[14px] leading-[1.2] font-semibold transition-colors md:px-[22px] md:text-[15px] ${
+                className={`flex items-center justify-between gap-[6px] whitespace-nowrap rounded-[4px] py-3 pr-[10px] pl-4 text-[14px] leading-[1.2] font-semibold transition-colors md:pr-[22px] md:pl-[22px] md:text-[15px] ${
                   active ? "bg-[#111111] text-white" : "bg-[#F5F5F5] text-[#111111] md:bg-transparent md:text-[#5C5C5C] md:hover:text-[#111111]"
                 }`}
               >
                 {t.label}
-                <span className={`text-[12px] font-normal md:hidden ${active ? "text-[#E6007E]" : "text-[#111111]/64"}`}>
+                <span className="-my-[3px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#E6007E] text-[12px] leading-none font-semibold text-white md:hidden">
                   {t.items.length}
                 </span>
               </button>

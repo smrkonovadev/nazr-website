@@ -105,7 +105,7 @@ export const FAQ_TABS: FaqTab[] = [
       },
       {
         q: "How long does delivery take?",
-        a: "Orders are dispatched within 1 to 2 working days. After dispatch, metro cities take 3 to 5 working days and other areas 5 to 8 working days. These are estimates and can vary with location and courier.",
+        a: "Orders are dispatched within 1 to 2 working days. After dispatch, metro cities take 5 to 7 days and other areas 7 to 9 days. These are estimates and can vary with location and courier.",
       },
       {
         q: "Can I cancel my order? Until when?",

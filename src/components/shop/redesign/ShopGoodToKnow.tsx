@@ -22,7 +22,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "How long does delivery take?",
-    a: "Metro cities take 3 to 5 business days and other areas 5 to 10 business days. These are estimates and can vary with location and courier.",
+    a: "Metro cities take 5 to 7 days and other areas 7 to 9 days. These are estimates and can vary with location and courier.",
   },
   {
     q: "What is your return and refund policy?",

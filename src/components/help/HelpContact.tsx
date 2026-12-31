@@ -26,7 +26,7 @@ function Channel({
   external?: boolean;
 }) {
   return (
-    <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-6 md:flex-nowrap md:p-[18px]">
+    <div className="flex w-full flex-wrap items-center gap-[14px] rounded-[16px] bg-white p-6 md:flex-1 md:flex-nowrap md:p-[18px]">
       <span className="icon-grad flex shrink-0 rounded-[12px] bg-[#E6007E] p-[10px] text-white">
         <Icon icon={icon} size={20} />
       </span>
@@ -135,7 +135,7 @@ export function HelpContact() {
           <MobileOption n="01" icon={FileText} title="Contact Form" detail="Send us a message and we will get back to you." dark>
             <button
               type="button"
-              className={PRIMARY_BUTTON}
+              className={`${PRIMARY_BUTTON} w-full`}
               onClick={() => {
                 scrollToId("contact-form");
                 document.getElementById("contact-name")?.focus({ preventScroll: true });
@@ -146,13 +146,13 @@ export function HelpContact() {
             </button>
           </MobileOption>
           <MobileOption n="02" icon={MessageCircle} title="WhatsApp Support" detail={WHATSAPP_DISPLAY}>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={OUTLINE_BUTTON}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${OUTLINE_BUTTON} w-full`}>
               Chat With Us
               <ButtonArrow />
             </a>
           </MobileOption>
           <MobileOption n="03" icon={Mail} title="Email Support" detail={SUPPORT_EMAIL}>
-            <a href={`mailto:${SUPPORT_EMAIL}`} className={OUTLINE_BUTTON}>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className={`${OUTLINE_BUTTON} w-full`}>
               Email Us
               <ButtonArrow />
             </a>
@@ -161,7 +161,7 @@ export function HelpContact() {
       </div>
 
       <div className="mt-6 flex flex-col md:mt-0 md:grid md:grid-cols-[440px_minmax(0,1fr)] md:items-stretch md:gap-16">
-        {/* Desktop: heading and channels beside the form */}
+        {/* Desktop: heading and channels beside the form; the two channel cards share the height left, down to its bottom edge */}
         <div className="hidden flex-col items-stretch gap-5 md:flex md:w-[440px] md:shrink-0">
           <div className="flex flex-col items-start">
             <p className="sec-eyebrow sec-dash-mobile">Contact Us</p>
@@ -172,7 +172,7 @@ export function HelpContact() {
             For general questions. Order problems go to Raise a Request above, so we can sort them faster.
           </p>
           </div>
-          <p className="m-0 flex self-start items-center gap-2 rounded-full bg-white px-[14px] py-[10px] text-[12px] leading-[1.5]">
+          <p className="m-0 flex w-full items-center justify-center gap-2 rounded-full bg-white px-[14px] py-[10px] text-[12px] leading-[1.5]">
             <Icon icon={Check} size={16} className="text-[#E6007E]" />
             {RESPONSE_TIME}
           </p>

@@ -10,7 +10,7 @@ export function AboutHeroSection() {
   return (
     <section
       aria-labelledby="about-hero-heading"
-      className="w-full bg-[#111111] text-white overflow-hidden px-[16px] pt-[32px] pb-[40px] md:px-[120px] md:pt-[18px] md:pb-[100px]"
+      className="w-full bg-[#111111] text-white overflow-hidden px-[16px] pt-[40px] pb-[40px] md:px-[120px] md:pt-[18px] md:pb-[100px]"
     >
       <div className="flex flex-col gap-[40px] md:w-[1200px] md:mx-auto md:flex-row md:items-center md:gap-[64px] opacity-100">
         {/* ---------- Left Image (above the copy on mobile) ---------- */}
@@ -44,7 +44,7 @@ export function AboutHeroSection() {
           </h1>
 
           <p
-            className={`${INTER} m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-white`}
+            className={`${INTER} m-0 w-full max-md:text-pretty font-normal text-[16px] leading-[22px] tracking-[0] text-white`}
           >
             NAZR is a personal safety brand built around a simple belief: everyone
             deserves to feel more prepared, aware and confident in their everyday
@@ -52,7 +52,7 @@ export function AboutHeroSection() {
           </p>
 
           <p
-            className={`${INTER} m-0 font-normal text-[16px] leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
+            className={`${INTER} m-0 w-full max-md:text-pretty font-normal text-[16px] leading-[22px] tracking-[0] text-[#FFFFFFB8] md:text-[#BDBDBD]`}
           >
             We bring together practical safety products and technology to make
             personal safety more accessible.
