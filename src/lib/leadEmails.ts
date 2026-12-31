@@ -1,4 +1,4 @@
-import { partnersReceiver, sendZeptoMail, supportReceiver, SUPPORT_SENDER } from "@/lib/zeptomail";
+import { NOREPLY_SENDER, partnersReceiver, sendZeptoMail, supportReceiver } from "@/lib/zeptomail";
 
 // Confirmations to the person who filled in a form. They never repeat what was typed in: anyone can enter
 // someone else's address, and must not be able to send them a message through us.
@@ -37,7 +37,7 @@ const CONFIRMATIONS = {
 export async function sendConfirmation(email: string, kind: keyof typeof CONFIRMATIONS) {
   const { subject, title, lines } = CONFIRMATIONS[kind];
   const envelope = {
-    from: { address: SUPPORT_SENDER, name: "NAZR" },
+    from: { address: NOREPLY_SENDER, name: "NAZR" },
     to: [{ email_address: { address: email } }],
     reply_to: [{ address: kind === "business" ? partnersReceiver() : supportReceiver(), name: "NAZR" }],
   };
