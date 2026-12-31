@@ -60,7 +60,7 @@ const FAQ_BY_CATEGORY: Record<FaqCategory, FaqItem[]> = {
     {
       question: "How is pricing structured?",
       answer:
-        "Every NAZR partnership is quoted around your organisation's size, chosen modules, and rollout phase—whether that is a one-off order, a pilot, or an annual programme.",
+        "Every NAZR partnership is quoted around your organisation's size, chosen modules, and rollout phase, whether that is a one-off order, a pilot, or an annual programme.",
     },
     {
       question: "Can we co-brand products and the app?",
@@ -70,7 +70,7 @@ const FAQ_BY_CATEGORY: Record<FaqCategory, FaqItem[]> = {
     {
       question: "Do we have to adopt the entire ecosystem at once?",
       answer:
-        "Not at all. Every piece is modular—you can start with On Me and Sip Check, workshops, or the Partner Dashboard on its own and add layers later.",
+        "Not at all. Every piece is modular. You can start with On Me and Sip Check, workshops, or the Partner Dashboard on its own and add layers later.",
     },
     {
       question: "Can NAZR help us access CSR funding?",
@@ -87,7 +87,7 @@ const FAQ_BY_CATEGORY: Record<FaqCategory, FaqItem[]> = {
     {
       question: "When are location and audio shared in the app?",
       answer:
-        "Location is shared only during an active Shield Mode session or SOS alert, and audio is recorded only during an active SOS—never passively in the background.",
+        "Location is shared only during an active Shield Mode session or SOS alert, and audio is recorded only during an active SOS, never passively in the background.",
     },
     {
       question: "What documentation do we receive for compliance and accreditation?",
